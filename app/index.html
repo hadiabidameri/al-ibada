@@ -249,6 +249,83 @@ a.btn{color:var(--ink)}
 .qtable input{width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px}
 .qtable>b.num{font-family:var(--f-display);font-size:20px;text-align:center}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:12px;background:color-mix(in srgb,var(--gold) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:14px;padding:10px 12px;font-size:13px}
+/* Qada page */
+:root{--q-man:#4f6fa8;--q-owe:#2b3442}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--q-man:#8fb0e8;--q-owe:#3a4658}}
+:root[data-theme="dark"]{--q-man:#8fb0e8;--q-owe:#3a4658}
+.pg-in{animation:pgIn .34s cubic-bezier(.2,.8,.2,1)}
+.pg-back{animation:pgBack .3s cubic-bezier(.2,.8,.2,1)}
+.pg-fade{animation:pgFade .22s ease-out}
+@keyframes pgIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes pgBack{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes pgFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.qpage-h{display:flex;align-items:center;gap:12px;padding-top:calc(env(safe-area-inset-top,0px) + 4px)}
+body.on-qada .band{display:none}
+.qpage-h h2{margin:0;font-size:24px;line-height:1.1}
+.qpage-h .ar{font-family:var(--f-display);color:var(--gold);font-size:20px;margin-left:4px}
+.qhero{background:radial-gradient(120% 100% at 85% 0%,var(--band2),var(--band) 70%);color:var(--band-ink);border-radius:20px;padding:18px;display:grid;grid-template-columns:150px 1fr;gap:14px 16px;align-items:center;box-shadow:0 8px 24px rgba(14,26,46,.18);position:relative;overflow:hidden}
+@media (max-width:359px){.qhero{grid-template-columns:1fr;justify-items:center}}
+.qhero .ringw{position:relative;width:150px;height:150px}
+.qhero .ringc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.qhero .ringc b{font-family:var(--f-display);font-size:32px;line-height:1}
+.qhero .ringc span{font-size:11px;color:var(--band-muted);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.qstats{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;min-width:0}
+.qstat b{display:block;font-family:var(--f-display);font-size:22px;line-height:1.1}
+.qstat span{font-size:11px;color:var(--band-muted)}
+.qfinish{grid-column:1/-1;font-size:13px;color:var(--band-muted);border-top:1px solid rgba(255,255,255,.12);padding-top:10px;width:100%}
+.qfinish b{color:var(--gold)}
+.qarc{animation:arc 1.1s cubic-bezier(.2,.8,.2,1)}
+@keyframes arc{from{stroke-dashoffset:var(--C)}}
+.qgoal{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.qgoal svg{flex:none}
+.qgoalsel{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 8px;font-size:13px;font-weight:600;flex:none}
+.qrow{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.qrow:last-child{border-bottom:0;padding-bottom:2px}
+.qrow .nm{min-width:0}
+.qrow .nm b{font-size:16px}
+.qrow .ar{font-family:var(--f-display);color:var(--muted)}
+.qrow .meta{font-size:12px;color:var(--muted);margin-top:1px}
+.qprog{grid-column:1/-1;height:7px;border-radius:6px;background:var(--chip);overflow:hidden}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,#5fd393,var(--s-jamaah));border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1);animation:growx .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes growx{from{width:0}}
+.qact{display:flex;align-items:center;gap:6px}
+.qminus{width:36px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:18px;color:var(--muted)}
+.qplus{border:0;border-radius:12px;padding:0 12px;height:38px;background:var(--s-jamaah);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(30,158,87,.3);transition:transform .12s}
+.qplus .c{background:rgba(255,255,255,.22);border-radius:8px;padding:1px 6px;font-size:11px}
+.qplus:disabled{opacity:.4;box-shadow:none;cursor:default}
+.qplus:active{transform:scale(.94)}
+.seg.sm button{padding:5px 0;font-size:12px}
+.qchart .gu{transform-box:fill-box;transform-origin:50% 100%;animation:gup .6s cubic-bezier(.2,.8,.2,1) both}
+.qchart .gd{transform-box:fill-box;transform-origin:50% 0;animation:gup .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gup{from{transform:scaleY(0)}}
+.qsrc{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--s-none);gap:2px}
+.qsrc i{display:block;height:100%;animation:growx .9s cubic-bezier(.2,.8,.2,1)}
+.qstack i{animation:growx .9s cubic-bezier(.2,.8,.2,1)}
+.keyrow b{margin-left:2px}
+.qhist{display:flex;flex-direction:column;margin-top:4px}
+.qday{display:grid;grid-template-columns:18px 1fr auto;gap:12px;padding-bottom:16px;position:relative;animation:fadeUp .4s cubic-bezier(.2,.8,.2,1) both}
+.qday::before{content:"";position:absolute;left:8px;top:20px;bottom:0;width:2px;background:var(--line)}
+.qday:last-child::before{display:none}
+.qdot{width:18px;height:18px;border-radius:50%;background:var(--c);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--c);margin-top:1px}
+.qd-date b{font-size:15px}
+.qd-date small{color:var(--muted);font-size:12px}
+.qd-items{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qchip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 6px;border-radius:10px;padding:5px 10px;font-size:12px;font-weight:700;line-height:1.3}
+.qchip small{font-weight:500;opacity:.85;font-size:11.5px}
+.qchip.made{background:color-mix(in srgb,var(--s-jamaah) 15%,var(--surface));color:var(--s-jamaah)}
+.qchip.miss{background:var(--s-missed);color:#fff;box-shadow:inset 0 0 0 1px var(--jring)}
+.qchip.man{background:color-mix(in srgb,var(--q-man) 15%,var(--surface));color:var(--q-man)}
+.qnet{font-family:var(--f-display);font-size:17px;padding-top:1px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+a.qsum{display:block;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.qsum:active{transform:scale(.985)}
+.qopen{font-size:13px;font-weight:700;color:var(--gold)}
+.qsum-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;margin:12px 0 4px}
+.qsum-g>div{background:var(--chip);border-radius:12px;padding:10px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.qsum-g b{font-family:var(--f-display);font-size:24px;line-height:1}
+.qsum-g span{font-size:11px;font-weight:600;color:var(--muted)}
+#qada .qhead{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.pg-in,.pg-back,.pg-fade,.qarc,.qprog i,.qchart .gu,.qchart .gd,.qsrc i,.qstack i,.qday{animation:none}}
 </style>
 
 <div class="app">
@@ -525,7 +602,12 @@ function ring(day,size){// 5-segment day ring
      '<text x="'+c+'" y="'+(c+20)+'" text-anchor="middle" font-size="11" fill="var(--muted)">prayed</text></svg>';return s}
 
 function normQada(q){q=q||{};const o={backlog:{},madeUp:{}};PRAYERS.forEach(p=>{o.backlog[p.k]=Math.max(0,parseInt((q.backlog||{})[p.k])||0);o.madeUp[p.k]=Math.max(0,parseInt((q.madeUp||{})[p.k])||0)});
-  o.log={};const L=q.log||{};for(const k in L){const n=parseInt(L[k])||0;if(n>0&&/^\d{4}-\d{2}-\d{2}$/.test(k))o.log[k]=n}
+  const DK=/^\d{4}-\d{2}-\d{2}$/,PK=PRAYERS.map(p=>p.k).concat("_");
+  o.log={};const L=q.log||{};for(const k in L){if(!DK.test(k))continue;const v=L[k];const e={};
+    if(typeof v==="number"||typeof v==="string"){const n=parseInt(v)||0;if(n>0)e._=n}else if(v&&typeof v==="object")for(const pk of PK){const n=parseInt(v[pk])||0;if(n>0)e[pk]=n}
+    if(Object.keys(e).length)o.log[k]=e}
+  const cl=x=>{const c={};if(x&&typeof x==="object")PRAYERS.forEach(p=>{const n=parseInt(x[p.k])||0;if(n)c[p.k]=n});return Object.keys(c).length?c:null};
+  o.adds=(Array.isArray(q.adds)?q.adds:[]).map(a=>{if(!a||!DK.test(a.d))return null;const e={d:a.d,src:a.src==="calc"?"calc":"manual"};const p=cl(a.p),m=cl(a.m);if(p)e.p=p;if(m)e.m=m;return p||m?e:null}).filter(Boolean).slice(-400);
   o.perDay=Math.min(50,Math.max(1,parseInt(q.perDay)||5));return o}
 function finishText(total,perDay){if(!total)return"";const d=Math.ceil(total/perDay);const end=addDays(today0(),d);
   const span=d<60?d+(d===1?" day":" days"):d<730?Math.round(d/30.44)+" months":(d/365.25).toFixed(1)+" years";
@@ -566,11 +648,120 @@ function qadaCounts(){const q=normQada(state.settings.qada);const missed={};PRAY
 function qadaCard(){const Q=qadaCounts();const max=Math.max(1,...PRAYERS.map(p=>Q.owe[p.k]));
   return'<div class="card" id="qada"><div class="row between" style="align-items:flex-start"><div><h3 style="margin-bottom:4px">Prayers to make up · Qada</h3>'+
     '<div class="headline">'+(Q.total?'You have <b class="num" style="color:var(--ink)">'+Q.total.toLocaleString()+'</b> prayer'+(Q.total===1?"":"s")+' to make up.':'<b style="color:var(--s-jamaah)">Nothing to make up.</b> Alhamdulillah.')+'</div></div>'+
-    '<a class="btn" href="#prefs" data-act="toqada" style="text-decoration:none;flex:none">Edit</a></div>'+
+    '<a class="btn" href="#qada" style="text-decoration:none;flex:none">Open ›</a></div>'+
     '<div class="qgrid">'+PRAYERS.map(p=>{const n=Q.owe[p.k];return'<div class="qcol"><div class="qbar"><i style="height:'+(100*n/max).toFixed(1)+'%;background:'+(n?"var(--ink)":"var(--s-jamaah)")+'"></i></div>'+
       '<b class="num" style="color:'+(n?"var(--ink)":"var(--s-jamaah)")+(n>=1000?";font-size:17px":n>=100?";font-size:21px":"")+'">'+n.toLocaleString()+'</b><span>'+p.n+'</span>'+
       '<button class="qbtn" data-act="madeup" data-p="'+p.k+'" '+(n?"":"disabled")+' aria-label="Made up one '+p.n+'">✓ Made up 1</button></div>'}).join("")+'</div>'+
-    '<p class="note" style="margin:10px 0 0">Counts every prayer you logged as Not prayed'+(PRAYERS.some(p=>Q.q.backlog[p.k])?", plus the older missed prayers you entered":"")+', minus the ones you made up ('+Q.done+' so far). Tap “Made up 1” after you pray a Qada.</p>'+(Q.total?'<p class="note" style="margin:6px 0 0"><b>'+esc(finishText(Q.total,Q.q.perDay))+'</b></p>':"")+'</div>'}
+    '<p class="note" style="margin:10px 0 0">Counts every prayer you logged as Not prayed'+(PRAYERS.some(p=>Q.q.backlog[p.k])?", plus the older missed prayers you entered":"")+', minus the ones you made up ('+Q.done+' so far). Tap “Made up 1” after you pray a Qada. Open the Qada page to see every day.</p>'+(Q.total?'<p class="note" style="margin:6px 0 0"><b>'+esc(finishText(Q.total,Q.q.perDay))+'</b></p>':"")+'</div>'}
+/* ---------- Qada module: day-wise history, full page, summary card ---------- */
+const logTot=e=>{if(!e)return 0;if(typeof e==="number")return e;let n=0;for(const k in e)n+=e[k]||0;return n};
+const sumObj=o=>{let n=0;for(const k in o||{})n+=o[k]||0;return n};
+function qadaAdd(q,p,m,src){const e={d:keyOf(today0()),src:src||"manual"};let any=false;
+  if(p){const c={};for(const k in p)if(p[k]){c[k]=p[k];any=true}if(Object.keys(c).length)e.p=c}
+  if(m){const c={};for(const k in m)if(m[k]){c[k]=m[k];any=true}if(Object.keys(c).length)e.m=c}
+  if(any){q.adds.push(e);if(q.adds.length>400)q.adds=q.adds.slice(-400)}}
+function qadaData(){const Q=qadaCounts(),q=Q.q;const days={};const D=k=>days[k]||(days[k]={k,miss:[],made:{},adds:[]});
+  for(const k in state.logs)for(const p of PRAYERS)if(state.logs[k][p.k]==="missed")D(k).miss.push(p.k);
+  for(const k in q.log)Object.assign(D(k).made,q.log[k]);
+  q.adds.forEach(a=>D(a.d).adds.push(a));
+  const keys=Object.keys(days).sort().reverse();
+  const addP={},addM={},logP={};PRAYERS.forEach(p=>{addP[p.k]=0;addM[p.k]=0;logP[p.k]=0});
+  q.adds.forEach(a=>{for(const k in a.p||{})if(k in addP)addP[k]+=a.p[k];for(const k in a.m||{})if(k in addM)addM[k]+=a.m[k]});
+  for(const k in q.log)for(const pk in q.log[k])if(pk in logP)logP[pk]+=q.log[k][pk];
+  const early={p:{},m:{}};let unk=0;for(const k in q.log)unk+=q.log[k]._||0;
+  PRAYERS.forEach(p=>{const b=q.backlog[p.k]-addP[p.k];if(b>0)early.p[p.k]=b;const m=q.madeUp[p.k]-logP[p.k]-addM[p.k];if(m>0)early.m[p.k]=m});
+  if(unk){const r=sumObj(early.m)-unk;early.m=r>0?{_:r}:{}}
+  const tk=keyOf(today0());const todayN=logTot(q.log[tk]);let streak=0;{let d=today0();if(!todayN)d=addDays(d,-1);while(logTot(q.log[keyOf(d)])>0){streak++;d=addDays(d,-1)}}
+  let best=0,bestK=null;for(const k in q.log){const n=logTot(q.log[k]);if(n>best){best=n;bestK=k}}
+  let last30=0;for(let i=0;i<30;i++)last30+=logTot(q.log[keyOf(addDays(today0(),-i))]);
+  const manual=sumObj(q.backlog),logged=sumObj(Q.missed);
+  return Object.assign(Q,{days,keys,early,todayN,streak,best,bestK,avg30:last30/30,manual,logged,ever:manual+logged})}
+function qBuckets(mode){const q=normQada(state.settings.qada);const out=[];const t=today0();
+  const missOn=k=>{const d=state.logs[k];return d?PRAYERS.filter(p=>d[p.k]==="missed").length:0};
+  if(mode==="months"){for(let i=11;i>=0;i--){const m=new Date(t.getFullYear(),t.getMonth()-i,1);const b={l:m.toLocaleDateString(undefined,{month:"narrow"}),t:m.toLocaleDateString(undefined,{month:"long",year:"numeric"}),made:0,miss:0};
+      const n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();for(let d=1;d<=n;d++){const k=keyOf(new Date(m.getFullYear(),m.getMonth(),d));b.made+=logTot(q.log[k]);b.miss+=missOn(k)}out.push(b)}}
+  else{const n=mode==="week"?7:30;for(let i=n-1;i>=0;i--){const d=addDays(t,-i),k=keyOf(d);out.push({l:n===7?d.toLocaleDateString(undefined,{weekday:"narrow"}):(i%5===0?String(d.getDate()):""),t:d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}),made:logTot(q.log[k]),miss:missOn(k),today:i===0})}}
+  return out}
+function qChart(b,h){h=h||150;const W=340,padL=6,padR=6,n=b.length,bw=(W-padL-padR)/n;const mu=Math.max(1,...b.map(x=>x.made)),md=Math.max(0,...b.map(x=>x.miss));
+  const top=14,bot=h-16;const span=bot-top;const zero=md?top+span*mu/(mu+md*1.4):bot;const sc=(zero-top)/mu;
+  let s='<svg class="chart qchart" viewBox="0 0 '+W+' '+h+'" role="img" aria-label="Qada made up and new missed prayers">';
+  s+='<line x1="0" x2="'+W+'" y1="'+zero.toFixed(1)+'" y2="'+zero.toFixed(1)+'" stroke="var(--line)" stroke-width="1.5"/>';
+  b.forEach((x,i)=>{const X=padL+i*bw+bw*.16,w=bw*.68;
+    if(x.today)s+='<rect x="'+(padL+i*bw)+'" y="'+top+'" width="'+bw+'" height="'+(bot-top)+'" rx="6" fill="color-mix(in srgb,var(--gold) 16%,transparent)"/>';
+    if(x.made){const H=Math.max(2,x.made*sc);s+='<rect class="gu" style="animation-delay:'+(i*18)+'ms" x="'+X.toFixed(1)+'" y="'+(zero-H).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+H.toFixed(1)+'" rx="'+Math.min(4,w/2).toFixed(1)+'" fill="var(--s-jamaah)"><title>'+esc(x.t)+': '+x.made+' made up</title></rect>';
+      if(n<=12||x.made===mu)s+='<text x="'+(X+w/2).toFixed(1)+'" y="'+(zero-H-3).toFixed(1)+'" text-anchor="middle" style="font-weight:700;fill:var(--s-jamaah)">'+x.made+'</text>'}
+    if(x.miss){const H=Math.max(2,x.miss*sc);s+='<rect class="gd" style="animation-delay:'+(i*18)+'ms" x="'+X.toFixed(1)+'" y="'+(zero+1).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+H.toFixed(1)+'" rx="'+Math.min(4,w/2).toFixed(1)+'" fill="var(--s-missed)" stroke="var(--jring)"><title>'+esc(x.t)+': '+x.miss+' missed</title></rect>'}
+    if(x.l)s+='<text x="'+(padL+i*bw+bw/2).toFixed(1)+'" y="'+(h-3)+'" text-anchor="middle"'+(x.today?' style="font-weight:700;fill:var(--ink)"':'')+'>'+esc(x.l)+'</text>'});
+  return s+'</svg>'}
+function qRing(done,total,size,stroke,track){const r=size/2-stroke/2-2,c=size/2,C=2*Math.PI*r,f=total?Math.min(1,done/total):0;
+  return'<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="'+stroke+'"/>'+
+    '<circle class="qarc" style="--C:'+C.toFixed(1)+'" cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="url(#qg'+size+')" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-f)).toFixed(1)+'" transform="rotate(-90 '+c+' '+c+')"/>'+
+    '<defs><linearGradient id="qg'+size+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd393"/><stop offset="1" stop-color="#1e9e57"/></linearGradient></defs></svg>'}
+const pn=k=>k==="_"?"prayer not saved":(PRAYERS.find(p=>p.k===k)||{n:k}).n;
+const fmtD=(k,o)=>parseKey(k).toLocaleDateString(undefined,o||{weekday:"short",day:"numeric",month:"short"});
+function qDayHTML(d,i){const made=logTot(d.made),miss=d.miss.length;let addN=0,adjM=0;d.adds.forEach(a=>{addN+=sumObj(a.p);adjM+=sumObj(a.m)});
+  const net=miss+addN-made-adjM;const col=made&&!miss&&!addN?"var(--s-jamaah)":miss?"var(--s-missed)":addN?"var(--q-man)":"var(--s-jamaah)";
+  const tk=keyOf(today0());const lbl=d.k===tk?"Today":d.k===keyOf(addDays(today0(),-1))?"Yesterday":fmtD(d.k);
+  let c='';
+  if(made)c+='<span class="qchip made"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Made up '+made+'<small>'+Object.entries(d.made).filter(([,n])=>n).map(([k,n])=>k==="_"?"prayer not recorded":pn(k)+(n>1?" ×"+n:"")).join(" · ")+'</small></span>';
+  if(miss)c+='<span class="qchip miss">+'+miss+' not prayed · from your log<small>'+d.miss.map(pn).join(" · ")+'</small></span>';
+  d.adds.forEach(a=>{const ap=sumObj(a.p),am=sumObj(a.m);const src=a.src==="calc"?"from calculator":"entered manually";
+    if(ap)c+='<span class="qchip man">'+(ap>0?"+":"−")+Math.abs(ap).toLocaleString()+' '+src+'<small>'+Object.entries(a.p).map(([k,n])=>pn(k)+" "+(n>0?"+":"−")+Math.abs(n)).join(" · ")+'</small></span>';
+    if(am)c+='<span class="qchip man">Made-up count '+(am>0?"+":"−")+Math.abs(am)+' · entered manually<small>'+Object.entries(a.m).map(([k,n])=>pn(k)+" "+(n>0?"+":"−")+Math.abs(n)).join(" · ")+'</small></span>'});
+  return'<div class="qday" style="--c:'+col+';animation-delay:'+Math.min(i,12)*30+'ms"><i class="qdot"></i><div><div class="qd-date"><b>'+esc(lbl)+'</b> <small>'+esc(d.k===tk||lbl==="Yesterday"?fmtD(d.k,{day:"numeric",month:"short"})+" · ":"")+esc(hijri(parseKey(d.k)))+'</small></div><div class="qd-items">'+c+'</div></div>'+
+    '<b class="qnet num" style="color:'+(net>0?"var(--ink)":net<0?"var(--s-jamaah)":"var(--muted)")+'" title="Change in prayers to make up">'+(net>0?"+":net<0?"−":"")+Math.abs(net).toLocaleString()+'</b></div>'}
+function qadaSummaryCard(start,end,word){const q=normQada(state.settings.qada);const Q=qadaCounts();let made=0,miss=0,man=0;const b=[];
+  const tk=keyOf(today0());let i=0;for(let d=new Date(start);d<=end;d=addDays(d,1),i++){const k=keyOf(d);const m=logTot(q.log[k]);const x=state.logs[k]?PRAYERS.filter(p=>state.logs[k][p.k]==="missed").length:0;made+=m;miss+=x;
+    b.push({made:m,miss:x,l:word==="week"?d.toLocaleDateString(undefined,{weekday:"narrow"}):word==="month"?(d.getDate()%5===1?String(d.getDate()):""):"",t:fmtD(k),today:k===tk})}
+  q.adds.forEach(a=>{const dd=parseKey(a.d);if(dd>=start&&dd<=end)man+=sumObj(a.p)});
+  let bars=b;if(b.length>40){bars=[];for(let i=0;i<b.length;i+=7){const s=b.slice(i,i+7);bars.push({made:s.reduce((a,x)=>a+x.made,0),miss:s.reduce((a,x)=>a+x.miss,0),l:"",t:"Week of "+s[0].t,today:s.some(x=>x.today)})}}
+  return'<a class="card qsum" href="#qada" aria-label="Open Qada details"><div class="row between"><h3 style="margin:0">Qada · this '+word+'</h3><span class="qopen">Details ›</span></div>'+
+    '<div class="qsum-g"><div><b class="num" style="color:var(--s-jamaah)">'+made+'</b><span>Made up</span></div><div><b class="num">'+miss+'</b><span>New missed</span></div>'+(man?'<div><b class="num" style="color:var(--q-man)">'+man.toLocaleString()+'</b><span>Entered</span></div>':'')+'<div><b class="num">'+Q.total.toLocaleString()+'</b><span>Still owed</span></div></div>'+
+    (made||miss?qChart(bars,104):'<p class="note" style="margin:8px 0 0">No Qada made up this '+word+' yet. Tap to open your Qada page.</p>')+'</a>'}
+function qadaManageCard(){const Q=qadaCounts();
+  return'<div class="card" id="qada-set"><h2>Edit counts</h2><p class="note" style="margin-top:0">Missed prayers you log are added on their own. Enter prayers you owe from before you used this app. Changes here show in your history as entered manually.</p>'+
+    '<div class="qtable"><span></span><b>Entered manually</b><b>Made up (total)</b><b>To make up</b>'+PRAYERS.map(p=>'<span>'+p.n+'</span>'+
+      '<input type="number" min="0" inputmode="numeric" id="f-qb-'+p.k+'" data-qada="backlog" data-p="'+p.k+'" value="'+Q.q.backlog[p.k]+'" aria-label="'+p.n+' entered manually">'+
+      '<input type="number" min="0" inputmode="numeric" id="f-qm-'+p.k+'" data-qada="madeUp" data-p="'+p.k+'" value="'+Q.q.madeUp[p.k]+'" aria-label="'+p.n+' made up so far">'+
+      '<b class="num" style="color:'+(Q.owe[p.k]?"var(--ink)":"var(--s-jamaah)")+'">'+Q.owe[p.k]+'</b>').join("")+'</div></div>'}
+function renderQada(anim){const Q=qadaData(),q=Q.q;const tk=keyOf(today0());const goal=q.perDay;const tl=q.log[tk]||{};
+  let h='<div class="qpage-h"><button class="iconbtn" data-act="qback" aria-label="Back">‹</button><div><h2>Qada <span class="ar">قضاء</span></h2><small class="muted">Prayers to make up, day by day</small></div></div>';
+  h+='<div class="qhero"><div class="ringw">'+qRing(Q.done,Q.done+Q.total,150,14,"rgba(255,255,255,.12)")+'<div class="ringc"><b class="num" data-count="'+Q.total+'">'+Q.total.toLocaleString()+'</b><span>to make up</span></div></div>'+
+    '<div class="qstats"><div class="qstat"><b class="num" style="color:#5fd393" data-count="'+Q.done+'">'+Q.done.toLocaleString()+'</b><span>made up so far</span></div>'+
+    '<div class="qstat"><b class="num">'+(Q.done+Q.total?Math.round(100*Q.done/(Q.done+Q.total)):0)+'%</b><span>complete</span></div>'+
+    '<div class="qstat"><b class="num">'+Q.streak+'<small style="font-size:13px"> day'+(Q.streak===1?"":"s")+'</small></b><span>streak 🔥</span></div>'+
+    '<div class="qstat"><b class="num">'+(Q.avg30>=10?Math.round(Q.avg30):Q.avg30.toFixed(1))+'</b><span>a day (last 30 days)</span></div></div>'+
+    (Q.total?'<div class="qfinish">'+esc(finishText(Q.total,goal)).replace(/about ([^,]+),/,'about <b>$1</b>,')+'</div>':'<div class="qfinish"><b>Nothing to make up.</b> Alhamdulillah.</div>')+'</div>';
+  h+='<div class="card"><div class="qgoal">'+qRing(Q.todayN,goal,64,8,"var(--chip)").replace('<svg','<svg class="sm"')+'<div style="min-width:0;flex:1"><h3 style="margin:0 0 2px">Make up today</h3><div class="headline" style="font-size:15px"><b class="num">'+Q.todayN+'</b> of '+goal+' today'+(Q.todayN>=goal?' <span style="color:var(--s-jamaah);font-weight:700">· goal reached ✓</span>':'')+'</div></div>'+
+    '<select class="qgoalsel" data-qperday="1" aria-label="Daily goal">'+[1,2,3,4,5,6,8,10,15,20,25,30].map(n=>'<option value="'+n+'"'+(goal===n?" selected":"")+'>Goal '+n+'</option>').join("")+'</select></div>'+
+    '<div class="qrows">'+PRAYERS.map(p=>{const n=Q.owe[p.k];const t=tl[p.k]||0;
+      return'<div class="qrow"><div class="nm"><b>'+p.n+'</b> <span class="ar">'+p.ar+'</span><div class="meta num">'+(n?n.toLocaleString()+' left':'<span style="color:var(--s-jamaah);font-weight:700">All made up ✓</span>')+' · '+q.madeUp[p.k].toLocaleString()+' done</div></div>'+
+        '<div class="qact">'+(t?'<button class="qminus" data-act="qundo" data-p="'+p.k+'" aria-label="Undo one '+p.n+' made up today">−</button>':'')+
+        '<button class="qplus" data-act="madeup" data-p="'+p.k+'" '+(n?"":"disabled")+' aria-label="Made up one '+p.n+'"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Made up'+(t?'<span class="c num">'+t+' today</span>':'')+'</button></div>'+
+        '<div class="qprog"><i style="width:'+(q.madeUp[p.k]+n?100*q.madeUp[p.k]/(q.madeUp[p.k]+n):0).toFixed(1)+'%"></i></div></div>'}).join("")+'</div></div>';
+  const mode=state.qMode||"days";
+  h+='<div class="card"><div class="row between" style="margin-bottom:8px"><h3 style="margin:0">'+(mode==="months"?"Last 12 months":"Last 30 days")+'</h3><div class="seg sm" style="grid-template-columns:1fr 1fr;width:150px">'+[["days","30 days"],["months","12 months"]].map(([v,n])=>'<button data-act="qmode" data-v="'+v+'" class="'+(mode===v?"on":"")+'">'+n+'</button>').join("")+'</div></div>'+
+    qChart(qBuckets(mode))+'<div class="keyrow"><span><i class="sw s-jamaah"></i>Qada made up</span><span><i class="sw s-missed"></i>New missed prayers logged</span></div>'+
+    (Q.best?'<p class="note" style="margin:8px 0 0">Best day: <b>'+Q.best+'</b> made up on '+esc(fmtD(Q.bestK,{weekday:"long",day:"numeric",month:"long"}))+'.</p>':'')+'</div>';
+  const ever=Math.max(1,Q.ever);
+  h+='<div class="card"><h3>Where your Qada comes from</h3><div class="qsrc"><i style="width:'+(100*Q.manual/ever).toFixed(2)+'%;background:var(--q-man)"></i><i style="width:'+(100*Q.logged/ever).toFixed(2)+'%;background:var(--s-missed)"></i></div>'+
+    '<div class="keyrow" style="margin-top:8px"><span><i class="sw" style="background:var(--q-man)"></i>Entered manually <b class="num">'+Q.manual.toLocaleString()+'</b></span><span><i class="sw s-missed"></i>Logged as Not prayed <b class="num">'+Q.logged.toLocaleString()+'</b></span></div>'+
+    '<div class="byprayer" style="margin-top:14px">'+PRAYERS.map(p=>{const tot=q.backlog[p.k]+Q.missed[p.k],done=Math.min(q.madeUp[p.k],tot),T=Math.max(1,tot);
+      return'<div><div class="bp-h"><span><b>'+p.n+'</b><span class="ar">'+p.ar+'</span></span><span class="pct num">'+done.toLocaleString()+' / '+tot.toLocaleString()+' made up</span></div>'+
+        '<div class="stack qstack"><i style="width:'+(100*done/T).toFixed(2)+'%;background:var(--s-jamaah)"></i><i style="width:'+(100*(tot-done)/T).toFixed(2)+'%;background:var(--q-owe)"></i></div>'+
+        '<div class="bp-c num"><span><i class="sw" style="background:var(--q-man)"></i>'+q.backlog[p.k].toLocaleString()+' entered</span><span><i class="sw s-missed"></i>'+Q.missed[p.k]+' logged missed</span></div></div>'}).join("")+'</div></div>';
+  const show=state.qShow||14;const ks=Q.keys;const early=sumObj(Q.early.p)+sumObj(Q.early.m);
+  h+='<div class="card"><h3>Day by day</h3>'+(ks.length||early?'<div class="qhist">'+ks.slice(0,show).map((k,i)=>qDayHTML(Q.days[k],i)).join("")+
+    (ks.length>show?'':early?'<div class="qday" style="--c:var(--q-man)"><i class="qdot"></i><div><div class="qd-date"><b>Before history</b> <small>no date saved</small></div><div class="qd-items">'+
+      (sumObj(Q.early.p)?'<span class="qchip man">+'+sumObj(Q.early.p).toLocaleString()+' entered manually<small>'+Object.entries(Q.early.p).map(([k,n])=>pn(k)+" "+n).join(" · ")+'</small></span>':'')+
+      (sumObj(Q.early.m)?'<span class="qchip made">Made up '+sumObj(Q.early.m).toLocaleString()+(Q.early.m._?'':'<small>'+Object.entries(Q.early.m).map(([k,n])=>pn(k)+" "+n).join(" · ")+'</small>')+'</span>':'')+'</div></div><span></span></div>':'')+
+    '</div>'+(ks.length>show?'<button class="btn" style="width:100%;margin-top:4px" data-act="qmore">Show more days</button>':''):'<p class="note" style="margin:0">Nothing yet. When you log a prayer as Not prayed, or make up a Qada, it shows here with its date.</p>')+
+    '<p class="note" style="margin:10px 0 0"><b style="color:var(--ink)">+</b> adds to what you owe, <b style="color:var(--s-jamaah)">−</b> takes away.</p></div>';
+  h+=qadaManageCard();h+=qcCard();
+  $("#view").innerHTML=h;if(anim)countUp()}
+function countUp(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  document.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count;if(!to)return;const t0=performance.now();
+    (function f(now){const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)})}
 function renderToday(){
   const S=state.settings,k=state.dayKey,tk=keyOf(today0()),T=prayerTimes(k),day=state.logs[k]||{},d=parseKey(k);
   const np=nextPrayer();const isToday=k===tk;
@@ -677,7 +868,7 @@ function weekAward(mon){const tk=keyOf(today0());const c={jamaah:0,ontime:0,late
       else if(k<tk||(k===tk&&passed(k,p.k)))c.none++;else pending++});if(good===5)perfect++}
   const lost=c.missed+c.none;
   const medal=lost===0&&c.late===0?"gold":lost===0&&c.late<=3?"silver":lost<=2?"bronze":"grow";
-  const q=normQada(state.settings.qada);let qd=0;for(let i=0;i<7;i++)qd+=q.log[keyOf(addDays(mon,i))]||0;
+  const q=normQada(state.settings.qada);let qd=0;for(let i=0;i<7;i++)qd+=logTot(q.log[keyOf(addDays(mon,i))]);
   const prevStart=state.settings.awardStart&&keyOf(addDays(mon,-7))>=state.settings.awardStart;
   const prevPts=prevStart?weekPoints(addDays(mon,-7)):null;
   const badges={fajr:fajrGood===7,masjid:c.jamaah>=15,rising:prevPts!=null&&points>prevPts,qada:qd>=10};
@@ -737,6 +928,7 @@ function renderSummary(){
     return'<div><div class="bp-h"><span><b>'+p.n+'</b><span class="ar">'+p.ar+'</span></span><span class="pct num">'+(lg?Math.round(100*(c.jamaah+c.ontime)/lg):0)+'% on time or Jamaah</span></div>'+
       '<div class="stack">'+["jamaah","ontime","late","missed"].map(k=>c[k]?'<i class="s-'+k+'" style="width:'+(100*c[k]/(tot||1)).toFixed(2)+'%" title="'+SNAME[k]+': '+c[k]+'"></i>':"").join("")+'</div>'+
       '<div class="bp-c num">'+["jamaah","ontime","late","missed"].map(k=>'<span><i class="sw s-'+k+'"></i>'+c[k]+' '+SNAME[k].toLowerCase()+'</span>').join("")+(c.none?'<span><i class="sw s-none"></i>'+c.none+' not logged</span>':"")+'</div></div>'}).join("")+'</div></div>';
+  h+=qadaSummaryCard(start,end,word);
   h+=trophyShelf();
   $("#view").innerHTML=h}
 
@@ -753,13 +945,7 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
     '<div class="field"><label for="f-h24">Clock</label><select id="f-h24" data-set="h24"><option value="0"'+(S.h24?"":" selected")+'>12-hour</option><option value="1"'+(S.h24?" selected":"")+'>24-hour</option></select></div></div>'+
     '<div class="field"><label for="f-ws">Week starts on</label><select id="f-ws" data-set="weekStart">'+[[6,"Saturday"],[0,"Sunday"],[1,"Monday"]].map(([v,n])=>'<option value="'+v+'"'+(+S.weekStart===v?" selected":"")+'>'+n+'</option>').join("")+'</select></div>'+
     '<p class="note" style="margin:0">Today in '+esc(S.city)+': '+PRAYERS.map(p=>p.n+" "+esc(fmtH(prayerTimes(keyOf(today0()))[p.k]))).join(" · ")+'</p></div>';
-  const Q=qadaCounts();
-  h+='<div class="card" id="qada-set"><h2>Qada (prayers to make up)</h2><p class="note" style="margin-top:0">Missed prayers you log are added automatically. If you owe prayers from before you started this app, enter them here.</p>'+
-    '<div class="qtable"><span></span><b>Missed before the app</b><b>Made up so far</b><b>To make up</b>'+PRAYERS.map(p=>'<span>'+p.n+'</span>'+
-      '<input type="number" min="0" inputmode="numeric" id="f-qb-'+p.k+'" data-qada="backlog" data-p="'+p.k+'" value="'+Q.q.backlog[p.k]+'" aria-label="'+p.n+' missed before the app">'+
-      '<input type="number" min="0" inputmode="numeric" id="f-qm-'+p.k+'" data-qada="madeUp" data-p="'+p.k+'" value="'+Q.q.madeUp[p.k]+'" aria-label="'+p.n+' made up so far">'+
-      '<b class="num" style="color:'+(Q.owe[p.k]?"var(--ink)":"var(--s-jamaah)")+'">'+Q.owe[p.k]+'</b>').join("")+'</div></div>';
-  h+=qcCard();
+  h+='<a class="card qsum" href="#qada"><div class="row between"><div><h2 style="margin:0 0 2px">Qada</h2><span class="note">Counts, history, daily goal and the Qada calculator now have their own page.</span></div><span class="qopen">Open ›</span></div></a>';
   h+='<div class="card"><h2>Alarms</h2>'+
     '<label class="toggle"><span>Prayer alarms</span><input type="checkbox" id="f-alarms" data-set="alarmsOn"'+(S.alarmsOn?" checked":"")+'></label>'+
     ALL.map(p=>'<label class="toggle"><span>'+p.n+' <span class="muted" style="font-family:var(--f-display)">'+p.ar+'</span></span><input type="checkbox" id="f-al-'+p.k+'" data-alarm="'+p.k+'"'+(S.alarms[p.k]?" checked":"")+'></label>').join("")+
@@ -776,9 +962,9 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
   $("#view").innerHTML=h}
 
 function render(){setTimeout(maybeCelebrateWeek,600);
-  document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===state.tab));
-  renderBand();
-  if(state.tab==="summary")renderSummary();else if(state.tab==="prefs")renderPrefs();else renderToday();
+  const hi=state.tab==="qada"?(state.qFrom||"summary"):state.tab;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
+  document.body.classList.toggle("on-qada",state.tab==="qada");renderBand();
+  if(state.tab==="summary")renderSummary();else if(state.tab==="prefs")renderPrefs();else if(state.tab==="qada")renderQada(state.qAnim);else renderToday();state.qAnim=false;
   renderLayer()}
 
 /* ---------- sheet & alarm layer ---------- */
@@ -866,11 +1052,17 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
   else if(a==="shift"){const na=shiftAnchor(state.period,state.anchor,+b.dataset.n);if(periodRange(state.period,na).start>today0())return;state.anchor=na;renderSummary()}
   else if(a==="unlock"){unlockAudio();chime();toast("Alarm sound is on")}
   else if(a==="seen"){setSetting({setupSeen:true})}
-  else if(a==="qcuse"){const r=qcCompute(qcState());if(!r)return;const q=normQada(state.settings.qada);PRAYERS.forEach(p=>q.backlog[p.k]=r.each);setSetting({qada:q});renderPrefs();
+  else if(a==="qcuse"){const r=qcCompute(qcState());if(!r)return;const q=normQada(state.settings.qada);const dp={};PRAYERS.forEach(p=>{dp[p.k]=r.each-q.backlog[p.k];q.backlog[p.k]=r.each});qadaAdd(q,dp,null,"calc");setSetting({qada:q});renderQada();
     toast("Saved: "+r.total.toLocaleString()+" prayers to make up");const el=document.getElementById("qada-set");el&&el.scrollIntoView({block:"start",behavior:"smooth"})}
-  else if(a==="toqada"){e.preventDefault();location.hash="#prefs";setTimeout(()=>{const el=document.getElementById("qada-set");el&&el.scrollIntoView({block:"start"})},50)}
-  else if(a==="madeup"){const pk=b.dataset.p;const q=normQada(state.settings.qada);q.madeUp[pk]++;const tk0=keyOf(today0());q.log[tk0]=(q.log[tk0]||0)+1;setSetting({qada:q});renderToday();
-    toast(PRAYERS.find(x=>x.k===pk).n+" Qada counted. "+qadaCounts().owe[pk]+" left");const el=document.getElementById("qada");el&&el.scrollIntoView({block:"nearest"})}
+  else if(a==="madeup"){const pk=b.dataset.p;const q=normQada(state.settings.qada);q.madeUp[pk]++;const tk0=keyOf(today0());const e=q.log[tk0]||(q.log[tk0]={});e[pk]=(e[pk]||0)+1;
+    const n=logTot(e),hit=n===q.perDay;celebrate(hit?"jamaah":"ontime",b.getBoundingClientRect(),true);setSetting({qada:q});
+    if(state.tab==="qada"){const y=scrollY;renderQada();scrollTo(0,y)}else{renderToday();const el=document.getElementById("qada");el&&el.scrollIntoView({block:"nearest"})}
+    toast(hit?"Daily Qada goal reached. Masha Allah!":PRAYERS.find(x=>x.k===pk).n+" Qada counted. "+qadaCounts().owe[pk]+" left")}
+  else if(a==="qundo"){const pk=b.dataset.p;const q=normQada(state.settings.qada);const tk0=keyOf(today0());const e=q.log[tk0];if(!e||!e[pk])return;
+    e[pk]--;if(!e[pk])delete e[pk];if(!Object.keys(e).length)delete q.log[tk0];q.madeUp[pk]=Math.max(0,q.madeUp[pk]-1);setSetting({qada:q});const y=scrollY;renderQada();scrollTo(0,y);toast("Undone: one "+PRAYERS.find(x=>x.k===pk).n+" Qada")}
+  else if(a==="qback"){location.hash="#"+(state.qFrom||"summary")}
+  else if(a==="qmode"){state.qMode=b.dataset.v;const y=scrollY;renderQada();scrollTo(0,y)}
+  else if(a==="qmore"){state.qShow=(state.qShow||14)+30;const y=scrollY;renderQada();scrollTo(0,y)}
   else if(a==="exact"){const LN=Plug("LocalNotifications");try{await LN.changeExactNotificationSetting();const x=await LN.checkExactNotificationSetting();state.exactOff=x.exact_alarm!=="granted";scheduleNative();renderPrefs()}catch{}}
   else if(a==="test"&&NATIVE&&await nativeTest()){}
   else if(a==="test"){unlockAudio();const np=nextPrayer();startRing(keyOf(today0()),np?np.p.k:"fajr")}
@@ -891,8 +1083,9 @@ document.addEventListener("change",e=>{const el=e.target;
         if(Object.keys(day).length){state.logs[k]=day;n++;dirty.add("y"+k.slice(0,4))}}
       markDirty("settings");render();toast("Restored "+n+" days")}catch{toast("That file is not an Al Ibada backup")}};fr.readAsText(el.files[0]);return}
   if(el.dataset.qc!=null)return;
-  if(el.dataset.qperday){const q=normQada(state.settings.qada);q.perDay=+el.value;setSetting({qada:q});const r=$("#qc-result");if(r)r.innerHTML=qcResultHTML();return}
-  if(el.dataset.qada){const q=normQada(state.settings.qada);q[el.dataset.qada][el.dataset.p]=Math.max(0,parseInt(el.value)||0);setSetting({qada:q});renderPrefs();return}
+  if(el.dataset.qperday){const q=normQada(state.settings.qada);q.perDay=+el.value;setSetting({qada:q});const y=scrollY;renderQada();scrollTo(0,y);return}
+  if(el.dataset.qada){const q=normQada(state.settings.qada);const f=el.dataset.qada,pk=el.dataset.p;const v=Math.max(0,parseInt(el.value)||0);const dv=v-q[f][pk];if(!dv)return;
+    q[f][pk]=v;qadaAdd(q,f==="backlog"?{[pk]:dv}:null,f==="madeUp"?{[pk]:dv}:null,"manual");setSetting({qada:q});const y=scrollY;renderQada();scrollTo(0,y);toast("Saved");return}
   if(el.dataset.alarm){const al=Object.assign({},state.settings.alarms);al[el.dataset.alarm]=el.checked;setSetting({alarms:al});return}
   const k=el.dataset.set;if(!k)return;
   if(k==="city"){if(el.value==="__custom"){setSetting({city:"My location",setupSeen:true});renderPrefs();renderBand();return}
@@ -910,7 +1103,10 @@ document.addEventListener("input",e=>{const el=e.target;const k=el.dataset&&el.d
   if((k==="birth"||k==="age")&&c.birth){const b=parseKey(c.birth);if(!isNaN(b)){const f=new Date(b.getFullYear()+(+c.age||15),b.getMonth(),b.getDate());c.from=keyOf(f);const fe=$("#f-qc-from");if(fe)fe.value=c.from}}
   if(k==="pct"){const v=$("#qc-pct-v");if(v)v.textContent=el.value+"%"}
   lsSet(QC_KEY,c);const r=$("#qc-result");if(r)r.innerHTML=qcResultHTML()});
-function route(){const h=location.hash.replace("#","");state.tab=["today","summary","prefs"].includes(h)?h:"today";render();window.scrollTo(0,0)}
+function route(){const h=location.hash.replace("#","");const prev=state.tab;const nt=["today","summary","prefs","qada"].includes(h)?h:"today";
+  if(nt==="qada"&&prev!=="qada"){state.qFrom=prev==="prefs"?"summary":prev;state.qShow=14;state.qAnim=true}
+  state.tab=nt;render();window.scrollTo(0,0);
+  const v=$("#view");if(v&&prev&&prev!==nt){v.classList.remove("pg-in","pg-back","pg-fade");void v.offsetWidth;v.classList.add(nt==="qada"?"pg-in":prev==="qada"?"pg-back":"pg-fade")}}
 window.addEventListener("hashchange",route);
 
 /* ---------- tick ---------- */
