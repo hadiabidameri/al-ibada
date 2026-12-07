@@ -269,8 +269,7 @@ a.btn{color:var(--ink)}
 @keyframes pgIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
 @keyframes pgBack{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
 @keyframes pgFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.qpage-h{display:flex;align-items:center;gap:12px;padding-top:calc(env(safe-area-inset-top,0px) + 4px)}
-body.on-qada .band{display:none}
+.qpage-h{display:flex;align-items:center;gap:12px}
 .qpage-h h2{margin:0;font-size:24px;line-height:1.1}
 .qpage-h .ar{font-family:var(--f-display);color:var(--gold);font-size:20px;margin-left:4px}
 .qhero{background:radial-gradient(120% 100% at 85% 0%,var(--band2),var(--band) 70%);color:var(--band-ink);border-radius:20px;padding:18px;display:grid;grid-template-columns:150px 1fr;gap:14px 16px;align-items:center;box-shadow:0 8px 24px rgba(14,26,46,.18);position:relative;overflow:hidden}
@@ -340,6 +339,98 @@ a.qsum:active{transform:scale(.985)}
 .avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 30% 30%,var(--band2),var(--band));color:var(--gold);font-family:var(--f-display);font-size:22px;font-weight:700}
 .acct .note .sync{display:inline-flex;margin-right:6px;color:var(--muted)}
 .au-err{background:color-mix(in srgb,var(--s-late) 12%,var(--surface));color:var(--s-late);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;margin:0 0 12px}
+/* Profile, community and chat */
+body.no-band .band{display:none}
+body.no-band main{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.phead{display:flex;align-items:center;gap:12px;min-height:44px}
+.phead h2{margin:0;font-size:22px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phead a.iconbtn{text-decoration:none;color:var(--ink)}
+.iconbtn.plain{border:0;background:transparent}
+.av{--s:40px;width:var(--s);height:var(--s);border-radius:50%;flex:none;display:inline-grid;place-items:center;background:linear-gradient(135deg,hsl(var(--h) 55% 48%),hsl(calc(var(--h) + 40) 60% 34%));color:#fff;font-family:var(--f-display);font-weight:700;font-size:calc(var(--s) * .42);position:relative}
+.av.ring{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--gold)}
+.av.ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--s-jamaah),var(--gold),var(--s-late),var(--s-jamaah));z-index:-1}
+.av.grp span{font-size:calc(var(--s) * .45)}
+.prof{display:flex;flex-direction:column;gap:12px}
+.prof-top{display:flex;align-items:center;gap:16px;padding:6px 4px 0 6px;isolation:isolate}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;flex:1;min-width:0;text-align:center}
+.pstats>*{display:flex;flex-direction:column;color:inherit;text-decoration:none;min-width:0}
+.pstats b{font-family:var(--f-display);font-size:20px;line-height:1.1}
+.pstats span{font-size:11px;color:var(--muted);line-height:1.2}
+.pbio{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.pbio b{font-size:16px}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pbtns .btn,.btnrow .btn{text-align:center;text-decoration:none}
+.pedit{display:flex;gap:8px}.pedit input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px}
+.hl{display:flex;gap:14px;overflow-x:auto;padding:4px 2px}
+.hl a{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;flex:none;width:64px}
+.hl a span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px color-mix(in srgb,var(--gold) 70%,transparent);transition:transform .15s}
+.hl a:active span{transform:scale(.92)}
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.ptabs button{border:0;background:none;padding:12px 0;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.ptabs button.on{color:var(--ink);border-color:var(--ink)}
+.ptab-body{display:flex;flex-direction:column;gap:16px;animation:pgFade .25s ease-out}
+.tally.big b{font-size:26px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.bcell{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px;opacity:.5;filter:grayscale(1)}
+.bcell.on{opacity:1;filter:none;background:color-mix(in srgb,var(--gold) 10%,var(--surface));border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+.bcell .e{font-size:24px}.bcell b{font-size:13px}.bcell .num{font-size:12px;color:var(--muted)}
+.cta{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cta-e{font-size:42px}.cta .btn{text-decoration:none}
+a.commcard{display:block;color:inherit;text-decoration:none}
+.avrow{display:flex;margin:12px 0 10px;padding-left:8px}.avrow .av{margin-left:-8px;box-shadow:0 0 0 2px var(--surface)}
+.avrow .more{margin-left:6px;align-self:center;font-weight:700;color:var(--muted)}
+.cpills{display:flex;flex-wrap:wrap;gap:6px}.cp{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--muted)}
+.cp.hot{background:var(--s-late);color:#fff}
+.lb{display:flex;flex-direction:column}
+.lbrow{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.lbrow:last-child{border-bottom:0}.lbrow.me{background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:12px}
+.rank{width:18px;text-align:center;font-weight:700;color:var(--muted)}
+.lbn{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.lbn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pts{font-family:var(--f-display);font-size:20px;min-width:34px;text-align:right}
+.d7{display:flex;gap:3px}.d7 i{width:10px;height:10px;border-radius:3px;background:var(--s-none)}
+.d7 i.s-missed,.wk7 i.s-missed{background:var(--s-missed);box-shadow:inset 0 0 0 1px var(--jring)}.d7 i.s-late,.wk7 i.s-late{background:var(--s-late)}.d7 i.s-ontime,.wk7 i.s-ontime{background:var(--s-ontime)}.d7 i.s-jamaah,.wk7 i.s-jamaah{background:var(--s-jamaah)}
+.wk7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.wk7>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.wk7 i{width:100%;max-width:34px;height:14px;border-radius:4px;background:var(--s-none)}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0}.dl dt{color:var(--muted);font-size:13px}.dl dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.addfr{display:flex;gap:8px}.addfr input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px}
+.linkbtn{border:0;background:none;padding:0;color:var(--gold);font-weight:700;text-decoration:underline}
+.frrow{display:flex;align-items:center;gap:10px;padding:8px 0}.frn{flex:1;min-width:0;display:flex;flex-direction:column}.frn span{font-size:12px}
+.btn.sm{padding:7px 11px;font-size:13px}
+.grpform{display:flex;flex-direction:column;gap:10px;margin:8px 0 12px;animation:drop .2s ease-out}
+.grpform input#f-grp-title{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px}
+.grplist{display:flex;flex-direction:column;max-height:240px;overflow:auto}
+.grpitem{display:flex;align-items:center;gap:10px;padding:6px 2px}.grpitem span:not(.av){flex:1}.grpitem input{width:20px;height:20px;accent-color:var(--s-jamaah)}
+.chatlist{display:flex;flex-direction:column}
+.chatrow{display:flex;align-items:center;gap:12px;padding:10px 2px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.chatrow:last-child{border-bottom:0}
+.chn{flex:1;min-width:0;display:flex;flex-direction:column}.chn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.chatrow.unread .chn b,.chatrow.unread .chn span{color:var(--ink);font-weight:700}
+.cht{font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:flex-end;gap:6px}.cht i{width:10px;height:10px;border-radius:50%;background:var(--s-jamaah)}
+.chathead{position:sticky;top:0;z-index:6;background:var(--bg);padding:6px 0;margin-top:-6px}
+.chathead h2{font-size:17px}.chathead small a{color:var(--gold)}
+.msgs{display:flex;flex-direction:column;gap:4px;padding-bottom:70px;min-height:50vh}
+.mday{align-self:center;font-size:11px;font-weight:700;color:var(--muted);background:var(--chip);border-radius:999px;padding:3px 10px;margin:10px 0 6px}
+.msg{max-width:80%;align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:7px 12px 5px;display:flex;flex-direction:column;animation:fadeUp .22s ease-out}
+.msg.mine{align-self:flex-end;background:var(--s-jamaah);border-color:transparent;color:#fff;border-radius:18px 18px 6px 18px}
+.msg.pend{opacity:.6}.msg .mn{font-size:12px}.msg .mt{white-space:pre-wrap;overflow-wrap:anywhere}
+.msg small{align-self:flex-end;font-size:10px;opacity:.7}
+.composer{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;gap:8px;max-width:560px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,var(--bg) 30%)}
+.composer input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 16px;box-shadow:var(--shadow)}
+.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--s-jamaah);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 8px rgba(30,158,87,.35)}
+.tabs a{position:relative}.tabs a.dot::after{content:"";position:absolute;top:6px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--s-late);border:2px solid var(--surface)}
+.menu-scrim{position:fixed;inset:0;background:rgba(5,10,20,.45);z-index:40;animation:fadein .2s}
+.menu{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);z-index:41;background:var(--surface);box-shadow:-10px 0 30px rgba(0,0,0,.2);padding:calc(env(safe-area-inset-top,0px) + 18px) 14px 20px;display:flex;flex-direction:column;gap:4px;animation:slidein .26s cubic-bezier(.2,.8,.2,1)}
+.menu .mh{display:flex;align-items:center;gap:12px;padding:4px 6px 14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.menu a,.menu button.mi{display:flex;align-items:center;gap:14px;padding:13px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;border:0;background:none;text-align:left;font-size:15px}
+.menu a:hover,.menu button.mi:hover{background:var(--chip)}
+.menu .mi-e{width:26px;text-align:center;font-size:18px}
+@keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
+@keyframes fadein{from{opacity:0}}
+.bandacct{display:flex;align-items:center;gap:8px}
+.loginchip{font-size:12px;font-weight:700;color:var(--band);background:var(--gold);border-radius:999px;padding:5px 11px;text-decoration:none}
+.bandacct a.av{text-decoration:none}
+.sndrow{display:flex;gap:8px}.sndrow select{flex:1}
+@media (prefers-reduced-motion:reduce){.menu,.menu-scrim,.ptab-body,.msg{animation:none}}
 </style>
 
 <div class="app">
@@ -349,7 +440,7 @@ a.qsum:active{transform:scale(.985)}
 <nav class="tabs" aria-label="Sections"><div class="in">
   <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 0 12 6 6 0 0 1 0-12z" transform="translate(2 1)"/><path d="M3 20h18"/></svg>Today</a>
   <a href="#summary" data-tab="summary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Summary</a>
-  <a href="#prefs" data-tab="prefs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a>
+  <a href="#profile" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</a>
 </div></nav>
 <div id="layer"></div>
 
@@ -476,7 +567,7 @@ const saveLocal=()=>lsSet(LS,{logs:state.logs,settings:state.settings});
 
 let coll=null;const dirty=new Set();let writing=null,flushT=null,firstServer=true;
 function yearSlice(y){const o={};for(const k in state.logs)if(k.startsWith(y+"-"))o[k]=state.logs[k];return o}
-function markDirty(id){saveLocal();dirty.add(id);clearTimeout(flushT);flushT=setTimeout(flush,600)}
+function markDirty(id){saveLocal();if(auth)statsSoon();dirty.add(id);clearTimeout(flushT);flushT=setTimeout(flush,600)}
 async function flush(){if(!coll||writing)return;
   while(dirty.size){const id=dirty.values().next().value;dirty.delete(id);writing=id;
     const body=id==="settings"?JSON.parse(JSON.stringify(state.settings)):{days:yearSlice(id.slice(1))};
@@ -520,23 +611,24 @@ async function cloudSync(force){if(!FB_ON||!auth)return;if(!force&&Date.now()-la
   try{const remote=await fsGetAll();const merge=lsGet("alibada.cloudUid","")!==auth.uid;let changed=false;
     for(const id in remote){if(!merge&&(dirty.has(id)||writing===id))continue;if(applyRemote(id,remote[id],merge))changed=true}
     if(merge){new Set(Object.keys(state.logs).map(k=>k.slice(0,4))).forEach(y=>dirty.add("y"+y));dirty.add("settings");lsSet("alibada.cloudUid",auth.uid);fsProfile().catch(()=>{})}
-    coll=fbColl;setSync("ok");if(changed){saveLocal();render()}if(dirty.size)flush();ensureAwardStart()}
+    coll=fbColl;setSync("ok");if(changed){saveLocal();render()}if(dirty.size)flush();ensureAwardStart();
+    if(merge)publishEmail();publishStats();loadCommunity(true)}
   catch(e){if(auth)setSync("err")}}
 async function signOut(silent){if(coll===fbColl&&dirty.size){try{clearTimeout(flushT);await flush()}catch{}}
-  auth=null;lsSet(AUTH_LS,null);lsSet("alibada.cloudUid","");coll=null;dirty.clear();
+  auth=null;lsSet(AUTH_LS,null);comm={friends:[],incoming:[],outgoing:[],chats:[],stats:{}};lsSet(COMM_LS,comm);chatMsgs={};clearInterval(chatPoll);lsSet("alibada.cloudUid","");coll=null;dirty.clear();
   state.logs={};const keep=state.settings;state.settings=Object.assign(defaults(),{city:keep.city,lat:keep.lat,lng:keep.lng,tz:keep.tz,method:keep.method,asr:keep.asr,h24:keep.h24,weekStart:keep.weekStart,alarmsOn:keep.alarmsOn,alarms:keep.alarms,alarmBefore:keep.alarmBefore,setupSeen:true});
-  state.settings.qada=normQada(null);saveLocal();setSync("local");render();if(!silent)toast("Logged out. Your record is safe in your account.")}
+  state.settings.qada=normQada(null);saveLocal();setSync("local");render();if(["community","friend","chat","account"].includes(state.tab))location.hash="#profile";if(!silent)toast("Logged out. Your record is safe in your account.")}
 async function doAuth(kind){if(authBusy)return;const v=id=>((document.getElementById(id)||{}).value||"").trim();
   const email=v("f-au-email"),pass=(document.getElementById("f-au-pass")||{}).value||"",name=v("f-au-name");
   const err=m=>{const e=$("#au-err");if(e){e.textContent=m;e.hidden=!m}};err("");
   if(kind!=="reset"&&(!email||!pass)){err("Enter your email and password.");return}
   if(kind==="signup"&&!name){err("Enter your name.");return}
   authBusy=true;const btn=$("#au-go");if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent="Please wait…"}
-  try{if(kind==="reset"){if(!email){err("Enter your email first.");return}await fbPost("sendOobCode",{requestType:"PASSWORD_RESET",email});state.authMode="login";renderPrefs();toast("Password reset email sent to "+email);return}
+  try{if(kind==="reset"){if(!email){err("Enter your email first.");return}await fbPost("sendOobCode",{requestType:"PASSWORD_RESET",email});state.authMode="login";render();toast("Password reset email sent to "+email);return}
     let j=await fbPost(kind==="signup"?"signUp":"signInWithPassword",{email,password:pass,returnSecureToken:true});
     if(kind==="signup"){try{const u=await fbPost("update",{idToken:j.idToken,displayName:name,returnSecureToken:true});j=Object.assign(j,{displayName:name,idToken:u.idToken||j.idToken,refreshToken:u.refreshToken||j.refreshToken})}catch{}
       fbPost("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:j.idToken}).catch(()=>{})}
-    setAuth(j,name);await cloudSync(true);renderPrefs();toast(kind==="signup"?"Welcome, "+(auth.name||"friend")+"! Your record now saves to your account.":"Logged in. Assalamu alaikum, "+(auth.name||auth.email)+"!")}
+    setAuth(j,name);await cloudSync(true);location.hash="#profile";render();toast(kind==="signup"?"Welcome, "+(auth.name||"friend")+"! Your record now saves to your account.":"Logged in. Assalamu alaikum, "+(auth.name||auth.email)+"!")}
   catch(e){err(authMsg(e))}
   finally{authBusy=false;const b=$("#au-go");if(b){b.disabled=false;if(b.dataset.t)b.textContent=b.dataset.t}}}
 function accountCard(){if(!FB_ON)return"";
@@ -587,14 +679,15 @@ const Plug=n=>NATIVE&&window.Capacitor.Plugins?window.Capacitor.Plugins[n]:null;
 let nativeReady=false,schedT=null;
 async function nativeInit(){const LN=Plug("LocalNotifications");if(!LN)return;
   try{let p=await LN.checkPermissions();if(p.display!=="granted")p=await LN.requestPermissions();
-    await LN.createChannel({id:"prayer_alarm",name:"Prayer alarms",description:"Rings at each prayer time",importance:5,visibility:1,sound:"chime.wav",vibration:true,lights:true,lightColor:"#E3B24A"});
+    for(const k in SOUNDS)await LN.createChannel({id:chanOf(k),name:"Prayer alarms · "+SOUNDS[k].n,description:"Rings at each prayer time",importance:5,visibility:1,sound:k+".wav",vibration:true,lights:true,lightColor:"#E3B24A"});
     await LN.registerActionTypes({types:[{id:"LOG",actions:[{id:"jamaah",title:"In Jamaah"},{id:"ontime",title:"On time"},{id:"late",title:"Late"}]}]});
     LN.addListener("localNotificationActionPerformed",ev=>{const ex=(ev.notification&&ev.notification.extra)||{};const act=ev.actionId;if(!ex.k||!ex.p)return;
       if(SKEYS.includes(act)){setStatus(ex.k,ex.p,act);render();toast(pinfo(ex.p).n+": "+SNAME[act])}
       else if(ex.p!=="sunrise"){state.dayKey=ex.k;state.expanded=ex.p;if(location.hash!=="#today")location.hash="#today";else render()}});
     try{const x=await LN.checkExactNotificationSetting();state.exactOff=!!(x&&x.exact_alarm&&x.exact_alarm!=="granted")}catch{}
-    nativeReady=true;await scheduleNative();if(state.tab==="prefs")renderPrefs();
+    nativeReady=true;await scheduleNative();if(state.tab==="settings")renderPrefs();
   }catch(e){console.log("Notification setup failed",e)}}
+const chanOf=k=>k==="chime"?"prayer_alarm":"prayer_"+k;const sndOf=()=>SOUNDS[state.settings.soundAlarm]?state.settings.soundAlarm:"chime";
 function scheduleNativeSoon(){if(!NATIVE)return;clearTimeout(schedT);schedT=setTimeout(scheduleNative,800)}
 async function scheduleNative(){const LN=Plug("LocalNotifications");if(!LN||!nativeReady)return;const S=state.settings;
   try{const pend=await LN.getPending();if(pend&&pend.notifications&&pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
@@ -603,13 +696,13 @@ async function scheduleNative(){const LN=Plug("LocalNotifications");if(!LN||!nat
       ALL.forEach((p,j)=>{if(!S.alarms[p.k])return;const at=atDate(k,T[p.k]).getTime()-before;if(at<=now+5000)return;const sun=p.k==="sunrise";
         list.push({id:i*10+j+1,title:sun?"Sunrise · الشروق":(before?p.n+" in "+S.alarmBefore+" min · "+p.ar:"Time for "+p.n+" · "+p.ar),
           body:(sun?"Fajr time has ended. ":"")+fmtH(T[p.k])+" · "+S.city+(sun?"":". Tap a button to log it."),
-          schedule:{at:new Date(at),allowWhileIdle:true},channelId:"prayer_alarm",sound:"chime.wav",smallIcon:"ic_stat_alibada",iconColor:"#E3B24A",
+          schedule:{at:new Date(at),allowWhileIdle:true},channelId:chanOf(sndOf()),sound:sndOf()+".wav",smallIcon:"ic_stat_alibada",iconColor:"#E3B24A",
           actionTypeId:sun?"":"LOG",extra:{k,p:p.k}})})}
     if(list.length)await LN.schedule({notifications:list});
   }catch(e){console.log("Scheduling failed",e)}}
 async function nativeTest(){const LN=Plug("LocalNotifications");if(!LN)return false;const np=nextPrayer();const p=np?np.p:PRAYERS[0];
   try{await LN.schedule({notifications:[{id:999,title:"Time for "+p.n+" · "+p.ar,body:"This is a test alarm. Tap a button to try logging.",schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},
-    channelId:"prayer_alarm",sound:"chime.wav",smallIcon:"ic_stat_alibada",iconColor:"#E3B24A",actionTypeId:"LOG",extra:{k:keyOf(today0()),p:p.k}}]});toast("Test alarm rings in 5 seconds. You can lock your phone.");return true}catch{return false}}
+    channelId:chanOf(sndOf()),sound:sndOf()+".wav",smallIcon:"ic_stat_alibada",iconColor:"#E3B24A",actionTypeId:"LOG",extra:{k:keyOf(today0()),p:p.k}}]});toast("Test alarm rings in 5 seconds. You can lock your phone.");return true}catch{return false}}
 
 /* ---------- sample data (shown in Summary only until the first real log) ---------- */
 let sampleLogs=null;
@@ -673,7 +766,7 @@ function renderBand(){
     [0,45,90,135,180,225,270,315].map(a=>'<line x1="'+(sx+7*Math.cos(a*Math.PI/180)).toFixed(1)+'" y1="'+(18+7*Math.sin(a*Math.PI/180)).toFixed(1)+'" x2="'+(sx+10*Math.cos(a*Math.PI/180)).toFixed(1)+'" y2="'+(18+10*Math.sin(a*Math.PI/180)).toFixed(1)+'" stroke="#e3b24a" stroke-width="1.4" stroke-linecap="round"/>').join("")}
   tl+='<line x1="'+x(nowH).toFixed(1)+'" x2="'+x(nowH).toFixed(1)+'" y1="6" y2="30" stroke="#e3b24a" stroke-width="2"/>'+
     '<circle cx="'+x(nowH).toFixed(1)+'" cy="6" r="3" fill="#e3b24a"/></svg>';
-  $("#band").innerHTML='<div class="brand"><h1>Al Ibada <span>Namaz</span></h1>'+syncHTML()+'</div>'+
+  $("#band").innerHTML='<div class="brand"><h1>Al Ibada <span>Namaz</span></h1><div class="bandacct">'+syncHTML()+(FB_ON?(auth?'<a href="#profile" aria-label="Profile">'+avatarHTML(myName(),auth.uid,30)+'</a>':'<a class="loginchip" href="#account">Log in</a>'):'')+'</div></div>'+
     '<div class="dates"><b>'+esc(g)+'</b> · '+esc(hijri(t))+'</div>'+
     '<div class="next"><div><div class="lbl">Next prayer</div><div class="big">'+(np?esc(np.p.n)+' <span style="font-size:22px;color:var(--band-muted)">'+esc(np.p.ar)+'</span>':"")+'</div>'+
     cdHTML(np)+'</div>'+
@@ -848,6 +941,209 @@ function renderQada(anim){const Q=qadaData(),q=Q.q;const tk=keyOf(today0());cons
 function countUp(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   document.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count;if(!to)return;const t0=performance.now();
     (function f(now){const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)})}
+/* ---------- Firestore helpers for shared (community) data ---------- */
+const FSROOT=()=>"https://firestore.googleapis.com/v1/projects/"+FB.projectId+"/databases/(default)/documents";
+async function fsx(path,opt){opt=opt||{};const t=await idToken();
+  const r=await fetch(FSROOT()+path,{method:opt.method||"GET",headers:Object.assign({Authorization:"Bearer "+t},opt.body?{"Content-Type":"application/json"}:{}),body:opt.body?JSON.stringify(opt.body):undefined});
+  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error((j.error&&(j.error.status||j.error.message))||("HTTP "+r.status));e.code=r.status;throw e}return j}
+function enc(v){if(v==null)return{nullValue:null};if(typeof v==="boolean")return{booleanValue:v};
+  if(typeof v==="number")return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};if(v instanceof Date)return{timestampValue:v.toISOString()};
+  if(Array.isArray(v))return{arrayValue:{values:v.map(enc)}};if(typeof v==="object")return{mapValue:{fields:encF(v)}};return{stringValue:String(v)}}
+function encF(o){const f={};for(const k in o)if(o[k]!==undefined)f[k]=enc(o[k]);return f}
+function dec(v){if(!v)return null;if("stringValue"in v)return v.stringValue;if("integerValue"in v)return+v.integerValue;if("doubleValue"in v)return v.doubleValue;
+  if("booleanValue"in v)return v.booleanValue;if("timestampValue"in v)return v.timestampValue;if("nullValue"in v)return null;
+  if("arrayValue"in v)return(v.arrayValue.values||[]).map(dec);if("mapValue"in v)return decF(v.mapValue.fields||{});return null}
+function decF(f){const o={};for(const k in f)o[k]=dec(f[k]);return o}
+const docOf=d=>({id:d.name.split("/").pop(),data:decF(d.fields||{})});
+async function fsGet(path){try{return docOf(await fsx("/"+path)).data}catch(e){if(e.code===404)return null;throw e}}
+function fsSet(path,obj,mask,mustBeNew){const q=[];(mask||[]).forEach(m=>q.push("updateMask.fieldPaths="+encodeURIComponent(m)));if(mustBeNew)q.push("currentDocument.exists=false");
+  return fsx("/"+path+(q.length?"?"+q.join("&"):""),{method:"PATCH",body:{fields:encF(obj)}})}
+const fsDel=path=>fsx("/"+path,{method:"DELETE"});
+const flt=(field,op,value)=>({fieldFilter:{field:{fieldPath:field},op,value:enc(value)}});
+async function fsQuery(parent,coll,where,order,limit){const sq={from:[{collectionId:coll}]};if(where)sq.where=where;if(order)sq.orderBy=[{field:{fieldPath:order[0]},direction:order[1]||"ASCENDING"}];if(limit)sq.limit=limit;
+  const j=await fsx((parent?"/"+parent:"")+":runQuery",{method:"POST",body:{structuredQuery:sq}});return(j||[]).filter(x=>x.document).map(x=>docOf(x.document))}
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+/* ---------- community state ---------- */
+const COMM_LS="alibada.comm";let comm=lsGet(COMM_LS,{friends:[],incoming:[],outgoing:[],chats:[],stats:{}});
+let commBusy=false,commAt=0;
+function myName(){return(auth&&auth.name)||(auth&&auth.email||"").split("@")[0]||"Me"}
+async function loadCommunity(force){if(!FB_ON||!auth||commBusy)return;if(!force&&Date.now()-commAt<20000)return;commBusy=true;
+  try{const me=auth.uid;const[inc,out,chats]=await Promise.all([fsQuery("","requests",flt("to","EQUAL",me)),fsQuery("","requests",flt("from","EQUAL",me)),fsQuery("","chats",flt("members","ARRAY_CONTAINS",me))]);
+    const friends=[];inc.concat(out).forEach(r=>{if(r.data.status!=="accepted")return;const other=r.data.from===me?r.data.to:r.data.from;
+      if(!friends.some(f=>f.uid===other))friends.push({uid:other,name:r.data.from===me?r.data.toName:r.data.fromName,since:r.data.at,rid:r.id})});
+    const stats={};await Promise.all(friends.map(async f=>{try{const s=await fsGet("stats/"+f.uid);if(s){stats[f.uid]=s;if(s.name)f.name=s.name}}catch{}}));
+    comm={friends,stats,incoming:inc.filter(r=>r.data.status==="pending").map(r=>Object.assign({id:r.id},r.data)),outgoing:out.filter(r=>r.data.status==="pending").map(r=>Object.assign({id:r.id},r.data)),
+      chats:chats.map(c=>Object.assign({id:c.id},c.data)).sort((a,b)=>String(b.updated||"").localeCompare(String(a.updated||"")))};
+    commAt=Date.now();lsSet(COMM_LS,comm);
+    if(["community","profile","friend"].includes(state.tab)){const y=scrollY;render();scrollTo(0,y)}else updateDots()}
+  catch(e){if(state.tab==="community")toast(e.code===403?"Community needs the new database rules. Ask the app owner to publish them.":"Couldn't load your community")}
+  finally{commBusy=false}}
+function unreadChats(){const rd=lsGet("alibada.read",{});return comm.chats.filter(c=>c.last&&c.last.by!==(auth&&auth.uid)&&String(c.last.at||"")>String(rd[c.id]||"")).length}
+function updateDots(){const n=auth?comm.incoming.length+unreadChats():0;const a=document.querySelector('.tabs a[data-tab="profile"]');if(a)a.classList.toggle("dot",n>0)}
+/* my public stats, readable only by friends (see firestore.rules) */
+function streakDays(){let n=0;let d=today0();const full=k=>{const x=state.logs[k]||{};return PRAYERS.every(p=>x[p.k]&&x[p.k]!=="missed")};if(!full(keyOf(d)))d=addDays(d,-1);
+  while(full(keyOf(d))&&n<3650){n++;d=addDays(d,-1)}return n}
+function medalTally(){const S=state.settings,t={gold:0,silver:0,bronze:0,grow:0};if(!S.awardStart)return t;const start=parseKey(S.awardStart);
+  for(let m=monday(addDays(today0(),-7));m>=start;m=addDays(m,-7))t[weekAward(m).medal]++;return t}
+function badgeTally(){const S=state.settings,t={fajr:0,masjid:0,rising:0,qada:0,perfect:0};if(!S.awardStart)return t;const start=parseKey(S.awardStart);
+  for(let m=monday(addDays(today0(),-7));m>=start;m=addDays(m,-7)){const w=weekAward(m);BADGES.forEach(b=>{if(w.badges[b.k])t[b.k]++});t.perfect+=w.perfect}return t}
+function myStats(){const w=weekAward(monday(today0()));const r=periodRange("month",today0());const mt=computeStats(state.logs,r.start,r.end).tot;
+  let prayed=0;for(const k in state.logs)for(const p of PRAYERS){const s=state.logs[k][p.k];if(s&&s!=="missed")prayed++}
+  const last7=[];for(let i=6;i>=0;i--){const d=state.logs[keyOf(addDays(today0(),-i))]||{};last7.push(PRAYERS.map(p=>d[p.k]||"").join(","))}
+  return{name:myName(),city:state.settings.city,updated:new Date(),week:{points:w.points,medal:w.medal,jamaah:w.c.jamaah,ontime:w.c.ontime,late:w.c.late,missed:w.c.missed+w.c.none,perfect:w.perfect,badges:BADGES.filter(b=>w.badges[b.k]).map(b=>b.k)},
+    month:{jamaah:mt.jamaah,ontime:mt.ontime,late:mt.late,missed:mt.missed},medals:medalTally(),streak:streakDays(),prayed,last7,since:auth.since||Object.keys(state.logs).sort()[0]||keyOf(today0())}}
+let statsT=null;function statsSoon(){if(!FB_ON||!auth)return;clearTimeout(statsT);statsT=setTimeout(publishStats,4000)}
+async function publishStats(){if(!FB_ON||!auth)return;try{await fsSet("stats/"+auth.uid,myStats())}catch{}}
+async function publishEmail(){if(!FB_ON||!auth||!auth.email)return;try{await fsSet("emails/"+auth.email.toLowerCase(),{uid:auth.uid,name:myName()})}catch{}}
+async function addFriend(){const inp=$("#f-fr-email");const email=((inp&&inp.value)||"").trim().toLowerCase();const err=m=>{const e=$("#fr-err");if(e){e.textContent=m;e.hidden=!m}};err("");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err("Enter your friend's email address.");return}
+  if(email===auth.email.toLowerCase()){err("That's your own email.");return}
+  const btn=$("#fr-go");if(btn)btn.disabled=true;
+  try{const e=await fsGet("emails/"+email);if(!e||!e.uid){err("No Al Ibada account uses that email yet. Invite them with the Share button.");return}
+    if(comm.friends.some(f=>f.uid===e.uid)){err((e.name||"They")+" is already your friend.");return}
+    const inc=comm.incoming.find(r=>r.from===e.uid);if(inc){await acceptReq(inc.id);return}
+    await fsSet("requests/"+auth.uid+"_"+e.uid,{from:auth.uid,to:e.uid,fromName:myName(),toName:e.name||email,status:"pending",at:new Date()},null,true);
+    inp.value="";toast("Friend request sent to "+(e.name||email));await loadCommunity(true)}
+  catch(x){err(x.code===409?"You already sent a request to this person.":x.code===403?"Community needs the new database rules first.":"Couldn't send the request. Check your connection.")}
+  finally{if(btn)btn.disabled=false}}
+async function acceptReq(id){try{await fsSet("requests/"+id,{status:"accepted",acceptedAt:new Date()},["status","acceptedAt"]);celebrate("jamaah",null,true);toast("You are now friends");publishStats();await loadCommunity(true)}catch{toast("Couldn't accept. Try again.")}}
+async function dropReq(id,msg){try{await fsDel("requests/"+id);toast(msg);await loadCommunity(true)}catch{toast("Couldn't do that. Try again.")}}
+/* chat */
+let chatPoll=null,chatMsgs={},chatSending=false;
+async function openDM(uid){const f=comm.friends.find(x=>x.uid===uid);const m=[auth.uid,uid].sort();const id=m.join("_");
+  if(!comm.chats.some(c=>c.id===id)){try{await fsSet("chats/"+id,{type:"dm",members:m,names:{[auth.uid]:myName(),[uid]:(f&&f.name)||"Friend"},updated:new Date()},null,true)}catch(e){if(e.code!==409&&e.code!==400){toast("Couldn't start the chat");return}}
+    comm.chats.unshift({id,type:"dm",members:m,names:{[auth.uid]:myName(),[uid]:(f&&f.name)||"Friend"}})}
+  location.hash="#chat/"+id}
+async function createGroup(){const t=(($("#f-grp-title")||{}).value||"").trim();const sel=[...document.querySelectorAll("[data-grp]:checked")].map(x=>x.dataset.grp);
+  if(!t){toast("Give the group a name");return}if(!sel.length){toast("Pick at least one friend");return}
+  const id="g"+rid();const names={[auth.uid]:myName()};sel.forEach(u=>{const f=comm.friends.find(x=>x.uid===u);names[u]=(f&&f.name)||"Friend"});
+  try{await fsSet("chats/"+id,{type:"group",title:t.slice(0,60),members:[auth.uid].concat(sel),names,admin:auth.uid,updated:new Date(),last:{text:myName()+" created the group",by:auth.uid,name:myName(),at:new Date()}},null,true);
+    state.newGroup=false;comm.chats.unshift({id,type:"group",title:t,members:[auth.uid].concat(sel),names});location.hash="#chat/"+id}catch{toast("Couldn't create the group")}}
+async function loadMsgs(id){try{const r=await fsQuery("chats/"+id,"msgs",null,["at","DESCENDING"],80);chatMsgs[id]=r.map(m=>Object.assign({id:m.id},m.data)).reverse();
+    const rd=lsGet("alibada.read",{});rd[id]=new Date().toISOString();lsSet("alibada.read",rd);if(state.tab==="chat"&&state.arg===id)renderMsgs(true);updateDots()}
+  catch(e){if(state.tab==="chat"&&e.code===403)toast("You are not in this chat")}}
+async function sendMsg(){if(chatSending)return;const id=state.arg;const inp=$("#f-msg");const text=((inp&&inp.value)||"").trim().slice(0,2000);if(!text)return;chatSending=true;
+  const m={by:auth.uid,name:myName(),text,at:new Date()};(chatMsgs[id]=chatMsgs[id]||[]).push(Object.assign({id:"tmp",pending:true},m,{at:m.at.toISOString()}));inp.value="";renderMsgs(true);
+  try{await fsSet("chats/"+id+"/msgs/"+rid(),m,null,true);await fsSet("chats/"+id,{last:{text:text.slice(0,120),by:auth.uid,name:myName(),at:m.at},updated:m.at},["last","updated"]);await loadMsgs(id)}
+  catch{toast("Message not sent. Check your connection.");chatMsgs[id]=chatMsgs[id].filter(x=>x.id!=="tmp");inp.value=text;renderMsgs(true)}finally{chatSending=false}}
+
+/* ---------- avatars & page chrome ---------- */
+function hue(s){let h=7;for(const c of String(s||""))h=(h*31+c.charCodeAt(0)*97)%360;return h}
+function avatarHTML(name,key,size,ring){const ini=String(name||"?").trim().charAt(0).toUpperCase()||"?";const h=hue(key||name);
+  return'<span class="av'+(ring?" ring":"")+'" style="--s:'+size+'px;--h:'+h+'"><span>'+esc(ini)+'</span></span>'}
+function pageHead(title,back,extra){return'<div class="phead">'+(back?'<a class="iconbtn" href="#'+back+'" aria-label="Back">‹</a>':'')+'<h2>'+title+'</h2>'+(extra||"")+'</div>'}
+function ago(iso){if(!iso)return"";const d=new Date(iso),s=(Date.now()-d)/1000;if(s<60)return"now";if(s<3600)return Math.floor(s/60)+"m";if(s<86400)return Math.floor(s/3600)+"h";
+  if(s<604800)return d.toLocaleDateString(undefined,{weekday:"short"});return d.toLocaleDateString(undefined,{day:"numeric",month:"short"})}
+const hamb='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+function dotsRow(s){return'<span class="d7">'+String(s||"").split(",").map(x=>'<i class="'+(x?"s-"+x:"")+'"></i>').join("")+'</span>'}
+
+/* ---------- Profile ---------- */
+function renderProfile(){const S=state.settings;const signed=FB_ON&&!!auth;const name=signed?myName():"Your profile";
+  const mt=medalTally(),bt=badgeTally();const medals=mt.gold+mt.silver+mt.bronze;let prayed=0;for(const k in state.logs)for(const p of PRAYERS){const s=state.logs[k][p.k];if(s&&s!=="missed")prayed++}
+  const w=weekAward(monday(today0()));const first=Object.keys(state.logs).sort()[0];
+  let h='<div class="phead"><h2 class="pname-top">'+esc(signed?name:"Profile")+'</h2><button class="iconbtn plain" data-act="menu" aria-label="Menu">'+hamb+'</button></div>';
+  h+='<div class="prof"><div class="prof-top">'+avatarHTML(signed?name:"☾",signed?auth.uid:"x",88,true)+
+    '<div class="pstats"><div><b class="num">'+prayed.toLocaleString()+'</b><span>prayers</span></div><div><b class="num">'+streakDays()+'</b><span>day streak</span></div><div><b class="num">'+medals+'</b><span>medals</span></div>'+
+    '<a href="#community"><b class="num">'+(signed?comm.friends.length:"–")+'</b><span>friends</span></a></div></div>'+
+    '<div class="pbio"><b>'+esc(signed?name:"Al Ibada")+'</b><span class="muted">'+esc(S.city)+(first?' · logging since '+esc(parseKey(first).toLocaleDateString(undefined,{month:"long",year:"numeric"})):'')+'</span>'+
+    '<span>'+(w.medal==="grow"?"🌱 Growing this week":"🏅 On track for "+MEDALS[w.medal].n)+' · <b class="num">'+w.points+'</b> points</span></div>'+
+    (state.editProfile&&signed?'<form class="pedit" id="pedit-form"><input id="f-pname" maxlength="40" value="'+esc(name)+'" aria-label="Your name"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-act="pedit">Cancel</button></form>':
+    '<div class="pbtns">'+(signed?'<button class="btn" data-act="pedit">Edit profile</button><button class="btn" data-act="share">Share app</button>':
+      (FB_ON?'<a class="btn primary" href="#account">Log in or create account</a>':'<a class="btn" href="#settings">Settings</a>')+'<button class="btn" data-act="share">Share app</button>')+'</div>')+
+    '<div class="hl">'+[["#qada","Qada","🔁"],["#summary","Summary","📊"],["#community","Friends","🤝"],["#settings","Settings","⚙️"]].map(([u,n,e])=>'<a href="'+u+'"><span>'+e+'</span>'+n+'</a>').join("")+'</div></div>';
+  const tab=state.pTab||"rewards";
+  h+='<div class="ptabs" role="tablist">'+[["rewards","Rewards"],["community","Community"],["details","Details"]].map(([k,n])=>'<button role="tab" aria-selected="'+(tab===k)+'" data-act="ptab" data-v="'+k+'" class="'+(tab===k?"on":"")+'">'+n+'</button>').join("")+'</div>';
+  h+='<div class="ptab-body">';
+  if(tab==="rewards"){
+    h+='<div class="card"><h3>Medals</h3><div class="tally big">'+["gold","silver","bronze"].map(m=>'<div>'+medalSVG(m,56)+'<b class="num">'+mt[m]+'</b><span>'+MEDALS[m].n+'</span></div>').join("")+'</div></div>';
+    h+='<div class="card"><h3>Badges collected</h3><div class="bgrid">'+BADGES.map(b=>'<div class="bcell'+(bt[b.k]?" on":"")+'"><span class="e">'+b.e+'</span><b>'+b.n+'</b><span class="num">× '+bt[b.k]+'</span></div>').join("")+
+      '<div class="bcell'+(bt.perfect?" on":"")+'"><span class="e">⭐</span><b>Perfect days</b><span class="num">× '+bt.perfect+'</span></div></div></div>';
+    h+=awardCard()+trophyShelf()}
+  else if(tab==="community"){
+    if(!signed)h+='<div class="card cta"><div class="cta-e">🤝</div><h2>Pray together with friends</h2><p class="note">Create a free account to add friends, see each other\'s progress and medals, and chat.</p>'+(FB_ON?'<a class="btn primary" href="#account">Log in or create account</a>':'<p class="note">Open the Al Ibada website or Android app to use the community.</p>')+'</div>';
+    else{const n=comm.incoming.length,u=unreadChats();
+      h+='<a class="card commcard" href="#community"><div class="row between"><h3 style="margin:0">Community</h3><span class="qopen">Open ›</span></div>'+
+        '<div class="avrow">'+(comm.friends.length?comm.friends.slice(0,6).map(f=>avatarHTML(f.name,f.uid,40,false)).join("")+(comm.friends.length>6?'<span class="more">+'+(comm.friends.length-6)+'</span>':''):'<span class="note">No friends yet. Add someone by their email.</span>')+'</div>'+
+        '<div class="cpills">'+(n?'<span class="cp hot">'+n+' friend request'+(n>1?"s":"")+'</span>':'')+(u?'<span class="cp hot">'+u+' unread chat'+(u>1?"s":"")+'</span>':'')+'<span class="cp">'+comm.friends.length+' friend'+(comm.friends.length===1?"":"s")+'</span><span class="cp">'+comm.chats.length+' chat'+(comm.chats.length===1?"":"s")+'</span></div></a>';
+      h+=leaderboard(5)}}
+  else{h+='<div class="card"><h3>Personal details</h3><dl class="dl">'+
+      (signed?'<dt>Name</dt><dd>'+esc(name)+'</dd><dt>Email</dt><dd>'+esc(auth.email)+'</dd>':'<dt>Account</dt><dd>Not logged in</dd>')+
+      '<dt>City</dt><dd>'+esc(S.city)+'</dd><dt>Prayer times</dt><dd>'+esc((METHODS[S.method]||{}).n||"")+'</dd><dt>Asr</dt><dd>'+(+S.asr===2?"Hanafi":"Standard")+'</dd>'+
+      '<dt>Days logged</dt><dd class="num">'+Object.keys(state.logs).length+'</dd><dt>Qada left</dt><dd class="num">'+qadaCounts().total.toLocaleString()+'</dd></dl>'+
+      '<div class="btnrow" style="margin-top:12px"><a class="btn" href="#settings">Change in Settings</a>'+(signed?'<button class="btn" data-act="pedit">Edit name</button>':'')+'</div></div>'}
+  h+='</div>';$("#view").innerHTML=h;updateDots();if(signed)loadCommunity()}
+function leaderboard(limit){const me={uid:auth.uid,name:"You",me:true,s:myStats()};const rows=[me].concat(comm.friends.map(f=>({uid:f.uid,name:f.name,s:comm.stats[f.uid]})));
+  rows.sort((a,b)=>((b.s&&b.s.week&&b.s.week.points)||0)-((a.s&&a.s.week&&a.s.week.points)||0));
+  return'<div class="card"><h3>This week\'s leaderboard</h3><div class="lb">'+rows.slice(0,limit||99).map((r,i)=>{const wk=(r.s&&r.s.week)||{};
+    return'<a class="lbrow'+(r.me?" me":"")+'" href="'+(r.me?"#profile":"#friend/"+r.uid)+'"><span class="rank num">'+(i+1)+'</span>'+avatarHTML(r.me?myName():r.name,r.uid,36)+
+      '<span class="lbn"><b>'+esc(r.name)+'</b>'+dotsRow(r.s&&r.s.last7?r.s.last7[6]:"")+'</span>'+(wk.medal&&wk.medal!=="grow"?medalSVG(wk.medal,28):'<span style="width:28px"></span>')+'<b class="pts num">'+(wk.points||0)+'</b></a>'}).join("")+'</div>'+
+    (rows.length<2?'<p class="note" style="margin:8px 0 0">Add friends to see how you all do this week.</p>':'<p class="note" style="margin:8px 0 0">Points: Jamaah 3, On time 2, Late 1. Dots show today.</p>')+'</div>'}
+
+/* ---------- Community page ---------- */
+function renderCommunity(){let h=pageHead("Community","profile");
+  if(!FB_ON||!auth){$("#view").innerHTML=h+'<div class="card cta"><div class="cta-e">🤝</div><h2>Log in to join</h2><p class="note">Friends, leaderboards and chat need a free account.</p>'+(FB_ON?'<a class="btn primary" href="#account">Log in or create account</a>':'<p class="note">Use the Al Ibada website or Android app for the community.</p>')+'</div>';return}
+  h+='<div class="card"><h3>Add a friend</h3><form class="addfr" id="fr-form" novalidate><input id="f-fr-email" type="email" inputmode="email" autocomplete="off" placeholder="friend@email.com" aria-label="Friend\'s email"><button class="btn primary" id="fr-go" type="submit">Send request</button></form>'+
+    '<p class="au-err" id="fr-err" role="alert" hidden></p><p class="note" style="margin:8px 0 0">Your friend needs an Al Ibada account. <button class="linkbtn" data-act="share">Invite them</button></p></div>';
+  if(comm.incoming.length)h+='<div class="card"><h3>Friend requests</h3>'+comm.incoming.map(r=>'<div class="frrow">'+avatarHTML(r.fromName,r.from,44)+'<div class="frn"><b>'+esc(r.fromName||"Someone")+'</b><span class="muted">wants to be friends</span></div><button class="btn primary sm" data-act="accept" data-id="'+esc(r.id)+'">Accept</button><button class="btn sm" data-act="decline" data-id="'+esc(r.id)+'">Decline</button></div>').join("")+'</div>';
+  if(comm.outgoing.length)h+='<div class="card"><h3>Sent requests</h3>'+comm.outgoing.map(r=>'<div class="frrow">'+avatarHTML(r.toName,r.to,40)+'<div class="frn"><b>'+esc(r.toName)+'</b><span class="muted">waiting for them to accept</span></div><button class="btn sm" data-act="cancelreq" data-id="'+esc(r.id)+'">Cancel</button></div>').join("")+'</div>';
+  h+=leaderboard();
+  h+='<div class="card"><div class="row between" style="margin-bottom:6px"><h3 style="margin:0">Chats</h3>'+(comm.friends.length?'<button class="btn sm" data-act="newgroup">'+(state.newGroup?"Cancel":"+ New group")+'</button>':'')+'</div>';
+  if(state.newGroup)h+='<form class="grpform" id="grp-form"><input id="f-grp-title" maxlength="60" placeholder="Group name, e.g. Masjid friends" aria-label="Group name"><div class="grplist">'+comm.friends.map(f=>'<label class="grpitem">'+avatarHTML(f.name,f.uid,32)+'<span>'+esc(f.name)+'</span><input type="checkbox" data-grp="'+esc(f.uid)+'"></label>').join("")+'</div><button class="btn primary" type="submit" style="width:100%">Create group</button></form>';
+  const rd=lsGet("alibada.read",{});
+  h+=comm.chats.length?'<div class="chatlist">'+comm.chats.map(c=>{const other=c.type==="dm"?c.members.find(u=>u!==auth.uid):null;const title=c.type==="group"?c.title:((c.names||{})[other]||"Friend");
+      const un=c.last&&c.last.by!==auth.uid&&String(c.last.at||"")>String(rd[c.id]||"");
+      return'<a class="chatrow'+(un?" unread":"")+'" href="#chat/'+esc(c.id)+'">'+(c.type==="group"?'<span class="av grp" style="--s:46px;--h:'+hue(c.id)+'"><span>👥</span></span>':avatarHTML(title,other,46))+
+        '<span class="chn"><b>'+esc(title)+'</b><span class="muted">'+esc(c.last?((c.last.by===auth.uid?"You: ":c.type==="group"?(c.last.name||"")+": ":"")+c.last.text):"Say salaam 👋")+'</span></span><span class="cht">'+esc(ago(c.last&&c.last.at))+(un?'<i></i>':'')+'</span></a>'}).join("")+'</div>'
+    :'<p class="note" style="margin:0">'+(comm.friends.length?"Open a friend to send a message, or start a group.":"Chats appear here once you have friends.")+'</p>';
+  h+='</div>';$("#view").innerHTML=h;loadCommunity()}
+function renderFriend(){const uid=state.arg;const f=comm.friends.find(x=>x.uid===uid);let h=pageHead(esc((f&&f.name)||"Friend"),"community");
+  if(!f){$("#view").innerHTML=h+'<div class="card"><p class="note" style="margin:0">This person is not in your friends list.</p></div>';return}
+  const s=comm.stats[uid];const wk=(s&&s.week)||{};const md=(s&&s.medals)||{};
+  h+='<div class="prof"><div class="prof-top">'+avatarHTML(f.name,uid,88,true)+'<div class="pstats"><div><b class="num">'+((s&&s.prayed)||0).toLocaleString()+'</b><span>prayers</span></div><div><b class="num">'+((s&&s.streak)||0)+'</b><span>day streak</span></div><div><b class="num">'+((md.gold||0)+(md.silver||0)+(md.bronze||0))+'</b><span>medals</span></div></div></div>'+
+    '<div class="pbio"><b>'+esc(f.name)+'</b><span class="muted">'+esc((s&&s.city)||"")+(s&&s.updated?' · updated '+esc(ago(s.updated)):'')+'</span></div>'+
+    '<div class="pbtns"><button class="btn primary" data-act="dm" data-u="'+esc(uid)+'">Message</button><button class="btn" data-act="unfriend" data-id="'+esc(f.rid)+'">Remove friend</button></div></div>';
+  if(!s){$("#view").innerHTML=h+'<div class="card"><p class="note" style="margin:0">'+esc(f.name)+' hasn\'t shared progress yet. It appears after they open the app.</p></div>';return}
+  h+='<div class="card"><h3>This week</h3><div class="row" style="gap:14px">'+medalSVG(wk.medal||"grow",64)+'<div><div class="headline"><b class="num">'+(wk.points||0)+'</b> <span class="muted">/ 105 points</span></div><div class="note">'+(wk.medal&&wk.medal!=="grow"?"On track for "+MEDALS[wk.medal].n:"Growing")+(wk.perfect?" · ⭐ "+wk.perfect+" perfect day"+(wk.perfect>1?"s":""):"")+'</div></div></div>'+
+    '<div class="tiles" style="margin-top:12px">'+STATUSES.map(st=>'<div class="tile s-'+st.k+'"><span class="n num">'+(wk[st.k]||0)+'</span><span class="l">'+st.n+'</span></div>').join("")+'</div>'+
+    (wk.badges&&wk.badges.length?'<div class="badges">'+BADGES.filter(b=>wk.badges.includes(b.k)).map(b=>'<span class="bdg on">'+b.e+' '+b.n+'</span>').join("")+'</div>':'')+'</div>';
+  h+='<div class="card"><h3>Last 7 days</h3><div class="wk7">'+(s.last7||[]).map((d,i)=>'<div><span class="muted">'+esc(addDays(today0(),i-6).toLocaleDateString(undefined,{weekday:"narrow"}))+'</span>'+String(d).split(",").map(x=>'<i class="'+(x?"s-"+x:"")+'"></i>').join("")+'</div>').join("")+'</div>'+keyRow()+'</div>';
+  h+='<div class="card"><h3>Medals</h3><div class="tally">'+["gold","silver","bronze"].map(m=>'<div>'+medalSVG(m,44)+'<b class="num">'+(md[m]||0)+'</b><span>'+MEDALS[m].n+'</span></div>').join("")+'</div></div>';
+  $("#view").innerHTML=h;loadCommunity()}
+function renderChat(){const id=state.arg;const c=comm.chats.find(x=>x.id===id);const other=c&&c.type==="dm"?c.members.find(u=>u!==auth.uid):null;
+  const title=c?(c.type==="group"?c.title:((c.names||{})[other]||"Friend")):"Chat";
+  const sub=c&&c.type==="group"?c.members.length+" members":other?'<a href="#friend/'+esc(other)+'">View profile</a>':"";
+  $("#view").innerHTML='<div class="phead chathead"><a class="iconbtn" href="#community" aria-label="Back">‹</a>'+(c&&c.type==="group"?'<span class="av grp" style="--s:38px;--h:'+hue(id)+'"><span>👥</span></span>':avatarHTML(title,other,38))+
+    '<div style="min-width:0"><h2>'+esc(title)+'</h2><small class="muted">'+sub+'</small></div></div><div class="msgs" id="msgs"></div>'+
+    '<form class="composer" id="msg-form"><input id="f-msg" maxlength="2000" autocomplete="off" placeholder="Message…" aria-label="Message"><button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>';
+  renderMsgs(true);loadMsgs(id);clearInterval(chatPoll);chatPoll=setInterval(()=>{if(document.visibilityState==="visible"&&state.tab==="chat")loadMsgs(id)},4000)}
+function renderMsgs(scroll){const el=$("#msgs");if(!el)return;const id=state.arg;const list=chatMsgs[id];const c=comm.chats.find(x=>x.id===id);const grp=c&&c.type==="group";
+  if(!list){el.innerHTML='<p class="note" style="text-align:center">Loading…</p>';return}
+  if(!list.length){el.innerHTML='<div class="cta" style="padding:30px 10px"><div class="cta-e">👋</div><p class="note">Say Assalamu alaikum!</p></div>';return}
+  let h='',lastDay='';list.forEach((m,i)=>{const d=new Date(m.at);const dk=d.toDateString();if(dk!==lastDay){lastDay=dk;h+='<div class="mday">'+esc(d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"}))+'</div>'}
+    const mine=m.by===auth.uid;const showName=grp&&!mine&&(i===0||list[i-1].by!==m.by);
+    h+='<div class="msg'+(mine?" mine":"")+(m.pending?" pend":"")+'">'+(showName?'<b class="mn" style="color:hsl('+hue(m.by)+' 55% 45%)">'+esc(m.name)+'</b>':'')+'<span class="mt">'+esc(m.text)+'</span><small>'+esc(d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))+'</small></div>'});
+  const atBottom=innerHeight+scrollY>=document.documentElement.scrollHeight-80;el.innerHTML=h;if(scroll||atBottom)scrollTo(0,document.documentElement.scrollHeight)}
+function renderAccount(){let h=pageHead("Account","profile");
+  h+=FB_ON?accountCard():'<div class="card"><p class="note" style="margin:0">Accounts work on the Al Ibada website and Android app. This copy saves your record to your Claude account instead.</p></div>';
+  $("#view").innerHTML=h}
+/* ---------- sounds ---------- */
+const SOUNDS={chime:{n:"Chime",notes:[[587.33,0],[783.99,.45],[987.77,.9],[783.99,1.5]],type:"sine",dur:1.3},
+  bells:{n:"Bells",notes:[[880,0],[1108.73,.22],[1318.51,.44],[880,1.1],[1108.73,1.32],[1318.51,1.54]],type:"triangle",dur:1.4},
+  soft:{n:"Soft",notes:[[392,0],[523.25,.7],[659.25,1.4]],type:"sine",dur:2.2},
+  rising:{n:"Rising",notes:[[440,0],[493.88,.28],[523.25,.56],[587.33,.84],[659.25,1.12],[783.99,1.4]],type:"sine",dur:.9},
+  digital:{n:"Digital",notes:[[1046.5,0],[1046.5,.16],[1046.5,.32],[1046.5,.9],[1046.5,1.06],[1046.5,1.22]],type:"square",dur:.12}};
+function soundCard(){const S=state.settings;const snd=SOUNDS[S.soundAlarm]?S.soundAlarm:"chime";
+  return'<div class="card" id="sound-set"><h2>Sound & notifications</h2>'+
+    '<div class="field"><label for="f-snd">Alarm sound</label><div class="sndrow"><select id="f-snd" data-set="soundAlarm">'+Object.entries(SOUNDS).map(([k,v])=>'<option value="'+k+'"'+(k===snd?" selected":"")+'>'+v.n+'</option>').join("")+'</select><button class="btn" type="button" data-act="sndtest">▶ Play</button></div></div>'+
+    '<div class="field"><label for="f-vol">Alarm volume <b class="num" id="vol-v">'+(S.volAlarm??80)+'%</b></label><input type="range" min="10" max="100" step="5" id="f-vol" data-set="volAlarm" value="'+(S.volAlarm??80)+'"></div>'+
+    '<label class="toggle"><span>Sounds when I log On time or Jamaah</span><input type="checkbox" data-set="soundFx"'+(S.soundFx!==false?" checked":"")+'></label>'+
+    '<div class="field" style="margin-top:10px"><label for="f-fxvol">Celebration volume <b class="num" id="fxvol-v">'+(S.volFx??70)+'%</b></label><input type="range" min="10" max="100" step="5" id="f-fxvol" data-set="volFx" value="'+(S.volFx??70)+'"></div>'+
+    '<label class="toggle"><span>Vibrate</span><input type="checkbox" data-set="vibrate"'+(S.vibrate!==false?" checked":"")+'></label>'+
+    '<p class="note" style="margin:10px 0 0">'+(NATIVE?"On the phone, alarms ring as notifications with the sound you pick. Their loudness follows your phone\'s notification volume, and the Test alarm button in Alarms lets you hear it.":"These volumes are for alarms and sounds played while the app is open.")+'</p></div>'}
+function playAlarmSound(){if(!audioCtx)return;const S=state.settings;const s=SOUNDS[S.soundAlarm]||SOUNDS.chime;const v=(S.volAlarm??80)/100*(s.type==="square"?.25:s.type==="triangle"?.55:.45);const t0=audioCtx.currentTime;
+  s.notes.forEach(([f,dt])=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=s.type;o.frequency.value=f;
+    g.gain.setValueAtTime(0,t0+dt);g.gain.linearRampToValueAtTime(v,t0+dt+.03);g.gain.exponentialRampToValueAtTime(.001,t0+dt+s.dur);o.connect(g).connect(audioCtx.destination);o.start(t0+dt);o.stop(t0+dt+s.dur+.1)})}
 function renderToday(){
   const S=state.settings,k=state.dayKey,tk=keyOf(today0()),T=prayerTimes(k),day=state.logs[k]||{},d=parseKey(k);
   const np=nextPrayer();const isToday=k===tk;
@@ -1018,7 +1314,7 @@ function renderSummary(){
   h+=trophyShelf();
   $("#view").innerHTML=h}
 
-function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]===S.city);const acct=accountCard();
+function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]===S.city);const acct=pageHead("Settings","profile");
   let zones=[];try{zones=Intl.supportedValuesOf("timeZone")}catch{zones=[...new Set(CITIES.map(c=>c[3]))]}
   if(!zones.includes(S.tz))zones.unshift(S.tz);
   let h=acct+'<div class="card"><h2>Prayer times</h2>'+
@@ -1041,6 +1337,7 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
     (NATIVE?(state.exactOff?'<div class="banner" style="margin-top:12px"><span>Allow exact alarms so each alarm rings right on time.</span><button class="btn" data-act="exact">Allow</button></div>':"")+
       '<p class="note">Alarms ring as phone notifications with sound, even when the app is closed. Buttons on the alarm let you log the prayer straight away. Open the app at least once a month so the next alarms stay scheduled.</p>':
       '<p class="note">Alarms ring with sound and a full-screen reminder while this app is open on your phone or computer. For alarms when the app is closed, set your phone\'s clock alarms to the times above.</p>')+'</div>';
+  h+=soundCard();
   const n=Object.keys(state.logs).length;
   h+='<div class="card"><h2>Your record</h2><div style="margin-bottom:10px">'+syncHTML().replace('id="sync" class="sync','class="sync').replace("<i></i>",'<i></i>')+'</div>'+
     '<p class="note" style="margin-top:0">'+n+' day'+(n===1?"":"s")+' logged. '+(auth?"Your record is saved to your Al Ibada account and on this device.":NATIVE?"Your record is saved on this phone. Create an account or download a backup to keep it safe.":coll?"Your record is saved to your Claude account, so it is the same on your phone and computer.":"Your record is saved in this browser.")+'</p>'+
@@ -1048,14 +1345,19 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
   $("#view").innerHTML=h}
 
 function render(){setTimeout(maybeCelebrateWeek,600);
-  const hi=state.tab==="qada"?(state.qFrom||"summary"):state.tab;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
-  document.body.classList.toggle("on-qada",state.tab==="qada");renderBand();
-  if(state.tab==="summary")renderSummary();else if(state.tab==="prefs")renderPrefs();else if(state.tab==="qada")renderQada(state.qAnim);else renderToday();state.qAnim=false;
+  const T=state.tab;const hi=T==="qada"?(state.qFrom||"summary"):["settings","account","community","friend","chat"].includes(T)?"profile":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
+  document.body.classList.toggle("no-band",!["today","summary"].includes(T));renderBand();
+  if(T!=="chat")clearInterval(chatPoll);
+  if(T==="summary")renderSummary();else if(T==="settings")renderPrefs();else if(T==="qada")renderQada(state.qAnim);else if(T==="profile")renderProfile();else if(T==="account")renderAccount();
+  else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else renderToday();state.qAnim=false;updateDots();
   renderLayer()}
 
 /* ---------- sheet & alarm layer ---------- */
 let ringing=null;
 function renderLayer(){const L=$("#layer");
+  if(state.menu&&!ringing){L.innerHTML='<div class="menu-scrim" data-act="menuclose"></div><nav class="menu" aria-label="Menu"><div class="mh">'+(FB_ON&&auth?avatarHTML(myName(),auth.uid,44)+'<div style="min-width:0"><b>'+esc(myName())+'</b><div class="muted" style="font-size:12px;overflow:hidden;text-overflow:ellipsis">'+esc(auth.email)+'</div></div>':'<b>Al Ibada <span style="color:var(--gold)">Namaz</span></b>')+'</div>'+
+    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a>'+
+    (FB_ON?(auth?'<a href="#account"><span class="mi-e">👤</span>Account</a><button class="mi" data-act="au-out"><span class="mi-e">↩︎</span>Log out</button>':'<a href="#account"><span class="mi-e">🔑</span>Log in or create account</a>'):'')+'</nav>';return}
   if(ringing){const p=pinfo(ringing.p);const s=(state.logs[ringing.k]||{})[p.k];const sun=p.k==="sunrise";
     L.innerHTML='<div class="alarm" role="alertdialog" aria-label="'+p.n+' alarm"><div class="pulse">'+bellSVG.replace("<svg",'<svg width="40" height="40" style="color:var(--gold)"')+'</div>'+
       '<div class="ar">'+p.ar+'</div><div class="en">'+(sun?"Sunrise · Fajr time has ended":"Time for "+p.n)+'</div><div class="num" style="color:var(--band-muted)">'+esc(fmtH(prayerTimes(ringing.k)[p.k]))+' · '+esc(state.settings.city)+'</div>'+
@@ -1076,18 +1378,19 @@ let toastT;function toast(msg){let el=$(".toast");if(!el){el=document.createElem
 let audioCtx=null,audioReady=false,chimeT=null,wakeLock=null;
 function unlockAudio(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume&&audioCtx.resume();
   if(!audioReady){const o=audioCtx.createOscillator(),g=audioCtx.createGain();g.gain.value=0;o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.05);audioReady=true;const bn=document.getElementById("sound-banner");if(bn)bn.hidden=true}}catch{}}
-function chime(){if(!audioCtx)return;const t0=audioCtx.currentTime;[[587.33,0],[783.99,.45],[987.77,.9],[783.99,1.5]].forEach(([f,dt])=>{
+function chime(){return playAlarmSound()}
+function chimeOld(){if(!audioCtx)return;const t0=audioCtx.currentTime;[[587.33,0],[783.99,.45],[987.77,.9],[783.99,1.5]].forEach(([f,dt])=>{
   const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=f;
   g.gain.setValueAtTime(0,t0+dt);g.gain.linearRampToValueAtTime(.35,t0+dt+.04);g.gain.exponentialRampToValueAtTime(.001,t0+dt+1.3);
   o.connect(g).connect(audioCtx.destination);o.start(t0+dt);o.stop(t0+dt+1.4)})}
 /* celebration: sound + particle burst for On time and In Jamaah */
-function tone(f,t,dur,vol,type){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.value=f;
+let fxV=.7;function tone(f,t,dur,vol,type){vol*=fxV;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.value=f;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur+.05)}
-function celebrateSound(kind){unlockAudio();if(!audioCtx)return;const t=audioCtx.currentTime+.02;
+function celebrateSound(kind){if(state.settings.soundFx===false)return;fxV=(state.settings.volFx??70)/100;unlockAudio();if(!audioCtx)return;const t=audioCtx.currentTime+.02;
   if(kind==="ontime"){[[659.25,0],[987.77,.11]].forEach(([f,d])=>{tone(f,t+d,.5,.28);tone(f*2,t+d,.25,.05,"triangle")})}
   else{[[523.25,0],[659.25,.1],[783.99,.2],[1046.5,.32]].forEach(([f,d])=>{tone(f,t+d,.9,.22);tone(f*1.5,t+d,.5,.05,"triangle")});
     [1567.98,2093].forEach((f,i)=>tone(f,t+.5+i*.09,.7,.06))}}
-function celebrate(kind,rect,quiet){celebrateSound(kind);try{navigator.vibrate&&navigator.vibrate(kind==="jamaah"?[30,40,30,40,60]:[35])}catch{}
+function celebrate(kind,rect,quiet){celebrateSound(kind);try{state.settings.vibrate!==false&&navigator.vibrate&&navigator.vibrate(kind==="jamaah"?[30,40,30,40,60]:[35])}catch{}
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const cv=document.createElement("canvas");const dpr=Math.min(2,window.devicePixelRatio||1);const W=innerWidth,H=innerHeight;
   cv.width=W*dpr;cv.height=H*dpr;cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70";document.body.appendChild(cv);
@@ -1108,7 +1411,7 @@ function celebrate(kind,rect,quiet){celebrateSound(kind);try{navigator.vibrate&&
     if(big&&!quiet&&k<.85){ctx.save();ctx.globalAlpha=Math.min(1,(.85-k)*3);ctx.font="700 26px 'Reem Kufi',system-ui";ctx.textAlign="center";ctx.fillStyle="#e3b24a";
       const ty=Math.max(60,cy-95-k*30),tx=Math.min(Math.max(cx,90),W-90);ctx.fillStyle="#0e1a2e";ctx.beginPath();if(ctx.roundRect)ctx.roundRect(tx-80,ty-30,160,44,22);else ctx.rect(tx-80,ty-30,160,44);ctx.fill();ctx.fillStyle="#e3b24a";ctx.fillText("ما شاء الله",tx,ty);ctx.restore()}
     if(k<1)requestAnimationFrame(frame);else cv.remove()})(t0)}
-function startRing(k,pk){ringing={k,p:pk};state.sheet=null;renderLayer();chime();try{navigator.vibrate&&navigator.vibrate([500,250,500,250,500])}catch{}
+function startRing(k,pk){ringing={k,p:pk};state.sheet=null;renderLayer();chime();try{state.settings.vibrate!==false&&navigator.vibrate&&navigator.vibrate([500,250,500,250,500])}catch{}
   let n=0;clearInterval(chimeT);chimeT=setInterval(()=>{if(++n>30){stopRing();return}chime()},4000)}
 function stopRing(){ringing=null;clearInterval(chimeT);renderLayer()}
 function checkAlarms(){const S=state.settings;if(!S.alarmsOn||NATIVE)return;const now=Date.now();
@@ -1123,7 +1426,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 /* ---------- events ---------- */
 document.addEventListener("pointerdown",unlockAudio);
 document.addEventListener("keydown",e=>{unlockAudio();if(e.key==="Escape"){if(ringing)stopRing();else if(state.sheet){state.sheet=null;renderLayer()}else if(state.expanded){state.expanded=null;renderToday()}}});
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+document.addEventListener("click",async e=>{if(state.menu&&e.target.closest(".menu a")&&!e.target.closest("[data-act]")){state.menu=false;setTimeout(renderLayer,0)}const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="open"){const k=state.dayKey,pk=b.dataset.p;if(!passed(k,pk)){toast(PRAYERS.find(x=>x.k===pk).n+" can be logged from "+fmtH(prayerTimes(k)[pk]));return}
     state.expanded=state.expanded===pk?null:pk;renderToday();const r=document.getElementById("row-"+pk);r&&r.scrollIntoView({block:"nearest",behavior:"smooth"})}
   else if(a==="pick"){const pk=b.dataset.p,st=b.dataset.s||null;if(st==="ontime"||st==="jamaah")celebrate(st,b.getBoundingClientRect());setStatus(state.dayKey,pk,st);state.expanded=null;justLogged=st?pk:null;renderToday();renderBand();
@@ -1146,8 +1449,22 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
     toast(hit?"Daily Qada goal reached. Masha Allah!":PRAYERS.find(x=>x.k===pk).n+" Qada counted. "+qadaCounts().owe[pk]+" left")}
   else if(a==="qundo"){const pk=b.dataset.p;const q=normQada(state.settings.qada);const tk0=keyOf(today0());const e=q.log[tk0];if(!e||!e[pk])return;
     e[pk]--;if(!e[pk])delete e[pk];if(!Object.keys(e).length)delete q.log[tk0];q.madeUp[pk]=Math.max(0,q.madeUp[pk]-1);setSetting({qada:q});const y=scrollY;renderQada();scrollTo(0,y);toast("Undone: one "+PRAYERS.find(x=>x.k===pk).n+" Qada")}
-  else if(a==="au-mode"){state.authMode=b.dataset.v;renderPrefs();const e=$("#f-au-email");e&&e.focus()}
-  else if(a==="au-out"){signOut()}
+  else if(a==="au-mode"){state.authMode=b.dataset.v;render();const e=$("#f-au-email");e&&e.focus()}
+  else if(a==="au-out"){state.menu=false;signOut()}
+  else if(a==="menu"){state.menu=true;renderLayer()}
+  else if(a==="menuclose"){state.menu=false;renderLayer()}
+  else if(a==="ptab"){state.pTab=b.dataset.v;renderProfile()}
+  else if(a==="pedit"){state.editProfile=!state.editProfile;renderProfile();const i=$("#f-pname");i&&i.focus()}
+  else if(a==="share"){const url="https://hadiabidameri.github.io/al-ibada/";const text="Track your five daily prayers with me on Al Ibada Namaz Tracker.";
+    try{if(NATIVE&&Plug("Share"))await Plug("Share").share({title:"Al Ibada",text,url});else if(navigator.share)await navigator.share({title:"Al Ibada",text,url});else{await navigator.clipboard.writeText(text+" "+url);toast("Invite link copied")}}catch{}}
+  else if(a==="accept"){acceptReq(b.dataset.id)}
+  else if(a==="decline"){dropReq(b.dataset.id,"Request declined")}
+  else if(a==="cancelreq"){dropReq(b.dataset.id,"Request cancelled")}
+  else if(a==="unfriend"){if(b.dataset.sure){dropReq(b.dataset.id,"Removed from friends");location.hash="#community"}else{b.dataset.sure="1";b.textContent="Tap again to remove";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Remove friend"}},3000)}}
+  else if(a==="dm"){openDM(b.dataset.u)}
+  else if(a==="newgroup"){state.newGroup=!state.newGroup;renderCommunity();const i=$("#f-grp-title");i&&i.focus()}
+  else if(a==="tosound"){state.menu=false;setTimeout(()=>{const el=document.getElementById("sound-set");el&&el.scrollIntoView({block:"start"})},60)}
+  else if(a==="sndtest"){unlockAudio();playAlarmSound()}
   else if(a==="qback"){location.hash="#"+(state.qFrom||"summary")}
   else if(a==="qmode"){state.qMode=b.dataset.v;const y=scrollY;renderQada();scrollTo(0,y)}
   else if(a==="qmore"){state.qShow=(state.qShow||14)+30;const y=scrollY;renderQada();scrollTo(0,y)}
@@ -1165,7 +1482,10 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
     try{const dl=await claude.use("downloads");if(!dl)throw 0;await dl.save({filename:"al-ibada-backup-"+keyOf(today0())+".json",data});toast("Backup saved")}
     catch(err){if(err&&err.code==="declined")return;try{await navigator.clipboard.writeText(data);toast("Download unavailable here. Backup copied instead")}catch{toast("Download is not available in this view")}}}
 });
-document.addEventListener("submit",e=>{if(e.target.id==="au-form"){e.preventDefault();doAuth(e.target.dataset.kind)}});
+document.addEventListener("submit",async e=>{const id=e.target.id;if(!["au-form","fr-form","grp-form","msg-form","pedit-form"].includes(id))return;e.preventDefault();
+  if(id==="au-form")doAuth(e.target.dataset.kind);else if(id==="fr-form")addFriend();else if(id==="grp-form")createGroup();else if(id==="msg-form")sendMsg();
+  else if(id==="pedit-form"){const n=(($("#f-pname")||{}).value||"").trim().slice(0,40);if(!n){toast("Enter a name");return}
+    try{const t=await idToken();await fbPost("update",{idToken:t,displayName:n,returnSecureToken:false})}catch{}auth.name=n;lsSet(AUTH_LS,auth);state.editProfile=false;renderProfile();renderBand();publishStats();publishEmail();fsProfile().catch(()=>{});toast("Profile updated")}});
 document.addEventListener("change",e=>{const el=e.target;
   if(el.id==="f-import"&&el.files&&el.files[0]){const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(!j||typeof j.logs!=="object")throw 0;
       const ok=/^\d{4}-\d{2}-\d{2}$/;let n=0;for(const k in j.logs){if(!ok.test(k))continue;const day={};for(const p of PRAYERS){const s=(j.logs[k]||{})[p.k];if(SKEYS.includes(s))day[p.k]=s}
@@ -1183,26 +1503,28 @@ document.addEventListener("change",e=>{const el=e.target;
   if(k==="lat"||k==="lng"){v=parseFloat(v);if(isNaN(v)||(k==="lat"&&Math.abs(v)>66)||Math.abs(v)>180){toast(k==="lat"?"Latitude must be between -66 and 66":"Longitude must be between -180 and 180");renderPrefs();return}
     setSetting({[k]:v,city:CITIES.some(c=>c[0]===state.settings.city&&c[k==="lat"?1:2]===v)?state.settings.city:"My location",setupSeen:true})}
   else if(k==="h24")setSetting({h24:v==="1"});
-  else if(k==="asr"||k==="weekStart"||k==="alarmBefore")setSetting({[k]:+v});
+  else if(k==="asr"||k==="weekStart"||k==="alarmBefore"||k==="volAlarm"||k==="volFx")setSetting({[k]:+v});
   else setSetting({[k]:v});
   if(k==="keepAwake")applyWake();
   renderPrefs();renderBand()});
-document.addEventListener("input",e=>{const el=e.target;const k=el.dataset&&el.dataset.qc;if(!k)return;const c=qcState();
+document.addEventListener("input",e=>{const el=e.target;if(el.id==="f-vol"||el.id==="f-fxvol"){const o=$(el.id==="f-vol"?"#vol-v":"#fxvol-v");if(o)o.textContent=el.value+"%";return}const k=el.dataset&&el.dataset.qc;if(!k)return;const c=qcState();
   c[k]=el.type==="checkbox"?el.checked:el.value;
   if((k==="birth"||k==="age")&&c.birth){const b=parseKey(c.birth);if(!isNaN(b)){const f=new Date(b.getFullYear()+(+c.age||15),b.getMonth(),b.getDate());c.from=keyOf(f);const fe=$("#f-qc-from");if(fe)fe.value=c.from}}
   if(k==="pct"){const v=$("#qc-pct-v");if(v)v.textContent=el.value+"%"}
   lsSet(QC_KEY,c);const r=$("#qc-result");if(r)r.innerHTML=qcResultHTML()});
-function route(){const h=location.hash.replace("#","");const prev=state.tab;const nt=["today","summary","prefs","qada"].includes(h)?h:"today";
-  if(nt==="qada"&&prev!=="qada"){state.qFrom=prev==="prefs"?"summary":prev;state.qShow=14;state.qAnim=true}
-  state.tab=nt;render();window.scrollTo(0,0);
-  const v=$("#view");if(v&&prev&&prev!==nt){v.classList.remove("pg-in","pg-back","pg-fade");void v.offsetWidth;v.classList.add(nt==="qada"?"pg-in":prev==="qada"?"pg-back":"pg-fade")}}
+const PAGES=["today","summary","profile","settings","account","qada","community","friend","chat"];const DEPTH={today:0,summary:0,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2};
+function route(){let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";const prev=state.tab;const nt=PAGES.includes(h)?h:"today";
+  if(nt==="qada"&&prev!=="qada"){state.qFrom=["profile","settings"].includes(prev)?"profile":prev==="today"?"today":"summary";state.qShow=14;state.qAnim=true}
+  if(state.menu){state.menu=false}if(nt!=="community")state.newGroup=false;if(nt!=="profile")state.editProfile=false;
+  state.tab=nt;state.arg=arg||null;render();window.scrollTo(0,0);
+  const v=$("#view");if(v&&prev&&prev!==nt){v.classList.remove("pg-in","pg-back","pg-fade");void v.offsetWidth;const a=DEPTH[nt]||0,b=DEPTH[prev]||0;v.classList.add(a>b?"pg-in":a<b?"pg-back":"pg-fade")}}
 window.addEventListener("hashchange",route);
 
 /* ---------- tick ---------- */
 setInterval(()=>{checkAlarms();const np=nextPrayer();const el=$("#countdown");if(el&&np)el.outerHTML=cdHTML(np);
   const nid=np?np.k+np.p.k:"";if(nid!==lastNp){lastNp=nid;if(state.tab==="today"&&!ringing){renderBand();renderToday()}}
   if(keyOf(today0())!==lastDay){lastDay=keyOf(today0());state.dayKey=lastDay;render()}},10000);
-let lastDay=keyOf(today0());let lastNp=(()=>{const n=nextPrayer();return n?n.k+n.p.k:""})();
+let lastDay=keyOf(today0());setInterval(()=>{if(document.visibilityState==="visible")loadCommunity()},60000);let lastNp=(()=>{const n=nextPrayer();return n?n.k+n.p.k:""})();
 setInterval(()=>{if(!state.sheet&&!ringing&&state.tab==="today")renderBand()},60000);
 
 route();checkAlarms();applyWake();if(NATIVE)nativeInit();initDb().then(()=>{if(!coll)ensureAwardStart()});
