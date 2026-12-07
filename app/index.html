@@ -336,6 +336,10 @@ a.qsum:active{transform:scale(.985)}
 .qsum-g span{font-size:11px;font-weight:600;color:var(--muted)}
 #qada .qhead{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.pg-in,.pg-back,.pg-fade,.qarc,.qprog i,.qchart .gu,.qchart .gd,.qsrc i,.qstack i,.qday{animation:none}}
+.acct-me{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 30% 30%,var(--band2),var(--band));color:var(--gold);font-family:var(--f-display);font-size:22px;font-weight:700}
+.acct .note .sync{display:inline-flex;margin-right:6px;color:var(--muted)}
+.au-err{background:color-mix(in srgb,var(--s-late) 12%,var(--surface));color:var(--s-late);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;margin:0 0 12px}
 </style>
 
 <div class="app">
@@ -479,7 +483,80 @@ async function flush(){if(!coll||writing)return;
     try{await coll.doc(id).set(body);setSync("ok")}catch(e){setSync("err");dirty.add(id);writing=null;setTimeout(flush,8000);return}}
   writing=null}
 function setSync(s){state.sync=s;const el=$("#sync");if(el)el.outerHTML=syncHTML()}
+function applyRemote(id,data,merge){let changed=false;
+  if(id==="settings"){const merged=Object.assign({},state.settings,data);merged.alarms=Object.assign({},state.settings.alarms,data.alarms||{});merged.qada=normQada(data.qada||state.settings.qada);
+    if(JSON.stringify(merged)!==JSON.stringify(state.settings)){state.settings=merged;timeCache.clear();changed=true}}
+  else if(/^y\d{4}$/.test(id)){const y=id.slice(1);const days=data.days||{};
+    if(!merge)for(const k of Object.keys(state.logs))if(k.startsWith(y+"-")&&!(k in days)){delete state.logs[k];changed=true}
+    for(const k in days){const v=merge?Object.assign({},days[k],state.logs[k]||{}):Object.assign({},days[k]);if(JSON.stringify(state.logs[k])!==JSON.stringify(v)){state.logs[k]=v;changed=true}}}
+  return changed}
+/* ---------- Email accounts on Firebase (website + Android app; the Claude page keeps its own sync) ---------- */
+const FB={apiKey:"AIzaSyDNuMS0pLXgBu9hSfKBPBnb2fCBd4fU86g",projectId:"al-ibada"};
+const FB_ON=!window.claude&&!!(FB.apiKey&&FB.projectId);
+const AUTH_LS="alibada.auth";let auth=FB_ON?lsGet(AUTH_LS,null):null;let authBusy=false;
+const IDT="https://identitytoolkit.googleapis.com/v1/accounts:";
+async function fbPost(m,body){const r=await fetch(IDT+m+"?key="+FB.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));return j}
+const AUTH_ERR={EMAIL_EXISTS:"That email already has an account. Log in instead.",EMAIL_NOT_FOUND:"No account uses that email. Sign up instead.",INVALID_PASSWORD:"That password is wrong.",
+  INVALID_LOGIN_CREDENTIALS:"The email or password is wrong.",WEAK_PASSWORD:"Use a password with at least 6 characters.",INVALID_EMAIL:"That email address doesn't look right.",
+  MISSING_EMAIL:"Enter your email.",MISSING_PASSWORD:"Enter a password.",TOO_MANY_ATTEMPTS_TRY_LATER:"Too many tries. Please wait a few minutes.",USER_DISABLED:"This account has been turned off.",OPERATION_NOT_ALLOWED:"Email sign-in is not switched on for this app yet."};
+function authMsg(e){const m=String(e&&e.message||e);const k=Object.keys(AUTH_ERR).find(k=>m.startsWith(k));return k?AUTH_ERR[k]:/fetch|network|load/i.test(m)?"No internet connection. Try again.":"Something went wrong ("+m+")."}
+function setAuth(j,name){auth={uid:j.localId,email:j.email,name:name||j.displayName||"",idToken:j.idToken,refreshToken:j.refreshToken,exp:Date.now()+((+j.expiresIn||3600)-60)*1000};lsSet(AUTH_LS,auth)}
+async function idToken(){if(!auth)throw new Error("SIGNED_OUT");if(Date.now()<auth.exp)return auth.idToken;
+  const r=await fetch("https://securetoken.googleapis.com/v1/token?key="+FB.apiKey,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(auth.refreshToken)});
+  const j=await r.json().catch(()=>({}));if(!r.ok){const m=(j.error&&j.error.message)||"REFRESH";if(/TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_NOT_FOUND|USER_DISABLED/.test(m)){await signOut(true);toast("Please log in again")}throw new Error(m)}
+  Object.assign(auth,{idToken:j.id_token,refreshToken:j.refresh_token,exp:Date.now()+((+j.expires_in||3600)-60)*1000});lsSet(AUTH_LS,auth);return auth.idToken}
+const fsBase=()=>"https://firestore.googleapis.com/v1/projects/"+FB.projectId+"/databases/(default)/documents/users/"+auth.uid;
+async function fsReq(path,opt){const t=await idToken();const r=await fetch(fsBase()+path,Object.assign({},opt,{headers:Object.assign({Authorization:"Bearer "+t},opt&&opt.body?{"Content-Type":"application/json"}:{})}));
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.status||j.error.message))||("HTTP "+r.status));return j}
+async function fsGetAll(){const out={};let page="";do{const j=await fsReq("/docs?pageSize=100"+(page?"&pageToken="+encodeURIComponent(page):""));
+    (j.documents||[]).forEach(d=>{const id=d.name.split("/").pop();try{out[id]=JSON.parse(d.fields.json.stringValue)}catch{}});page=j.nextPageToken||""}while(page);return out}
+const fsPut=(id,body)=>fsReq("/docs/"+id,{method:"PATCH",body:JSON.stringify({fields:{json:{stringValue:JSON.stringify(body)},updated:{timestampValue:new Date().toISOString()}}})});
+const fsProfile=()=>fsReq("?updateMask.fieldPaths=name&updateMask.fieldPaths=email&updateMask.fieldPaths=seen",{method:"PATCH",body:JSON.stringify({fields:{name:{stringValue:auth.name||""},email:{stringValue:auth.email},seen:{timestampValue:new Date().toISOString()}}})});
+const fbColl={doc:id=>({set:body=>fsPut(id,body)})};
+let lastPull=0;
+async function cloudSync(force){if(!FB_ON||!auth)return;if(!force&&Date.now()-lastPull<30000)return;lastPull=Date.now();
+  if(!coll)setSync("wait");
+  try{const remote=await fsGetAll();const merge=lsGet("alibada.cloudUid","")!==auth.uid;let changed=false;
+    for(const id in remote){if(!merge&&(dirty.has(id)||writing===id))continue;if(applyRemote(id,remote[id],merge))changed=true}
+    if(merge){new Set(Object.keys(state.logs).map(k=>k.slice(0,4))).forEach(y=>dirty.add("y"+y));dirty.add("settings");lsSet("alibada.cloudUid",auth.uid);fsProfile().catch(()=>{})}
+    coll=fbColl;setSync("ok");if(changed){saveLocal();render()}if(dirty.size)flush();ensureAwardStart()}
+  catch(e){if(auth)setSync("err")}}
+async function signOut(silent){if(coll===fbColl&&dirty.size){try{clearTimeout(flushT);await flush()}catch{}}
+  auth=null;lsSet(AUTH_LS,null);lsSet("alibada.cloudUid","");coll=null;dirty.clear();
+  state.logs={};const keep=state.settings;state.settings=Object.assign(defaults(),{city:keep.city,lat:keep.lat,lng:keep.lng,tz:keep.tz,method:keep.method,asr:keep.asr,h24:keep.h24,weekStart:keep.weekStart,alarmsOn:keep.alarmsOn,alarms:keep.alarms,alarmBefore:keep.alarmBefore,setupSeen:true});
+  state.settings.qada=normQada(null);saveLocal();setSync("local");render();if(!silent)toast("Logged out. Your record is safe in your account.")}
+async function doAuth(kind){if(authBusy)return;const v=id=>((document.getElementById(id)||{}).value||"").trim();
+  const email=v("f-au-email"),pass=(document.getElementById("f-au-pass")||{}).value||"",name=v("f-au-name");
+  const err=m=>{const e=$("#au-err");if(e){e.textContent=m;e.hidden=!m}};err("");
+  if(kind!=="reset"&&(!email||!pass)){err("Enter your email and password.");return}
+  if(kind==="signup"&&!name){err("Enter your name.");return}
+  authBusy=true;const btn=$("#au-go");if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent="Please wait…"}
+  try{if(kind==="reset"){if(!email){err("Enter your email first.");return}await fbPost("sendOobCode",{requestType:"PASSWORD_RESET",email});state.authMode="login";renderPrefs();toast("Password reset email sent to "+email);return}
+    let j=await fbPost(kind==="signup"?"signUp":"signInWithPassword",{email,password:pass,returnSecureToken:true});
+    if(kind==="signup"){try{const u=await fbPost("update",{idToken:j.idToken,displayName:name,returnSecureToken:true});j=Object.assign(j,{displayName:name,idToken:u.idToken||j.idToken,refreshToken:u.refreshToken||j.refreshToken})}catch{}
+      fbPost("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:j.idToken}).catch(()=>{})}
+    setAuth(j,name);await cloudSync(true);renderPrefs();toast(kind==="signup"?"Welcome, "+(auth.name||"friend")+"! Your record now saves to your account.":"Logged in. Assalamu alaikum, "+(auth.name||auth.email)+"!")}
+  catch(e){err(authMsg(e))}
+  finally{authBusy=false;const b=$("#au-go");if(b){b.disabled=false;if(b.dataset.t)b.textContent=b.dataset.t}}}
+function accountCard(){if(!FB_ON)return"";
+  if(auth){const ini=(auth.name||auth.email||"?").trim()[0].toUpperCase();
+    return'<div class="card acct"><div class="acct-me"><span class="avatar">'+esc(ini)+'</span><div style="min-width:0;flex:1"><b>'+esc(auth.name||"My account")+'</b><div class="muted" style="font-size:13px;overflow:hidden;text-overflow:ellipsis">'+esc(auth.email)+'</div></div>'+
+      '<button class="btn" data-act="au-out">Log out</button></div>'+
+      '<p class="note" style="margin:10px 0 0">'+syncHTML().replace('id="sync" ','').replace('<div','<span').replace('</div>','</span>')+'Your prayers, Qada and settings save to your account. Log in with the same email on your phone and computer to see the same record.</p></div>'}
+  const m=state.authMode||"signup";
+  const tabs='<div class="seg" style="grid-template-columns:1fr 1fr;margin-bottom:14px">'+[["signup","Create account"],["login","Log in"]].map(([k,n])=>'<button data-act="au-mode" data-v="'+k+'" class="'+(m===k||(m==="reset"&&k==="login")?"on":"")+'">'+n+'</button>').join("")+'</div>';
+  return'<div class="card acct" id="account"><h2>'+(m==="signup"?"Create your account":m==="reset"?"Reset your password":"Welcome back")+'</h2>'+
+    '<p class="note" style="margin-top:0">'+(m==="reset"?"Enter your email and we'll send you a link to choose a new password.":"Keep your record safe online and use it on any device. Community features will use this account too.")+'</p>'+tabs+
+    '<form id="au-form" data-kind="'+m+'" novalidate>'+
+    (m==="signup"?'<div class="field"><label for="f-au-name">Your name</label><input id="f-au-name" autocomplete="name" maxlength="40"></div>':'')+
+    '<div class="field"><label for="f-au-email">Email</label><input id="f-au-email" type="email" autocomplete="email" inputmode="email"></div>'+
+    (m!=="reset"?'<div class="field"><label for="f-au-pass">Password</label><input id="f-au-pass" type="password" minlength="6" autocomplete="'+(m==="signup"?"new-password":"current-password")+'"></div>':'')+
+    '<p class="au-err" id="au-err" role="alert" hidden></p>'+
+    '<button class="btn primary" id="au-go" type="submit" style="width:100%;padding:12px">'+(m==="signup"?"Create account":m==="reset"?"Send reset link":"Log in")+'</button></form>'+
+    (m==="login"?'<button class="pclear" style="margin-top:10px" data-act="au-mode" data-v="reset">Forgot password?</button>':m==="reset"?'<button class="pclear" style="margin-top:10px" data-act="au-mode" data-v="login">Back to log in</button>':'')+'</div>'}
 async function initDb(){
+  if(FB_ON){if(auth)await cloudSync(true);return}
   if(!window.claude||typeof window.claude.use!=="function")return;
   try{const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
     if(!db||!user)return;const id=await user.id();if(!id)return;
@@ -489,11 +566,7 @@ async function initDb(){
       let changed=false;const seen=new Set();
       snap.docs.forEach(doc=>{if(!doc.exists)return;const id=doc.id;seen.add(id);
         if(dirty.has(id)||writing===id)return;const data=doc.data()||{};
-        if(id==="settings"){const merged=Object.assign({},state.settings,data);merged.alarms=Object.assign({},state.settings.alarms,data.alarms||{});merged.qada=normQada(data.qada||state.settings.qada);
-          if(JSON.stringify(merged)!==JSON.stringify(state.settings)){state.settings=merged;timeCache.clear();changed=true}}
-        else if(/^y\d{4}$/.test(id)){const y=id.slice(1);const days=data.days||{};
-          for(const k of Object.keys(state.logs))if(k.startsWith(y+"-")&&!(k in days)){delete state.logs[k];changed=true}
-          for(const k in days){if(JSON.stringify(state.logs[k])!==JSON.stringify(days[k])){state.logs[k]=Object.assign({},days[k]);changed=true}}}});
+        if(applyRemote(id,data,false))changed=true});
       if(!snap.metadata.fromCache){clearTimeout(timer);setSync("ok");
         if(firstServer){firstServer=false;// push anything this device logged before signing in
           const years=new Set(Object.keys(state.logs).map(k=>k.slice(0,4)));years.forEach(y=>{if(!seen.has("y"+y))dirty.add("y"+y)});
@@ -570,7 +643,7 @@ function computeStats(logs,start,end){
 /* ---------- rendering ---------- */
 const bellSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
 const bellOffSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8c0 2.7.4 4.6 1 6M17 17H3s3-2 3-9c0-.8.1-1.5.4-2.2M10.3 21a1.94 1.94 0 0 0 3.4 0M2 2l20 20"/></svg>';
-function syncHTML(){const m={local:["",NATIVE?"Saved on this phone":"Saved on this device"],wait:["","Connecting…"],ok:["ok","Synced to your account"],err:["err","Can't reach sync, saved here"]}[state.sync]||["",""];
+function syncHTML(){const m={local:["",NATIVE?"Saved on this phone":"Saved on this device"],wait:["","Connecting…"],ok:["ok",auth?"Synced to "+(auth.name||"your account"):"Synced to your account"],err:["err","Can't reach sync, saved here"]}[state.sync]||["",""];
   return'<div id="sync" class="sync '+m[0]+'"><i></i>'+esc(m[1])+'</div>'}
 function hijri(d){try{return new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch{return""}}
 function nextPrayer(){const now=Date.now();for(let i=0;i<2;i++){const k=keyOf(addDays(today0(),i));const T=prayerTimes(k);
@@ -945,10 +1018,10 @@ function renderSummary(){
   h+=trophyShelf();
   $("#view").innerHTML=h}
 
-function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]===S.city);
+function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]===S.city);const acct=accountCard();
   let zones=[];try{zones=Intl.supportedValuesOf("timeZone")}catch{zones=[...new Set(CITIES.map(c=>c[3]))]}
   if(!zones.includes(S.tz))zones.unshift(S.tz);
-  let h='<div class="card"><h2>Prayer times</h2>'+
+  let h=acct+'<div class="card"><h2>Prayer times</h2>'+
     '<div class="field"><label for="f-city">City</label><select id="f-city" data-set="city">'+CITIES.map(c=>'<option'+(c[0]===S.city?" selected":"")+'>'+esc(c[0])+'</option>').join("")+'<option value="__custom"'+(isPreset?"":" selected")+'>Other place (enter coordinates)</option></select></div>'+
     '<div class="grid2"><div class="field"><label for="f-lat">Latitude</label><input id="f-lat" inputmode="decimal" data-set="lat" value="'+esc(S.lat)+'"></div>'+
     '<div class="field"><label for="f-lng">Longitude</label><input id="f-lng" inputmode="decimal" data-set="lng" value="'+esc(S.lng)+'"></div></div>'+
@@ -970,7 +1043,7 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
       '<p class="note">Alarms ring with sound and a full-screen reminder while this app is open on your phone or computer. For alarms when the app is closed, set your phone\'s clock alarms to the times above.</p>')+'</div>';
   const n=Object.keys(state.logs).length;
   h+='<div class="card"><h2>Your record</h2><div style="margin-bottom:10px">'+syncHTML().replace('id="sync" class="sync','class="sync').replace("<i></i>",'<i></i>')+'</div>'+
-    '<p class="note" style="margin-top:0">'+n+' day'+(n===1?"":"s")+' logged. '+(NATIVE?"Your record is saved on this phone. Download a backup now and then to keep it safe.":coll?"Your record is saved to your Claude account, so it is the same on your phone and computer.":"Your record is saved in this browser.")+'</p>'+
+    '<p class="note" style="margin-top:0">'+n+' day'+(n===1?"":"s")+' logged. '+(auth?"Your record is saved to your Al Ibada account and on this device.":NATIVE?"Your record is saved on this phone. Create an account or download a backup to keep it safe.":coll?"Your record is saved to your Claude account, so it is the same on your phone and computer.":"Your record is saved in this browser.")+'</p>'+
     '<div class="btnrow"><button class="btn" data-act="export">Download backup</button><label class="btn" for="f-import" style="display:inline-block">Restore backup</label><input type="file" id="f-import" accept="application/json,.json" hidden></div></div>';
   $("#view").innerHTML=h}
 
@@ -1045,7 +1118,7 @@ function checkAlarms(){const S=state.settings;if(!S.alarmsOn||NATIVE)return;cons
   if(dirtyF){for(const id in fired)if(id.slice(0,10)<keyOf(addDays(today0(),-2)))delete fired[id];lsSet("alibada.fired",fired)}}
 async function applyWake(){try{if(state.settings.keepAwake&&!wakeLock&&navigator.wakeLock&&document.visibilityState==="visible"){wakeLock=await navigator.wakeLock.request("screen");wakeLock.addEventListener("release",()=>wakeLock=null)}
   else if(!state.settings.keepAwake&&wakeLock){await wakeLock.release();wakeLock=null}}catch{wakeLock=null}}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){scheduleNativeSoon();applyWake();checkAlarms();render()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){cloudSync();scheduleNativeSoon();applyWake();checkAlarms();render()}});
 
 /* ---------- events ---------- */
 document.addEventListener("pointerdown",unlockAudio);
@@ -1073,6 +1146,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
     toast(hit?"Daily Qada goal reached. Masha Allah!":PRAYERS.find(x=>x.k===pk).n+" Qada counted. "+qadaCounts().owe[pk]+" left")}
   else if(a==="qundo"){const pk=b.dataset.p;const q=normQada(state.settings.qada);const tk0=keyOf(today0());const e=q.log[tk0];if(!e||!e[pk])return;
     e[pk]--;if(!e[pk])delete e[pk];if(!Object.keys(e).length)delete q.log[tk0];q.madeUp[pk]=Math.max(0,q.madeUp[pk]-1);setSetting({qada:q});const y=scrollY;renderQada();scrollTo(0,y);toast("Undone: one "+PRAYERS.find(x=>x.k===pk).n+" Qada")}
+  else if(a==="au-mode"){state.authMode=b.dataset.v;renderPrefs();const e=$("#f-au-email");e&&e.focus()}
+  else if(a==="au-out"){signOut()}
   else if(a==="qback"){location.hash="#"+(state.qFrom||"summary")}
   else if(a==="qmode"){state.qMode=b.dataset.v;const y=scrollY;renderQada();scrollTo(0,y)}
   else if(a==="qmore"){state.qShow=(state.qShow||14)+30;const y=scrollY;renderQada();scrollTo(0,y)}
@@ -1090,6 +1165,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
     try{const dl=await claude.use("downloads");if(!dl)throw 0;await dl.save({filename:"al-ibada-backup-"+keyOf(today0())+".json",data});toast("Backup saved")}
     catch(err){if(err&&err.code==="declined")return;try{await navigator.clipboard.writeText(data);toast("Download unavailable here. Backup copied instead")}catch{toast("Download is not available in this view")}}}
 });
+document.addEventListener("submit",e=>{if(e.target.id==="au-form"){e.preventDefault();doAuth(e.target.dataset.kind)}});
 document.addEventListener("change",e=>{const el=e.target;
   if(el.id==="f-import"&&el.files&&el.files[0]){const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(!j||typeof j.logs!=="object")throw 0;
       const ok=/^\d{4}-\d{2}-\d{2}$/;let n=0;for(const k in j.logs){if(!ok.test(k))continue;const day={};for(const p of PRAYERS){const s=(j.logs[k]||{})[p.k];if(SKEYS.includes(s))day[p.k]=s}
