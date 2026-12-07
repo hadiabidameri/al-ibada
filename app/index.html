@@ -54,7 +54,14 @@ button{cursor:pointer}
 .next{margin-top:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .next .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--band-muted)}
 .next .big{font-family:var(--f-display);font-size:34px;line-height:1.05;font-weight:600}
-.next .cd{font-size:15px;color:var(--gold);font-weight:600}
+.next .cd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px;font-weight:700}
+.next .cd .left{font-family:var(--f-display);font-size:30px;line-height:1.1;color:var(--cdc,#4fd18b);transition:color .4s}
+.next .cd .at{font-size:18px;color:var(--band-ink);font-weight:600}
+.next .cd.warn{--cdc:#ffa24c}.next .cd.urgent{--cdc:#ff5a5f}
+.next .cd.urgent .left{animation:cdpulse 1.6s ease-in-out infinite}
+@keyframes cdpulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.next .cd.urgent .left{animation:none}}
+.pill .lock{font-size:12px;font-weight:600}
 .timeline{margin-top:14px;display:block;width:100%;height:auto}
 .city{font-size:12px;color:var(--band-muted);text-align:right}
 
@@ -212,10 +219,13 @@ a.btn{color:var(--ink)}
 .alarm .opts{width:100%;max-width:420px}
 .alarm .btn{background:transparent;color:var(--band-ink);border-color:var(--band-muted)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:60;max-width:calc(100% - 32px)}
-.prayer.sunrise{padding-top:8px;padding-bottom:8px;background:color-mix(in srgb,var(--gold) 9%,var(--surface))}
-.prayer.sunrise .stripe{margin:-8px 0}
-.prayer.sunrise .pname b{font-size:15px}
-.sunnote{font-size:12px;color:var(--muted);text-align:right;max-width:96px;line-height:1.3}
+.prayer.sunrise{padding-top:4px;padding-bottom:4px;border-radius:12px;gap:8px;background:color-mix(in srgb,var(--gold) 9%,var(--surface))}
+.prayer.sunrise .stripe{margin:-4px 0}
+.prayer.sunrise .ptime{font-size:12px}
+.prayer.sunrise .pname .ar{font-size:13px}
+.prayer.sunrise .bell{width:30px;height:30px;border-radius:8px}.prayer.sunrise .bell svg{width:15px;height:15px}
+.prayer.sunrise .pname b{font-size:13px}
+.sunnote{font-size:11px;color:var(--muted);text-align:right;max-width:96px;line-height:1.3}
 .ptsbar{height:10px;border-radius:6px;background:var(--chip);overflow:hidden;margin-top:12px}
 .ptsbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--s-jamaah))}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -567,6 +577,9 @@ function nextPrayer(){const now=Date.now();for(let i=0;i<2;i++){const k=keyOf(ad
   for(const p of PRAYERS){const at=atDate(k,T[p.k]);if(at.getTime()>now)return{p,at,k}}}return null}
 function fmtDur(ms){const m=Math.max(0,Math.round(ms/60000));const h=Math.floor(m/60);return h?h+"h "+pad(m%60)+"m":m+" min"}
 
+function cdClass(ms){const m=ms/60000;return m<15?"urgent":m<=30?"warn":"ok"}
+function cdHTML(np){if(!np)return'<div class="cd num" id="countdown"></div>';const ms=np.at-Date.now();
+  return'<div class="cd num '+cdClass(ms)+'" id="countdown"><span class="left">in '+esc(fmtDur(ms))+'</span><span class="at">'+esc(fmtH(prayerTimes(np.k)[np.p.k]))+'</span></div>'}
 function renderBand(){
   const t=today0(),tk=keyOf(t),T=prayerTimes(tk),np=nextPrayer();
   const g=t.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
@@ -590,7 +603,7 @@ function renderBand(){
   $("#band").innerHTML='<div class="brand"><h1>Al Ibada <span>Namaz</span></h1>'+syncHTML()+'</div>'+
     '<div class="dates"><b>'+esc(g)+'</b> · '+esc(hijri(t))+'</div>'+
     '<div class="next"><div><div class="lbl">Next prayer</div><div class="big">'+(np?esc(np.p.n)+' <span style="font-size:22px;color:var(--band-muted)">'+esc(np.p.ar)+'</span>':"")+'</div>'+
-    '<div class="cd num" id="countdown">'+(np?"in "+fmtDur(np.at-Date.now())+" · "+esc(fmtH(prayerTimes(np.k)[np.p.k])):"")+'</div></div>'+
+    cdHTML(np)+'</div>'+
     '<div class="city">'+esc(state.settings.city)+'<br>'+esc((METHODS[state.settings.method]||{}).n||"")+'</div></div>'+tl}
 
 function ring(day,size){// 5-segment day ring
@@ -773,13 +786,13 @@ function renderToday(){
     '<div class="t"><b>'+esc(label)+'</b><small>'+esc(d.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}))+' · '+esc(hijri(d))+'</small></div>'+
     '<button class="iconbtn" data-act="day" data-n="1" aria-label="Next day" '+(isToday?"disabled":"")+'>›</button></div>';
   h+='<div class="plist">';
-  PRAYERS.forEach(p=>{const s=day[p.k];const isNext=isToday&&np&&np.k===k&&np.p.k===p.k;const can=passed(k,p.k)||isNext||k<tk;
+  PRAYERS.forEach(p=>{const s=day[p.k];const isNext=isToday&&np&&np.k===k&&np.p.k===p.k;const can=passed(k,p.k);
     const al=S.alarmsOn&&S.alarms[p.k];
     h+='<div class="prayer'+(isNext?" next-p":"")+(state.expanded===p.k?" open":"")+'" id="row-'+p.k+'"><div class="stripe" style="background:'+(s?"var(--s-"+s+")":"var(--s-none)")+'"></div>'+
       '<button class="pmain" data-act="open" data-p="'+p.k+'"><span class="pname"><b>'+p.n+'</b><span class="ar">'+p.ar+'</span></span>'+
       '<span class="ptime num">'+esc(fmtH(T[p.k]))+(isNext?'<span class="tag">Next</span>':"")+'</span></button>'+
       '<button class="bell'+(al?" on":"")+'" data-act="bell" data-p="'+p.k+'" aria-label="'+(al?"Turn off":"Turn on")+' '+p.n+' alarm" aria-pressed="'+(al?"true":"false")+'">'+(al?bellSVG:bellOffSVG)+'</button>'+
-      '<button class="pill '+(s?"s-"+s+" ico":"")+(justLogged===p.k?" pop":"")+'" data-act="open" data-p="'+p.k+'" aria-expanded="'+(state.expanded===p.k)+'"'+(s?' aria-label="'+p.n+': '+esc(SNAME[s])+'. Tap to change" title="'+esc(SNAME[s])+'"':"")+'>'+(s?ICONS[s]:(can?"Tap to log":"Upcoming"))+'</button>'+
+      '<button class="pill '+(s?"s-"+s+" ico":"")+(justLogged===p.k?" pop":"")+'" data-act="open" data-p="'+p.k+'" aria-expanded="'+(state.expanded===p.k)+'"'+(s?' aria-label="'+p.n+': '+esc(SNAME[s])+'. Tap to change" title="'+esc(SNAME[s])+'"':"")+'>'+(s?ICONS[s]:(can?"Tap to log":'<span class="lock">🔒 '+esc(fmtH(T[p.k]))+'</span>'))+'</button>'+
       (state.expanded===p.k?'<div class="popts" role="group" aria-label="How did you pray '+p.n+'?">'+STATUSES.map(st=>'<button class="lopt s-'+st.k+(s===st.k?" sel":"")+'" data-act="pick" data-p="'+p.k+'" data-s="'+st.k+'" aria-pressed="'+(s===st.k)+'">'+ICONS[st.k]+'<span>'+st.n+'</span>'+(s===st.k?'<i class="tick">✓</i>':"")+'</button>').join("")+'</div>'+
         (s?'<button class="pclear" data-act="pick" data-p="'+p.k+'" data-s="">Clear</button>':""):"")+'</div>';
     if(p.k==="fajr"){const sal=S.alarmsOn&&S.alarms.sunrise;const up=isToday&&Date.now()<atDate(k,T.sunrise).getTime();
@@ -1038,7 +1051,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 document.addEventListener("pointerdown",unlockAudio);
 document.addEventListener("keydown",e=>{unlockAudio();if(e.key==="Escape"){if(ringing)stopRing();else if(state.sheet){state.sheet=null;renderLayer()}else if(state.expanded){state.expanded=null;renderToday()}}});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
-  if(a==="open"){const k=state.dayKey,pk=b.dataset.p;if(k===keyOf(today0())&&!passed(k,pk)){const np=nextPrayer();if(!(np&&np.k===k&&np.p.k===pk)){toast(PRAYERS.find(x=>x.k===pk).n+" has not started yet");return}}
+  if(a==="open"){const k=state.dayKey,pk=b.dataset.p;if(!passed(k,pk)){toast(PRAYERS.find(x=>x.k===pk).n+" can be logged from "+fmtH(prayerTimes(k)[pk]));return}
     state.expanded=state.expanded===pk?null:pk;renderToday();const r=document.getElementById("row-"+pk);r&&r.scrollIntoView({block:"nearest",behavior:"smooth"})}
   else if(a==="pick"){const pk=b.dataset.p,st=b.dataset.s||null;if(st==="ontime"||st==="jamaah")celebrate(st,b.getBoundingClientRect());setStatus(state.dayKey,pk,st);state.expanded=null;justLogged=st?pk:null;renderToday();renderBand();
     toast(st?PRAYERS.find(x=>x.k===pk).n+": "+SNAME[st]:"Cleared")}
@@ -1110,9 +1123,10 @@ function route(){const h=location.hash.replace("#","");const prev=state.tab;cons
 window.addEventListener("hashchange",route);
 
 /* ---------- tick ---------- */
-setInterval(()=>{checkAlarms();const np=nextPrayer();const el=$("#countdown");if(el&&np)el.textContent="in "+fmtDur(np.at-Date.now())+" · "+fmtH(prayerTimes(np.k)[np.p.k]);
+setInterval(()=>{checkAlarms();const np=nextPrayer();const el=$("#countdown");if(el&&np)el.outerHTML=cdHTML(np);
+  const nid=np?np.k+np.p.k:"";if(nid!==lastNp){lastNp=nid;if(state.tab==="today"&&!ringing){renderBand();renderToday()}}
   if(keyOf(today0())!==lastDay){lastDay=keyOf(today0());state.dayKey=lastDay;render()}},10000);
-let lastDay=keyOf(today0());
+let lastDay=keyOf(today0());let lastNp=(()=>{const n=nextPrayer();return n?n.k+n.p.k:""})();
 setInterval(()=>{if(!state.sheet&&!ringing&&state.tab==="today")renderBand()},60000);
 
 route();checkAlarms();applyWake();if(NATIVE)nativeInit();initDb().then(()=>{if(!coll)ensureAwardStart()});
