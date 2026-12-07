@@ -431,6 +431,13 @@ a.commcard{display:block;color:inherit;text-decoration:none}
 .bandacct a.av{text-decoration:none}
 .sndrow{display:flex;gap:8px}.sndrow select{flex:1}
 @media (prefers-reduced-motion:reduce){.menu,.menu-scrim,.ptab-body,.msg{animation:none}}
+.atin{display:flex;align-items:center;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding-left:12px}
+.atin span{color:var(--muted);font-weight:700}.atin input{border:0!important;background:transparent!important;padding-left:4px!important}
+.pedit2 .field .note{font-size:12px}
+.handle{font-weight:500;color:var(--muted);font-size:14px}
+button.card.nudge{display:flex;align-items:center;gap:12px;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
+button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.found{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--s-jamaah) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--s-jamaah) 30%,var(--line));animation:fadeUp .25s ease-out;isolation:isolate}
 </style>
 
 <div class="app">
@@ -603,12 +610,12 @@ async function fsReq(path,opt){const t=await idToken();const r=await fetch(fsBas
 async function fsGetAll(){const out={};let page="";do{const j=await fsReq("/docs?pageSize=100"+(page?"&pageToken="+encodeURIComponent(page):""));
     (j.documents||[]).forEach(d=>{const id=d.name.split("/").pop();try{out[id]=JSON.parse(d.fields.json.stringValue)}catch{}});page=j.nextPageToken||""}while(page);return out}
 const fsPut=(id,body)=>fsReq("/docs/"+id,{method:"PATCH",body:JSON.stringify({fields:{json:{stringValue:JSON.stringify(body)},updated:{timestampValue:new Date().toISOString()}}})});
-const fsProfile=()=>fsReq("?updateMask.fieldPaths=name&updateMask.fieldPaths=email&updateMask.fieldPaths=seen",{method:"PATCH",body:JSON.stringify({fields:{name:{stringValue:auth.name||""},email:{stringValue:auth.email},seen:{timestampValue:new Date().toISOString()}}})});
+const fsProfile=()=>fsReq("?updateMask.fieldPaths=name&updateMask.fieldPaths=email&updateMask.fieldPaths=seen&updateMask.fieldPaths=handle&updateMask.fieldPaths=phone",{method:"PATCH",body:JSON.stringify({fields:{handle:{stringValue:auth.handle||""},phone:{stringValue:auth.phone||""},name:{stringValue:auth.name||""},email:{stringValue:auth.email},seen:{timestampValue:new Date().toISOString()}}})});
 const fbColl={doc:id=>({set:body=>fsPut(id,body)})};
 let lastPull=0;
 async function cloudSync(force){if(!FB_ON||!auth)return;if(!force&&Date.now()-lastPull<30000)return;lastPull=Date.now();
   if(!coll)setSync("wait");
-  try{const remote=await fsGetAll();const merge=lsGet("alibada.cloudUid","")!==auth.uid;let changed=false;
+  try{const remote=await fsGetAll();try{const pr=await fsReq("");const f=pr.fields||{};if(f.handle&&f.handle.stringValue)auth.handle=f.handle.stringValue;if(f.phone&&f.phone.stringValue)auth.phone=f.phone.stringValue;lsSet(AUTH_LS,auth)}catch{}const merge=lsGet("alibada.cloudUid","")!==auth.uid;let changed=false;
     for(const id in remote){if(!merge&&(dirty.has(id)||writing===id))continue;if(applyRemote(id,remote[id],merge))changed=true}
     if(merge){new Set(Object.keys(state.logs).map(k=>k.slice(0,4))).forEach(y=>dirty.add("y"+y));dirty.add("settings");lsSet("alibada.cloudUid",auth.uid);fsProfile().catch(()=>{})}
     coll=fbColl;setSync("ok");if(changed){saveLocal();render()}if(dirty.size)flush();ensureAwardStart();
@@ -628,7 +635,7 @@ async function doAuth(kind){if(authBusy)return;const v=id=>((document.getElement
     let j=await fbPost(kind==="signup"?"signUp":"signInWithPassword",{email,password:pass,returnSecureToken:true});
     if(kind==="signup"){try{const u=await fbPost("update",{idToken:j.idToken,displayName:name,returnSecureToken:true});j=Object.assign(j,{displayName:name,idToken:u.idToken||j.idToken,refreshToken:u.refreshToken||j.refreshToken})}catch{}
       fbPost("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:j.idToken}).catch(()=>{})}
-    setAuth(j,name);await cloudSync(true);location.hash="#profile";render();toast(kind==="signup"?"Welcome, "+(auth.name||"friend")+"! Your record now saves to your account.":"Logged in. Assalamu alaikum, "+(auth.name||auth.email)+"!")}
+    setAuth(j,name);await cloudSync(true);location.hash=lsGet("alibada.addq","")?"#community":"#profile";render();toast(kind==="signup"?"Welcome, "+(auth.name||"friend")+"! Your record now saves to your account.":"Logged in. Assalamu alaikum, "+(auth.name||auth.email)+"!")}
   catch(e){err(authMsg(e))}
   finally{authBusy=false;const b=$("#au-go");if(b){b.disabled=false;if(b.dataset.t)b.textContent=b.dataset.t}}}
 function accountCard(){if(!FB_ON)return"";
@@ -991,22 +998,47 @@ function badgeTally(){const S=state.settings,t={fajr:0,masjid:0,rising:0,qada:0,
 function myStats(){const w=weekAward(monday(today0()));const r=periodRange("month",today0());const mt=computeStats(state.logs,r.start,r.end).tot;
   let prayed=0;for(const k in state.logs)for(const p of PRAYERS){const s=state.logs[k][p.k];if(s&&s!=="missed")prayed++}
   const last7=[];for(let i=6;i>=0;i--){const d=state.logs[keyOf(addDays(today0(),-i))]||{};last7.push(PRAYERS.map(p=>d[p.k]||"").join(","))}
-  return{name:myName(),city:state.settings.city,updated:new Date(),week:{points:w.points,medal:w.medal,jamaah:w.c.jamaah,ontime:w.c.ontime,late:w.c.late,missed:w.c.missed+w.c.none,perfect:w.perfect,badges:BADGES.filter(b=>w.badges[b.k]).map(b=>b.k)},
+  return{name:myName(),handle:auth.handle||"",city:state.settings.city,updated:new Date(),week:{points:w.points,medal:w.medal,jamaah:w.c.jamaah,ontime:w.c.ontime,late:w.c.late,missed:w.c.missed+w.c.none,perfect:w.perfect,badges:BADGES.filter(b=>w.badges[b.k]).map(b=>b.k)},
     month:{jamaah:mt.jamaah,ontime:mt.ontime,late:mt.late,missed:mt.missed},medals:medalTally(),streak:streakDays(),prayed,last7,since:auth.since||Object.keys(state.logs).sort()[0]||keyOf(today0())}}
 let statsT=null;function statsSoon(){if(!FB_ON||!auth)return;clearTimeout(statsT);statsT=setTimeout(publishStats,4000)}
 async function publishStats(){if(!FB_ON||!auth)return;try{await fsSet("stats/"+auth.uid,myStats())}catch{}}
-async function publishEmail(){if(!FB_ON||!auth||!auth.email)return;try{await fsSet("emails/"+auth.email.toLowerCase(),{uid:auth.uid,name:myName()})}catch{}}
-async function addFriend(){const inp=$("#f-fr-email");const email=((inp&&inp.value)||"").trim().toLowerCase();const err=m=>{const e=$("#fr-err");if(e){e.textContent=m;e.hidden=!m}};err("");
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err("Enter your friend's email address.");return}
-  if(email===auth.email.toLowerCase()){err("That's your own email.");return}
+async function publishEmail(){if(!FB_ON||!auth||!auth.email)return;try{await fsSet("emails/"+auth.email.toLowerCase(),{uid:auth.uid,name:myName(),handle:auth.handle||""})}catch{}}
+const normHandle=v=>String(v||"").trim().toLowerCase().replace(/^@/,"");
+const HANDLE_RE=/^[a-z0-9._]{3,20}$/;
+function normPhone(v){let p=String(v||"").replace(/[\s\-().]/g,"");if(p.startsWith("00"))p="+"+p.slice(2);return/^\+[0-9]{8,15}$/.test(p)?p:null}
+function lookupKind(q){q=q.trim();if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(q))return["emails",q.toLowerCase(),"email"];
+  const ph=q.replace(/[\s\-().]/g,"");if(/^(\+|00)?[0-9]{6,}$/.test(ph)){const n=normPhone(ph);return n?["phones",n,"phone number"]:["bad","Add the country code to the number, like +971 50 123 4567."]}
+  const h=normHandle(q);return HANDLE_RE.test(h)?["handles",h,"username"]:["bad","Enter a username, email or phone number."]}
+async function findFriend(){const inp=$("#f-fr-q");const q=((inp&&inp.value)||"").trim();const err=m=>{const e=$("#fr-err");if(e){e.textContent=m;e.hidden=!m}};err("");state.found=null;
+  if(!q){err("Enter a username, email or phone number.");return}const[col,key,kind]=lookupKind(q);if(col==="bad"){err(key);return}
   const btn=$("#fr-go");if(btn)btn.disabled=true;
-  try{const e=await fsGet("emails/"+email);if(!e||!e.uid){err("No Al Ibada account uses that email yet. Invite them with the Share button.");return}
-    if(comm.friends.some(f=>f.uid===e.uid)){err((e.name||"They")+" is already your friend.");return}
-    const inc=comm.incoming.find(r=>r.from===e.uid);if(inc){await acceptReq(inc.id);return}
-    await fsSet("requests/"+auth.uid+"_"+e.uid,{from:auth.uid,to:e.uid,fromName:myName(),toName:e.name||email,status:"pending",at:new Date()},null,true);
-    inp.value="";toast("Friend request sent to "+(e.name||email));await loadCommunity(true)}
-  catch(x){err(x.code===409?"You already sent a request to this person.":x.code===403?"Community needs the new database rules first.":"Couldn't send the request. Check your connection.")}
-  finally{if(btn)btn.disabled=false}}
+  try{const e=await fsGet(col+"/"+key);if(!e||!e.uid){err("No Al Ibada account has that "+kind+" yet. Share your invite link with them.");return}
+    if(e.uid===auth.uid){err("That's you!");return}
+    state.found={uid:e.uid,name:e.name||key,handle:e.handle||(kind==="username"?key:""),q};renderCommunity()}
+  catch(x){err(x.code===403?"Finding friends needs the new database rules first.":"Couldn't search. Check your connection.")}
+  finally{const b=$("#fr-go");if(b)b.disabled=false}}
+async function sendReq(uid,name){if(comm.friends.some(f=>f.uid===uid)){toast(name+" is already your friend");return}
+  const inc=comm.incoming.find(r=>r.from===uid);if(inc){state.found=null;await acceptReq(inc.id);return}
+  try{await fsSet("requests/"+auth.uid+"_"+uid,{from:auth.uid,to:uid,fromName:myName(),toName:name,status:"pending",at:new Date()},null,true);state.found=null;toast("Friend request sent to "+name);await loadCommunity(true);renderCommunity()}
+  catch(x){toast(x.code===409?"You already sent "+name+" a request":"Couldn't send the request. Try again.")}}
+function inviteURL(){return"https://hadiabidameri.github.io/al-ibada/app/#add/"+encodeURIComponent((auth&&auth.handle)||"")}
+async function claimHandle(h){if(h===auth.handle)return true;
+  try{await fsSet("handles/"+h,{uid:auth.uid,name:myName()},null,true)}catch(e){if(e.code===409)return false;if(e.code===403){const x=await fsGet("handles/"+h).catch(()=>null);if(!x||x.uid!==auth.uid)return false}else throw e}
+  if(auth.handle)fsDel("handles/"+auth.handle).catch(()=>{});auth.handle=h;lsSet(AUTH_LS,auth);return true}
+async function setPhone(p){if(p===(auth.phone||""))return true;
+  if(p){try{await fsSet("phones/"+p,{uid:auth.uid,name:myName(),handle:auth.handle||""},null,true)}catch(e){if(e.code===409||e.code===403)return false;throw e}}
+  if(auth.phone)fsDel("phones/"+auth.phone).catch(()=>{});auth.phone=p||"";lsSet(AUTH_LS,auth);return true}
+async function saveProfile(){const v=id=>(($(id)||{}).value||"").trim();const n=v("#f-pname").slice(0,40),h=normHandle(v("#f-phandle")),ph=v("#f-pphone");
+  const err=m=>{const e=$("#pe-err");if(e){e.textContent=m;e.hidden=!m}};err("");
+  if(!n){err("Enter your name.");return}if(!HANDLE_RE.test(h)){err("Usernames use 3 to 20 letters, numbers, dots or underscores.");return}
+  const p=ph?normPhone(ph):"";if(ph&&!p){err("Enter the phone number with its country code, like +971 50 123 4567.");return}
+  const b=$("#pe-go");if(b){b.disabled=true;b.textContent="Saving…"}
+  try{if(!(await claimHandle(h))){err("@"+h+" is taken. Try another username.");return}
+    if(!(await setPhone(p))){err("That phone number is already used by another account.");return}
+    if(n!==auth.name){try{const t=await idToken();await fbPost("update",{idToken:t,displayName:n,returnSecureToken:false})}catch{}auth.name=n;lsSet(AUTH_LS,auth)}
+    fsSet("handles/"+h,{uid:auth.uid,name:n}).catch(()=>{});if(auth.phone)fsSet("phones/"+auth.phone,{uid:auth.uid,name:n,handle:h}).catch(()=>{});
+    fsProfile().catch(()=>{});publishStats();publishEmail();state.editProfile=false;renderProfile();renderBand();toast("Profile saved")}
+  catch{err("Couldn't save. Check your connection.")}finally{const b2=$("#pe-go");if(b2){b2.disabled=false;b2.textContent="Save"}}}
 async function acceptReq(id){try{await fsSet("requests/"+id,{status:"accepted",acceptedAt:new Date()},["status","acceptedAt"]);celebrate("jamaah",null,true);toast("You are now friends");publishStats();await loadCommunity(true)}catch{toast("Couldn't accept. Try again.")}}
 async function dropReq(id,msg){try{await fsDel("requests/"+id);toast(msg);await loadCommunity(true)}catch{toast("Couldn't do that. Try again.")}}
 /* chat */
@@ -1046,11 +1078,15 @@ function renderProfile(){const S=state.settings;const signed=FB_ON&&!!auth;const
   h+='<div class="prof"><div class="prof-top">'+avatarHTML(signed?name:"☾",signed?auth.uid:"x",88,true)+
     '<div class="pstats"><div><b class="num">'+prayed.toLocaleString()+'</b><span>prayers</span></div><div><b class="num">'+streakDays()+'</b><span>day streak</span></div><div><b class="num">'+medals+'</b><span>medals</span></div>'+
     '<a href="#community"><b class="num">'+(signed?comm.friends.length:"–")+'</b><span>friends</span></a></div></div>'+
-    '<div class="pbio"><b>'+esc(signed?name:"Al Ibada")+'</b><span class="muted">'+esc(S.city)+(first?' · logging since '+esc(parseKey(first).toLocaleDateString(undefined,{month:"long",year:"numeric"})):'')+'</span>'+
+    '<div class="pbio"><b>'+esc(signed?name:"Al Ibada")+(signed&&auth.handle?' <span class="handle">@'+esc(auth.handle)+'</span>':'')+'</b><span class="muted">'+esc(S.city)+(first?' · logging since '+esc(parseKey(first).toLocaleDateString(undefined,{month:"long",year:"numeric"})):'')+'</span>'+
     '<span>'+(w.medal==="grow"?"🌱 Growing this week":"🏅 On track for "+MEDALS[w.medal].n)+' · <b class="num">'+w.points+'</b> points</span></div>'+
-    (state.editProfile&&signed?'<form class="pedit" id="pedit-form"><input id="f-pname" maxlength="40" value="'+esc(name)+'" aria-label="Your name"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-act="pedit">Cancel</button></form>':
-    '<div class="pbtns">'+(signed?'<button class="btn" data-act="pedit">Edit profile</button><button class="btn" data-act="share">Share app</button>':
+    (state.editProfile&&signed?'<form class="card pedit2" id="pedit-form" novalidate><h3>Edit profile</h3><div class="field"><label for="f-pname">Name</label><input id="f-pname" maxlength="40" value="'+esc(name)+'" autocomplete="name"></div>'+
+      '<div class="field"><label for="f-phandle">Username</label><div class="atin"><span>@</span><input id="f-phandle" maxlength="21" value="'+esc(auth.handle||"")+'" autocapitalize="none" autocomplete="username" spellcheck="false" placeholder="yourname"></div><span class="note">Friends can find you with this. Letters, numbers, dots and underscores.</span></div>'+
+      '<div class="field"><label for="f-pphone">Mobile number (optional)</label><input id="f-pphone" type="tel" inputmode="tel" value="'+esc(auth.phone||"")+'" placeholder="+971 50 123 4567" autocomplete="tel"><span class="note">Only used so friends who know your number can find you. It is never shown to anyone.</span></div>'+
+      '<p class="au-err" id="pe-err" role="alert" hidden></p><div class="pbtns"><button class="btn primary" id="pe-go" type="submit">Save</button><button class="btn" type="button" data-act="pedit">Cancel</button></div></form>':
+    '<div class="pbtns">'+(signed?'<button class="btn" data-act="pedit">Edit profile</button><button class="btn" data-act="share">'+(auth.handle?"Share invite":"Share app")+'</button>':
       (FB_ON?'<a class="btn primary" href="#account">Log in or create account</a>':'<a class="btn" href="#settings">Settings</a>')+'<button class="btn" data-act="share">Share app</button>')+'</div>')+
+    (signed&&!auth.handle&&!state.editProfile?'<button class="card nudge" data-act="pedit"><span class="cta-e" style="font-size:28px">🪪</span><span><b>Choose a username</b><span class="note">So friends can find you and add you.</span></span><span class="qopen">Set ›</span></button>':'')+
     '<div class="hl">'+[["#qada","Qada","🔁"],["#summary","Summary","📊"],["#community","Friends","🤝"],["#settings","Settings","⚙️"]].map(([u,n,e])=>'<a href="'+u+'"><span>'+e+'</span>'+n+'</a>').join("")+'</div></div>';
   const tab=state.pTab||"rewards";
   h+='<div class="ptabs" role="tablist">'+[["rewards","Rewards"],["community","Community"],["details","Details"]].map(([k,n])=>'<button role="tab" aria-selected="'+(tab===k)+'" data-act="ptab" data-v="'+k+'" class="'+(tab===k?"on":"")+'">'+n+'</button>').join("")+'</div>';
@@ -1082,9 +1118,13 @@ function leaderboard(limit){const me={uid:auth.uid,name:"You",me:true,s:myStats(
 
 /* ---------- Community page ---------- */
 function renderCommunity(){let h=pageHead("Community","profile");
-  if(!FB_ON||!auth){$("#view").innerHTML=h+'<div class="card cta"><div class="cta-e">🤝</div><h2>Log in to join</h2><p class="note">Friends, leaderboards and chat need a free account.</p>'+(FB_ON?'<a class="btn primary" href="#account">Log in or create account</a>':'<p class="note">Use the Al Ibada website or Android app for the community.</p>')+'</div>';return}
-  h+='<div class="card"><h3>Add a friend</h3><form class="addfr" id="fr-form" novalidate><input id="f-fr-email" type="email" inputmode="email" autocomplete="off" placeholder="friend@email.com" aria-label="Friend\'s email"><button class="btn primary" id="fr-go" type="submit">Send request</button></form>'+
-    '<p class="au-err" id="fr-err" role="alert" hidden></p><p class="note" style="margin:8px 0 0">Your friend needs an Al Ibada account. <button class="linkbtn" data-act="share">Invite them</button></p></div>';
+  if(!FB_ON||!auth){const inv=lsGet("alibada.addq","");$("#view").innerHTML=h+'<div class="card cta"><div class="cta-e">🤝</div><h2>'+(inv?esc(inv)+' invited you':'Log in to join')+'</h2><p class="note">'+(inv?'Create a free account or log in, and we\'ll take you straight to their friend request.':'Friends, leaderboards and chat need a free account.')+'</p>'+(FB_ON?'<a class="btn primary" href="#account">Log in or create account</a>':'<p class="note">Use the Al Ibada website or Android app for the community.</p>')+'</div>';return}
+  const F=state.found;
+  h+='<div class="card"><h3>Add a friend</h3><form class="addfr" id="fr-form" novalidate><input id="f-fr-q" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Username, email or phone" aria-label="Friend\'s username, email or phone" value="'+esc(F?F.q:(state.addQ||""))+'"><button class="btn primary" id="fr-go" type="submit">Find</button></form>'+
+    '<p class="au-err" id="fr-err" role="alert" hidden></p>'+
+    (F?'<div class="found">'+avatarHTML(F.name,F.uid,48,true)+'<div class="frn"><b>'+esc(F.name)+'</b><span class="muted">'+(F.handle?"@"+esc(F.handle):"Al Ibada member")+'</span></div>'+
+      (comm.friends.some(f=>f.uid===F.uid)?'<span class="cp">Friends ✓</span>':comm.outgoing.some(r=>r.to===F.uid)?'<span class="cp">Request sent</span>':'<button class="btn primary sm" data-act="sendreq" data-u="'+esc(F.uid)+'" data-n="'+esc(F.name)+'">'+(comm.incoming.some(r=>r.from===F.uid)?"Accept":"Send request")+'</button>')+'</div>':'')+
+    '<p class="note" style="margin:8px 0 0">'+(auth.handle?'Your username is <b>@'+esc(auth.handle)+'</b>. ':'<a href="#profile" data-act="pedit-go" class="linkbtn">Choose a username</a> so friends can find you. ')+'<button class="linkbtn" data-act="share">Share my invite link</button></p></div>';
   if(comm.incoming.length)h+='<div class="card"><h3>Friend requests</h3>'+comm.incoming.map(r=>'<div class="frrow">'+avatarHTML(r.fromName,r.from,44)+'<div class="frn"><b>'+esc(r.fromName||"Someone")+'</b><span class="muted">wants to be friends</span></div><button class="btn primary sm" data-act="accept" data-id="'+esc(r.id)+'">Accept</button><button class="btn sm" data-act="decline" data-id="'+esc(r.id)+'">Decline</button></div>').join("")+'</div>';
   if(comm.outgoing.length)h+='<div class="card"><h3>Sent requests</h3>'+comm.outgoing.map(r=>'<div class="frrow">'+avatarHTML(r.toName,r.to,40)+'<div class="frn"><b>'+esc(r.toName)+'</b><span class="muted">waiting for them to accept</span></div><button class="btn sm" data-act="cancelreq" data-id="'+esc(r.id)+'">Cancel</button></div>').join("")+'</div>';
   h+=leaderboard();
@@ -1455,9 +1495,11 @@ document.addEventListener("click",async e=>{if(state.menu&&e.target.closest(".me
   else if(a==="menuclose"){state.menu=false;renderLayer()}
   else if(a==="ptab"){state.pTab=b.dataset.v;renderProfile()}
   else if(a==="pedit"){state.editProfile=!state.editProfile;renderProfile();const i=$("#f-pname");i&&i.focus()}
-  else if(a==="share"){const url="https://hadiabidameri.github.io/al-ibada/";const text="Track your five daily prayers with me on Al Ibada Namaz Tracker.";
+  else if(a==="share"){const mine=FB_ON&&auth&&auth.handle;const url=mine?inviteURL():"https://hadiabidameri.github.io/al-ibada/";const text=mine?"Add me on Al Ibada Namaz Tracker, my username is @"+auth.handle+". Let's keep our prayers on track together.":"Track your five daily prayers with me on Al Ibada Namaz Tracker.";
     try{if(NATIVE&&Plug("Share"))await Plug("Share").share({title:"Al Ibada",text,url});else if(navigator.share)await navigator.share({title:"Al Ibada",text,url});else{await navigator.clipboard.writeText(text+" "+url);toast("Invite link copied")}}catch{}}
   else if(a==="accept"){acceptReq(b.dataset.id)}
+  else if(a==="sendreq"){b.disabled=true;sendReq(b.dataset.u,b.dataset.n)}
+  else if(a==="pedit-go"){state.editProfile=true}
   else if(a==="decline"){dropReq(b.dataset.id,"Request declined")}
   else if(a==="cancelreq"){dropReq(b.dataset.id,"Request cancelled")}
   else if(a==="unfriend"){if(b.dataset.sure){dropReq(b.dataset.id,"Removed from friends");location.hash="#community"}else{b.dataset.sure="1";b.textContent="Tap again to remove";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Remove friend"}},3000)}}
@@ -1483,9 +1525,8 @@ document.addEventListener("click",async e=>{if(state.menu&&e.target.closest(".me
     catch(err){if(err&&err.code==="declined")return;try{await navigator.clipboard.writeText(data);toast("Download unavailable here. Backup copied instead")}catch{toast("Download is not available in this view")}}}
 });
 document.addEventListener("submit",async e=>{const id=e.target.id;if(!["au-form","fr-form","grp-form","msg-form","pedit-form"].includes(id))return;e.preventDefault();
-  if(id==="au-form")doAuth(e.target.dataset.kind);else if(id==="fr-form")addFriend();else if(id==="grp-form")createGroup();else if(id==="msg-form")sendMsg();
-  else if(id==="pedit-form"){const n=(($("#f-pname")||{}).value||"").trim().slice(0,40);if(!n){toast("Enter a name");return}
-    try{const t=await idToken();await fbPost("update",{idToken:t,displayName:n,returnSecureToken:false})}catch{}auth.name=n;lsSet(AUTH_LS,auth);state.editProfile=false;renderProfile();renderBand();publishStats();publishEmail();fsProfile().catch(()=>{});toast("Profile updated")}});
+  if(id==="au-form")doAuth(e.target.dataset.kind);else if(id==="fr-form")findFriend();else if(id==="grp-form")createGroup();else if(id==="msg-form")sendMsg();
+  else if(id==="pedit-form"){saveProfile()}});
 document.addEventListener("change",e=>{const el=e.target;
   if(el.id==="f-import"&&el.files&&el.files[0]){const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(!j||typeof j.logs!=="object")throw 0;
       const ok=/^\d{4}-\d{2}-\d{2}$/;let n=0;for(const k in j.logs){if(!ok.test(k))continue;const day={};for(const p of PRAYERS){const s=(j.logs[k]||{})[p.k];if(SKEYS.includes(s))day[p.k]=s}
@@ -1512,8 +1553,11 @@ document.addEventListener("input",e=>{const el=e.target;if(el.id==="f-vol"||el.i
   if((k==="birth"||k==="age")&&c.birth){const b=parseKey(c.birth);if(!isNaN(b)){const f=new Date(b.getFullYear()+(+c.age||15),b.getMonth(),b.getDate());c.from=keyOf(f);const fe=$("#f-qc-from");if(fe)fe.value=c.from}}
   if(k==="pct"){const v=$("#qc-pct-v");if(v)v.textContent=el.value+"%"}
   lsSet(QC_KEY,c);const r=$("#qc-result");if(r)r.innerHTML=qcResultHTML()});
-const PAGES=["today","summary","profile","settings","account","qada","community","friend","chat"];const DEPTH={today:0,summary:0,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2};
-function route(){let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";const prev=state.tab;const nt=PAGES.includes(h)?h:"today";
+const PAGES=["add","today","summary","profile","settings","account","qada","community","friend","chat"];const DEPTH={today:0,summary:0,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2};
+function route(){let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";
+  if(h==="add"){state.addQ=arg?"@"+arg:"";state.found=null;lsSet("alibada.addq",state.addQ);history.replaceState(null,"","#community");h="community"}
+  if(h==="community"&&FB_ON&&auth){const q=lsGet("alibada.addq","");if(q){state.addQ=q;lsSet("alibada.addq","");setTimeout(()=>{const i=$("#f-fr-q");if(i){i.value=q;findFriend()}},300)}}
+  if(h!=="community"){state.found=null;state.addQ=""}const prev=state.tab;const nt=PAGES.includes(h)?h:"today";
   if(nt==="qada"&&prev!=="qada"){state.qFrom=["profile","settings"].includes(prev)?"profile":prev==="today"?"today":"summary";state.qShow=14;state.qAnim=true}
   if(state.menu){state.menu=false}if(nt!=="community")state.newGroup=false;if(nt!=="profile")state.editProfile=false;
   state.tab=nt;state.arg=arg||null;render();window.scrollTo(0,0);
