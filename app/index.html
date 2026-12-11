@@ -763,6 +763,35 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 @media (prefers-reduced-motion: reduce){:root[data-glass="1"]:not(#_) .lhero::after{animation:none}}
 .banner .bx{border:0;background:transparent;color:var(--muted);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;line-height:1;flex:none;margin:-4px -4px -4px 0}.banner .bx:hover{background:var(--chip)}.banner .btnrow2{display:flex;align-items:center;gap:6px;flex:none}
 .pal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}.pal button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:12px}.pal button.on{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 40%,transparent)}.pal .sw3{display:flex}.pal .sw3 i{width:18px;height:18px;border-radius:50%;border:2px solid var(--surf);margin-left:-5px}.pal .sw3 i:first-child{margin-left:0}
+.av>img,.av>svg{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.av.has-img{background:var(--chip)}
+.pav{position:relative;display:inline-block;border:0;background:none;padding:0;text-decoration:none;color:inherit}
+.pav .cam{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1b1404;display:grid;place-items:center;font-size:14px;box-shadow:0 0 0 3px var(--bg);z-index:2}
+.av-ed{text-align:center}
+.av-prev{width:200px;height:200px;margin:4px auto 14px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--surface),0 0 0 7px var(--gold),0 14px 34px -10px rgba(0,0,0,.35);background:var(--chip)}
+.av-prev>*{width:100%;height:100%;display:block;object-fit:cover}
+.av-crop{touch-action:none;cursor:grab}
+.av-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.av-acts .btn{flex:1 1 140px;cursor:pointer}
+.av-ed .field{text-align:left}
+.av-sw{display:flex;flex-wrap:wrap;gap:8px}
+.av-sw button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);padding:0}
+.av-sw button.on{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--gold);border-color:transparent}
+/* sliding segment indicators */
+.seg,.lseg{position:relative}
+.seg>button,.lseg>button,.ptabs>button{position:relative;z-index:1}
+.sgi{position:absolute;top:0;left:0;z-index:0;border-radius:9px;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.14);pointer-events:none;transition:transform .38s cubic-bezier(.3,1.25,.4,1),width .38s cubic-bezier(.3,1.25,.4,1),opacity .2s}
+.lseg>.sgi{border-radius:10px}
+.seg.hasi>button.on,.lseg.hasi>button.on{background:transparent!important;box-shadow:none!important}
+.seg>button,.lseg>button{transition:color .25s}
+.ptabs>.sgi{top:auto;bottom:-1px;border-radius:2px;background:var(--ink);box-shadow:none}
+.ptabs.hasi>button.on{border-color:transparent}
+/* sliding content */
+@keyframes sxR{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}
+@keyframes sxL{from{opacity:0;transform:translateX(-42px)}to{opacity:1;transform:none}}
+.sx-r{animation:sxR .34s cubic-bezier(.2,.8,.2,1)}
+.sx-l{animation:sxL .34s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){.sgi{transition:none}.sx-r,.sx-l{animation:none}}
 </style>
 
 <div class="app">
@@ -942,13 +971,13 @@ const fbColl={doc:id=>({set:body=>fsPut(id,body)})};
 let lastPull=0;
 async function cloudSync(force){if(!FB_ON||!auth)return;if(!force&&Date.now()-lastPull<30000)return;lastPull=Date.now();
   if(!coll)setSync("wait");
-  try{const remote=await fsGetAll();try{const pr=await fsReq("");const f=pr.fields||{};if(f.handle&&f.handle.stringValue)auth.handle=f.handle.stringValue;if(f.phone&&f.phone.stringValue)auth.phone=f.phone.stringValue;lsSet(AUTH_LS,auth)}catch{}const merge=lsGet("alibada.cloudUid","")!==auth.uid;let changed=false;
+  try{const remote=await fsGetAll();try{const pr=await fsReq("");const f=pr.fields||{};if(f.handle&&f.handle.stringValue)auth.handle=f.handle.stringValue;if(f.phone&&f.phone.stringValue)auth.phone=f.phone.stringValue;if(f.av&&"stringValue"in f.av){auth.av=f.av.stringValue;lsSet("alibada.av",auth.av)}else if(lsGet("alibada.av","")&&lsGet("alibada.cloudUid","")!==auth.uid){auth.av=lsGet("alibada.av","");fsSet("users/"+auth.uid,{av:auth.av},["av"]).catch(()=>{})}lsSet(AUTH_LS,auth)}catch{}const merge=lsGet("alibada.cloudUid","")!==auth.uid;let changed=false;
     for(const id in remote){if(!merge&&(dirty.has(id)||writing===id))continue;if(applyRemote(id,remote[id],merge))changed=true}
     if(merge){new Set(Object.keys(state.logs).map(k=>k.slice(0,4))).forEach(y=>dirty.add("y"+y));dirty.add("settings");dirty.add("learn");lsSet("alibada.cloudUid",auth.uid);fsProfile().catch(()=>{})}
     coll=fbColl;setSync("ok");if(changed){saveLocal();render()}if(dirty.size)flush();ensureAwardStart();
     if(merge)publishEmail();publishStats();loadCommunity(true)}
   catch(e){if(auth)setSync("err")}}
-async function signOut(silent){if(coll===fbColl&&dirty.size){try{clearTimeout(flushT);await flush()}catch{}}
+async function signOut(silent){if(auth)lsSet("alibada.av","");if(coll===fbColl&&dirty.size){try{clearTimeout(flushT);await flush()}catch{}}
   auth=null;lsSet(AUTH_LS,null);comm={friends:[],incoming:[],outgoing:[],chats:[],stats:{}};lsSet(COMM_LS,comm);chatMsgs={};clearInterval(chatPoll);lsSet("alibada.cloudUid","");coll=null;dirty.clear();
   state.logs={};const keep=state.settings;state.settings=Object.assign(defaults(),{city:keep.city,lat:keep.lat,lng:keep.lng,tz:keep.tz,method:keep.method,asr:keep.asr,h24:keep.h24,weekStart:keep.weekStart,alarmsOn:keep.alarmsOn,alarms:keep.alarms,palette:keep.palette,glass:keep.glass,alarmBefore:keep.alarmBefore,setupSeen:true});
   state.settings.qada=normQada(null);{const kp=state.learn.p;const km=(state.learn.salah||{}).mh||"";state.learn=defLearn();state.learn.p=kp;state.learn.salah.mh=km;slRole=null;lsSet("alibada.lrole",null);state.slRoleAt=0;state.adLoaded=0;SV={at:0,list:{}};qBits=null;lsSet("alibada.learn",state.learn);if(typeof qStop==="function")qStop()}saveLocal();setSync("local");render();if(["community","friend","chat","account"].includes(state.tab))location.hash="#profile";if(!silent)toast("Logged out. Your record is safe in your account.")}
@@ -1325,7 +1354,7 @@ function badgeTally(){const S=state.settings,t={fajr:0,masjid:0,rising:0,qada:0,
 function myStats(){const w=weekAward(monday(today0()));const r=periodRange("month",today0());const mt=computeStats(state.logs,r.start,r.end).tot;
   let prayed=0;for(const k in state.logs)for(const p of PRAYERS){const s=state.logs[k][p.k];if(s&&s!=="missed")prayed++}
   const last7=[];for(let i=6;i>=0;i--){const d=state.logs[keyOf(addDays(today0(),-i))]||{};last7.push(PRAYERS.map(p=>d[p.k]||"").join(","))}
-  return{name:myName(),handle:auth.handle||"",city:state.settings.city,updated:new Date(),week:{points:w.points,medal:w.medal,jamaah:w.c.jamaah,ontime:w.c.ontime,late:w.c.late,missed:w.c.missed+w.c.none,perfect:w.perfect,badges:BADGES.filter(b=>w.badges[b.k]).map(b=>b.k)},
+  return{name:myName(),handle:auth.handle||"",av:auth.av||"",city:state.settings.city,updated:new Date(),week:{points:w.points,medal:w.medal,jamaah:w.c.jamaah,ontime:w.c.ontime,late:w.c.late,missed:w.c.missed+w.c.none,perfect:w.perfect,badges:BADGES.filter(b=>w.badges[b.k]).map(b=>b.k)},
     month:{jamaah:mt.jamaah,ontime:mt.ontime,late:mt.late,missed:mt.missed},medals:medalTally(),streak:streakDays(),prayed,last7,since:auth.since||Object.keys(state.logs).sort()[0]||keyOf(today0())}}
 let statsT=null;function statsSoon(){if(!FB_ON||!auth)return;clearTimeout(statsT);statsT=setTimeout(publishStats,4000)}
 async function publishStats(){if(!FB_ON||!auth)return;try{await fsSet("stats/"+auth.uid,myStats())}catch{}}
@@ -1389,8 +1418,121 @@ async function sendMsg(){if(chatSending)return;const id=state.arg;const inp=$("#
 
 /* ---------- avatars & page chrome ---------- */
 function hue(s){let h=7;for(const c of String(s||""))h=(h*31+c.charCodeAt(0)*97)%360;return h}
-function avatarHTML(name,key,size,ring){const ini=String(name||"?").trim().charAt(0).toUpperCase()||"?";const h=hue(key||name);
+function avatarHTML(name,key,size,ring){const av=avInner(avOf(key));if(av)return'<span class="av has-img'+(ring?" ring":"")+'" style="--s:'+size+'px">'+av+'</span>';const ini=String(name||"?").trim().charAt(0).toUpperCase()||"?";const h=hue(key||name);
   return'<span class="av'+(ring?" ring":"")+'" style="--s:'+size+'px;--h:'+h+'"><span>'+esc(ini)+'</span></span>'}
+/* ---------- profile picture: drawn characters or a photo from the device ---------- */
+const AVC={skin:["#f8d9c0","#eec19c","#d9a47a","#b97f55","#8d5a3b","#5f3b26"],
+  scarf:["#2f5d8a","#7a2f4f","#2e6b52","#5b3f86","#c2734a","#1f2a3a","#d9a7b8","#e2d3b4","#4a8fa0","#8b1e2d"],
+  thobe:["#ffffff","#f1ece2","#dfe6ee","#c9d6c3","#2f3d52","#6b5b4a","#a7b9cc","#e8dcc8"],
+  hair:["#1d1a19","#3b2a20","#6b4a2e","#9a9a9a"],
+  bg:["#cfe3f5","#f5dccf","#d9efd9","#e7dcf5","#f5ecc9","#d5eeee","#f5d5e2","#e0e4ea"]};
+const shade=(c,k)=>{const n=parseInt(c.slice(1),16),f=1-k/100;const r=Math.round((n>>16&255)*f),g=Math.round((n>>8&255)*f),b=Math.round((n&255)*f);return"#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)};
+function avParse(v){if(!v||typeof v!=="string")return null;if(v.startsWith("data:image/"))return{photo:v};
+  if(v.startsWith("g:")){const a=v.slice(2).split(".");const n=i=>Math.max(0,parseInt(a[i],10)||0);return{g:a[0]==="m"?"m":"f",skin:n(1),main:n(2),bg:n(3),s1:n(4),s2:n(5),hair:n(6)}}return null}
+const avEnc=o=>"g:"+[o.g,o.skin,o.main,o.bg,o.s1,o.s2,o.hair].join(".");
+function avSVG(o){const pick=(arr,i)=>arr[i%arr.length];const sk=pick(AVC.skin,o.skin),bg=pick(AVC.bg,o.bg);
+  let s='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="avg" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="'+bg+'"/><rect width="100" height="100" fill="url(#avg)"/>';
+  const face='<ellipse cx="50" cy="47" rx="15" ry="18" fill="'+sk+'"/><circle cx="44" cy="47" r="1.9" fill="#2a1d17"/><circle cx="56" cy="47" r="1.9" fill="#2a1d17"/><circle cx="41" cy="53" r="2.6" fill="#e88a8a" opacity=".28"/><circle cx="59" cy="53" r="2.6" fill="#e88a8a" opacity=".28"/>';
+  const mouth='<path d="M46 55.5 Q50 58.5 54 55.5" stroke="#7a3b2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  if(o.g==="f"){const c=pick(AVC.scarf,o.main),dk=shade(c,22);
+    s+='<path d="M50 13C30 13 21 29 21 46c0 11 4 19 8 25-10 5-16 15-18 29h78c-2-14-8-24-18-29 4-6 8-14 8-25 0-17-9-33-29-33z" fill="'+c+'"/>';
+    s+='<path d="M29 71q21 15 42 0M24 86q26 10 52 0" stroke="'+dk+'" stroke-width="1.6" fill="none" opacity=".55"/>';
+    s+=face+mouth;
+    s+='<path d="M34.5 37q15.5-12 31 0" stroke="'+(o.s1%3===2?"#f4f1ea":dk)+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    s+='<path d="M35 44c0-12 7-17 15-17s15 5 15 17" stroke="'+c+'" stroke-width="2.4" fill="none"/>';
+    if(o.s1%3===1)s+='<circle cx="66" cy="62" r="2.6" fill="#e3b24a" stroke="#fff" stroke-width=".8"/>'}
+  else{const c=pick(AVC.thobe,o.main),dk=shade(c,15),hr=pick(AVC.hair,o.hair||0);
+    s+='<path d="M14 100c2-19 17-29 36-29s34 10 36 29z" fill="'+c+'"/><path d="M44 71l6 10 6-10" stroke="'+dk+'" stroke-width="1.6" fill="none"/><path d="M50 81v19" stroke="'+dk+'" stroke-width="1.2" opacity=".6"/>';
+    s+='<rect x="44" y="57" width="12" height="15" rx="4" fill="'+shade(sk,10)+'"/><ellipse cx="34.5" cy="48" rx="3.6" ry="5" fill="'+sk+'"/><ellipse cx="65.5" cy="48" rx="3.6" ry="5" fill="'+sk+'"/>';
+    s+=face+mouth;const cap=o.s1%3,beard=o.s2%3;
+    if(cap===0)s+='<path d="M34.5 42c-1-14 7-20 15.5-20s16.5 6 15.5 20c-3-6-9-10-15.5-10s-12.5 4-15.5 10z" fill="'+hr+'"/>';
+    else{const kc=cap===1?"#f7f5f0":pick(AVC.scarf,o.main+3);s+='<path d="M34 37c0-13 7-19 16-19s16 6 16 19z" fill="'+kc+'"/><path d="M34.5 35.5h31" stroke="'+shade(kc,18)+'" stroke-width="1.4"/><path d="M40 28h3M47 25h3M54 25h3M60 28h3" stroke="'+shade(kc,18)+'" stroke-width="1.2" stroke-linecap="round"/>'}
+    if(beard===1)s+='<path d="M35 48c0 13 7 18 15 18s15-5 15-18c-3 7-7 10-10 10-2-1-3-2-5-2s-3 1-5 2c-3 0-7-3-10-10z" fill="'+hr+'"/>';
+    else if(beard===2)s+='<path d="M34 44c-1 22 8 31 16 31s17-9 16-31c-2 9-6 14-10 15-2-2-4-3-6-3s-4 1-6 3c-4-1-8-6-10-15z" fill="'+hr+'"/><path d="M44.5 54.2q5.5-3 11 0q-5.5 1.6-11 0z" fill="'+hr+'"/>'}
+  return s+'</svg>'}
+function avRandom(g){const r=n=>Math.floor(Math.random()*n);return{g,skin:r(AVC.skin.length),main:g==="f"?r(AVC.scarf.length):r(AVC.thobe.length),bg:r(AVC.bg.length),s1:r(3),s2:r(3),hair:r(3)}}
+function myAv(){return(auth&&auth.av)||lsGet("alibada.av","")}
+function avOf(key){if(key==="me"||(auth&&key===auth.uid))return myAv();const s=typeof comm!=="undefined"&&comm.stats&&comm.stats[key];return(s&&s.av)||""}
+function avInner(v){const o=avParse(v);if(!o)return"";return o.photo?'<img src="'+esc(o.photo)+'" alt="">':avSVG(o)}
+async function setMyAv(v){lsSet("alibada.av",v||"");if(FB_ON&&auth){auth.av=v||"";lsSet(AUTH_LS,auth);try{await fsSet("users/"+auth.uid,{av:v||""},["av"]);publishStats()}catch(e){toast("Saved on this device. Couldn't upload: "+e.message)}}}
+
+/* editor page (#avatar) */
+let AE=null;
+function aeInit(){const v=myAv();const o=avParse(v);AE={mode:o?(o.photo?"photo":"gen"):"gen",gen:o&&!o.photo?o:avRandom("f"),img:null,adj:{z:1,x:0,y:0,r:0,br:100,ct:100},photo:o&&o.photo||"",dirty:false}}
+function renderAvatar(){if(!AE)aeInit();const g=AE.gen;let h=topbar("#profile","Profile picture");
+  h+='<div class="card av-ed"><div class="av-prev">'+(AE.mode==="photo"?(AE.img?'<canvas class="av-crop" width="480" height="480" aria-label="Drag to move the photo"></canvas>':(AE.photo?'<img src="'+esc(AE.photo)+'" alt="Your photo">':'')):avSVG(g))+'</div>';
+  h+='<div class="av-acts"><button class="btn" data-act="av-rnd" data-g="f">🎲 Random woman</button><button class="btn" data-act="av-rnd" data-g="m">🎲 Random man</button><label class="btn av-file">📷 Choose from device<input type="file" accept="image/*" id="av-file" hidden></label></div>';
+  if(AE.mode==="gen"){const sw=(k,arr,cur)=>'<div class="av-sw">'+arr.map((c,i)=>'<button data-act="av-set" data-k="'+k+'" data-v="'+i+'" class="'+(cur%arr.length===i?"on":"")+'" style="background:'+c+'" aria-label="'+k+' '+(i+1)+'"></button>').join("")+'</div>';
+    const opt=(k,names,cur)=>'<div class="lseg sm">'+names.map((n,i)=>'<button data-act="av-set" data-k="'+k+'" data-v="'+i+'" class="'+(cur%names.length===i?"on":"")+'">'+n+'</button>').join("")+'</div>';
+    h+='<div class="field"><label>Character</label>'+opt("g",["Woman","Man"],g.g==="m"?1:0)+'</div>';
+    h+='<div class="field"><label>Skin tone</label>'+sw("skin",AVC.skin,g.skin)+'</div>';
+    h+='<div class="field"><label>'+(g.g==="f"?"Scarf colour":"Thobe colour")+'</label>'+sw("main",g.g==="f"?AVC.scarf:AVC.thobe,g.main)+'</div>';
+    if(g.g==="f")h+='<div class="field"><label>Scarf style</label>'+opt("s1",["Plain","With pin","Two-tone"],g.s1)+'</div>';
+    else h+='<div class="field"><label>Cap</label>'+opt("s1",["None","White kufi","Coloured kufi"],g.s1)+'</div><div class="field"><label>Beard</label>'+opt("s2",["None","Short","Full"],g.s2)+'</div><div class="field"><label>Hair and beard colour</label>'+sw("hair",AVC.hair,g.hair||0)+'</div>';
+    h+='<div class="field"><label>Background</label>'+sw("bg",AVC.bg,g.bg)+'</div>'}
+  else if(AE.img){const A=AE.adj;const rg=(k,t,min,max,st,v)=>'<div class="field"><label for="av-'+k+'">'+t+'</label><input type="range" id="av-'+k+'" data-av="'+k+'" min="'+min+'" max="'+max+'" step="'+st+'" value="'+v+'"></div>';
+    h+='<p class="note" style="text-align:center;margin:0 0 8px">Drag the photo to move it.</p>'+rg("z","Zoom",1,4,.01,A.z)+rg("x","Left and right",-1,1,.01,A.x)+rg("y","Up and down",-1,1,.01,A.y)+rg("br","Brightness",50,160,1,A.br)+rg("ct","Contrast",50,160,1,A.ct)+
+      '<div class="btnrow"><button class="btn" data-act="av-rot">⟳ Rotate</button><button class="btn" data-act="av-reset">Reset adjustments</button></div>'}
+  else h+='<p class="note">Choose a new photo from your device to adjust it.</p>';
+  h+='<div class="pbtns" style="margin-top:14px"><button class="btn primary" data-act="av-save">Save picture</button>'+(myAv()?'<button class="btn" data-act="av-del">Remove</button>':'')+'</div>'+
+    (FB_ON&&auth?'<p class="note" style="margin:10px 0 0">Your friends see this picture. Photos are made small and kept with your account.</p>':'<p class="note" style="margin:10px 0 0">Saved on this device. Log in to show it to friends.</p>')+'</div>';
+  $("#view").innerHTML='<div class="learn">'+h+'</div>';aeDraw();aeDrag()}
+function aeDraw(cv,size){cv=cv||document.querySelector(".av-crop");if(!cv||!AE.img)return;const W=size||cv.width;const c=cv.getContext("2d");const A=AE.adj,im=AE.img;
+  const rot=(A.r%4+4)%4,iw=rot%2?im.height:im.width,ih=rot%2?im.width:im.height;const base=W/Math.min(iw,ih)*A.z;
+  const maxX=Math.max(0,(iw*base-W)/2),maxY=Math.max(0,(ih*base-W)/2);
+  c.save();c.clearRect(0,0,W,W);c.fillStyle="#fff";c.fillRect(0,0,W,W);try{c.filter="brightness("+A.br+"%) contrast("+A.ct+"%)"}catch{}
+  c.translate(W/2-A.x*maxX,W/2-A.y*maxY);c.rotate(rot*Math.PI/2);c.scale(base,base);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
+function aeDrag(){const cv=document.querySelector(".av-crop");if(!cv)return;let p=null;
+  cv.addEventListener("pointerdown",e=>{p={x:e.clientX,y:e.clientY,ax:AE.adj.x,ay:AE.adj.y};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener("pointermove",e=>{if(!p)return;const k=2/cv.clientWidth/Math.max(.35,AE.adj.z-.8);AE.adj.x=Math.max(-1,Math.min(1,p.ax-(e.clientX-p.x)*k));AE.adj.y=Math.max(-1,Math.min(1,p.ay-(e.clientY-p.y)*k));AE.dirty=true;aeDraw();
+    const sx=$("#av-x"),sy=$("#av-y");if(sx)sx.value=AE.adj.x;if(sy)sy.value=AE.adj.y});
+  const up=()=>{p=null};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up)}
+function aeLoad(file){if(!file)return;if(!/^image\//.test(file.type)){toast("Please choose an image file");return}const url=URL.createObjectURL(file);const im=new Image();
+  im.onload=()=>{AE.img=im;AE.mode="photo";AE.adj={z:1,x:0,y:0,r:0,br:100,ct:100};AE.dirty=true;renderAvatar()};im.onerror=()=>toast("Couldn't open that image");im.src=url}
+function aeExport(){const cv=document.createElement("canvas");cv.width=cv.height=192;aeDraw(cv,192);let q=.84,d=cv.toDataURL("image/jpeg",q);while(d.length>60000&&q>.4){q-=.12;d=cv.toDataURL("image/jpeg",q)}return d}
+document.addEventListener("change",e=>{if(e.target.id==="av-file"){aeLoad(e.target.files&&e.target.files[0]);e.target.value=""}});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.av;if(!k||!AE)return;AE.adj[k]=+e.target.value;AE.dirty=true;aeDraw()});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^='av-']");if(!b)return;const a=b.dataset.act;if(!AE)aeInit();
+  if(a==="av-rnd"){AE.gen=avRandom(b.dataset.g);AE.mode="gen";AE.dirty=true;renderAvatar()}
+  else if(a==="av-set"){const k=b.dataset.k,v=+b.dataset.v;if(k==="g"){const g=v?"m":"f";if(AE.gen.g!==g)AE.gen=Object.assign(avRandom(g),{skin:AE.gen.skin,bg:AE.gen.bg})}else AE.gen[k]=v;AE.mode="gen";AE.dirty=true;const y=scrollY;renderAvatar();scrollTo(0,y)}
+  else if(a==="av-rot"){AE.adj.r=(AE.adj.r+1)%4;AE.dirty=true;aeDraw()}
+  else if(a==="av-reset"){AE.adj={z:1,x:0,y:0,r:AE.adj.r,br:100,ct:100};renderAvatar()}
+  else if(a==="av-save"){const v=AE.mode==="photo"?(AE.img?aeExport():AE.photo):avEnc(AE.gen);await setMyAv(v);AE=null;toast("Profile picture saved");location.hash="#profile"}
+  else if(a==="av-del"){if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to remove";return}await setMyAv("");AE=null;toast("Profile picture removed");location.hash="#profile"}});
+
+/* ---------- motion: sliding segment indicators, sliding content, swipe ---------- */
+const RM=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const segMem=new Map();let slidePend=0;
+function segKey(g,i){const b=g.querySelector("button[data-act]");return(b?b.dataset.act+(b.dataset.k||""):"seg")+"#"+i}
+function animSegs(){const gs=document.querySelectorAll("#view .seg,#view .lseg,#view .ptabs,#layer .seg,#layer .lseg");const seen={};
+  gs.forEach(g=>{const on=g.querySelector(":scope>button.on");const k0=segKey(g,0);const i=seen[k0]=(seen[k0]||0)+1;const key=segKey(g,i);
+    let ind=g.querySelector(":scope>.sgi");if(!on||!on.offsetWidth){if(ind)ind.style.opacity="0";return}
+    const tab=g.classList.contains("ptabs");const x=on.offsetLeft,y=tab?0:on.offsetTop,w=on.offsetWidth,h=on.offsetHeight;
+    if(!ind){ind=document.createElement("i");ind.className="sgi";ind.setAttribute("aria-hidden","true");g.prepend(ind);g.classList.add("hasi");
+      const last=segMem.get(key);if(last&&!RM()&&(last.x!==x||last.w!==w)){ind.style.transition="none";ind.style.width=last.w+"px";ind.style.height=(tab?2:h)+"px";ind.style.transform="translate("+last.x+"px,"+y+"px)";void ind.offsetWidth;ind.style.transition=""}}
+    ind.style.opacity="1";ind.style.width=w+"px";ind.style.height=(tab?2:h)+"px";ind.style.transform="translate("+x+"px,"+y+"px)";segMem.set(key,{x,w})})}
+function slideIn(){if(!slidePend)return;const d=slidePend;slidePend=0;if(RM())return;
+  document.querySelectorAll("#view .daynav .t,#view .daynav~*,#view .ptab-body").forEach(el=>{if(el.classList.contains("tabs"))return;el.classList.remove("sx-r","sx-l");void el.offsetWidth;el.classList.add(d>0?"sx-r":"sx-l");
+    el.addEventListener("animationend",()=>el.classList.remove("sx-r","sx-l"),{once:true})})}
+let motT=0;const motRun=()=>{cancelAnimationFrame(motT);motT=requestAnimationFrame(()=>{slideIn();animSegs()})};
+new MutationObserver(motRun).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="day"||a==="shift")slidePend=+b.dataset.n||1;
+  else if(a==="period"){const o=["week","month","year"];slidePend=o.indexOf(b.dataset.v)>=o.indexOf(state.period)?1:-1}
+  else if(a==="ptab"){const o=["rewards","community","details"];slidePend=o.indexOf(b.dataset.v)>=o.indexOf(state.pTab||"rewards")?1:-1}
+  if(slidePend)setTimeout(()=>{slidePend=0},500);motRun()},true);
+addEventListener("resize",motRun);
+/* swipe left/right on Today, Summary and the profile tabs */
+let swp=null;
+document.addEventListener("touchstart",e=>{if(e.touches.length!==1||!["today","summary","profile"].includes(state.tab)||state.sheet||state.menu||e.target.closest("input,textarea,select,.tl,.heat,.chart,canvas,.av-crop")){swp=null;return}
+  swp={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
+document.addEventListener("touchend",e=>{if(!swp)return;const t=e.changedTouches[0];const dx=t.clientX-swp.x,dy=t.clientY-swp.y,dt=Date.now()-swp.t;swp=null;
+  if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6||dt>700)return;const dir=dx<0?1:-1;let btn=null;
+  if(state.tab==="today")btn=document.querySelector('#view [data-act=day][data-n="'+dir+'"]');
+  else if(state.tab==="summary")btn=document.querySelector('#view [data-act=shift][data-n="'+dir+'"]');
+  else{const o=["rewards","community","details"];const i=o.indexOf(state.pTab||"rewards")+dir;if(i>=0&&i<3)btn=document.querySelector('#view [data-act=ptab][data-v="'+o[i]+'"]')}
+  if(btn&&!btn.disabled)btn.click()},{passive:true});
+
 function pageHead(title,back,extra){return'<div class="phead">'+(back?'<a class="iconbtn" href="#'+back+'" aria-label="Back">‹</a>':'')+'<h2>'+title+'</h2>'+(extra||"")+'</div>'}
 function ago(iso){if(!iso)return"";const d=new Date(iso),s=(Date.now()-d)/1000;if(s<60)return"now";if(s<3600)return Math.floor(s/60)+"m";if(s<86400)return Math.floor(s/3600)+"h";
   if(s<604800)return d.toLocaleDateString(undefined,{weekday:"short"});return d.toLocaleDateString(undefined,{day:"numeric",month:"short"})}
@@ -1402,12 +1544,12 @@ function renderProfile(){const S=state.settings;const signed=FB_ON&&!!auth;const
   const mt=medalTally(),bt=badgeTally();const medals=mt.gold+mt.silver+mt.bronze;let prayed=0;for(const k in state.logs)for(const p of PRAYERS){const s=state.logs[k][p.k];if(s&&s!=="missed")prayed++}
   const w=weekAward(monday(today0()));const first=Object.keys(state.logs).sort()[0];
   let h='<div class="phead"><h2 class="pname-top">'+esc(signed?name:"Profile")+'</h2><button class="iconbtn plain" data-act="menu" aria-label="Menu">'+hamb+'</button></div>';
-  h+='<div class="prof"><div class="prof-top">'+avatarHTML(signed?name:"☾",signed?auth.uid:"x",88,true)+
+  h+='<div class="prof"><div class="prof-top"><a class="pav" href="#avatar" aria-label="Change profile picture">'+avatarHTML(signed?name:"☾",signed?auth.uid:"me",88,true)+'<span class="cam">📷</span></a>'+
     '<div class="pstats"><div><b class="num">'+prayed.toLocaleString()+'</b><span>prayers</span></div><div><b class="num">'+streakDays()+'</b><span>day streak</span></div><div><b class="num">'+medals+'</b><span>medals</span></div>'+
     '<a href="#community"><b class="num">'+(signed?comm.friends.length:"–")+'</b><span>friends</span></a></div></div>'+
     '<div class="pbio"><b>'+esc(signed?name:"Al Ibada")+(signed&&auth.handle?' <span class="handle">@'+esc(auth.handle)+'</span>':'')+'</b><span class="muted">'+esc(S.city)+(first?' · logging since '+esc(parseKey(first).toLocaleDateString(undefined,{month:"long",year:"numeric"})):'')+'</span>'+
     '<span>'+(w.medal==="grow"?"🌱 Growing this week":"🏅 On track for "+MEDALS[w.medal].n)+' · <b class="num">'+w.points+'</b> points</span></div>'+
-    (state.editProfile&&signed?'<form class="card pedit2" id="pedit-form" novalidate><h3>Edit profile</h3><div class="field"><label for="f-pname">Name</label><input id="f-pname" maxlength="40" value="'+esc(name)+'" autocomplete="name"></div>'+
+    (state.editProfile&&signed?'<form class="card pedit2" id="pedit-form" novalidate><h3>Edit profile</h3><a class="btn sm" href="#avatar" style="display:inline-block;margin:0 0 12px;text-decoration:none">📷 Change profile picture</a><div class="field"><label for="f-pname">Name</label><input id="f-pname" maxlength="40" value="'+esc(name)+'" autocomplete="name"></div>'+
       '<div class="field"><label for="f-phandle">Username</label><div class="atin"><span>@</span><input id="f-phandle" maxlength="21" value="'+esc(auth.handle||"")+'" autocapitalize="none" autocomplete="username" spellcheck="false" placeholder="yourname"></div><span class="note">Friends can find you with this. Letters, numbers, dots and underscores.</span></div>'+
       '<div class="field"><label for="f-pphone">Mobile number (optional)</label><input id="f-pphone" type="tel" inputmode="tel" value="'+esc(auth.phone||"")+'" placeholder="+971 50 123 4567" autocomplete="tel"><span class="note">Only used so friends who know your number can find you. It is never shown to anyone.</span></div>'+
       '<p class="au-err" id="pe-err" role="alert" hidden></p><div class="pbtns"><button class="btn primary" id="pe-go" type="submit">Save</button><button class="btn" type="button" data-act="pedit">Cancel</button></div></form>':
@@ -1723,11 +1865,11 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
   $("#view").innerHTML=h}
 
 function render(){setTimeout(maybeCelebrateWeek,600);applyLook();
-  const T=state.tab;const hi=T==="qada"?(state.qFrom||"summary"):["settings","account","community","friend","chat"].includes(T)?"profile":["quran","read","salah","knowledge","lesson","practice","compare","madhhab"].includes(T)?"learn":T==="admin"?"profile":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
+  const T=state.tab;const hi=T==="qada"?(state.qFrom||"summary"):["settings","account","community","friend","chat","avatar"].includes(T)?"profile":["quran","read","salah","knowledge","lesson","practice","compare","madhhab"].includes(T)?"learn":T==="admin"?"profile":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
   document.body.classList.toggle("no-band",!["today","summary"].includes(T));renderBand();
   if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin"].includes(T))slStop();
   if(T==="summary")renderSummary();else if(T==="settings")renderPrefs();else if(T==="qada")renderQada(state.qAnim);else if(T==="profile")renderProfile();else if(T==="account")renderAccount();
-  else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else if(T==="learn")renderLearn();else if(T==="quran")renderQuran();else if(T==="read")renderReader();else if(T==="salah")renderSalah();else if(T==="lesson")renderLesson();else if(T==="practice")renderPractice();else if(T==="compare")renderCompare();else if(T==="madhhab")renderMadhhab();else if(T==="admin")renderAdmin();else if(T==="knowledge")renderLearnSoon(T);else renderToday();state.qAnim=false;updateDots();
+  else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else if(T==="learn")renderLearn();else if(T==="quran")renderQuran();else if(T==="read")renderReader();else if(T==="salah")renderSalah();else if(T==="lesson")renderLesson();else if(T==="practice")renderPractice();else if(T==="compare")renderCompare();else if(T==="madhhab")renderMadhhab();else if(T==="admin")renderAdmin();else if(T==="avatar")renderAvatar();else if(T==="knowledge")renderLearnSoon(T);else renderToday();state.qAnim=false;updateDots();
   renderLayer()}
 
 /* ---------- sheet & alarm layer ---------- */
@@ -2565,13 +2707,13 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^
       slAd.imp="Done: "+nl+" new lessons, "+nv+" new draft versions, "+skip+" already there."},"Drafts imported")}});
 
 window.__sl=()=>({slAd,SL,SV,state,slA});
-const PAGES=["add","today","summary","profile","settings","account","qada","community","friend","chat","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","admin"];const DEPTH={today:0,summary:0,learn:0,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2,quran:1,salah:1,knowledge:1,read:2,lesson:2,practice:3,compare:3,madhhab:2,admin:2};
+const PAGES=["add","today","summary","profile","settings","account","qada","community","friend","chat","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","admin","avatar"];const DEPTH={today:0,summary:0,learn:0,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2,quran:1,salah:1,knowledge:1,read:2,lesson:2,practice:3,compare:3,madhhab:2,admin:2,avatar:2};
 function route(){let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";
   if(h==="add"){state.addQ=arg?"@"+arg:"";state.found=null;lsSet("alibada.addq",state.addQ);history.replaceState(null,"","#community");h="community"}
   if(h==="community"&&FB_ON&&auth){const q=lsGet("alibada.addq","");if(q){state.addQ=q;lsSet("alibada.addq","");setTimeout(()=>{const i=$("#f-fr-q");if(i){i.value=q;findFriend()}},300)}}
   if(h!=="community"){state.found=null;state.addQ=""}const prev=state.tab;const nt=PAGES.includes(h)?h:"today";
   if(nt==="qada"&&prev!=="qada"){state.qFrom=["profile","settings"].includes(prev)?"profile":prev==="today"?"today":"summary";state.qShow=14;state.qAnim=true}
-  state.qSet=false;if(state.menu){state.menu=false}if(nt!=="community")state.newGroup=false;if(nt!=="profile")state.editProfile=false;
+  state.qSet=false;if(state.menu){state.menu=false}if(nt!=="community")state.newGroup=false;if(nt!=="profile")state.editProfile=false;if(nt==="avatar"&&prev!=="avatar")AE=null;
   if(nt==="madhhab"&&prev!=="madhhab")state.mhBack=state.lastHash&&!state.lastHash.startsWith("#madhhab")?state.lastHash:"#salah";if(nt==="practice"&&prev!=="practice")state.slPr=null;state.lastHash=location.hash||"#today";state.tab=nt;state.arg=arg||null;render();window.scrollTo(0,0);
   const v=$("#view");if(v&&prev&&prev!==nt){v.classList.remove("pg-in","pg-back","pg-fade");void v.offsetWidth;const a=DEPTH[nt]||0,b=DEPTH[prev]||0;v.classList.add(a>b?"pg-in":a<b?"pg-back":"pg-fade")}}
 window.addEventListener("hashchange",route);
