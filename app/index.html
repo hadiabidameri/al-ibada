@@ -17,18 +17,26 @@ body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[h
 :root{
   --bg:#f3f5f8; --surface:#ffffff; --ink:#141a24; --muted:#5d6878; --line:#e2e6ec;
   --band:#0e1a2e; --band2:#1b2d4a; --band-ink:#eef2f8; --band-muted:#9fb0c8; --gold:#e3b24a;
-  --s-missed:#111111; --s-late:#d7263d; --s-ontime:#f5c21b; --s-jamaah:#1e9e57; --s-none:#d3d8e0;
+  --s-missed:#5d6676; --s-late:#ff6b7e; --s-ontime:#ffcd45; --s-jamaah:#22cc8a; --s-none:#dde3ea;
+  --sj1:#4ee8a0; --sj2:#17bf89; --so1:#ffea8f; --so2:#ffc23a; --sl1:#ffa293; --sl2:#ff5c79; --sm1:#7d879a; --sm2:#454d5d;
+  --g-jamaah:linear-gradient(135deg,var(--sj1),var(--sj2)); --g-ontime:linear-gradient(135deg,var(--so1),var(--so2));
+  --g-late:linear-gradient(135deg,var(--sl1),var(--sl2)); --g-missed:linear-gradient(135deg,var(--sm1),var(--sm2));
+  --o-jamaah:#053a26; --o-ontime:#4a3300; --o-late:#4a0c18; --o-missed:#ffffff;
+  --t-jamaah:#0e9963; --t-ontime:#b48200; --t-late:#e0304f;
+  --gl-jamaah:rgba(30,210,140,.55); --gl-ontime:rgba(255,190,50,.55); --gl-late:rgba(255,92,121,.5); --gl-missed:rgba(60,68,84,.42);
   --jring:transparent; --chip:#eef1f5; --shadow:0 1px 2px rgba(14,26,46,.06),0 4px 14px rgba(14,26,46,.05);
   --f-display:"Reem Kufi","Instrument Sans",system-ui,sans-serif;
   --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0b1018; --surface:#141b26; --ink:#e9eef5; --muted:#93a0b2; --line:#253041;
-  --band:#08111f; --band2:#16253d; --s-none:#2c3647; --s-missed:#000000; --jring:#8d99ab; --chip:#1d2633;
+  --band:#08111f; --band2:#16253d; --s-none:#242d3c; --s-missed:#646d80; --sm1:#7b8599; --sm2:#495163; --jring:transparent; --chip:#1d2633;
+  --t-jamaah:#4ee8a0; --t-ontime:#ffd75e; --t-late:#ff8a9a; --gl-jamaah:rgba(46,232,150,.5); --gl-ontime:rgba(255,200,60,.45); --gl-late:rgba(255,100,128,.45); --gl-missed:rgba(0,0,0,.5);
   --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#0b1018; --surface:#141b26; --ink:#e9eef5; --muted:#93a0b2; --line:#253041;
-  --band:#08111f; --band2:#16253d; --s-none:#2c3647; --s-missed:#000000; --jring:#8d99ab; --chip:#1d2633;
+  --band:#08111f; --band2:#16253d; --s-none:#242d3c; --s-missed:#646d80; --sm1:#7b8599; --sm2:#495163; --jring:transparent; --chip:#1d2633;
+  --t-jamaah:#4ee8a0; --t-ontime:#ffd75e; --t-late:#ff8a9a; --gl-jamaah:rgba(46,232,150,.5); --gl-ontime:rgba(255,200,60,.45); --gl-late:rgba(255,100,128,.45); --gl-missed:rgba(0,0,0,.5);
   --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark }
 *{box-sizing:border-box}
 html,body{background:var(--bg)}
@@ -93,10 +101,10 @@ h3{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute
 .lopt{position:relative;border:0;border-radius:18px;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:700;line-height:1.15;min-width:0;transition:transform .12s}
 .lopt:active{transform:scale(.94)}
 .lopt svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
-.lopt.s-missed{background:var(--s-missed);color:#fff;box-shadow:inset 0 0 0 1px var(--jring)}
-.lopt.s-late{background:var(--s-late);color:#fff}
-.lopt.s-ontime{background:var(--s-ontime);color:#2a2200}
-.lopt.s-jamaah{background:var(--s-jamaah);color:#fff}
+.lopt.s-missed{background:var(--g-missed);color:var(--o-missed)}
+.lopt.s-late{background:var(--g-late);color:var(--o-late)}
+.lopt.s-ontime{background:var(--g-ontime);color:var(--o-ontime)}
+.lopt.s-jamaah{background:var(--g-jamaah);color:var(--o-jamaah)}
 .lopt.sel{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--gold)}
 .lopt .tick{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--band);display:grid;place-items:center;font-size:13px;font-weight:800}
 .pclear{grid-column:2/-1;justify-self:start;border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;padding:2px 0;text-decoration:underline}
@@ -113,10 +121,10 @@ h3{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute
 .ptime{color:var(--muted);font-size:13px}
 .ptime .tag{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;color:var(--band);background:var(--gold);border-radius:6px;padding:1px 6px}
 .pill{border:0;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--chip);color:var(--muted)}
-.pill.s-missed{background:var(--s-missed);color:#fff;box-shadow:inset 0 0 0 1px var(--jring)}
-.pill.s-late{background:var(--s-late);color:#fff}
-.pill.s-ontime{background:var(--s-ontime);color:#2a2200}
-.pill.s-jamaah{background:var(--s-jamaah);color:#fff}
+.pill.s-missed{background:var(--g-missed);color:var(--o-missed)}
+.pill.s-late{background:var(--g-late);color:var(--o-late)}
+.pill.s-ontime{background:var(--g-ontime);color:var(--o-ontime)}
+.pill.s-jamaah{background:var(--g-jamaah);color:var(--o-jamaah)}
 .bell{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;color:var(--muted)}
 .bell.on{color:var(--gold);border-color:var(--gold)}
 .bell svg{width:18px;height:18px}
@@ -134,10 +142,10 @@ h3{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .opt{border:2px solid transparent;border-radius:16px;padding:16px 12px;font-size:16px;font-weight:700;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:84px}
 .opt small{font-weight:500;font-size:12px;opacity:.85}
-.opt.s-missed{background:var(--s-missed);color:#fff;box-shadow:inset 0 0 0 1px var(--jring)}
-.opt.s-late{background:var(--s-late);color:#fff}
-.opt.s-ontime{background:var(--s-ontime);color:#2a2200}
-.opt.s-jamaah{background:var(--s-jamaah);color:#fff}
+.opt.s-missed{background:var(--g-missed);color:var(--o-missed)}
+.opt.s-late{background:var(--g-late);color:var(--o-late)}
+.opt.s-ontime{background:var(--g-ontime);color:var(--o-ontime)}
+.opt.s-jamaah{background:var(--g-jamaah);color:var(--o-jamaah)}
 .opt.sel{border-color:var(--gold);outline:3px solid var(--gold);outline-offset:-6px}
 .sheet .actions{display:flex;gap:10px;margin-top:12px}
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;font-weight:600}
@@ -165,10 +173,10 @@ a.btn{color:var(--ink)}
 .tile .n{font-family:var(--f-display);font-size:30px;font-weight:700;line-height:1}
 .tile .l{font-size:12px;font-weight:600;opacity:.9}
 .tile .p{font-size:11px;opacity:.8}
-.tile.s-missed{background:var(--s-missed);color:#fff;box-shadow:inset 0 0 0 1px var(--jring)}
-.tile.s-late{background:var(--s-late);color:#fff}
-.tile.s-ontime{background:var(--s-ontime);color:#2a2200}
-.tile.s-jamaah{background:var(--s-jamaah);color:#fff}
+.tile.s-missed{background:var(--g-missed);color:var(--o-missed)}
+.tile.s-late{background:var(--g-late);color:var(--o-late)}
+.tile.s-ontime{background:var(--g-ontime);color:var(--o-ontime)}
+.tile.s-jamaah{background:var(--g-jamaah);color:var(--o-jamaah)}
 @media (max-width:380px){.tiles{grid-template-columns:repeat(2,1fr)}}
 .donutrow{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center}
 @media (max-width:420px){.donutrow{grid-template-columns:1fr;justify-items:center}}
@@ -176,7 +184,7 @@ a.btn{color:var(--ink)}
 .legend .li{display:grid;grid-template-columns:14px 1fr auto auto;gap:8px;align-items:center;font-size:14px}
 .legend .sw{width:14px;height:14px;border-radius:4px}
 .legend .pc{color:var(--muted);font-size:12px;min-width:38px;text-align:right}
-.sw.s-missed{background:var(--s-missed);box-shadow:inset 0 0 0 1px var(--jring)}.sw.s-late{background:var(--s-late)}.sw.s-ontime{background:var(--s-ontime)}.sw.s-jamaah{background:var(--s-jamaah)}.sw.s-none{background:var(--s-none)}
+.sw.s-missed{background:var(--g-missed);}.sw.s-late{background:var(--g-late)}.sw.s-ontime{background:var(--g-ontime)}.sw.s-jamaah{background:var(--g-jamaah)}.sw.s-none{background:var(--s-none)}
 .scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .chart{display:block;width:100%;height:auto}
 .chart text{fill:var(--muted);font-family:var(--f-body);font-size:10px}
@@ -187,7 +195,7 @@ a.btn{color:var(--ink)}
 .bp-h .pct{font-size:12px;color:var(--muted)}
 .stack{display:flex;height:22px;border-radius:7px;overflow:hidden;background:var(--s-none)}
 .stack i{display:block;height:100%}
-.stack i.s-missed{background:var(--s-missed);box-shadow:inset 0 0 0 1px var(--jring)}.stack i.s-late{background:var(--s-late)}.stack i.s-ontime{background:var(--s-ontime)}.stack i.s-jamaah{background:var(--s-jamaah)}
+.stack i.s-missed{background:var(--g-missed);}.stack i.s-late{background:var(--g-late)}.stack i.s-ontime{background:var(--g-ontime)}.stack i.s-jamaah{background:var(--g-jamaah)}
 .bp-c{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12px;color:var(--muted)}
 .bp-c span{display:inline-flex;align-items:center;gap:5px}
 .bp-c .sw{width:9px;height:9px;border-radius:3px;display:inline-block}
@@ -204,7 +212,7 @@ a.btn{color:var(--ink)}
 .toggle:last-child{border-bottom:0}
 .toggle input{width:44px;height:26px;appearance:none;-webkit-appearance:none;background:var(--s-none);border-radius:20px;position:relative;cursor:pointer;flex:none;transition:background .15s}
 .toggle input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
-.toggle input:checked{background:var(--s-jamaah)}
+.toggle input:checked{background:var(--g-jamaah)}
 .toggle input:checked::after{transform:translateX(18px)}
 .note{font-size:13px;color:var(--muted);line-height:1.5}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px}
@@ -245,7 +253,7 @@ a.btn{color:var(--ink)}
 .qchips{display:flex;gap:5px}
 .qchips span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;background:var(--surface);border-radius:10px;padding:6px 2px;font-size:11px;color:var(--muted);font-weight:600}
 .qchips b{font-size:13px;color:var(--ink)}
-.field input[type=range]{padding:0;accent-color:var(--s-jamaah)}
+.field input[type=range]{padding:0;accent-color:var(--t-jamaah)}
 .qgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
 .qcol{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center}
 .qcol b{font-family:var(--f-display);font-size:26px;line-height:1}
@@ -295,12 +303,12 @@ a.btn{color:var(--ink)}
 .qrow .ar{font-family:var(--f-display);color:var(--muted)}
 .qrow .meta{font-size:12px;color:var(--muted);margin-top:1px}
 .qprog{grid-column:1/-1;height:7px;border-radius:6px;background:var(--chip);overflow:hidden}
-.qprog i{display:block;height:100%;background:linear-gradient(90deg,#5fd393,var(--s-jamaah));border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1);animation:growx .9s cubic-bezier(.2,.8,.2,1)}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--sj1),var(--sj2));border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1);animation:growx .9s cubic-bezier(.2,.8,.2,1)}
 @keyframes growx{from{width:0}}
 .qact{display:flex;align-items:center;gap:6px}
 .qminus{width:36px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:18px;color:var(--muted)}
-.qplus{border:0;border-radius:12px;padding:0 12px;height:38px;background:var(--s-jamaah);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(30,158,87,.3);transition:transform .12s}
-.qplus .c{background:rgba(255,255,255,.22);border-radius:8px;padding:1px 6px;font-size:11px}
+.qplus{border:0;border-radius:12px;padding:0 12px;height:38px;background:var(--g-jamaah);color:var(--o-jamaah);font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px -4px var(--gl-jamaah),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .12s}
+.qplus .c{background:rgba(255,255,255,.38);border-radius:8px;padding:1px 6px;font-size:11px}
 .qplus:disabled{opacity:.4;box-shadow:none;cursor:default}
 .qplus:active{transform:scale(.94)}
 .seg.sm button{padding:5px 0;font-size:12px}
@@ -321,8 +329,8 @@ a.btn{color:var(--ink)}
 .qd-items{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .qchip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 6px;border-radius:10px;padding:5px 10px;font-size:12px;font-weight:700;line-height:1.3}
 .qchip small{font-weight:500;opacity:.85;font-size:11.5px}
-.qchip.made{background:color-mix(in srgb,var(--s-jamaah) 15%,var(--surface));color:var(--s-jamaah)}
-.qchip.miss{background:var(--s-missed);color:#fff;box-shadow:inset 0 0 0 1px var(--jring)}
+.qchip.made{background:color-mix(in srgb,var(--s-jamaah) 15%,var(--surface));color:var(--t-jamaah)}
+.qchip.miss{background:var(--g-missed);color:#fff;}
 .qchip.man{background:color-mix(in srgb,var(--q-man) 15%,var(--surface));color:var(--q-man)}
 .qnet{font-family:var(--f-display);font-size:17px;padding-top:1px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -338,7 +346,7 @@ a.qsum:active{transform:scale(.985)}
 .acct-me{display:flex;align-items:center;gap:12px}
 .avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 30% 30%,var(--band2),var(--band));color:var(--gold);font-family:var(--f-display);font-size:22px;font-weight:700}
 .acct .note .sync{display:inline-flex;margin-right:6px;color:var(--muted)}
-.au-err{background:color-mix(in srgb,var(--s-late) 12%,var(--surface));color:var(--s-late);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;margin:0 0 12px}
+.au-err{background:color-mix(in srgb,var(--s-late) 12%,var(--surface));color:var(--t-late);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;margin:0 0 12px}
 /* Profile, community and chat */
 body.no-band .band{display:none}
 body.no-band main{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
@@ -380,7 +388,7 @@ a.commcard{display:block;color:inherit;text-decoration:none}
 .avrow{display:flex;margin:12px 0 10px;padding-left:8px}.avrow .av{margin-left:-8px;box-shadow:0 0 0 2px var(--surface)}
 .avrow .more{margin-left:6px;align-self:center;font-weight:700;color:var(--muted)}
 .cpills{display:flex;flex-wrap:wrap;gap:6px}.cp{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--muted)}
-.cp.hot{background:var(--s-late);color:#fff}
+.cp.hot{background:var(--g-late);color:var(--o-late)}
 .lb{display:flex;flex-direction:column}
 .lbrow{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .lbrow:last-child{border-bottom:0}.lbrow.me{background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:12px}
@@ -388,7 +396,7 @@ a.commcard{display:block;color:inherit;text-decoration:none}
 .lbn{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.lbn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pts{font-family:var(--f-display);font-size:20px;min-width:34px;text-align:right}
 .d7{display:flex;gap:3px}.d7 i{width:10px;height:10px;border-radius:3px;background:var(--s-none)}
-.d7 i.s-missed,.wk7 i.s-missed{background:var(--s-missed);box-shadow:inset 0 0 0 1px var(--jring)}.d7 i.s-late,.wk7 i.s-late{background:var(--s-late)}.d7 i.s-ontime,.wk7 i.s-ontime{background:var(--s-ontime)}.d7 i.s-jamaah,.wk7 i.s-jamaah{background:var(--s-jamaah)}
+.d7 i.s-missed,.wk7 i.s-missed{background:var(--g-missed);}.d7 i.s-late,.wk7 i.s-late{background:var(--g-late)}.d7 i.s-ontime,.wk7 i.s-ontime{background:var(--g-ontime)}.d7 i.s-jamaah,.wk7 i.s-jamaah{background:var(--g-jamaah)}
 .wk7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.wk7>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
 .wk7 i{width:100%;max-width:34px;height:14px;border-radius:4px;background:var(--s-none)}
 .dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0}.dl dt{color:var(--muted);font-size:13px}.dl dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
@@ -399,25 +407,25 @@ a.commcard{display:block;color:inherit;text-decoration:none}
 .grpform{display:flex;flex-direction:column;gap:10px;margin:8px 0 12px;animation:drop .2s ease-out}
 .grpform input#f-grp-title{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px}
 .grplist{display:flex;flex-direction:column;max-height:240px;overflow:auto}
-.grpitem{display:flex;align-items:center;gap:10px;padding:6px 2px}.grpitem span:not(.av){flex:1}.grpitem input{width:20px;height:20px;accent-color:var(--s-jamaah)}
+.grpitem{display:flex;align-items:center;gap:10px;padding:6px 2px}.grpitem span:not(.av){flex:1}.grpitem input{width:20px;height:20px;accent-color:var(--t-jamaah)}
 .chatlist{display:flex;flex-direction:column}
 .chatrow{display:flex;align-items:center;gap:12px;padding:10px 2px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
 .chatrow:last-child{border-bottom:0}
 .chn{flex:1;min-width:0;display:flex;flex-direction:column}.chn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .chatrow.unread .chn b,.chatrow.unread .chn span{color:var(--ink);font-weight:700}
-.cht{font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:flex-end;gap:6px}.cht i{width:10px;height:10px;border-radius:50%;background:var(--s-jamaah)}
+.cht{font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:flex-end;gap:6px}.cht i{width:10px;height:10px;border-radius:50%;background:var(--g-jamaah)}
 .chathead{position:sticky;top:0;z-index:6;background:var(--bg);padding:6px 0;margin-top:-6px}
 .chathead h2{font-size:17px}.chathead small a{color:var(--gold)}
 .msgs{display:flex;flex-direction:column;gap:4px;padding-bottom:70px;min-height:50vh}
 .mday{align-self:center;font-size:11px;font-weight:700;color:var(--muted);background:var(--chip);border-radius:999px;padding:3px 10px;margin:10px 0 6px}
 .msg{max-width:80%;align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:7px 12px 5px;display:flex;flex-direction:column;animation:fadeUp .22s ease-out}
-.msg.mine{align-self:flex-end;background:var(--s-jamaah);border-color:transparent;color:#fff;border-radius:18px 18px 6px 18px}
+.msg.mine{align-self:flex-end;background:var(--g-jamaah);border-color:transparent;color:var(--o-jamaah);border-radius:18px 18px 6px 18px}
 .msg.pend{opacity:.6}.msg .mn{font-size:12px}.msg .mt{white-space:pre-wrap;overflow-wrap:anywhere}
 .msg small{align-self:flex-end;font-size:10px;opacity:.7}
 .composer{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;gap:8px;max-width:560px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,var(--bg) 30%)}
 .composer input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 16px;box-shadow:var(--shadow)}
-.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--s-jamaah);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 8px rgba(30,158,87,.35)}
-.tabs a{position:relative}.tabs a.dot::after{content:"";position:absolute;top:6px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--s-late);border:2px solid var(--surface)}
+.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--g-jamaah);color:var(--o-jamaah);display:grid;place-items:center;flex:none;box-shadow:0 4px 14px -4px var(--gl-jamaah),inset 0 1px 0 rgba(255,255,255,.45)}
+.tabs a{position:relative}.tabs a.dot::after{content:"";position:absolute;top:6px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--g-late);border:2px solid var(--surface)}
 .menu-scrim{position:fixed;inset:0;background:rgba(5,10,20,.45);z-index:40;animation:fadein .2s}
 .menu{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);z-index:41;background:var(--surface);box-shadow:-10px 0 30px rgba(0,0,0,.2);padding:calc(env(safe-area-inset-top,0px) + 18px) 14px 20px;display:flex;flex-direction:column;gap:4px;animation:slidein .26s cubic-bezier(.2,.8,.2,1)}
 .menu .mh{display:flex;align-items:center;gap:12px;padding:4px 6px 14px;border-bottom:1px solid var(--line);margin-bottom:6px}
@@ -654,8 +662,8 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .sl-rk a,.sl-rk span{font-size:12px;padding:4px 8px;border-radius:99px;background:var(--chip);text-decoration:none;color:var(--ink)}
 .sl-q{margin:10px 0}
 .sl-qo{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.sl-qo .ok{background:var(--s-jamaah);color:#fff;border-color:var(--s-jamaah)}
-.sl-qo .bad{background:var(--s-late);color:#fff;border-color:var(--s-late)}
+.sl-qo .ok{background:var(--g-jamaah);color:var(--o-jamaah);border-color:var(--t-jamaah)}
+.sl-qo .bad{background:var(--g-late);color:var(--o-late);border-color:var(--t-late)}
 .sl-qo button:disabled{opacity:1}
 .sl-score{font-weight:700}
 .sl-ban{border-radius:12px;padding:8px 12px;font-size:13px;margin:0 0 10px;background:color-mix(in srgb,#e08a1e 16%,var(--surface));border:1px solid color-mix(in srgb,#e08a1e 45%,var(--line))}
@@ -677,13 +685,13 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .sl-prh{display:flex;gap:12px;align-items:center}
 .sl-dots{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:10px}
 .sl-dots i{width:8px;height:8px;border-radius:50%;background:var(--chip)}
-.sl-dots i.d{background:var(--s-jamaah)}.sl-dots i.c{background:var(--gold)}
+.sl-dots i.d{background:var(--g-jamaah)}.sl-dots i.c{background:var(--gold)}
 .sl-mlnote{border-left:3px solid var(--gold);padding-left:8px}
 /* admin */
 .sl-who{font-size:13px;color:var(--muted);margin:0 0 10px}
 .sl-adt{margin:0 0 12px;overflow-x:auto}
 .sl-adt button{font-size:12px;padding:7px 8px}
-.sl-err{color:var(--s-late)}
+.sl-err{color:var(--t-late)}
 .sl-adsec h3{margin:0 0 8px;font-size:15px}
 .sl-adl{padding:8px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .sl-chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
@@ -701,7 +709,7 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .sl-ebh span{display:flex;gap:4px}
 .sl-ad textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}
 .sl-ad textarea.sl-json{font-family:ui-monospace,Menlo,monospace;font-size:12px}
-.sl-ad textarea.bad{border-color:var(--s-late);box-shadow:0 0 0 2px color-mix(in srgb,var(--s-late) 30%,transparent)}
+.sl-ad textarea.bad{border-color:var(--t-late);box-shadow:0 0 0 2px color-mix(in srgb,var(--s-late) 30%,transparent)}
 .sl-ad textarea[dir=rtl]{font-family:var(--f-quran);font-size:20px}
 .sl-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sl-addb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
@@ -712,13 +720,13 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .sl-tbl table{border-collapse:collapse;font-size:12px;min-width:1400px}
 .sl-tbl th,.sl-tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;max-width:220px}
 .sl-tbl th{background:var(--chip);position:sticky;top:0}
-.sl-tbl td.miss{color:var(--s-late)}
-.sl-smp{font-size:10px;color:var(--s-late);font-style:normal;font-weight:700}
+.sl-tbl td.miss{color:var(--t-late)}
+.sl-smp{font-size:10px;color:var(--t-late);font-style:normal;font-weight:700}
 .sl-hrow{padding:8px 0;border-top:1px solid var(--line);font-size:13px}
 .sl-hrow .btn{margin-top:6px}
 .sl-rv{border-color:var(--gold)}
 .sl-acts h3,.sl-rv h3{margin-top:0}
-.sl-del{margin-top:10px;color:var(--s-late)}
+.sl-del{margin-top:10px;color:var(--t-late)}
 .sl-person .btn{flex:none}
 .sl-setmh{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:inherit;margin-bottom:12px}.sl-setmh>span:first-child{display:flex;flex-direction:column;gap:2px}.sl-setmh .lgo svg{width:18px;height:18px;margin:0}
 :root{--surf:#ffffff}
@@ -792,9 +800,24 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .sx-r{animation:sxR .34s cubic-bezier(.2,.8,.2,1)}
 .sx-l{animation:sxL .34s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion: reduce){.sgi{transition:none}.sx-r,.sx-l{animation:none}}
+
+/* Luminous status colours (Hadi chose option A, 2026-12-11): light gradient + glow + fine dot texture */
+:is(.tile,.opt,.lopt,.pill).s-jamaah{--sg:var(--g-jamaah);--sgl:var(--gl-jamaah)}
+:is(.tile,.opt,.lopt,.pill).s-ontime{--sg:var(--g-ontime);--sgl:var(--gl-ontime)}
+:is(.tile,.opt,.lopt,.pill).s-late{--sg:var(--g-late);--sgl:var(--gl-late)}
+:is(.tile,.opt,.lopt,.pill).s-missed{--sg:var(--g-missed);--sgl:var(--gl-missed)}
+:is(.tile,.opt,.lopt,.pill):is(.s-jamaah,.s-ontime,.s-late,.s-missed){background:radial-gradient(130% 90% at 12% 0%,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.5px) 0 0/7px 7px,var(--sg);box-shadow:0 8px 20px -9px var(--sgl),inset 0 1px 0 rgba(255,255,255,.5)}
+.pill.ico:is(.s-jamaah,.s-ontime,.s-late,.s-missed){box-shadow:0 5px 14px -5px var(--sgl),inset 0 1px 0 rgba(255,255,255,.55)}
+.lopt.sel{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--gold),0 8px 20px -8px var(--sgl)}
+.prayer .stripe{box-shadow:2px 0 10px -2px rgba(255,255,255,.3)}
+.donutrow>svg,.dayring>svg{filter:drop-shadow(0 6px 14px rgba(30,210,140,.16))}
+:root[data-palette="contrast"] :is(.tile,.opt,.lopt,.pill):is(.s-jamaah,.s-ontime,.s-late,.s-missed){background:var(--sg);box-shadow:none}
+:root[data-palette="contrast"] .lopt.sel{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--gold)}
+:root[data-palette="contrast"] :is(.donutrow,.dayring)>svg{filter:none}
 </style>
 
 <div class="app">
+<svg id="sgdefs" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><linearGradient id="sg-jamaah" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sj1)"/><stop offset="1" style="stop-color:var(--sj2)"/></linearGradient><linearGradient id="sg-ontime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--so1)"/><stop offset="1" style="stop-color:var(--so2)"/></linearGradient><linearGradient id="sg-late" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sl1)"/><stop offset="1" style="stop-color:var(--sl2)"/></linearGradient><linearGradient id="sg-missed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sm1)"/><stop offset="1" style="stop-color:var(--sm2)"/></linearGradient></defs></svg>
   <header class="band"><div class="wrap" id="band"></div></header>
   <main class="wrap" id="view"></main>
 </div>
@@ -828,6 +851,7 @@ const ICONS={
  late:'<svg viewBox="0 0 48 48"><circle cx="23" cy="26" r="16" fill="#fff"/><circle cx="23" cy="26" r="12.5" fill="none" stroke="#f8c9cf" stroke-width="2"/><path d="M23 17v9l6 4" stroke="#b81d30" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="26" r="2" fill="#b81d30"/><path d="M40 10q3 4 0 6.5q-3-2.5 0-6.5z" fill="#fff"/><path d="M3 14h5M2 20h4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
  ontime:'<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="#fff"/><path d="M16 26.5l5.5 5.5L33 20.5" stroke="#c99400" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 6l1.3 3.2L44.5 10.5l-3.2 1.3L40 15l-1.3-3.2L35.5 10.5l3.2-1.3z" fill="#fff"/><circle cx="7" cy="12" r="2" fill="#fff"/></svg>',
  jamaah:'<svg viewBox="0 0 48 48"><path d="M14 13q10-11 20 0z" fill="#e3b24a"/><rect x="23.2" y="3" width="1.6" height="4" rx=".8" fill="#e3b24a"/><circle cx="11" cy="24" r="4.6" fill="#fff"/><path d="M3.5 41q0-10 7.5-10t7.5 10z" fill="#fff"/><circle cx="37" cy="24" r="4.6" fill="#fff"/><path d="M29.5 41q0-10 7.5-10t7.5 10z" fill="#fff"/><circle cx="24" cy="21.5" r="5.4" fill="#fff"/><path d="M15 42q0-12 9-12t9 12z" fill="#fff" stroke="#157a42" stroke-width="1.2"/></svg>'};
+const sf=k=>k&&k!=="none"?"url(#sg-"+k+")":"var(--s-none)";
 const SNAME=Object.fromEntries(STATUSES.map(s=>[s.k,s.n]));
 const METHODS={
   MWL:{n:"Muslim World League",fajr:18,isha:17},
@@ -1121,7 +1145,7 @@ function renderBand(){
     '<rect x="8" y="14" width="'+(W-16)+'" height="8" rx="4" fill="url(#sky)"/>';
   let prevX=-99,alt=false;
   PRAYERS.forEach(p=>{const s=(state.logs[tk]||{})[p.k];const cx=x(T[p.k]);alt=(cx-prevX<52)?!alt:false;prevX=cx;const dy=alt?28:0;
-    const fill=s?"var(--s-"+s+")":"var(--band)";
+    const fill=s?sf(s):"var(--band)";
     tl+='<circle cx="'+cx.toFixed(1)+'" cy="18" r="7" fill="'+fill+'" stroke="'+(s?"#fff":"#9fb0c8")+'" stroke-width="1.5"/>'+
       '<text x="'+cx.toFixed(1)+'" y="'+(40+dy)+'" text-anchor="middle" fill="#eef2f8" font-size="11" font-weight="600" font-family="Instrument Sans,system-ui">'+p.n+'</text>'+
       '<text x="'+cx.toFixed(1)+'" y="'+(53+dy)+'" text-anchor="middle" fill="#9fb0c8" font-size="10" font-family="Instrument Sans,system-ui">'+esc(fmtH(T[p.k]).replace(/ (AM|PM)/,""))+'</text>'});
@@ -1137,7 +1161,7 @@ function renderBand(){
 
 function ring(day,size){// 5-segment day ring
   const r=size/2-8,c=size/2,C=2*Math.PI*r,seg=C/5,gap=6;let s='<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" role="img" aria-label="Day ring">';
-  PRAYERS.forEach((p,i)=>{const st=day[p.k];const col=st?"var(--s-"+st+")":"var(--s-none)";
+  PRAYERS.forEach((p,i)=>{const st=day[p.k];const col=sf(st);
     s+='<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="12" stroke-dasharray="'+(seg-gap).toFixed(2)+' '+(C-seg+gap).toFixed(2)+'" stroke-dashoffset="'+(-i*seg+C/4).toFixed(2)+'"/>'});
   const n=PRAYERS.filter(p=>day[p.k]&&day[p.k]!=="missed").length;
   s+='<text x="'+c+'" y="'+(c+2)+'" text-anchor="middle" font-family="Reem Kufi,system-ui" font-size="26" font-weight="700" fill="var(--ink)">'+n+'/5</text>'+
@@ -1189,10 +1213,10 @@ function qadaCounts(){const q=normQada(state.settings.qada);const missed={};PRAY
   return{q,missed,owe,total,done}}
 function qadaCard(){const Q=qadaCounts();const max=Math.max(1,...PRAYERS.map(p=>Q.owe[p.k]));
   return'<div class="card" id="qada"><div class="row between" style="align-items:flex-start"><div><h3 style="margin-bottom:4px">Prayers to make up · Qada</h3>'+
-    '<div class="headline">'+(Q.total?'You have <b class="num" style="color:var(--ink)">'+Q.total.toLocaleString()+'</b> prayer'+(Q.total===1?"":"s")+' to make up.':'<b style="color:var(--s-jamaah)">Nothing to make up.</b> Alhamdulillah.')+'</div></div>'+
+    '<div class="headline">'+(Q.total?'You have <b class="num" style="color:var(--ink)">'+Q.total.toLocaleString()+'</b> prayer'+(Q.total===1?"":"s")+' to make up.':'<b style="color:var(--t-jamaah)">Nothing to make up.</b> Alhamdulillah.')+'</div></div>'+
     '<a class="btn" href="#qada" style="text-decoration:none;flex:none">Open ›</a></div>'+
-    '<div class="qgrid">'+PRAYERS.map(p=>{const n=Q.owe[p.k];return'<div class="qcol"><div class="qbar"><i style="height:'+(100*n/max).toFixed(1)+'%;background:'+(n?"var(--ink)":"var(--s-jamaah)")+'"></i></div>'+
-      '<b class="num" style="color:'+(n?"var(--ink)":"var(--s-jamaah)")+(n>=1000?";font-size:17px":n>=100?";font-size:21px":"")+'">'+n.toLocaleString()+'</b><span>'+p.n+'</span>'+
+    '<div class="qgrid">'+PRAYERS.map(p=>{const n=Q.owe[p.k];return'<div class="qcol"><div class="qbar"><i style="height:'+(100*n/max).toFixed(1)+'%;background:'+(n?"var(--ink)":"var(--g-jamaah)")+'"></i></div>'+
+      '<b class="num" style="color:'+(n?"var(--ink)":"var(--t-jamaah)")+(n>=1000?";font-size:17px":n>=100?";font-size:21px":"")+'">'+n.toLocaleString()+'</b><span>'+p.n+'</span>'+
       '<button class="qbtn" data-act="madeup" data-p="'+p.k+'" '+(n?"":"disabled")+' aria-label="Made up one '+p.n+'">✓ Made up 1</button></div>'}).join("")+'</div>'+
     '<p class="note" style="margin:10px 0 0">Counts every prayer you logged as Not prayed'+(PRAYERS.some(p=>Q.q.backlog[p.k])?", plus the older missed prayers you entered":"")+', minus the ones you made up ('+Q.done+' so far). Tap “Made up 1” after you pray a Qada. Open the Qada page to see every day.</p>'+(Q.total?'<p class="note" style="margin:6px 0 0"><b>'+esc(finishText(Q.total,Q.q.perDay))+'</b></p>':"")+'</div>'}
 /* ---------- Qada module: day-wise history, full page, summary card ---------- */
@@ -1230,15 +1254,15 @@ function qChart(b,h){h=h||150;const W=340,padL=6,padR=6,n=b.length,bw=(W-padL-pa
   s+='<line x1="0" x2="'+W+'" y1="'+zero.toFixed(1)+'" y2="'+zero.toFixed(1)+'" stroke="var(--line)" stroke-width="1.5"/>';
   b.forEach((x,i)=>{const X=padL+i*bw+bw*.16,w=bw*.68;
     if(x.today)s+='<rect x="'+(padL+i*bw)+'" y="'+top+'" width="'+bw+'" height="'+(bot-top)+'" rx="6" fill="color-mix(in srgb,var(--gold) 16%,transparent)"/>';
-    if(x.made){const H=Math.max(2,x.made*sc);s+='<rect class="gu" style="animation-delay:'+(i*18)+'ms" x="'+X.toFixed(1)+'" y="'+(zero-H).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+H.toFixed(1)+'" rx="'+Math.min(4,w/2).toFixed(1)+'" fill="var(--s-jamaah)"><title>'+esc(x.t)+': '+x.made+' made up</title></rect>';
-      if(n<=12||x.made===mu)s+='<text x="'+(X+w/2).toFixed(1)+'" y="'+(zero-H-3).toFixed(1)+'" text-anchor="middle" style="font-weight:700;fill:var(--s-jamaah)">'+x.made+'</text>'}
-    if(x.miss){const H=Math.max(2,x.miss*sc);s+='<rect class="gd" style="animation-delay:'+(i*18)+'ms" x="'+X.toFixed(1)+'" y="'+(zero+1).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+H.toFixed(1)+'" rx="'+Math.min(4,w/2).toFixed(1)+'" fill="var(--s-missed)" stroke="var(--jring)"><title>'+esc(x.t)+': '+x.miss+' missed</title></rect>'}
+    if(x.made){const H=Math.max(2,x.made*sc);s+='<rect class="gu" style="animation-delay:'+(i*18)+'ms" x="'+X.toFixed(1)+'" y="'+(zero-H).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+H.toFixed(1)+'" rx="'+Math.min(4,w/2).toFixed(1)+'" fill="url(#sg-jamaah)"><title>'+esc(x.t)+': '+x.made+' made up</title></rect>';
+      if(n<=12||x.made===mu)s+='<text x="'+(X+w/2).toFixed(1)+'" y="'+(zero-H-3).toFixed(1)+'" text-anchor="middle" style="font-weight:700;fill:var(--t-jamaah)">'+x.made+'</text>'}
+    if(x.miss){const H=Math.max(2,x.miss*sc);s+='<rect class="gd" style="animation-delay:'+(i*18)+'ms" x="'+X.toFixed(1)+'" y="'+(zero+1).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+H.toFixed(1)+'" rx="'+Math.min(4,w/2).toFixed(1)+'" fill="url(#sg-missed)"><title>'+esc(x.t)+': '+x.miss+' missed</title></rect>'}
     if(x.l)s+='<text x="'+(padL+i*bw+bw/2).toFixed(1)+'" y="'+(h-3)+'" text-anchor="middle"'+(x.today?' style="font-weight:700;fill:var(--ink)"':'')+'>'+esc(x.l)+'</text>'});
   return s+'</svg>'}
 function qRing(done,total,size,stroke,track){const r=size/2-stroke/2-2,c=size/2,C=2*Math.PI*r,f=total?Math.min(1,done/total):0;
   return'<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="'+stroke+'"/>'+
     '<circle class="qarc" style="--C:'+C.toFixed(1)+'" cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="url(#qg'+size+')" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-f)).toFixed(1)+'" transform="rotate(-90 '+c+' '+c+')"/>'+
-    '<defs><linearGradient id="qg'+size+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd393"/><stop offset="1" stop-color="#1e9e57"/></linearGradient></defs></svg>'}
+    '<defs><linearGradient id="qg'+size+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ee8a0"/><stop offset="1" stop-color="#17bf89"/></linearGradient></defs></svg>'}
 const pn=k=>k==="_"?"prayer not saved":(PRAYERS.find(p=>p.k===k)||{n:k}).n;
 const fmtD=(k,o)=>parseKey(k).toLocaleDateString(undefined,o||{weekday:"short",day:"numeric",month:"short"});
 function qDayHTML(d,i){const made=logTot(d.made),miss=d.miss.length;let addN=0,adjM=0;d.adds.forEach(a=>{addN+=sumObj(a.p);adjM+=sumObj(a.m)});
@@ -1251,21 +1275,21 @@ function qDayHTML(d,i){const made=logTot(d.made),miss=d.miss.length;let addN=0,a
     if(ap)c+='<span class="qchip man">'+(ap>0?"+":"−")+Math.abs(ap).toLocaleString()+' '+src+'<small>'+Object.entries(a.p).map(([k,n])=>pn(k)+" "+(n>0?"+":"−")+Math.abs(n)).join(" · ")+'</small></span>';
     if(am)c+='<span class="qchip man">Made-up count '+(am>0?"+":"−")+Math.abs(am)+' · entered manually<small>'+Object.entries(a.m).map(([k,n])=>pn(k)+" "+(n>0?"+":"−")+Math.abs(n)).join(" · ")+'</small></span>'});
   return'<div class="qday" style="--c:'+col+';animation-delay:'+Math.min(i,12)*30+'ms"><i class="qdot"></i><div><div class="qd-date"><b>'+esc(lbl)+'</b> <small>'+esc(d.k===tk||lbl==="Yesterday"?fmtD(d.k,{day:"numeric",month:"short"})+" · ":"")+esc(hijri(parseKey(d.k)))+'</small></div><div class="qd-items">'+c+'</div></div>'+
-    '<b class="qnet num" style="color:'+(net>0?"var(--ink)":net<0?"var(--s-jamaah)":"var(--muted)")+'" title="Change in prayers to make up">'+(net>0?"+":net<0?"−":"")+Math.abs(net).toLocaleString()+'</b></div>'}
+    '<b class="qnet num" style="color:'+(net>0?"var(--ink)":net<0?"var(--t-jamaah)":"var(--muted)")+'" title="Change in prayers to make up">'+(net>0?"+":net<0?"−":"")+Math.abs(net).toLocaleString()+'</b></div>'}
 function qadaSummaryCard(start,end,word){const q=normQada(state.settings.qada);const Q=qadaCounts();let made=0,miss=0,man=0;const b=[];
   const tk=keyOf(today0());let i=0;for(let d=new Date(start);d<=end;d=addDays(d,1),i++){const k=keyOf(d);const m=logTot(q.log[k]);const x=state.logs[k]?PRAYERS.filter(p=>state.logs[k][p.k]==="missed").length:0;made+=m;miss+=x;
     b.push({made:m,miss:x,l:word==="week"?d.toLocaleDateString(undefined,{weekday:"narrow"}):word==="month"?(d.getDate()%5===1?String(d.getDate()):""):"",t:fmtD(k),today:k===tk})}
   q.adds.forEach(a=>{const dd=parseKey(a.d);if(dd>=start&&dd<=end)man+=sumObj(a.p)});
   let bars=b;if(b.length>40){bars=[];for(let i=0;i<b.length;i+=7){const s=b.slice(i,i+7);bars.push({made:s.reduce((a,x)=>a+x.made,0),miss:s.reduce((a,x)=>a+x.miss,0),l:"",t:"Week of "+s[0].t,today:s.some(x=>x.today)})}}
   return'<a class="card qsum" href="#qada" aria-label="Open Qada details"><div class="row between"><h3 style="margin:0">Qada · this '+word+'</h3><span class="qopen">Details ›</span></div>'+
-    '<div class="qsum-g"><div><b class="num" style="color:var(--s-jamaah)">'+made+'</b><span>Made up</span></div><div><b class="num">'+miss+'</b><span>New missed</span></div>'+(man?'<div><b class="num" style="color:var(--q-man)">'+man.toLocaleString()+'</b><span>Entered</span></div>':'')+'<div><b class="num">'+Q.total.toLocaleString()+'</b><span>Still owed</span></div></div>'+
+    '<div class="qsum-g"><div><b class="num" style="color:var(--t-jamaah)">'+made+'</b><span>Made up</span></div><div><b class="num">'+miss+'</b><span>New missed</span></div>'+(man?'<div><b class="num" style="color:var(--q-man)">'+man.toLocaleString()+'</b><span>Entered</span></div>':'')+'<div><b class="num">'+Q.total.toLocaleString()+'</b><span>Still owed</span></div></div>'+
     (made||miss?qChart(bars,104):'<p class="note" style="margin:8px 0 0">No Qada made up this '+word+' yet. Tap to open your Qada page.</p>')+'</a>'}
 function qadaManageCard(){const Q=qadaCounts();
   return'<div class="card" id="qada-set"><h2>Edit counts</h2><p class="note" style="margin-top:0">Missed prayers you log are added on their own. Enter prayers you owe from before you used this app. Changes here show in your history as entered manually.</p>'+
     '<div class="qtable"><span></span><b>Entered manually</b><b>Made up (total)</b><b>To make up</b>'+PRAYERS.map(p=>'<span>'+p.n+'</span>'+
       '<input type="number" min="0" inputmode="numeric" id="f-qb-'+p.k+'" data-qada="backlog" data-p="'+p.k+'" value="'+Q.q.backlog[p.k]+'" aria-label="'+p.n+' entered manually">'+
       '<input type="number" min="0" inputmode="numeric" id="f-qm-'+p.k+'" data-qada="madeUp" data-p="'+p.k+'" value="'+Q.q.madeUp[p.k]+'" aria-label="'+p.n+' made up so far">'+
-      '<b class="num" style="color:'+(Q.owe[p.k]?"var(--ink)":"var(--s-jamaah)")+'">'+Q.owe[p.k]+'</b>').join("")+'</div></div>'}
+      '<b class="num" style="color:'+(Q.owe[p.k]?"var(--ink)":"var(--t-jamaah)")+'">'+Q.owe[p.k]+'</b>').join("")+'</div></div>'}
 function renderQada(anim){const Q=qadaData(),q=Q.q;const tk=keyOf(today0());const goal=q.perDay;const tl=q.log[tk]||{};
   let h='<div class="qpage-h"><button class="iconbtn" data-act="qback" aria-label="Back">‹</button><div><h2>Qada <span class="ar">قضاء</span></h2><small class="muted">Prayers to make up, day by day</small></div></div>';
   h+='<div class="qhero"><div class="ringw">'+qRing(Q.done,Q.done+Q.total,150,14,"rgba(255,255,255,.12)")+'<div class="ringc"><b class="num" data-count="'+Q.total+'">'+Q.total.toLocaleString()+'</b><span>to make up</span></div></div>'+
@@ -1274,10 +1298,10 @@ function renderQada(anim){const Q=qadaData(),q=Q.q;const tk=keyOf(today0());cons
     '<div class="qstat"><b class="num">'+Q.streak+'<small style="font-size:13px"> day'+(Q.streak===1?"":"s")+'</small></b><span>streak 🔥</span></div>'+
     '<div class="qstat"><b class="num">'+(Q.avg30>=10?Math.round(Q.avg30):Q.avg30.toFixed(1))+'</b><span>a day (last 30 days)</span></div></div>'+
     (Q.total?'<div class="qfinish">'+esc(finishText(Q.total,goal)).replace(/about ([^,]+),/,'about <b>$1</b>,')+'</div>':'<div class="qfinish"><b>Nothing to make up.</b> Alhamdulillah.</div>')+'</div>';
-  h+='<div class="card"><div class="qgoal">'+qRing(Q.todayN,goal,64,8,"var(--chip)").replace('<svg','<svg class="sm"')+'<div style="min-width:0;flex:1"><h3 style="margin:0 0 2px">Make up today</h3><div class="headline" style="font-size:15px"><b class="num">'+Q.todayN+'</b> of '+goal+' today'+(Q.todayN>=goal?' <span style="color:var(--s-jamaah);font-weight:700">· goal reached ✓</span>':'')+'</div></div>'+
+  h+='<div class="card"><div class="qgoal">'+qRing(Q.todayN,goal,64,8,"var(--chip)").replace('<svg','<svg class="sm"')+'<div style="min-width:0;flex:1"><h3 style="margin:0 0 2px">Make up today</h3><div class="headline" style="font-size:15px"><b class="num">'+Q.todayN+'</b> of '+goal+' today'+(Q.todayN>=goal?' <span style="color:var(--t-jamaah);font-weight:700">· goal reached ✓</span>':'')+'</div></div>'+
     '<select class="qgoalsel" data-qperday="1" aria-label="Daily goal">'+[1,2,3,4,5,6,8,10,15,20,25,30].map(n=>'<option value="'+n+'"'+(goal===n?" selected":"")+'>Goal '+n+'</option>').join("")+'</select></div>'+
     '<div class="qrows">'+PRAYERS.map(p=>{const n=Q.owe[p.k];const t=tl[p.k]||0;
-      return'<div class="qrow"><div class="nm"><b>'+p.n+'</b> <span class="ar">'+p.ar+'</span><div class="meta num">'+(n?n.toLocaleString()+' left':'<span style="color:var(--s-jamaah);font-weight:700">All made up ✓</span>')+' · '+q.madeUp[p.k].toLocaleString()+' done</div></div>'+
+      return'<div class="qrow"><div class="nm"><b>'+p.n+'</b> <span class="ar">'+p.ar+'</span><div class="meta num">'+(n?n.toLocaleString()+' left':'<span style="color:var(--t-jamaah);font-weight:700">All made up ✓</span>')+' · '+q.madeUp[p.k].toLocaleString()+' done</div></div>'+
         '<div class="qact">'+(t?'<button class="qminus" data-act="qundo" data-p="'+p.k+'" aria-label="Undo one '+p.n+' made up today">−</button>':'')+
         '<button class="qplus" data-act="madeup" data-p="'+p.k+'" '+(n?"":"disabled")+' aria-label="Made up one '+p.n+'"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Made up'+(t?'<span class="c num">'+t+' today</span>':'')+'</button></div>'+
         '<div class="qprog"><i style="width:'+(q.madeUp[p.k]+n?100*q.madeUp[p.k]/(q.madeUp[p.k]+n):0).toFixed(1)+'%"></i></div></div>'}).join("")+'</div></div>';
@@ -1286,11 +1310,11 @@ function renderQada(anim){const Q=qadaData(),q=Q.q;const tk=keyOf(today0());cons
     qChart(qBuckets(mode))+'<div class="keyrow"><span><i class="sw s-jamaah"></i>Qada made up</span><span><i class="sw s-missed"></i>New missed prayers logged</span></div>'+
     (Q.best?'<p class="note" style="margin:8px 0 0">Best day: <b>'+Q.best+'</b> made up on '+esc(fmtD(Q.bestK,{weekday:"long",day:"numeric",month:"long"}))+'.</p>':'')+'</div>';
   const ever=Math.max(1,Q.ever);
-  h+='<div class="card"><h3>Where your Qada comes from</h3><div class="qsrc"><i style="width:'+(100*Q.manual/ever).toFixed(2)+'%;background:var(--q-man)"></i><i style="width:'+(100*Q.logged/ever).toFixed(2)+'%;background:var(--s-missed)"></i></div>'+
+  h+='<div class="card"><h3>Where your Qada comes from</h3><div class="qsrc"><i style="width:'+(100*Q.manual/ever).toFixed(2)+'%;background:var(--q-man)"></i><i style="width:'+(100*Q.logged/ever).toFixed(2)+'%;background:var(--g-missed)"></i></div>'+
     '<div class="keyrow" style="margin-top:8px"><span><i class="sw" style="background:var(--q-man)"></i>Entered manually <b class="num">'+Q.manual.toLocaleString()+'</b></span><span><i class="sw s-missed"></i>Logged as Not prayed <b class="num">'+Q.logged.toLocaleString()+'</b></span></div>'+
     '<div class="byprayer" style="margin-top:14px">'+PRAYERS.map(p=>{const tot=q.backlog[p.k]+Q.missed[p.k],done=Math.min(q.madeUp[p.k],tot),T=Math.max(1,tot);
       return'<div><div class="bp-h"><span><b>'+p.n+'</b><span class="ar">'+p.ar+'</span></span><span class="pct num">'+done.toLocaleString()+' / '+tot.toLocaleString()+' made up</span></div>'+
-        '<div class="stack qstack"><i style="width:'+(100*done/T).toFixed(2)+'%;background:var(--s-jamaah)"></i><i style="width:'+(100*(tot-done)/T).toFixed(2)+'%;background:var(--q-owe)"></i></div>'+
+        '<div class="stack qstack"><i style="width:'+(100*done/T).toFixed(2)+'%;background:var(--g-jamaah)"></i><i style="width:'+(100*(tot-done)/T).toFixed(2)+'%;background:var(--q-owe)"></i></div>'+
         '<div class="bp-c num"><span><i class="sw" style="background:var(--q-man)"></i>'+q.backlog[p.k].toLocaleString()+' entered</span><span><i class="sw s-missed"></i>'+Q.missed[p.k]+' logged missed</span></div></div>'}).join("")+'</div></div>';
   const show=state.qShow||14;const ks=Q.keys;const early=sumObj(Q.early.p)+sumObj(Q.early.m);
   h+='<div class="card"><h3>Day by day</h3>'+(ks.length||early?'<div class="qhist">'+ks.slice(0,show).map((k,i)=>qDayHTML(Q.days[k],i)).join("")+
@@ -1298,7 +1322,7 @@ function renderQada(anim){const Q=qadaData(),q=Q.q;const tk=keyOf(today0());cons
       (sumObj(Q.early.p)?'<span class="qchip man">+'+sumObj(Q.early.p).toLocaleString()+' entered manually<small>'+Object.entries(Q.early.p).map(([k,n])=>pn(k)+" "+n).join(" · ")+'</small></span>':'')+
       (sumObj(Q.early.m)?'<span class="qchip made">Made up '+sumObj(Q.early.m).toLocaleString()+(Q.early.m._?'':'<small>'+Object.entries(Q.early.m).map(([k,n])=>pn(k)+" "+n).join(" · ")+'</small>')+'</span>':'')+'</div></div><span></span></div>':'')+
     '</div>'+(ks.length>show?'<button class="btn" style="width:100%;margin-top:4px" data-act="qmore">Show more days</button>':''):'<p class="note" style="margin:0">Nothing yet. When you log a prayer as Not prayed, or make up a Qada, it shows here with its date.</p>')+
-    '<p class="note" style="margin:10px 0 0"><b style="color:var(--ink)">+</b> adds to what you owe, <b style="color:var(--s-jamaah)">−</b> takes away.</p></div>';
+    '<p class="note" style="margin:10px 0 0"><b style="color:var(--ink)">+</b> adds to what you owe, <b style="color:var(--t-jamaah)">−</b> takes away.</p></div>';
   h+=qadaManageCard();h+=qcCard();
   $("#view").innerHTML=h;if(anim)countUp()}
 function countUp(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -1666,7 +1690,7 @@ function renderToday(){
   h+='<div class="plist">';
   PRAYERS.forEach(p=>{const s=day[p.k];const isNext=isToday&&np&&np.k===k&&np.p.k===p.k;const can=passed(k,p.k);
     const al=S.alarmsOn&&S.alarms[p.k];
-    h+='<div class="prayer'+(isNext?" next-p":"")+(state.expanded===p.k?" open":"")+'" id="row-'+p.k+'"><div class="stripe" style="background:'+(s?"var(--s-"+s+")":"var(--s-none)")+'"></div>'+
+    h+='<div class="prayer'+(isNext?" next-p":"")+(state.expanded===p.k?" open":"")+'" id="row-'+p.k+'"><div class="stripe" style="background:'+(s?"var(--g-"+s+")":"var(--s-none)")+'"></div>'+
       '<button class="pmain" data-act="open" data-p="'+p.k+'"><span class="pname"><b>'+p.n+'</b><span class="ar">'+p.ar+'</span></span>'+
       '<span class="ptime num">'+esc(fmtH(T[p.k]))+(isNext?'<span class="tag">Next</span>':"")+'</span></button>'+
       '<button class="bell'+(al?" on":"")+'" data-act="bell" data-p="'+p.k+'" aria-label="'+(al?"Turn off":"Turn on")+' '+p.n+' alarm" aria-pressed="'+(al?"true":"false")+'">'+(al?bellSVG:bellOffSVG)+'</button>'+
@@ -1689,7 +1713,7 @@ function renderToday(){
   $("#view").innerHTML=h}
 
 function sentence(t){const parts=[];
-  [["ontime","on time"],["jamaah","in Jamaah"],["late","late"],["missed","not prayed"]].forEach(([k,w])=>parts.push('<b style="color:'+(k==="missed"?"var(--ink)":k==="ontime"?"#c99400":"var(--s-"+k+")")+'">'+t[k]+'</b> '+w));
+  [["ontime","on time"],["jamaah","in Jamaah"],["late","late"],["missed","not prayed"]].forEach(([k,w])=>parts.push('<b style="color:'+(k==="missed"?"var(--ink)":"var(--t-"+k+")")+'">'+t[k]+'</b> '+w));
   let s=parts.slice(0,3).join(", ")+" and "+parts[3]+".";if(t.none)s+=' <span class="muted">'+t.none+' not logged yet.</span>';return s}
 
 function periodLabel(){const{start,end}=periodRange(state.period,state.anchor);
@@ -1700,7 +1724,7 @@ function donut(t){const keys=SKEYS.slice().reverse();const total=keys.reduce((a,
   let s='<svg width="'+size+'" height="'+size+'" viewBox="0 0 170 170" role="img" aria-label="Status share">'+
     '<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="var(--s-none)" stroke-width="24"/>';
   let acc=0;if(total)[...keys,"none"].forEach(k=>{const v=t[k];if(!v)return;const L=C*v/total;
-    s+='<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="var(--s-'+k+')" stroke-width="24" stroke-dasharray="'+L.toFixed(2)+' '+(C-L).toFixed(2)+'" stroke-dashoffset="'+(-acc+C/4).toFixed(2)+'"/>';acc+=L});
+    s+='<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="'+sf(k)+'" stroke-width="24" stroke-dasharray="'+L.toFixed(2)+' '+(C-L).toFixed(2)+'" stroke-dashoffset="'+(-acc+C/4).toFixed(2)+'"/>';acc+=L});
   const prayed=t.jamaah+t.ontime+t.late;const logged=prayed+t.missed;
   s+='<text x="85" y="82" text-anchor="middle" font-family="Reem Kufi,system-ui" font-size="30" font-weight="700" fill="var(--ink)">'+(logged?Math.round(100*(t.jamaah+t.ontime)/logged):0)+'%</text>'+
      '<text x="85" y="102" text-anchor="middle" font-size="11" fill="var(--muted)">on time or Jamaah</text></svg>';return s}
@@ -1718,7 +1742,7 @@ function stackBars(days){// week/month: one bar per day (0..5); year: per month 
     '<text x="'+(L-6)+'" y="'+(y+3).toFixed(1)+'" text-anchor="end">'+v+(year?"%":"")+'</text>'});
   buckets.forEach((b,i)=>{const x=L+i*cw+(cw-bw)/2;const tot=order.reduce((a,k)=>a+b.c[k],0);let y=H-B;
     order.forEach(k=>{const v=b.c[k];if(!v)return;const h=(H-top-B)*(year?v/(tot||1):v/5);y-=h;
-      s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0,h-.6).toFixed(1)+'" fill="var(--s-'+k+')"'+(k==="missed"?' stroke="var(--jring)" stroke-width=".8"':"")+'/>'});
+      s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0,h-.6).toFixed(1)+'" fill="'+sf(k)+'"/>'});
     const show=n<=12||(i%5===0)||i===n-1;
     if(show)s+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+esc(n===7?b.wk+" "+b.label:b.label)+'</text>'});
   return s+'</svg>'}
@@ -1727,9 +1751,9 @@ function matrix(days){// rows = prayers, cols = days
   const n=days.length,L=58,W=Math.max(520,L+n*14),cell=(W-L-4)/n,ch=Math.min(cell,n===7?40:22),H=PRAYERS.length*(ch+4)+20;
   let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Prayer by day grid" style="min-width:'+(n>7?Math.min(W,520):0)+'px">';
   PRAYERS.forEach((p,r)=>{const y=r*(ch+4);s+='<text x="0" y="'+(y+ch/2+4).toFixed(1)+'" style="font-weight:600;fill:var(--ink)">'+p.n+'</text>';
-    days.forEach((d,i)=>{const st=d.s[p.k];const fill=d.future?"none":st?"var(--s-"+st+")":"var(--s-none)";
+    days.forEach((d,i)=>{const st=d.s[p.k];const fill=d.future?"none":sf(st);
       s+='<rect x="'+(L+i*cell+1).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(cell-2).toFixed(1)+'" height="'+ch.toFixed(1)+'" rx="'+(n===7?6:2.5)+'" fill="'+fill+'"'+
-        (d.future?' stroke="var(--line)" stroke-dasharray="2 2"':st==="missed"?' stroke="var(--jring)" stroke-width=".8"':"")+'><title>'+esc(p.n+", "+d.date.toDateString()+": "+(SNAME[st]||(d.future?"No record":"Not logged")))+'</title></rect>'})});
+        (d.future?' stroke="var(--line)" stroke-dasharray="2 2"':"")+'><title>'+esc(p.n+", "+d.date.toDateString()+": "+(SNAME[st]||(d.future?"No record":"Not logged")))+'</title></rect>'})});
   days.forEach((d,i)=>{if(n===7||i%5===0||i===n-1)s+='<text x="'+(L+i*cell+cell/2).toFixed(1)+'" y="'+(H-4)+'" text-anchor="middle">'+(n===7?esc(d.date.toLocaleDateString(undefined,{weekday:"short"})):d.date.getDate())+'</text>'});
   return s+'</svg>'}
 
@@ -1739,8 +1763,8 @@ function heatmap(days){// year: weeks x weekdays, cell = best-represented status
   let lastM=-1;days.forEach((d,i)=>{const idx=i+lead,col=Math.floor(idx/7),row=idx%7;const m=d.date.getMonth();
     if(m!==lastM&&row<=3){s+='<text x="'+(L+col*(c+g))+'" y="10">'+esc(d.date.toLocaleDateString(undefined,{month:"short"}))+'</text>';lastM=m}
     let best=null,bv=0;["jamaah","ontime","late","missed"].forEach(k=>{if(d.c[k]>bv){bv=d.c[k];best=k}});
-    const fill=d.future?"none":best?"var(--s-"+best+")":"var(--s-none)";
-    s+='<rect x="'+(L+col*(c+g))+'" y="'+(T+row*(c+g))+'" width="'+c+'" height="'+c+'" rx="2.5" fill="'+fill+'"'+(d.future?' stroke="var(--line)"':best==="missed"?' stroke="var(--jring)" stroke-width=".8"':"")+'><title>'+esc(d.date.toDateString()+": "+d.c.jamaah+" Jamaah, "+d.c.ontime+" on time, "+d.c.late+" late, "+d.c.missed+" not prayed")+'</title></rect>'});
+    const fill=d.future?"none":sf(best);
+    s+='<rect x="'+(L+col*(c+g))+'" y="'+(T+row*(c+g))+'" width="'+c+'" height="'+c+'" rx="2.5" fill="'+fill+'"'+(d.future?' stroke="var(--line)"':"")+'><title>'+esc(d.date.toDateString()+": "+d.c.jamaah+" Jamaah, "+d.c.ontime+" on time, "+d.c.late+" late, "+d.c.missed+" not prayed")+'</title></rect>'});
   return s+'</svg>'}
 
 function keyRow(){return'<div class="keyrow">'+STATUSES.map(st=>'<span><i class="sw s-'+st.k+'"></i>'+st.n+'</span>').join("")+'<span><i class="sw s-none"></i>Not logged</span></div>'}
@@ -1916,7 +1940,7 @@ function celebrate(kind,rect,quiet){celebrateSound(kind);try{state.settings.vibr
   cv.width=W*dpr;cv.height=H*dpr;cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70";document.body.appendChild(cv);
   const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
   const cx=rect?rect.left+rect.width/2:W/2,cy=rect?rect.top+rect.height/2:H/2;const big=kind==="jamaah";
-  const cols=big?["#1e9e57","#5fd393","#e3b24a","#ffffff","#bff0d2"]:["#f5c21b","#ffe17a","#fff3bf","#e3b24a","#ffffff"];
+  const cols=big?["#17bf89","#4ee8a0","#e3b24a","#ffffff","#bff7da"]:["#ffc23a","#ffea8f","#fff3bf","#e3b24a","#ffffff"];
   const shapes=big?["star","moon","dot","star"]:["star","dot","dot"];const N=big?70:36;const parts=[];
   for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,sp=(big?4:3)+Math.random()*(big?6:4);
     parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(big?4:2.5),r:(big?4:3)+Math.random()*4,c:cols[i%cols.length],sh:shapes[i%shapes.length],rot:Math.random()*6,vr:(Math.random()-.5)*.3})}
@@ -1924,7 +1948,7 @@ function celebrate(kind,rect,quiet){celebrateSound(kind);try{state.settings.vibr
   function moon(r){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation="destination-out";ctx.beginPath();ctx.arc(r*.45,-r*.2,r*.85,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation="source-over"}
   let ring=0;const t0=performance.now(),life=big?1700:1100;
   (function frame(now){const k=(now-t0)/life;ctx.clearRect(0,0,W,H);
-    if(k<.5){ring=k*2;ctx.strokeStyle=big?"rgba(30,158,87,"+(1-ring)+")":"rgba(245,194,27,"+(1-ring)+")";ctx.lineWidth=4*(1-ring)+1;ctx.beginPath();ctx.arc(cx,cy,20+ring*(big?120:80),0,Math.PI*2);ctx.stroke()}
+    if(k<.5){ring=k*2;ctx.strokeStyle=big?"rgba(34,204,138,"+(1-ring)+")":"rgba(255,194,58,"+(1-ring)+")";ctx.lineWidth=4*(1-ring)+1;ctx.beginPath();ctx.arc(cx,cy,20+ring*(big?120:80),0,Math.PI*2);ctx.stroke()}
     parts.forEach(p=>{p.vy+=.18;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;ctx.save();ctx.globalAlpha=Math.max(0,1-k);ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;
       
       if(p.sh==="star")star(p.r*1.6);else if(p.sh==="moon")moon(p.r*1.4);else{ctx.beginPath();ctx.arc(0,0,p.r*.7,0,Math.PI*2);ctx.fill()}ctx.restore()});
