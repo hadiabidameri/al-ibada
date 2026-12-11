@@ -114,6 +114,15 @@ h3{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.popts,.pill.pop{animation:none}}
 .prayer.next-p{border-color:var(--gold)}
+.prayer.jum{border-color:color-mix(in srgb,var(--gold) 70%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 14%,var(--surface)),var(--surface) 70%)}
+.prayer.jum .stripe{grid-row:1/span 2}
+.jic{width:18px;height:18px;color:var(--gold);flex:none;align-self:center}
+.jmn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.jtag{display:inline-block;margin-right:4px;vertical-align:1px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--band);background:var(--gold);border-radius:6px;padding:1px 6px;align-self:center}
+.jinfo{grid-column:2/-1;margin-top:-4px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.jinfo b{color:var(--ink)}
+.jinfo a{color:var(--ink);font-weight:600}
+.prayer.jum .pname{flex-wrap:wrap;row-gap:2px;column-gap:6px;min-width:0}
 .pmain{min-width:0;text-align:left;background:none;border:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .pname{display:flex;align-items:baseline;gap:8px}
 .pname b{font-size:17px}
@@ -847,6 +856,24 @@ const SKEYS=STATUSES.map(s=>s.k);
 const SUNRISE={k:"sunrise",n:"Sunrise",ar:"الشروق"};
 const ALL=[PRAYERS[0],SUNRISE,...PRAYERS.slice(1)];
 const pinfo=k=>ALL.find(x=>x.k===k);
+/* ---------- Friday: Jumu'ah takes the Dhuhr slot ----------
+   Stored in the same "dhuhr" key of the day (so awards, Qada, stats and older app versions keep working),
+   plus day.jumuah=1 when it was logged as Jumu'ah. A Friday logged as Dhuhr (no flag, e.g. before this feature)
+   keeps showing as Dhuhr, so old records are never relabelled. Friday = the weekday of the local date key. */
+const JUMUAH={k:"dhuhr",n:"Jumu'ah",ar:"الجمعة",full:"Jumu'ah (Friday Prayer)",jum:true};
+const JSTATUSES=[
+  {k:"missed",n:"Not prayed",d:"Missed the Friday prayer"},
+  {k:"late",n:"Dhuhr, late",d:"Prayed Dhuhr instead, after its time"},
+  {k:"ontime",n:"Dhuhr instead",d:"Prayed Dhuhr instead, in its time"},
+  {k:"jamaah",n:"Prayed Jumu'ah",d:"Attended the Friday prayer"}];
+const isFri=k=>{const[a,b,c]=String(k).split("-").map(Number);return new Date(a,b-1,c).getDay()===5};
+function pAt(k,pk,logs){const p=pinfo(pk);if(pk!=="dhuhr"||!isFri(k))return p;const d=(logs||state.logs)[k];return d&&d.dhuhr&&!d.jumuah?p:JUMUAH}
+const stList=(k,pk)=>pAt(k,pk).jum?JSTATUSES:STATUSES;
+const stName=(k,pk,s)=>(stList(k,pk).find(x=>x.k===s)||{n:SNAME[s]||""}).n;
+const JIC='<svg class="jic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6.5a6 6 0 0 1 12 0V20"/><path d="M11 7.5V4.5"/><path d="M9.2 20v-2.6a1.8 1.8 0 0 1 3.6 0V20"/><path d="M20.5 20V10.5"/><path d="M19.3 10.5l1.2-2.6 1.2 2.6"/><path d="M2 20h20"/></svg>';
+function jmTimes(){const j=state.settings.jumuah||{};return(Array.isArray(j.times)?j.times:[]).filter(t=>/^\d{2}:\d{2}$/.test(t))}
+const clockH=t=>{const[h,m]=t.split(":").map(Number);return h+m/60};
+function jmNote(){const t=jmTimes(),nm=(state.settings.jumuah||{}).name||"";return t.length?"Your mosque"+(nm?" ("+nm+")":"")+": "+t.map(x=>fmtH(clockH(x))).join(" and "):""}
 const ICONS={
  missed:'<svg viewBox="0 0 48 48"><circle cx="22" cy="27" r="16" fill="#fff"/><path d="M14 25q3 3 6 0M24 25q3 3 6 0" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M17 35q5-4 10 0" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="30.5" r="2.2" fill="#ffb3bd"/><circle cx="31.5" cy="30.5" r="2.2" fill="#ffb3bd"/><text x="33" y="13" fill="#fff" font-size="10" font-weight="800" font-family="system-ui">z</text><text x="39" y="7" fill="#fff" font-size="7" font-weight="800" font-family="system-ui">z</text></svg>',
  late:'<svg viewBox="0 0 48 48"><circle cx="23" cy="26" r="16" fill="#fff"/><circle cx="23" cy="26" r="12.5" fill="none" stroke="#f8c9cf" stroke-width="2"/><path d="M23 17v9l6 4" stroke="#b81d30" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="26" r="2" fill="#b81d30"/><path d="M40 10q3 4 0 6.5q-3-2.5 0-6.5z" fill="#fff"/><path d="M3 14h5M2 20h4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
@@ -1055,9 +1082,10 @@ async function initDb(){
     },()=>{clearTimeout(timer);setSync("err")});
   }catch(e){}}
 
-function setStatus(dateKey,pk,s){
+function setStatus(dateKey,pk,s){const jum=pAt(dateKey,pk).jum;
   const day=Object.assign({},state.logs[dateKey]||{});
   if(s)day[pk]=s;else delete day[pk];
+  if(jum){if(s)day.jumuah=1;else delete day.jumuah}
   if(Object.keys(day).length)state.logs[dateKey]=day;else delete state.logs[dateKey];
   markDirty("y"+dateKey.slice(0,4))}
 function setSetting(patch){Object.assign(state.settings,patch);timeCache.clear();markDirty("settings");scheduleNativeSoon()}
@@ -1068,9 +1096,9 @@ let nativeReady=false,schedT=null;
 async function nativeInit(){const LN=Plug("LocalNotifications");if(!LN)return;
   try{let p=await LN.checkPermissions();if(p.display!=="granted")p=await LN.requestPermissions();
     for(const k in SOUNDS)await LN.createChannel({id:chanOf(k),name:"Prayer alarms · "+SOUNDS[k].n,description:"Rings at each prayer time",importance:5,visibility:1,sound:k+".wav",vibration:true,lights:true,lightColor:"#E3B24A"});
-    await LN.registerActionTypes({types:[{id:"LOG",actions:[{id:"jamaah",title:"In Jamaah"},{id:"ontime",title:"On time"},{id:"late",title:"Late"}]}]});
+    await LN.registerActionTypes({types:[{id:"LOG",actions:[{id:"jamaah",title:"In Jamaah"},{id:"ontime",title:"On time"},{id:"late",title:"Late"}]},{id:"LOGJ",actions:[{id:"jamaah",title:"Prayed Jumu'ah"},{id:"ontime",title:"Prayed Dhuhr"},{id:"late",title:"Dhuhr, late"}]}]});
     LN.addListener("localNotificationActionPerformed",ev=>{const ex=(ev.notification&&ev.notification.extra)||{};const act=ev.actionId;if(!ex.k||!ex.p)return;
-      if(SKEYS.includes(act)){setStatus(ex.k,ex.p,act);render();toast(pinfo(ex.p).n+": "+SNAME[act])}
+      if(SKEYS.includes(act)){setStatus(ex.k,ex.p,act);render();toast(pAt(ex.k,ex.p).n+": "+stName(ex.k,ex.p,act))}
       else if(ex.p!=="sunrise"){state.dayKey=ex.k;state.expanded=ex.p;if(location.hash!=="#today")location.hash="#today";else render()}});
     try{const x=await LN.checkExactNotificationSetting();state.exactOff=!!(x&&x.exact_alarm&&x.exact_alarm!=="granted")}catch{}
     nativeReady=true;await scheduleNative();if(state.tab==="settings")renderPrefs();
@@ -1081,16 +1109,17 @@ async function scheduleNative(){const LN=Plug("LocalNotifications");if(!LN||!nat
   try{const pend=await LN.getPending();if(pend&&pend.notifications&&pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
     if(!S.alarmsOn)return;const now=Date.now(),before=(+S.alarmBefore||0)*60000,list=[];
     for(let i=0;i<30;i++){const k=keyOf(addDays(today0(),i));const T=prayerTimes(k);
-      ALL.forEach((p,j)=>{if(!S.alarms[p.k])return;const at=atDate(k,T[p.k]).getTime()-before;if(at<=now+5000)return;const sun=p.k==="sunrise";
-        list.push({id:i*10+j+1,title:sun?"Sunrise · الشروق":(before?p.n+" in "+S.alarmBefore+" min · "+p.ar:"Time for "+p.n+" · "+p.ar),
-          body:(sun?"Fajr time has ended. ":"")+fmtH(T[p.k])+" · "+S.city+(sun?"":". Tap a button to log it."),
+      ALL.forEach((p0,j)=>{if(!S.alarms[p0.k])return;const at=atDate(k,T[p0.k]).getTime()-before;if(at<=now+5000)return;const sun=p0.k==="sunrise";
+        const p=pAt(k,p0.k);// one alarm per slot: on Friday the Dhuhr alarm is relabelled, never doubled, and still rings at the calculated Dhuhr start
+        list.push({id:i*10+j+1,title:sun?"Sunrise · الشروق":p.jum?(before?"Jumu'ah · Dhuhr time begins in "+S.alarmBefore+" min":"Jumu'ah · Dhuhr time has begun")+" · "+p.ar:(before?p.n+" in "+S.alarmBefore+" min · "+p.ar:"Time for "+p.n+" · "+p.ar),
+          body:(sun?"Fajr time has ended. ":"")+fmtH(T[p.k])+" · "+S.city+(p.jum&&jmNote()?". "+jmNote():"")+(sun?"":". Tap a button to log it."),
           schedule:{at:new Date(at),allowWhileIdle:true},channelId:chanOf(sndOf()),sound:sndOf()+".wav",smallIcon:"ic_stat_alibada",iconColor:"#E3B24A",
-          actionTypeId:sun?"":"LOG",extra:{k,p:p.k}})})}
+          actionTypeId:sun?"":p.jum?"LOGJ":"LOG",extra:{k,p:p.k}})})}
     if(list.length)await LN.schedule({notifications:list});
   }catch(e){console.log("Scheduling failed",e)}}
 async function nativeTest(){const LN=Plug("LocalNotifications");if(!LN)return false;const np=nextPrayer();const p=np?np.p:PRAYERS[0];
-  try{await LN.schedule({notifications:[{id:999,title:"Time for "+p.n+" · "+p.ar,body:"This is a test alarm. Tap a button to try logging.",schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},
-    channelId:chanOf(sndOf()),sound:sndOf()+".wav",smallIcon:"ic_stat_alibada",iconColor:"#E3B24A",actionTypeId:"LOG",extra:{k:keyOf(today0()),p:p.k}}]});toast("Test alarm rings in 5 seconds. You can lock your phone.");return true}catch{return false}}
+  try{await LN.schedule({notifications:[{id:999,title:(p.jum?"Jumu'ah · Dhuhr time has begun":"Time for "+p.n)+" · "+p.ar,body:"This is a test alarm. Tap a button to try logging.",schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},
+    channelId:chanOf(sndOf()),sound:sndOf()+".wav",smallIcon:"ic_stat_alibada",iconColor:"#E3B24A",actionTypeId:p.jum?"LOGJ":"LOG",extra:{k:keyOf(today0()),p:p.k}}]});toast("Test alarm rings in 5 seconds. You can lock your phone.");return true}catch{return false}}
 
 /* ---------- sample data (shown in Summary only until the first real log) ---------- */
 let sampleLogs=null;
@@ -1114,7 +1143,7 @@ function blank(){return{missed:0,late:0,ontime:0,jamaah:0,none:0}}
 function computeStats(logs,start,end){
   const tot=blank(),per={},days=[];PRAYERS.forEach(p=>per[p.k]=blank());
   const tk=keyOf(today0());const ks=Object.keys(logs);const first=ks.length?ks.reduce((a,b)=>a<b?a:b):tk;
-  for(let d=new Date(start);d<=end;d=addDays(d,1)){const k=keyOf(d);const day={key:k,date:new Date(d),c:blank(),s:{},future:k>tk||k<first};
+  for(let d=new Date(start);d<=end;d=addDays(d,1)){const k=keyOf(d);const day={key:k,date:new Date(d),c:blank(),s:{},future:k>tk||k<first,jum:!!(logs[k]&&logs[k].jumuah&&isFri(k))};
     if(!day.future)PRAYERS.forEach(p=>{const s=(logs[k]||{})[p.k];
       if(s){tot[s]++;per[p.k][s]++;day.c[s]++;day.s[p.k]=s}
       else if(passed(k,p.k)){tot.none++;per[p.k].none++;day.c.none++;day.s[p.k]="none"}});
@@ -1128,7 +1157,7 @@ function syncHTML(){const m={local:["",NATIVE?"Saved on this phone":"Saved on th
   return'<div id="sync" class="sync '+m[0]+'"><i></i>'+esc(m[1])+'</div>'}
 function hijri(d){try{return new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch{return""}}
 function nextPrayer(){const now=Date.now();for(let i=0;i<2;i++){const k=keyOf(addDays(today0(),i));const T=prayerTimes(k);
-  for(const p of PRAYERS){const at=atDate(k,T[p.k]);if(at.getTime()>now)return{p,at,k}}}return null}
+  for(const p of PRAYERS){const at=atDate(k,T[p.k]);if(at.getTime()>now)return{p:pAt(k,p.k),at,k}}}return null}
 function fmtDur(ms){const m=Math.max(0,Math.round(ms/60000));const h=Math.floor(m/60);return h?h+"h "+pad(m%60)+"m":m+" min"}
 
 function cdClass(ms){const m=ms/60000;return m<15?"urgent":m<=30?"warn":"ok"}
@@ -1148,7 +1177,7 @@ function renderBand(){
   PRAYERS.forEach(p=>{const s=(state.logs[tk]||{})[p.k];const cx=x(T[p.k]);alt=(cx-prevX<52)?!alt:false;prevX=cx;const dy=alt?28:0;
     const fill=s?sf(s):"var(--band)";
     tl+='<circle cx="'+cx.toFixed(1)+'" cy="18" r="7" fill="'+fill+'" stroke="'+(s?"#fff":"#9fb0c8")+'" stroke-width="1.5"/>'+
-      '<text x="'+cx.toFixed(1)+'" y="'+(40+dy)+'" text-anchor="middle" fill="#eef2f8" font-size="11" font-weight="600" font-family="Instrument Sans,system-ui">'+p.n+'</text>'+
+      '<text x="'+cx.toFixed(1)+'" y="'+(40+dy)+'" text-anchor="middle" fill="'+(pAt(tk,p.k).jum?"#e3b24a":"#eef2f8")+'" font-size="11" font-weight="600" font-family="Instrument Sans,system-ui">'+esc(pAt(tk,p.k).n)+'</text>'+
       '<text x="'+cx.toFixed(1)+'" y="'+(53+dy)+'" text-anchor="middle" fill="#9fb0c8" font-size="10" font-family="Instrument Sans,system-ui">'+esc(fmtH(T[p.k]).replace(/ (AM|PM)/,""))+'</text>'});
   {const sx=x(T.sunrise);tl+='<circle cx="'+sx.toFixed(1)+'" cy="18" r="4.5" fill="#e3b24a"/>'+
     [0,45,90,135,180,225,270,315].map(a=>'<line x1="'+(sx+7*Math.cos(a*Math.PI/180)).toFixed(1)+'" y1="'+(18+7*Math.sin(a*Math.PI/180)).toFixed(1)+'" x2="'+(sx+10*Math.cos(a*Math.PI/180)).toFixed(1)+'" y2="'+(18+10*Math.sin(a*Math.PI/180)).toFixed(1)+'" stroke="#e3b24a" stroke-width="1.4" stroke-linecap="round"/>').join("")}
@@ -1689,14 +1718,15 @@ function renderToday(){
     '<div class="t"><b>'+esc(label)+'</b><small>'+esc(d.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}))+' · '+esc(hijri(d))+'</small></div>'+
     '<button class="iconbtn" data-act="day" data-n="1" aria-label="Next day" '+(isToday?"disabled":"")+'>›</button></div>';
   h+='<div class="plist">';
-  PRAYERS.forEach(p=>{const s=day[p.k];const isNext=isToday&&np&&np.k===k&&np.p.k===p.k;const can=passed(k,p.k);
-    const al=S.alarmsOn&&S.alarms[p.k];
-    h+='<div class="prayer'+(isNext?" next-p":"")+(state.expanded===p.k?" open":"")+'" id="row-'+p.k+'"><div class="stripe" style="background:'+(s?"var(--g-"+s+")":"var(--s-none)")+'"></div>'+
-      '<button class="pmain" data-act="open" data-p="'+p.k+'"><span class="pname"><b>'+p.n+'</b><span class="ar">'+p.ar+'</span></span>'+
-      '<span class="ptime num">'+esc(fmtH(T[p.k]))+(isNext?'<span class="tag">Next</span>':"")+'</span></button>'+
+  PRAYERS.forEach(p0=>{const p=pAt(k,p0.k);const s=day[p.k];const isNext=isToday&&np&&np.k===k&&np.p.k===p.k;const can=passed(k,p.k);
+    const al=S.alarmsOn&&S.alarms[p.k];const op=state.expanded===p.k;
+    h+='<div class="prayer'+(isNext?" next-p":"")+(op?" open":"")+(p.jum?" jum":"")+'" id="row-'+p.k+'"><div class="stripe" style="background:'+(s?"var(--g-"+s+")":"var(--s-none)")+(p.jum?";grid-row:1/span "+(2+(op?1:0)+(op&&s?1:0)):"")+'"></div>'+
+      '<button class="pmain" data-act="open" data-p="'+p.k+'"'+(p.jum?' aria-label="'+esc(p.full)+'"':"")+'><span class="pname">'+(p.jum?'<b class="jmn">'+JIC+esc(p.n):'<b>'+esc(p.n))+'</b><span class="ar">'+p.ar+'</span>'+'</span>'+
+      '<span class="ptime num">'+(p.jum?'<span class="jtag">Friday</span> Dhuhr begins ':"")+esc(fmtH(T[p.k]))+(isNext?'<span class="tag">Next</span>':"")+'</span></button>'+
       '<button class="bell'+(al?" on":"")+'" data-act="bell" data-p="'+p.k+'" aria-label="'+(al?"Turn off":"Turn on")+' '+p.n+' alarm" aria-pressed="'+(al?"true":"false")+'">'+(al?bellSVG:bellOffSVG)+'</button>'+
-      '<button class="pill '+(s?"s-"+s+" ico":"")+(justLogged===p.k?" pop":"")+'" data-act="open" data-p="'+p.k+'" aria-expanded="'+(state.expanded===p.k)+'"'+(s?' aria-label="'+p.n+': '+esc(SNAME[s])+'. Tap to change" title="'+esc(SNAME[s])+'"':"")+'>'+(s?ICONS[s]:(can?"Tap to log":'<span class="lock">🔒 '+esc(fmtH(T[p.k]))+'</span>'))+'</button>'+
-      (state.expanded===p.k?'<div class="popts" role="group" aria-label="How did you pray '+p.n+'?">'+STATUSES.map(st=>'<button class="lopt s-'+st.k+(s===st.k?" sel":"")+'" data-act="pick" data-p="'+p.k+'" data-s="'+st.k+'" aria-pressed="'+(s===st.k)+'">'+ICONS[st.k]+'<span>'+st.n+'</span>'+(s===st.k?'<i class="tick">✓</i>':"")+'</button>').join("")+'</div>'+
+      '<button class="pill '+(s?"s-"+s+" ico":"")+(justLogged===p.k?" pop":"")+'" data-act="open" data-p="'+p.k+'" aria-expanded="'+(state.expanded===p.k)+'"'+(s?' aria-label="'+esc(p.n)+': '+esc(stName(k,p.k,s))+'. Tap to change" title="'+esc(stName(k,p.k,s))+'"':"")+'>'+(s?ICONS[s]:(can?"Tap to log":'<span class="lock">🔒 '+esc(fmtH(T[p.k]))+'</span>'))+'</button>'+
+      (p.jum?'<div class="jinfo">'+(jmNote()?'<b>'+esc(jmNote())+'</b> · time you entered. <a href="#prefs" data-jmset="1">Change</a>':'The time above is when Dhuhr begins (calculated), not a mosque time. <a href="#prefs" data-jmset="1">Add your mosque\'s Jumu\'ah time</a>')+'</div>':"")+
+      (state.expanded===p.k?'<div class="popts" role="group" aria-label="How did you pray '+esc(p.n)+'?">'+stList(k,p.k).map(st=>'<button class="lopt s-'+st.k+(s===st.k?" sel":"")+'" data-act="pick" data-p="'+p.k+'" data-s="'+st.k+'" aria-pressed="'+(s===st.k)+'">'+ICONS[st.k]+'<span>'+st.n+'</span>'+(s===st.k?'<i class="tick">✓</i>':"")+'</button>').join("")+'</div>'+
         (s?'<button class="pclear" data-act="pick" data-p="'+p.k+'" data-s="">Clear</button>':""):"")+'</div>';
     if(p.k==="fajr"){const sal=S.alarmsOn&&S.alarms.sunrise;const up=isToday&&Date.now()<atDate(k,T.sunrise).getTime();
       h+='<div class="prayer sunrise"><div class="stripe" style="background:linear-gradient(var(--gold),#f3d38a)"></div>'+
@@ -1753,8 +1783,10 @@ function matrix(days){// rows = prayers, cols = days
   let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Prayer by day grid" style="min-width:'+(n>7?Math.min(W,520):0)+'px">';
   PRAYERS.forEach((p,r)=>{const y=r*(ch+4);s+='<text x="0" y="'+(y+ch/2+4).toFixed(1)+'" style="font-weight:600;fill:var(--ink)">'+p.n+'</text>';
     days.forEach((d,i)=>{const st=d.s[p.k];const fill=d.future?"none":sf(st);
+      const jm=p.k==="dhuhr"&&d.jum&&st&&st!=="none";const pn=jm?JUMUAH.n:p.n;
       s+='<rect x="'+(L+i*cell+1).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(cell-2).toFixed(1)+'" height="'+ch.toFixed(1)+'" rx="'+(n===7?6:2.5)+'" fill="'+fill+'"'+
-        (d.future?' stroke="var(--line)" stroke-dasharray="2 2"':"")+'><title>'+esc(p.n+", "+d.date.toDateString()+": "+(SNAME[st]||(d.future?"No record":"Not logged")))+'</title></rect>'})});
+        (d.future?' stroke="var(--line)" stroke-dasharray="2 2"':"")+'><title>'+esc(pn+", "+d.date.toDateString()+": "+((jm?(JSTATUSES.find(x=>x.k===st)||{}).n:SNAME[st])||(d.future?"No record":"Not logged")))+'</title></rect>'+
+        (jm&&n===7?'<text x="'+(L+i*cell+cell/2).toFixed(1)+'" y="'+(y+ch/2+4).toFixed(1)+'" text-anchor="middle" style="font-weight:800;font-size:12px;fill:var(--o-'+st+')" pointer-events="none">J</text>':"")})});
   days.forEach((d,i)=>{if(n===7||i%5===0||i===n-1)s+='<text x="'+(L+i*cell+cell/2).toFixed(1)+'" y="'+(H-4)+'" text-anchor="middle">'+(n===7?esc(d.date.toLocaleDateString(undefined,{weekday:"short"})):d.date.getDate())+'</text>'});
   return s+'</svg>'}
 
@@ -1839,7 +1871,7 @@ function renderSummary(){
     [...STATUSES.slice().reverse(),{k:"none",n:"Not logged"}].map(s=>'<div class="li"><i class="sw s-'+s.k+'"></i><span>'+s.n+'</span><b class="num">'+t[s.k]+'</b><span class="pc num">'+(s.k==="none"?"":Math.round(100*t[s.k]/logged)+"%")+'</span></div>').join("")+'</div></div></div>';
   h+='<div class="card"><h3>'+(state.period==="year"?"Month by month":"Day by day")+'</h3>'+stackBars(st.days)+keyRow()+'</div>';
   h+='<div class="card"><h3>'+(state.period==="year"?"Every day of the year":"Every prayer, every day")+'</h3><div class="scrollx">'+(state.period==="year"?heatmap(st.days):matrix(st.days))+'</div>'+
-    (state.period==="year"?'<p class="note" style="margin:8px 0 0">Each square is one day, coloured by the status you logged most that day.</p>':"")+'</div>';
+    (state.period==="year"?'<p class="note" style="margin:8px 0 0">Each square is one day, coloured by the status you logged most that day.</p>':state.period==="week"&&st.days.some(d=>d.jum)?'<p class="note" style="margin:8px 0 0"><b>J</b> marks Jumu\'ah, logged in Friday\'s Dhuhr row.</p>':"")+'</div>';
   h+='<div class="card"><h3>By prayer</h3><div class="byprayer">'+PRAYERS.map(p=>{const c=st.per[p.k];const tot=SKEYS.reduce((a,k)=>a+c[k],0)+c.none;const lg=SKEYS.reduce((a,k)=>a+c[k],0);
     return'<div><div class="bp-h"><span><b>'+p.n+'</b><span class="ar">'+p.ar+'</span></span><span class="pct num">'+(lg?Math.round(100*(c.jamaah+c.ontime)/lg):0)+'% on time or Jamaah</span></div>'+
       '<div class="stack">'+["jamaah","ontime","late","missed"].map(k=>c[k]?'<i class="s-'+k+'" style="width:'+(100*c[k]/(tot||1)).toFixed(2)+'%" title="'+SNAME[k]+': '+c[k]+'"></i>':"").join("")+'</div>'+
@@ -1859,6 +1891,14 @@ function lookCard(){const S=state.settings;const pal=PAL_SW[S.palette]?S.palette
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='look-']");if(!b)return;const a=b.dataset.act;
   if(a==="look-pal")setSetting({palette:b.dataset.v});else if(a==="look-glass")setSetting({glass:b.checked});else if(a==="look-mode"){state.learn.p.theme=b.dataset.v;applyTheme();learnSave(true)}
   applyLook();const c=document.getElementById("look");if(c)c.outerHTML=lookCard()});
+function jmCard(){const j=state.settings.jumuah||{};const t=jmTimes();
+  return'<div class="card" id="jm-set"><h2>'+JIC.replace('class="jic"','class="jic" style="width:20px;height:20px;vertical-align:-3px;margin-right:6px"')+'Jumu\'ah (Friday Prayer)</h2>'+
+    '<p class="note" style="margin:0 0 10px">On Fridays the Dhuhr card shows Jumu\'ah. Enter your mosque\'s Jumu\'ah time if you know it. If you leave it empty, Friday shows only the calculated time when Dhuhr begins, as a reference.</p>'+
+    '<div class="field"><label for="f-jm-name">Mosque name (optional)</label><input id="f-jm-name" data-jm="name" maxlength="60" autocomplete="off" value="'+esc(j.name||"")+'"></div>'+
+    '<div class="grid2"><div class="field"><label for="f-jm-t1">Jumu\'ah time</label><input type="time" id="f-jm-t1" data-jm="0" value="'+esc(t[0]||"")+'"></div>'+
+    '<div class="field"><label for="f-jm-t2">Second Jumu\'ah (optional)</label><input type="time" id="f-jm-t2" data-jm="1" value="'+esc(t[1]||"")+'"></div></div>'+
+    '<p class="note" style="margin:0">'+(t.length?"Friday shows: "+esc(jmNote())+". Alarms still ring when Dhuhr begins, not at this time.":"No mosque time saved.")+'</p>'+
+    (t.length||j.name?'<div class="btnrow" style="margin-top:10px"><button class="btn" data-act="jmclear">Clear mosque time</button></div>':"")+'</div>'}
 function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]===S.city);const acct=pageHead("Settings","profile");
   let zones=[];try{zones=Intl.supportedValuesOf("timeZone")}catch{zones=[...new Set(CITIES.map(c=>c[3]))]}
   if(!zones.includes(S.tz))zones.unshift(S.tz);
@@ -1871,11 +1911,11 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
     '<div class="grid2"><div class="field"><label for="f-asr">Asr</label><select id="f-asr" data-set="asr"><option value="1"'+(+S.asr===1?" selected":"")+'>Standard (Shafi, Maliki, Hanbali)</option><option value="2"'+(+S.asr===2?" selected":"")+'>Hanafi</option></select></div>'+
     '<div class="field"><label for="f-h24">Clock</label><select id="f-h24" data-set="h24"><option value="0"'+(S.h24?"":" selected")+'>12-hour</option><option value="1"'+(S.h24?" selected":"")+'>24-hour</option></select></div></div>'+
     '<div class="field"><label for="f-ws">Week starts on</label><select id="f-ws" data-set="weekStart">'+[[6,"Saturday"],[0,"Sunday"],[1,"Monday"]].map(([v,n])=>'<option value="'+v+'"'+(+S.weekStart===v?" selected":"")+'>'+n+'</option>').join("")+'</select></div>'+
-    '<p class="note" style="margin:0">Today in '+esc(S.city)+': '+PRAYERS.map(p=>p.n+" "+esc(fmtH(prayerTimes(keyOf(today0()))[p.k]))).join(" · ")+'</p></div>';
+    '<p class="note" style="margin:0">Today in '+esc(S.city)+': '+PRAYERS.map(p=>esc(pAt(keyOf(today0()),p.k).jum?"Dhuhr (Jumu'ah)":p.n)+" "+esc(fmtH(prayerTimes(keyOf(today0()))[p.k]))).join(" · ")+'</p></div>'+jmCard();
   h+='<a class="card qsum" href="#qada"><div class="row between"><div><h2 style="margin:0 0 2px">Qada</h2><span class="note">Counts, history, daily goal and the Qada calculator now have their own page.</span></div><span class="qopen">Open ›</span></div></a>';
   h+='<div class="card"><h2>Alarms</h2>'+
     '<label class="toggle"><span>Prayer alarms</span><input type="checkbox" id="f-alarms" data-set="alarmsOn"'+(S.alarmsOn?" checked":"")+'></label>'+
-    ALL.map(p=>'<label class="toggle"><span>'+p.n+' <span class="muted" style="font-family:var(--f-display)">'+p.ar+'</span></span><input type="checkbox" id="f-al-'+p.k+'" data-alarm="'+p.k+'"'+(S.alarms[p.k]?" checked":"")+'></label>').join("")+
+    ALL.map(p=>'<label class="toggle"><span>'+(p.k==="dhuhr"?"Dhuhr, and Jumu'ah on Fridays":p.n)+' <span class="muted" style="font-family:var(--f-display)">'+p.ar+'</span></span><input type="checkbox" id="f-al-'+p.k+'" data-alarm="'+p.k+'"'+(S.alarms[p.k]?" checked":"")+'></label>').join("")+
     '<div class="field" style="margin-top:12px"><label for="f-before">Ring</label><select id="f-before" data-set="alarmBefore">'+[[0,"At prayer time"],[5,"5 minutes before"],[10,"10 minutes before"],[15,"15 minutes before"],[30,"30 minutes before"]].map(([v,n])=>'<option value="'+v+'"'+(+S.alarmBefore===v?" selected":"")+'>'+n+'</option>').join("")+'</select></div>'+
     '<label class="toggle"><span>Keep screen on while open</span><input type="checkbox" id="f-awake" data-set="keepAwake"'+(S.keepAwake?" checked":"")+'></label>'+
     '<div class="btnrow" style="margin-top:12px"><button class="btn primary" data-act="test">Test alarm</button></div>'+
@@ -1903,16 +1943,16 @@ function renderLayer(){const L=$("#layer");
   if(state.menu&&!ringing){L.innerHTML='<div class="menu-scrim" data-act="menuclose"></div><nav class="menu" aria-label="Menu"><div class="mh">'+(FB_ON&&auth?avatarHTML(myName(),auth.uid,44)+'<div style="min-width:0"><b>'+esc(myName())+'</b><div class="muted" style="font-size:12px;overflow:hidden;text-overflow:ellipsis">'+esc(auth.email)+'</div></div>':'<b>Al Ibada <span style="color:var(--gold)">Namaz</span></b>')+'</div>'+
     '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>'+(slAdmin()?'<a href="#admin"><span class="mi-e">🛠️</span>Content admin</a>':slStaff()?'<a href="#admin"><span class="mi-e">📝</span>Review lessons</a>':'')+
     (FB_ON?(auth?'<a href="#account"><span class="mi-e">👤</span>Account</a><button class="mi" data-act="au-out"><span class="mi-e">↩︎</span>Log out</button>':'<a href="#account"><span class="mi-e">🔑</span>Log in or create account</a>'):'')+'</nav>';return}
-  if(ringing){const p=pinfo(ringing.p);const s=(state.logs[ringing.k]||{})[p.k];const sun=p.k==="sunrise";
+  if(ringing){const p=pAt(ringing.k,ringing.p);const s=(state.logs[ringing.k]||{})[p.k];const sun=p.k==="sunrise";
     L.innerHTML='<div class="alarm" role="alertdialog" aria-label="'+p.n+' alarm"><div class="pulse">'+bellSVG.replace("<svg",'<svg width="40" height="40" style="color:var(--gold)"')+'</div>'+
-      '<div class="ar">'+p.ar+'</div><div class="en">'+(sun?"Sunrise · Fajr time has ended":"Time for "+p.n)+'</div><div class="num" style="color:var(--band-muted)">'+esc(fmtH(prayerTimes(ringing.k)[p.k]))+' · '+esc(state.settings.city)+'</div>'+
-      '<div class="opts">'+(sun?"":STATUSES.slice(1).reverse().map(st=>'<button class="opt s-'+st.k+(s===st.k?" sel":"")+'" data-act="alarmlog" data-s="'+st.k+'">'+st.n+'<small>Log it now</small></button>').join(""))+
+      '<div class="ar">'+p.ar+'</div><div class="en">'+(sun?"Sunrise · Fajr time has ended":p.jum?"Jumu'ah · Dhuhr time has begun":"Time for "+p.n)+'</div><div class="num" style="color:var(--band-muted)">'+esc(fmtH(prayerTimes(ringing.k)[p.k]))+' · '+esc(state.settings.city)+(p.jum&&jmNote()?'<br>'+esc(jmNote()):"")+'</div>'+
+      '<div class="opts">'+(sun?"":stList(ringing.k,ringing.p).slice(1).reverse().map(st=>'<button class="opt s-'+st.k+(s===st.k?" sel":"")+'" data-act="alarmlog" data-s="'+st.k+'">'+st.n+'<small>Log it now</small></button>').join(""))+
       '<button class="opt" style="background:transparent;color:var(--band-ink);border-color:var(--band-muted)" data-act="stop">Stop alarm<small>'+(sun?"Dismiss":"Log later")+'</small></button></div></div>';return}
-  if(state.sheet){const{k,p:pk}=state.sheet;const p=PRAYERS.find(x=>x.k===pk);const s=(state.logs[k]||{})[pk];const d=parseKey(k);
+  if(state.sheet){const{k,p:pk}=state.sheet;const p=pAt(k,pk);const s=(state.logs[k]||{})[pk];const d=parseKey(k);
     L.innerHTML='<div class="scrim" data-act="close"></div><div class="sheet wrap" role="dialog" aria-label="Log '+p.n+'"><div class="grab"></div>'+
       '<div class="row between"><div><h2 style="margin:0">'+p.n+' <span style="font-family:var(--f-display);color:var(--muted)">'+p.ar+'</span></h2>'+
       '<div class="muted num">'+esc(d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"}))+' · '+esc(fmtH(prayerTimes(k)[pk]))+'</div></div></div>'+
-      '<div class="opts">'+STATUSES.map(st=>'<button class="opt s-'+st.k+(s===st.k?" sel":"")+'" data-act="log" data-s="'+st.k+'">'+st.n+'<small>'+st.d+'</small></button>').join("")+'</div>'+
+      '<div class="opts">'+stList(k,pk).map(st=>'<button class="opt s-'+st.k+(s===st.k?" sel":"")+'" data-act="log" data-s="'+st.k+'">'+st.n+'<small>'+st.d+'</small></button>').join("")+'</div>'+
       '<div class="actions">'+(s?'<button class="btn" data-act="log" data-s="">Clear</button>':"")+'<button class="btn grow" data-act="close">Cancel</button></div></div>';return}
   L.innerHTML=""}
 
@@ -1970,14 +2010,16 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 
 /* ---------- events ---------- */
 document.addEventListener("pointerdown",unlockAudio);
+document.addEventListener("click",e=>{if(e.target.closest("[data-jmset]"))setTimeout(()=>{const c=document.getElementById("jm-set");if(c)c.scrollIntoView({block:"center",behavior:"smooth"})},350)});
 document.addEventListener("keydown",e=>{unlockAudio();if(e.key==="Escape"){if(ringing)stopRing();else if(state.sheet){state.sheet=null;renderLayer()}else if(state.expanded){state.expanded=null;renderToday()}}});
 document.addEventListener("click",async e=>{if(state.menu&&e.target.closest(".menu a")&&!e.target.closest("[data-act]")){state.menu=false;setTimeout(renderLayer,0)}const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
-  if(a==="open"){const k=state.dayKey,pk=b.dataset.p;if(!passed(k,pk)){toast(PRAYERS.find(x=>x.k===pk).n+" can be logged from "+fmtH(prayerTimes(k)[pk]));return}
+  if(a==="open"){const k=state.dayKey,pk=b.dataset.p;if(!passed(k,pk)){toast(pAt(k,pk).n+" can be logged from "+fmtH(prayerTimes(k)[pk]));return}
     state.expanded=state.expanded===pk?null:pk;renderToday();const r=document.getElementById("row-"+pk);r&&r.scrollIntoView({block:"nearest",behavior:"smooth"})}
   else if(a==="pick"){const pk=b.dataset.p,st=b.dataset.s||null;if(st==="ontime"||st==="jamaah")celebrate(st,b.getBoundingClientRect());setStatus(state.dayKey,pk,st);state.expanded=null;justLogged=st?pk:null;renderToday();renderBand();
-    toast(st?PRAYERS.find(x=>x.k===pk).n+": "+SNAME[st]:"Cleared")}
+    toast(st?pAt(state.dayKey,pk).n+": "+stName(state.dayKey,pk,st):"Cleared")}
   else if(a==="log"){const{k,p}=state.sheet;setStatus(k,p,b.dataset.s||null);state.sheet=null;render();
-    toast(b.dataset.s?PRAYERS.find(x=>x.k===p).n+": "+SNAME[b.dataset.s]:"Cleared")}
+    toast(b.dataset.s?pAt(k,p).n+": "+stName(k,p,b.dataset.s):"Cleared")}
+  else if(a==="jmclear"){setSetting({jumuah:{name:"",times:[]}});renderPrefs();toast("Mosque time cleared")}
   else if(a==="close"){state.sheet=null;renderLayer()}
   else if(a==="day"){const n=+b.dataset.n;const d=addDays(parseKey(state.dayKey),n);if(d>today0())return;state.dayKey=keyOf(d);state.expanded=null;renderToday()}
   else if(a==="bell"){const pk=b.dataset.p;const al=Object.assign({},state.settings.alarms);const on=!(state.settings.alarmsOn&&al[pk]);al[pk]=on;
@@ -2020,7 +2062,7 @@ document.addEventListener("click",async e=>{if(state.menu&&e.target.closest(".me
   else if(a==="test"){unlockAudio();const np=nextPrayer();startRing(keyOf(today0()),np?np.p.k:"fajr")}
   else if(a==="stop"){stopRing()}
   else if(a==="weekok"){const w=$(".weekaward");w&&w.remove();setSetting({awardSeen:keyOf(monday(addDays(today0(),-7)))})}
-  else if(a==="alarmlog"){if(b.dataset.s==="ontime"||b.dataset.s==="jamaah")celebrate(b.dataset.s,b.getBoundingClientRect());setStatus(ringing.k,ringing.p,b.dataset.s);const n=PRAYERS.find(x=>x.k===ringing.p).n;stopRing();render();toast(n+": "+SNAME[b.dataset.s])}
+  else if(a==="alarmlog"){if(b.dataset.s==="ontime"||b.dataset.s==="jamaah")celebrate(b.dataset.s,b.getBoundingClientRect());const rk=ringing.k,rp=ringing.p;setStatus(rk,rp,b.dataset.s);const n=pAt(rk,rp).n;stopRing();render();toast(n+": "+SNAME[b.dataset.s])}
   else if(a==="export"){const data=JSON.stringify({app:"Al Ibada Namaz Tracker",exported:new Date().toISOString(),settings:state.settings,logs:state.logs},null,1);
     if(NATIVE){try{const FS=Plug("Filesystem"),SH=Plug("Share");const name="al-ibada-backup-"+keyOf(today0())+".json";
         const w=await FS.writeFile({path:name,data,directory:"CACHE",encoding:"utf8"});await SH.share({title:"Al Ibada backup",url:w.uri,dialogTitle:"Save or send your backup"})}
@@ -2034,13 +2076,16 @@ document.addEventListener("submit",async e=>{const id=e.target.id;if(!["au-form"
   else if(id==="pedit-form"){saveProfile()}});
 document.addEventListener("change",e=>{const el=e.target;
   if(el.id==="f-import"&&el.files&&el.files[0]){const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(!j||typeof j.logs!=="object")throw 0;
-      const ok=/^\d{4}-\d{2}-\d{2}$/;let n=0;for(const k in j.logs){if(!ok.test(k))continue;const day={};for(const p of PRAYERS){const s=(j.logs[k]||{})[p.k];if(SKEYS.includes(s))day[p.k]=s}
+      const ok=/^\d{4}-\d{2}-\d{2}$/;let n=0;for(const k in j.logs){if(!ok.test(k))continue;const day={};for(const p of PRAYERS){const s=(j.logs[k]||{})[p.k];if(SKEYS.includes(s))day[p.k]=s}if(day.dhuhr&&(j.logs[k]||{}).jumuah)day.jumuah=1;
         if(Object.keys(day).length){state.logs[k]=day;n++;dirty.add("y"+k.slice(0,4))}}
       markDirty("settings");render();toast("Restored "+n+" days")}catch{toast("That file is not an Al Ibada backup")}};fr.readAsText(el.files[0]);return}
   if(el.dataset.qc!=null)return;
   if(el.dataset.qperday){const q=normQada(state.settings.qada);q.perDay=+el.value;setSetting({qada:q});const y=scrollY;renderQada();scrollTo(0,y);return}
   if(el.dataset.qada){const q=normQada(state.settings.qada);const f=el.dataset.qada,pk=el.dataset.p;const v=Math.max(0,parseInt(el.value)||0);const dv=v-q[f][pk];if(!dv)return;
     q[f][pk]=v;qadaAdd(q,f==="backlog"?{[pk]:dv}:null,f==="madeUp"?{[pk]:dv}:null,"manual");setSetting({qada:q});const y=scrollY;renderQada();scrollTo(0,y);toast("Saved");return}
+  if(el.dataset.jm!=null){const j=Object.assign({name:"",times:[]},state.settings.jumuah||{});const t=jmTimes();
+    if(el.dataset.jm==="name")j.name=el.value.trim().slice(0,60);else{const i=+el.dataset.jm;const v=/^\d{2}:\d{2}$/.test(el.value)?el.value:"";t[i]=v;}
+    if(el.dataset.jm!=="name")j.times=[t[0],t[1]].filter(Boolean);setSetting({jumuah:j});renderPrefs();toast("Saved");return}
   if(el.dataset.alarm){const al=Object.assign({},state.settings.alarms);al[el.dataset.alarm]=el.checked;setSetting({alarms:al});return}
   const k=el.dataset.set;if(!k)return;
   if(k==="city"){if(el.value==="__custom"){setSetting({city:"My location",setupSeen:true});renderPrefs();renderBand();return}
