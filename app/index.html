@@ -721,6 +721,48 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .sl-del{margin-top:10px;color:var(--s-late)}
 .sl-person .btn{flex:none}
 .sl-setmh{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:inherit;margin-bottom:12px}.sl-setmh>span:first-child{display:flex;flex-direction:column;gap:2px}.sl-setmh .lgo svg{width:18px;height:18px;margin:0}
+:root{--surf:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--surf:#141b26}}
+:root[data-theme="dark"]{--surf:#141b26}
+:root[data-palette="emerald"]{--bg:#eef5f1;--surf:#ffffff;--surface:#ffffff;--line:#dbe7e0;--chip:#e7f0eb;--band:#0b2a22;--band2:#17614a;--gold:#d9a93f;--muted:#55685f}
+@media (prefers-color-scheme: dark){:root[data-palette="emerald"]:not([data-theme="light"]){--bg:#08120e;--surf:#10201a;--surface:#10201a;--line:#20392f;--chip:#16291f;--band:#06140f;--band2:#124734;--gold:#e2b85a;--muted:#8fa79b}}
+:root[data-palette="emerald"][data-theme="dark"]{--bg:#08120e;--surf:#10201a;--surface:#10201a;--line:#20392f;--chip:#16291f;--band:#06140f;--band2:#124734;--gold:#e2b85a;--muted:#8fa79b}
+:root[data-palette="ocean"]{--bg:#eef5f9;--surf:#ffffff;--surface:#ffffff;--line:#d9e6ee;--chip:#e6f0f5;--band:#0a2238;--band2:#0f5f7c;--gold:#3cc0d6;--muted:#566877}
+@media (prefers-color-scheme: dark){:root[data-palette="ocean"]:not([data-theme="light"]){--bg:#071019;--surf:#0f1c28;--surface:#0f1c28;--line:#1f3344;--chip:#152634;--band:#050f1a;--band2:#0c4560;--gold:#55cfe2;--muted:#8fa3b4}}
+:root[data-palette="ocean"][data-theme="dark"]{--bg:#071019;--surf:#0f1c28;--surface:#0f1c28;--line:#1f3344;--chip:#152634;--band:#050f1a;--band2:#0c4560;--gold:#55cfe2;--muted:#8fa3b4}
+:root[data-palette="plum"]{--bg:#f6f1f7;--surf:#ffffff;--surface:#ffffff;--line:#e8dcea;--chip:#f0e7f2;--band:#2a1336;--band2:#5d2c72;--gold:#ee9fbd;--muted:#6a5a70}
+@media (prefers-color-scheme: dark){:root[data-palette="plum"]:not([data-theme="light"]){--bg:#120b16;--surf:#1d1323;--surface:#1d1323;--line:#35263d;--chip:#261a2d;--band:#0f0714;--band2:#4a2160;--gold:#f2aac6;--muted:#a897ae}}
+:root[data-palette="plum"][data-theme="dark"]{--bg:#120b16;--surf:#1d1323;--surface:#1d1323;--line:#35263d;--chip:#261a2d;--band:#0f0714;--band2:#4a2160;--gold:#f2aac6;--muted:#a897ae}
+:root[data-palette="sand"]{--bg:#f5efe4;--surf:#fffdf8;--surface:#fffdf8;--line:#e6dccb;--chip:#efe6d6;--band:#3b2a1a;--band2:#7a5430;--gold:#e2ab55;--muted:#6b5d4d;--ink:#2a2118}
+@media (prefers-color-scheme: dark){:root[data-palette="sand"]:not([data-theme="light"]){--bg:#14100b;--surf:#1f1913;--surface:#1f1913;--line:#3a2f23;--chip:#2a221a;--band:#100c07;--band2:#4f3720;--gold:#e8b86a;--muted:#b0a291;--ink:#f1e9dd}}
+:root[data-palette="sand"][data-theme="dark"]{--bg:#14100b;--surf:#1f1913;--surface:#1f1913;--line:#3a2f23;--chip:#2a221a;--band:#100c07;--band2:#4f3720;--gold:#e8b86a;--muted:#b0a291;--ink:#f1e9dd}
+:root[data-palette="contrast"]{--bg:#ffffff;--surf:#ffffff;--surface:#ffffff;--line:#6f7884;--chip:#e4e7eb;--band:#000000;--band2:#1a1a1a;--gold:#9a6700;--muted:#2b313a;--ink:#000000;--band-muted:#d6dbe2}
+@media (prefers-color-scheme: dark){:root[data-palette="contrast"]:not([data-theme="light"]){--bg:#000000;--surf:#0b0b0b;--surface:#0b0b0b;--line:#8a93a0;--chip:#1c1c1c;--band:#000000;--band2:#141414;--gold:#ffd23f;--muted:#dde2e8;--ink:#ffffff;--band-muted:#d6dbe2}}
+:root[data-palette="contrast"][data-theme="dark"]{--bg:#000000;--surf:#0b0b0b;--surface:#0b0b0b;--line:#8a93a0;--chip:#1c1c1c;--band:#000000;--band2:#141414;--gold:#ffd23f;--muted:#dde2e8;--ink:#ffffff;--band-muted:#d6dbe2}
+:root[data-palette] .lhero{background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--band2) 75%,#fff 10%) 0%,var(--band2) 40%,var(--band) 100%)}
+:root[data-palette="contrast"] .card,:root[data-palette="contrast"] .lsec,:root[data-palette="contrast"] .sl-sec,:root[data-palette="contrast"] .sl-les{border-width:1.5px}
+:root[data-glass="1"]:not(#_){--surface:color-mix(in srgb,var(--surf) 64%,transparent);--chip:color-mix(in srgb,var(--surf) 45%,color-mix(in srgb,var(--line) 70%,transparent));--gl-edge:rgba(255,255,255,.7);--gl-hi:rgba(255,255,255,.55);--shadow:0 1px 1px rgba(14,26,46,.04),0 10px 30px -8px rgba(14,26,46,.18)}
+@media (prefers-color-scheme: dark){:root[data-glass="1"]:not(#_):not([data-theme="light"]){--surface:color-mix(in srgb,var(--surf) 58%,transparent);--chip:color-mix(in srgb,#fff 7%,transparent);--gl-edge:rgba(255,255,255,.10);--gl-hi:rgba(255,255,255,.07);--shadow:0 1px 1px rgba(0,0,0,.3),0 12px 30px -10px rgba(0,0,0,.6)}}
+:root[data-glass="1"]:not(#_)[data-theme="dark"]{--surface:color-mix(in srgb,var(--surf) 58%,transparent);--chip:color-mix(in srgb,#fff 7%,transparent);--gl-edge:rgba(255,255,255,.10);--gl-hi:rgba(255,255,255,.07);--shadow:0 1px 1px rgba(0,0,0,.3),0 12px 30px -10px rgba(0,0,0,.6)}
+:root[data-glass="1"]:not(#_) body{background:transparent}
+:root[data-glass="1"]:not(#_){background:var(--bg)}
+:root[data-glass="1"]:not(#_) body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60% 45% at 0% 0%,color-mix(in srgb,var(--gold) 28%,transparent),transparent 70%),radial-gradient(55% 50% at 100% 30%,color-mix(in srgb,var(--band2) 34%,transparent),transparent 70%),radial-gradient(70% 50% at 30% 100%,color-mix(in srgb,var(--s-jamaah) 16%,transparent),transparent 70%),var(--bg)}
+:root[data-glass="1"]:not(#_) body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:70vmax;height:70vmax;left:-15vmax;top:20vh;border-radius:50%;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--gold) 30%,transparent),color-mix(in srgb,var(--band2) 22%,transparent) 45%,transparent 70%);filter:blur(40px);opacity:.75;animation:glOrb 26s ease-in-out infinite alternate}
+@keyframes glOrb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(35vw,-18vh) scale(1.15)}100%{transform:translate(10vw,25vh) scale(.9)}}
+@media (prefers-reduced-motion: reduce){:root[data-glass="1"]:not(#_) body::after{animation:none}}
+:root[data-glass="1"]:not(#_) .card,:root[data-glass="1"]:not(#_) .lsec,:root[data-glass="1"]:not(#_) .tabs,:root[data-glass="1"]:not(#_) .sheet,:root[data-glass="1"]:not(#_) .menu,:root[data-glass="1"]:not(#_) .lcont,:root[data-glass="1"]:not(#_) .sl-sec,:root[data-glass="1"]:not(#_) .ltop .lback,:root[data-glass="1"]:not(#_) .ltop .lico,:root[data-glass="1"]:not(#_) .lico{-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+:root[data-glass="1"]:not(#_) .card,:root[data-glass="1"]:not(#_) .lsec,:root[data-glass="1"]:not(#_) .lcont,:root[data-glass="1"]:not(#_) .sl-sec,:root[data-glass="1"]:not(#_) .sl-les,:root[data-glass="1"]:not(#_) .sl-mh,:root[data-glass="1"]:not(#_) .ay,:root[data-glass="1"]:not(#_) .sl-rec,:root[data-glass="1"]:not(#_) .sl-had,:root[data-glass="1"]:not(#_) .btn:not(.primary){border-color:var(--gl-edge);box-shadow:inset 0 1px 0 var(--gl-hi),var(--shadow)}
+:root[data-glass="1"]:not(#_) .card,:root[data-glass="1"]:not(#_) .lsec,:root[data-glass="1"]:not(#_) .sl-sec{background-image:linear-gradient(135deg,var(--gl-hi),transparent 38%)}
+:root[data-glass="1"]:not(#_) .tabs{border-top-color:var(--gl-edge);box-shadow:0 -8px 30px -12px rgba(0,0,0,.25)}
+:root[data-glass="1"]:not(#_) .btn.primary{background:linear-gradient(135deg,var(--band2),var(--band));box-shadow:0 8px 20px -8px color-mix(in srgb,var(--band2) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.18)}
+:root[data-glass="1"]:not(#_) .lgo{box-shadow:0 8px 22px -4px color-mix(in srgb,var(--gold) 65%,transparent),inset 0 1px 0 rgba(255,255,255,.5)}
+:root[data-glass="1"]:not(#_) .lhero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 45%,transparent 60%);background-size:250% 100%;animation:glShine 7s ease-in-out infinite;pointer-events:none}
+@keyframes glShine{0%,60%{background-position:120% 0}100%{background-position:-60% 0}}
+:root[data-glass="1"]:not(#_) .card:active,:root[data-glass="1"]:not(#_) .lsec:active,:root[data-glass="1"]:not(#_) .sl-sec:active{transform:scale(.99)}
+:root[data-glass="1"]:not(#_) .field select,:root[data-glass="1"]:not(#_) .field input,:root[data-glass="1"]:not(#_) .sl-ad textarea{background:color-mix(in srgb,var(--surf) 55%,transparent);border-color:var(--gl-edge)}
+@media (prefers-reduced-motion: reduce){:root[data-glass="1"]:not(#_) .lhero::after{animation:none}}
+.banner .bx{border:0;background:transparent;color:var(--muted);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;line-height:1;flex:none;margin:-4px -4px -4px 0}.banner .bx:hover{background:var(--chip)}.banner .btnrow2{display:flex;align-items:center;gap:6px;flex:none}
+.pal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}.pal button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:12px}.pal button.on{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 40%,transparent)}.pal .sw3{display:flex}.pal .sw3 i{width:18px;height:18px;border-radius:50%;border:2px solid var(--surf);margin-left:-5px}.pal .sw3 i:first-child{margin-left:0}
 </style>
 
 <div class="app">
@@ -850,7 +892,7 @@ function atDate(dateKey,h){const d=parseKey(dateKey);return new Date(d.getTime()
 function guessCity(){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{}
   return CITIES.find(c=>c[3]===tz)||CITIES[0]}
 function defaults(){const c=guessCity();return{city:c[0],lat:c[1],lng:c[2],tz:c[3],method:c[4],asr:c[5],h24:false,weekStart:1,
-  alarmsOn:true,alarms:{fajr:true,sunrise:false,dhuhr:true,asr:true,maghrib:true,isha:true},alarmBefore:0,keepAwake:false,setupSeen:false,qada:{backlog:{},madeUp:{}}}}
+  alarmsOn:true,alarms:{fajr:true,sunrise:false,dhuhr:true,asr:true,maghrib:true,isha:true},alarmBefore:0,keepAwake:false,setupSeen:false,palette:"classic",glass:true,qada:{backlog:{},madeUp:{}}}}
 const LS="alibada.v1";
 const state={logs:{},settings:defaults(),sync:"local",tab:"today",dayKey:keyOf(today0()),period:"week",anchor:today0(),sheet:null,expanded:null};let justLogged=null;
 (function loadLocal(){const j=lsGet(LS,null);if(j){state.logs=j.logs||{};Object.assign(state.settings,j.settings||{});state.settings.alarms=Object.assign(defaults().alarms,(j.settings||{}).alarms||{});state.settings.qada=normQada(state.settings.qada)}})();
@@ -908,7 +950,7 @@ async function cloudSync(force){if(!FB_ON||!auth)return;if(!force&&Date.now()-la
   catch(e){if(auth)setSync("err")}}
 async function signOut(silent){if(coll===fbColl&&dirty.size){try{clearTimeout(flushT);await flush()}catch{}}
   auth=null;lsSet(AUTH_LS,null);comm={friends:[],incoming:[],outgoing:[],chats:[],stats:{}};lsSet(COMM_LS,comm);chatMsgs={};clearInterval(chatPoll);lsSet("alibada.cloudUid","");coll=null;dirty.clear();
-  state.logs={};const keep=state.settings;state.settings=Object.assign(defaults(),{city:keep.city,lat:keep.lat,lng:keep.lng,tz:keep.tz,method:keep.method,asr:keep.asr,h24:keep.h24,weekStart:keep.weekStart,alarmsOn:keep.alarmsOn,alarms:keep.alarms,alarmBefore:keep.alarmBefore,setupSeen:true});
+  state.logs={};const keep=state.settings;state.settings=Object.assign(defaults(),{city:keep.city,lat:keep.lat,lng:keep.lng,tz:keep.tz,method:keep.method,asr:keep.asr,h24:keep.h24,weekStart:keep.weekStart,alarmsOn:keep.alarmsOn,alarms:keep.alarms,palette:keep.palette,glass:keep.glass,alarmBefore:keep.alarmBefore,setupSeen:true});
   state.settings.qada=normQada(null);{const kp=state.learn.p;const km=(state.learn.salah||{}).mh||"";state.learn=defLearn();state.learn.p=kp;state.learn.salah.mh=km;slRole=null;lsSet("alibada.lrole",null);state.slRoleAt=0;state.adLoaded=0;SV={at:0,list:{}};qBits=null;lsSet("alibada.learn",state.learn);if(typeof qStop==="function")qStop()}saveLocal();setSync("local");render();if(["community","friend","chat","account"].includes(state.tab))location.hash="#profile";if(!silent)toast("Logged out. Your record is safe in your account.")}
 async function doAuth(kind){if(authBusy)return;const v=id=>((document.getElementById(id)||{}).value||"").trim();
   const email=v("f-au-email"),pass=(document.getElementById("f-au-pass")||{}).value||"",name=v("f-au-name");
@@ -1474,7 +1516,7 @@ function renderToday(){
   const np=nextPrayer();const isToday=k===tk;
   const label=isToday?"Today":k===keyOf(addDays(today0(),-1))?"Yesterday":d.toLocaleDateString(undefined,{weekday:"long"});
   let h='';
-  if(!S.setupSeen)h+='<div class="banner"><span>Prayer times are set for <b>'+esc(S.city)+'</b>. Change your city in Settings if that is wrong.</span><a class="btn" href="#prefs" data-act="seen">Settings</a></div>';
+  if(!S.setupSeen)h+='<div class="banner"><span>Prayer times are set for <b>'+esc(S.city)+'</b>. Change your city in Settings if that is wrong.</span><span class="btnrow2"><a class="btn" href="#prefs" data-act="seen">Settings</a><button class="bx" data-act="seenx" aria-label="Close">✕</button></span></div>';
   if(S.alarmsOn&&!audioReady&&!NATIVE)h+='<div class="banner" id="sound-banner"><span>Tap here once so alarms can play sound while this page is open.</span><button class="btn" data-act="unlock">Enable sound</button></div>';
   h+='<div class="daynav"><button class="iconbtn" data-act="day" data-n="-1" aria-label="Previous day">‹</button>'+
     '<div class="t"><b>'+esc(label)+'</b><small>'+esc(d.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}))+' · '+esc(hijri(d))+'</small></div>'+
@@ -1639,10 +1681,21 @@ function renderSummary(){
   h+=trophyShelf();
   $("#view").innerHTML=h}
 
+const PALS=[["classic","Classic"],["emerald","Emerald"],["ocean","Ocean"],["plum","Plum"],["sand","Soft sand"],["contrast","High contrast"]];const PAL_SW={"classic": ["#0e1a2e", "#1b2d4a", "#e3b24a"], "emerald": ["#0b2a22", "#17614a", "#d9a93f"], "ocean": ["#0a2238", "#0f5f7c", "#3cc0d6"], "plum": ["#2a1336", "#5d2c72", "#ee9fbd"], "sand": ["#3b2a1a", "#7a5430", "#e2ab55"], "contrast": ["#000000", "#1a1a1a", "#9a6700"]};
+function applyLook(){const S=state.settings,R=document.documentElement;const pal=PAL_SW[S.palette]?S.palette:"classic";if(pal==="classic")delete R.dataset.palette;else R.dataset.palette=pal;
+  R.dataset.glass=S.glass!==false&&pal!=="contrast"?"1":"0";const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",PAL_SW[pal][0])}
+function lookCard(){const S=state.settings;const pal=PAL_SW[S.palette]?S.palette:"classic";const T=state.learn.p.theme||"";
+  return '<div class="card" id="look"><h2>Appearance</h2><div class="field"><label>Colour theme</label><div class="pal">'+PALS.map(([k,n])=>'<button class="'+(pal===k?"on":"")+'" data-act="look-pal" data-v="'+k+'" aria-pressed="'+(pal===k)+'"><span class="sw3">'+PAL_SW[k].map(c=>'<i style="background:'+c+'"></i>').join("")+'</span>'+n+'</button>').join("")+'</div></div>'+
+    '<div class="field"><label>Mode</label><div class="lseg sm">'+[["","Auto"],["light","Light"],["dark","Dark"]].map(([v,t])=>'<button class="'+(T===v?"on":"")+'" data-act="look-mode" data-v="'+v+'">'+t+'</button>').join("")+'</div></div>'+
+    '<label class="toggle"><span>Glass effect'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-glass"'+(S.glass!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
+    '<p class="note" style="margin:6px 0 0">Prayer status colours stay the same in every theme. High contrast makes text and borders easiest to read.</p></div>'}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='look-']");if(!b)return;const a=b.dataset.act;
+  if(a==="look-pal")setSetting({palette:b.dataset.v});else if(a==="look-glass")setSetting({glass:b.checked});else if(a==="look-mode"){state.learn.p.theme=b.dataset.v;applyTheme();learnSave(true)}
+  applyLook();const c=document.getElementById("look");if(c)c.outerHTML=lookCard()});
 function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]===S.city);const acct=pageHead("Settings","profile");
   let zones=[];try{zones=Intl.supportedValuesOf("timeZone")}catch{zones=[...new Set(CITIES.map(c=>c[3]))]}
   if(!zones.includes(S.tz))zones.unshift(S.tz);
-  let h=acct+'<a class="card sl-setmh" href="#madhhab"><span><b>My Madhhab</b><small class="muted">'+esc(SLs().mh?MHN[SLs().mh]:"Not chosen yet")+' · used by the Salah Academy</small></span><span class="lgo" style="width:34px;height:34px">'+IC.back.replace('d="M15 5l-7 7 7 7"','d="M9 5l7 7-7 7"')+'</span></a><div class="card"><h2>Prayer times</h2>'+
+  let h=acct+lookCard()+'<a class="card sl-setmh" href="#madhhab"><span><b>My Madhhab</b><small class="muted">'+esc(SLs().mh?MHN[SLs().mh]:"Not chosen yet")+' · used by the Salah Academy</small></span><span class="lgo" style="width:34px;height:34px">'+IC.back.replace('d="M15 5l-7 7 7 7"','d="M9 5l7 7-7 7"')+'</span></a><div class="card"><h2>Prayer times</h2>'+
     '<div class="field"><label for="f-city">City</label><select id="f-city" data-set="city">'+CITIES.map(c=>'<option'+(c[0]===S.city?" selected":"")+'>'+esc(c[0])+'</option>').join("")+'<option value="__custom"'+(isPreset?"":" selected")+'>Other place (enter coordinates)</option></select></div>'+
     '<div class="grid2"><div class="field"><label for="f-lat">Latitude</label><input id="f-lat" inputmode="decimal" data-set="lat" value="'+esc(S.lat)+'"></div>'+
     '<div class="field"><label for="f-lng">Longitude</label><input id="f-lng" inputmode="decimal" data-set="lng" value="'+esc(S.lng)+'"></div></div>'+
@@ -1669,7 +1722,7 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
     '<div class="btnrow"><button class="btn" data-act="export">Download backup</button><label class="btn" for="f-import" style="display:inline-block">Restore backup</label><input type="file" id="f-import" accept="application/json,.json" hidden></div></div>';
   $("#view").innerHTML=h}
 
-function render(){setTimeout(maybeCelebrateWeek,600);
+function render(){setTimeout(maybeCelebrateWeek,600);applyLook();
   const T=state.tab;const hi=T==="qada"?(state.qFrom||"summary"):["settings","account","community","friend","chat"].includes(T)?"profile":["quran","read","salah","knowledge","lesson","practice","compare","madhhab"].includes(T)?"learn":T==="admin"?"profile":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
   document.body.classList.toggle("no-band",!["today","summary"].includes(T));renderBand();
   if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin"].includes(T))slStop();
@@ -1765,7 +1818,7 @@ document.addEventListener("click",async e=>{if(state.menu&&e.target.closest(".me
   else if(a==="period"){state.period=b.dataset.v;state.anchor=today0();renderSummary()}
   else if(a==="shift"){const na=shiftAnchor(state.period,state.anchor,+b.dataset.n);if(periodRange(state.period,na).start>today0())return;state.anchor=na;renderSummary()}
   else if(a==="unlock"){unlockAudio();chime();toast("Alarm sound is on")}
-  else if(a==="seen"){setSetting({setupSeen:true})}
+  else if(a==="seen"){setSetting({setupSeen:true})}else if(a==="seenx"){setSetting({setupSeen:true});const bn=b.closest(".banner");if(bn)bn.remove()}
   else if(a==="qcuse"){const r=qcCompute(qcState());if(!r)return;const q=normQada(state.settings.qada);const dp={};PRAYERS.forEach(p=>{dp[p.k]=r.each-q.backlog[p.k];q.backlog[p.k]=r.each});qadaAdd(q,dp,null,"calc");setSetting({qada:q});renderQada();
     toast("Saved: "+r.total.toLocaleString()+" prayers to make up");const el=document.getElementById("qada-set");el&&el.scrollIntoView({block:"start",behavior:"smooth"})}
   else if(a==="madeup"){const pk=b.dataset.p;const q=normQada(state.settings.qada);q.madeUp[pk]++;const tk0=keyOf(today0());const e=q.log[tk0]||(q.log[tk0]={});e[pk]=(e[pk]||0)+1;
