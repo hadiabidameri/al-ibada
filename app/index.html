@@ -692,6 +692,7 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .sl-adt{margin:0 0 12px;overflow-x:auto}
 .sl-adt button{font-size:12px;padding:7px 8px}
 .sl-err{color:var(--t-late)}
+.sl-fiqh .sl-ar{font-size:19px;line-height:2}.sl-fiqh .sl-src{display:block;margin-bottom:4px}
 .sl-adsec h3{margin:0 0 8px;font-size:15px}
 .sl-adl{padding:8px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .sl-chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
@@ -1900,7 +1901,7 @@ function render(){setTimeout(maybeCelebrateWeek,600);applyLook();
 let ringing=null;
 function renderLayer(){const L=$("#layer");
   if(state.menu&&!ringing){L.innerHTML='<div class="menu-scrim" data-act="menuclose"></div><nav class="menu" aria-label="Menu"><div class="mh">'+(FB_ON&&auth?avatarHTML(myName(),auth.uid,44)+'<div style="min-width:0"><b>'+esc(myName())+'</b><div class="muted" style="font-size:12px;overflow:hidden;text-overflow:ellipsis">'+esc(auth.email)+'</div></div>':'<b>Al Ibada <span style="color:var(--gold)">Namaz</span></b>')+'</div>'+
-    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>'+(slStaff()?'<a href="#admin"><span class="mi-e">🛠️</span>Content admin</a>':'')+
+    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>'+(slAdmin()?'<a href="#admin"><span class="mi-e">🛠️</span>Content admin</a>':slStaff()?'<a href="#admin"><span class="mi-e">📝</span>Review lessons</a>':'')+
     (FB_ON?(auth?'<a href="#account"><span class="mi-e">👤</span>Account</a><button class="mi" data-act="au-out"><span class="mi-e">↩︎</span>Log out</button>':'<a href="#account"><span class="mi-e">🔑</span>Log in or create account</a>'):'')+'</nav>';return}
   if(ringing){const p=pinfo(ringing.p);const s=(state.logs[ringing.k]||{})[p.k];const sun=p.k==="sunrise";
     L.innerHTML='<div class="alarm" role="alertdialog" aria-label="'+p.n+' alarm"><div class="pulse">'+bellSVG.replace("<svg",'<svg width="40" height="40" style="color:var(--gold)"')+'</div>'+
@@ -1995,7 +1996,7 @@ document.addEventListener("click",async e=>{if(state.menu&&e.target.closest(".me
     e[pk]--;if(!e[pk])delete e[pk];if(!Object.keys(e).length)delete q.log[tk0];q.madeUp[pk]=Math.max(0,q.madeUp[pk]-1);setSetting({qada:q});const y=scrollY;renderQada();scrollTo(0,y);toast("Undone: one "+PRAYERS.find(x=>x.k===pk).n+" Qada")}
   else if(a==="au-mode"){state.authMode=b.dataset.v;render();const e=$("#f-au-email");e&&e.focus()}
   else if(a==="au-out"){state.menu=false;signOut()}
-  else if(a==="menu"){state.menu=true;renderLayer()}
+  else if(a==="menu"){state.menu=true;renderLayer();if(FB_ON&&auth&&!state.slRoleAt){state.slRoleAt=1;slLoadRole().then(()=>{if(state.menu)renderLayer()}).catch(()=>{})}}
   else if(a==="menuclose"){state.menu=false;renderLayer()}
   else if(a==="ptab"){state.pTab=b.dataset.v;renderProfile()}
   else if(a==="pedit"){state.editProfile=!state.editProfile;renderProfile();const i=$("#f-pname");i&&i.focus()}
@@ -2431,6 +2432,7 @@ function slBlock(b,ctx){slBid++;const k=b.k;
       (state.learn.p.tl?'<p class="sl-tl">'+ay.map(x=>esc(x.tl)).join(" ")+'</p>':'')+(T==="en"||T==="both"?'<p class="sl-en">'+ay.map(x=>esc(x.en)).join(" ")+'</p>':'')+(T==="ml"||T==="both"?'<p class="sl-en sl-ml" lang="ml">'+ay.map(x=>esc(x.ml)).join(" ")+'</p>':'')+
       '<p class="sl-cite"><a href="#read/s'+s+'/'+(info.first+a1-1)+'">Open in the Quran reader</a> · Saheeh International · Abdul Hameed &amp; Parappoor</p></div>'}
   if(k==="hadith")return'<div class="sl-had"><p class="sl-ar" dir="rtl" lang="ar">'+esc(b.ar)+'</p>'+refsHTML([b.ref])+'</div>';
+  if(k==="fiqh")return'<div class="sl-had sl-fiqh"><span class="sl-src">From the school\'s fiqh book</span><p class="sl-ar" dir="rtl" lang="ar">'+esc(b.ar)+'</p>'+(b.cite?'<p class="sl-cite">'+esc(b.cite)+'</p>':'')+'</div>';
   if(k==="refs")return'<div class="sl-refblock"><span class="sl-src">References</span>'+refsHTML(b.refs)+'</div>';
   if(k==="list")return'<div class="sl-list">'+(b.t?tx(b.t,"sl-lt","h3"):"")+(b.items||[]).map(it=>'<div class="sl-li">'+tx(it.t,"sl-lit","b")+tx(it.d,"sl-p")+refsHTML(it.refs)+'</div>').join("")+'</div>';
   if(k==="steps")return'<ol class="sl-steps">'+(b.items||[]).map(it=>'<li class="sl-step">'+(it.fig&&FIG[it.fig]?'<span class="sl-fig">'+figSVG(it.fig)+'</span>':'')+'<div class="sl-sb">'+
@@ -2469,7 +2471,7 @@ function renderSalah(){if(slGate("Salah Academy"))return;slLoad();if(auth&&!stat
   const S=SLs();const arg=state.arg||"";if(arg.startsWith("sec"))return renderSalahSec(+arg.slice(3));if(arg==="bm")return renderSalahBm();
   const mh=S.mh;const pg=slProg();const nLive=Object.keys(SL.live).length;
   let h=topbar("#learn","Salah Academy",'<a class="sl-mhchip" href="#madhhab">'+esc(mh?MHN[mh]:"Madhhab")+'</a>');
-  if(slStaff())h+='<div class="sl-staff"><span>Content team</span><label class="toggle"><span>Preview drafts</span><input type="checkbox" data-act="sl-prev"'+(state.slPrev?" checked":"")+'></label><a class="btn sm" href="#admin">Open admin</a></div>';
+  if(slStaff())h+='<div class="sl-staff"><span>Content team</span><label class="toggle"><span>Preview drafts</span><input type="checkbox" data-act="sl-prev"'+(state.slPrev?" checked":"")+'></label></div>';
   if(!mh)h+='<div class="card sl-pick"><h2>Choose your Madhhab</h2><p class="sl-p">Lessons that differ between the schools are shown for the school you follow. The app never chooses one for you.</p><a class="btn primary sl-wide" href="#madhhab">Choose my Madhhab</a></div>';
   const last=S.last&&SL.lessons[S.last.id];
   if(last)h+='<a class="card lcont" href="#lesson/'+esc(S.last.id)+'"><div class="lcont-t"><span class="lkick">Continue learning</span><b>'+esc(slTitle(last))+'</b><span class="muted">'+esc((SL_SECS[(last.section||1)-1]||[])[1]||"")+'</span>'+pbar(pg.p)+'</div><span class="lgo">'+IC.play+'</span></a>';
@@ -2482,7 +2484,7 @@ function renderSalah(){if(slGate("Salah Academy"))return;slLoad();if(auth&&!stat
     return'<a class="sl-sec" href="#salah/sec'+n+'"><span class="sl-sn">'+em+'</span><span class="sl-sb2"><b>'+esc(t)+'</b><small>'+(ls.length?(av.length?av.length+" of "+ls.length+" lesson"+(ls.length>1?"s":"")+" ready":ls.length+(ls.length>1?" lessons":" lesson")+" awaiting review"):"Awaiting review")+'</small>'+(av.length?pbar(Math.round(d*100/av.length)):'')+'</span><span class="sl-sar" lang="ar">'+ar+'</span></a>'}).join("")+'</div>';
   h+='<div class="card"><h2>Understand Madhhab differences</h2><p class="sl-p">Open any lesson marked “Differs by school” and tap <b>Compare the four schools</b> to see each school\'s reviewed version side by side. Follow one school; the app never mixes their rulings.</p></div>';
   if(slErr&&!SL.at)h+='<p class="note">Couldn\'t reach the server. '+esc(slErr)+'</p>';
-  h+=SL_DISC+'<div class="sl-foot"><button class="btn sm" data-act="sl-reset">Reset my Salah progress</button>'+(auth&&!slStaff()?'<a class="note" href="#admin">Content team sign-in</a>':'')+'</div>';
+  h+=SL_DISC+'<div class="sl-foot"><button class="btn sm" data-act="sl-reset">Reset my Salah progress</button>'+'</div>';
   $("#view").innerHTML='<div class="learn sl">'+h+'</div>'}
 
 function renderSalahSec(n){const sec=SL_SECS[n-1];if(!sec){location.hash="#salah";return}const S=SLs();const ls=slSecLessons(n);
@@ -2586,7 +2588,7 @@ function renderAdmin(){const T=state.adTab||(slAdmin()?"lessons":"queue");const 
   if(vid&&vid.includes("__"))return renderAdVersion(vid);
   const tabs=slAdmin()?[["lessons","Lessons"],["queue","Queue"],["register","Register"],["people","People"],["import","Import"]]:[["queue","Review queue"],["lessons","Lessons"],["register","Register"]];
   const cur=tabs.some(t=>t[0]===T)?T:tabs[0][0];
-  let h=topbar("#salah","Content admin",'<button class="lico" data-act="ad-reload" aria-label="Reload">'+IC.rep+'</button>');
+  let h=topbar("#profile","Content admin",'<button class="lico" data-act="ad-reload" aria-label="Reload">'+IC.rep+'</button>');
   h+='<div class="sl-who">'+esc(slRole.name||myName())+' · <b>'+(slRole.role==="admin"?"Admin":"Reviewer")+'</b>'+(slRole.role==="reviewer"?' · '+(slRole.madhhabs||[]).map(m=>esc(MHN[m]||m)).join(", "):'')+'</div>';
   h+='<div class="lseg sm sl-adt">'+tabs.map(([k,t])=>'<button class="'+(cur===k?"on":"")+'" data-act="ad-tab" data-v="'+k+'">'+t+'</button>').join("")+'</div>';
   if(slAd.msg)h+='<p class="note sl-err">'+esc(slAd.msg)+'</p>';if(slAd.busy&&!SV.at)h+='<p class="note">Loading…</p>';
@@ -2604,14 +2606,14 @@ function renderAdmin(){const T=state.adTab||(slAdmin()?"lessons":"queue");const 
     h+='<p class="note">Every lesson version with its sources, reviewer and status. Empty cells are missing information. Publishing is blocked until the version has a source, is not sample text and has been approved.</p><button class="btn sm" data-act="ad-csv">Copy as CSV</button>';
     h+='<div class="sl-tbl"><table><thead><tr><th>Lesson</th><th>Topic</th><th>Madhhab</th>'+SRC_F.map(f=>'<th>'+f[1]+'</th>').join("")+'<th>Reviewer</th><th>Review comments</th><th>Status</th><th>English</th><th>Malayalam</th><th>Rev</th><th>Updated</th></tr></thead><tbody>'+
       rows.map(([vid,v])=>{const l=SL.lessons[v.lessonId]||{};const s=v.src||{};return'<tr><td><a href="#admin/'+esc(vid)+'">'+esc(slTitle(l)||v.lessonId)+'</a>'+(v.sample?' <em class="sl-smp">sample</em>':'')+'</td><td>'+esc((SL_SECS[(l.section||1)-1]||[])[1]||"")+'</td><td>'+esc(MHN[v.madhhab]||v.madhhab)+'</td>'+
-        SRC_F.map(f=>'<td'+(s[f[0]]?'':' class="miss"')+'>'+esc(s[f[0]]||"—")+'</td>').join("")+'<td>'+esc(v.reviewedByName||v.assignedName||"—")+'</td><td>'+esc(v.reviewComment||"")+'</td><td>'+stChip(v.status)+'</td><td>'+esc(ST_N[v.langEn]||v.langEn||"")+'</td><td>'+esc(ST_N[v.langMl]||v.langMl||"")+'</td><td>'+v.rev+'</td><td>'+esc(String(v.updated||"").slice(0,10))+'</td></tr>'}).join("")+'</tbody></table></div>'}
+        SRC_F.map(f=>{const t=String(s[f[0]]||"");return'<td'+(t?'':' class="miss"')+(t.length>140?' title="'+esc(t)+'"':'')+(f[0]==="arabic"&&t.length>40?' dir="rtl" lang="ar"':'')+'>'+esc(t.length>140?t.slice(0,140)+"…":(t||"—"))+'</td>'}).join("")+'<td>'+esc(v.reviewedByName||v.assignedName||"—")+'</td><td>'+esc(v.reviewComment||"")+'</td><td>'+stChip(v.status)+'</td><td>'+esc(ST_N[v.langEn]||v.langEn||"")+'</td><td>'+esc(ST_N[v.langMl]||v.langMl||"")+'</td><td>'+v.rev+'</td><td>'+esc(String(v.updated||"").slice(0,10))+'</td></tr>'}).join("")+'</tbody></table></div>'}
   else if(cur==="people"){const R=slAd.roles||[];
     h+='<p class="note">Only add people you have confirmed are qualified to review for that school. The app never adds reviewers by itself. They need an Al Ibada account first.</p>';
     h+='<div class="sl-lessons">'+(R.length?R.map(r=>{const d=r.data;return'<div class="sl-les sl-person'+(d.active?"":" na")+'"><span class="sl-ln">'+esc((d.name||d.email||"?")[0].toUpperCase())+'</span><span class="sl-lb"><b>'+esc(d.name||"—")+'</b><small>'+esc(d.email||"")+' · '+(d.role==="admin"?"Admin":"Reviewer: "+(d.madhhabs||[]).map(m=>MHN[m]||m).join(", "))+(d.active?"":" · inactive")+'</small></span>'+
       (r.id!==auth.uid?'<button class="btn sm" data-act="ad-act" data-uid="'+esc(r.id)+'" data-on="'+(d.active?0:1)+'">'+(d.active?"Deactivate":"Activate")+'</button>':'<small class="muted">You</small>')+'</div>'}).join(""):'<p class="note">No one yet.</p>')+'</div>';
     h+='<div class="card"><h3>Add a reviewer or admin</h3><div class="field"><label for="ad-pe">Their Al Ibada account email</label><input id="ad-pe" type="email" autocomplete="off"></div><div class="field"><label>Role</label><select id="ad-pr"><option value="reviewer">Reviewer</option><option value="admin">Admin</option></select></div>'+
       '<div class="field"><label>Can review</label><div class="sl-checks">'+["common"].concat(MH.map(m=>m[0])).map(m=>'<label><input type="checkbox" class="ad-pm" value="'+m+'"> '+esc(m==="common"?"Common lessons":MHN[m])+'</label>').join("")+'</div></div><button class="btn primary" data-act="ad-addp">Add</button></div>'}
-  else if(cur==="import"){h+='<div class="card"><h3>Import prepared drafts</h3><p class="sl-p">Loads the prepared lesson list and drafts into the review system. Everything arrives as a <b>Draft</b>. Recitation texts taken from Hisn al-Muslim, hadith collections and the Quran are marked as source drafts; all explanations Claude wrote are marked <b>Sample</b> and can never be published until a reviewer\'s own text replaces them. Existing versions are left untouched.</p>'+
+  else if(cur==="import"){h+='<div class="card"><h3>Import prepared drafts</h3><p class="sl-p">Loads the prepared lesson list and drafts into the review system. Everything arrives as a <b>Draft</b>. Recitation texts taken from Hisn al-Muslim, hadith collections and the Quran are marked as source drafts; all explanations Claude wrote are marked <b>Sample</b> and can never be published until a reviewer\'s own text replaces them. Running it again adds new drafts and fills only <b>empty</b> source fields of versions that are still drafts; nothing already written is changed. School versions quote their school\'s fiqh book word for word and stay <b>Sample</b> until a reviewer of that school writes the English lesson.</p>'+
       '<button class="btn primary sl-wide" data-act="ad-import">Import drafts</button>'+(slAd.imp?'<p class="note">'+esc(slAd.imp)+'</p>':'')+'</div>'}
   $("#view").innerHTML='<div class="learn sl sl-ad">'+h+'</div>'}
 
@@ -2725,10 +2727,18 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^
     slAdRun(async()=>{const r=await fetch(SL_SEED,{cache:"no-cache"});if(!r.ok)throw new Error("Couldn't download the drafts (HTTP "+r.status+")");const S=await r.json();let nl=0,nv=0,skip=0;
       for(const l of S.lessons){const ex=SL.lessons[l.id];if(!ex){await fsSet("learn_lessons/"+l.id,{section:l.section,order:l.order,title:l.title,ar:l.ar||"",scope:l.scope});nl++}slAd.imp="Lessons: "+nl+"…";}
       for(const x of S.versions){const id=x.lessonId+"__"+x.madhhab;if(SV.list[id]){skip++;continue}const c={title:x.title,blocks:x.blocks};const ml=hasMl(c);const en=JSON.stringify(stripMl(c));
+        const ff=(S.srcFill||{})[id]||{};x.src=Object.assign({},x.src);for(const k in ff)if(!x.src[k])x.src[k]=ff[k];
         try{await fsSet(vPath(id),{lessonId:x.lessonId,madhhab:x.madhhab,status:"draft",langEn:"draft",langMl:ml?"draft":"none",sample:!!x.sample,rev:1,assigned:"",assignedName:"",src:x.src,updated:now,updatedBy:auth.uid,updatedByName:myName(),json:en,jsonMl:ml?JSON.stringify(c):""},null,true);
           await fsSet(vPath(id)+"/revisions/1",{rev:1,json:en,jsonMl:ml?JSON.stringify(c):"",src:x.src,sample:!!x.sample,by:auth.uid,byName:myName(),at:now,note:"Imported from prepared drafts"},null,true);nv++}catch(e){if(e.code===409)skip++;else throw e}
         slAd.imp="Imported "+nl+" lessons and "+nv+" draft versions…";const n=$(".sl-ad .note:last-of-type");if(n)n.textContent=slAd.imp}
-      slAd.imp="Done: "+nl+" new lessons, "+nv+" new draft versions, "+skip+" already there."},"Drafts imported")}});
+      let nf=0,held=0;if(S.srcFill){await slLoadVersions(true);
+        for(const[vid,f]of Object.entries(S.srcFill)){const v=SV.list[vid];if(!v)continue;const cur=v.src||{};const add=Object.keys(f).filter(k=>f[k]&&!cur[k]);if(!add.length)continue;
+          if(!["draft","changes"].includes(v.status)){held++;continue}
+          const src=Object.assign({},...SRC_F.map(([k])=>({[k]:cur[k]||f[k]||""})));const rev=v.rev+1;const ml=!!v.jsonMl;
+          await fsSet(vPath(vid),{lessonId:v.lessonId,madhhab:v.madhhab,status:"draft",langEn:"draft",langMl:ml?"draft":"none",sample:!!v.sample,rev,assigned:v.assigned||"",assignedName:v.assignedName||"",src,updated:now,updatedBy:auth.uid,updatedByName:myName(),json:v.json||"",jsonMl:v.jsonMl||""});
+          await fsSet(vPath(vid)+"/revisions/"+rev,{rev,json:v.json||"",jsonMl:v.jsonMl||"",src,sample:!!v.sample,by:auth.uid,byName:myName(),at:now,note:"Empty source fields filled from the prepared drafts: "+add.join(", ")},null,true);nf++;
+          slAd.imp="Filling source details… "+nf;const n=$(".sl-ad .note:last-of-type");if(n)n.textContent=slAd.imp}}
+      slAd.imp="Done: "+nl+" new lessons, "+nv+" new draft versions, "+skip+" already there"+(nf?", source details added to "+nf+" versions":"")+(held?", "+held+" versions in review or published were left alone":"")+"."},"Drafts imported")}});
 
 window.__sl=()=>({slAd,SL,SV,state,slA});
 const PAGES=["add","today","summary","profile","settings","account","qada","community","friend","chat","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","admin","avatar"];const DEPTH={today:0,summary:0,learn:0,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2,quran:1,salah:1,knowledge:1,read:2,lesson:2,practice:3,compare:3,madhhab:2,admin:2,avatar:2};
