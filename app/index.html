@@ -824,6 +824,94 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 :root[data-palette="contrast"] :is(.tile,.opt,.lopt,.pill):is(.s-jamaah,.s-ontime,.s-late,.s-missed){background:var(--sg);box-shadow:none}
 :root[data-palette="contrast"] .lopt.sel{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--gold)}
 :root[data-palette="contrast"] :is(.donutrow,.dayring)>svg{filter:none}
+
+/* ---------- Quran reader upgrade: settings, continue sheet, Mushaf page view, ayah panel ---------- */
+:root{--mus-bg:#fffdf6;--mus-ink:#1d1a14;--mus-edge:#e8dcbc;--mus-sel:rgba(255,196,60,.34);--mus-play:rgba(34,204,138,.26);--mus-frame:#c9a24a}
+[data-theme="dark"]{--mus-bg:#161d2a;--mus-ink:#eef1f6;--mus-edge:#2c3648;--mus-sel:rgba(255,205,69,.24);--mus-play:rgba(34,204,138,.22);--mus-frame:#c9a24a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--mus-bg:#161d2a;--mus-ink:#eef1f6;--mus-edge:#2c3648;--mus-sel:rgba(255,205,69,.24);--mus-play:rgba(34,204,138,.22)}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px;padding:0;border:0}
+.lico.qset-btn{width:44px;height:44px;border-radius:14px}
+.lico.qset-btn svg{width:22px;height:22px}
+.qs-h{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px;font-weight:700}
+.lset h2{margin-bottom:2px}
+.lset .note{margin:8px 2px 0}
+.qmode button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 6px}
+.qmode svg{width:18px;height:18px;flex:none}
+.qzoom{display:flex;align-items:center;gap:10px}
+.qzoom b{min-width:52px;text-align:center;font-size:16px}
+.qzoom .lico{font-size:20px;font-weight:700}
+.qc-scrim{z-index:30}
+.qcont{padding-left:18px;padding-right:18px;z-index:31}
+.qcont h2{font-size:20px;margin:0 0 12px}
+.qc-card{background:var(--chip);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.qc-s{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.qc-s b{font-size:18px}
+.qc-s .lar{font-size:24px;color:var(--gold)}
+.qc-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:14px;color:var(--muted)}
+.qc-meta b{color:var(--ink)}
+.qc-when{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.qc-go{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:8px}
+.qc-go svg{width:18px;height:18px}
+.ay.sel{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 28%,transparent)}
+.ay-note{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--chip);font-size:13px;line-height:1.5}
+/* Mushaf */
+.reader.mus{padding-bottom:84px}
+.mwrap{overflow-x:auto;overflow-y:hidden;margin:0 -16px;padding:2px 8px 4px;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.mpage{margin:0 auto;background:var(--mus-bg);border:1px solid var(--mus-edge);border-radius:14px;padding:10px 12px 8px;box-shadow:0 6px 22px rgba(0,0,0,.08);box-sizing:border-box;max-width:none}
+.mpage.in-next{animation:musin-n .22s ease}
+.mpage.in-prev{animation:musin-p .22s ease}
+@keyframes musin-n{from{opacity:.3;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes musin-p{from{opacity:.3;transform:translateX(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.mpage.in-next,.mpage.in-prev{animation:none}}
+.mtop{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding:0 2px 6px;margin-bottom:4px;border-bottom:1px solid var(--mus-edge)}
+.mtop .lar{font-size:17px;color:var(--mus-ink)}
+.mpg{color:var(--mus-ink);--mfs:20px}
+.mpg .ml{display:flex;align-items:center;justify-content:space-between;white-space:nowrap;height:calc(var(--mfs)*1.8);position:relative}
+.mpg.cen .ml{justify-content:center;gap:.22em}
+.mpg .mx{font-size:var(--mfs);line-height:1}
+.mpg.measure .ml{justify-content:flex-start;width:max-content}
+.mpg .mb{justify-content:center;font-family:qcf2bsml;font-size:calc(var(--mfs)*1.12)}
+.mpg .mh{justify-content:center}
+.mh-in{display:flex;align-items:center;justify-content:center;width:100%;height:78%;border:1.5px solid var(--mus-frame);border-radius:9px;box-shadow:inset 0 0 0 3px var(--mus-bg),inset 0 0 0 4.5px color-mix(in srgb,var(--mus-frame) 55%,transparent);font-family:var(--f-quran);font-size:calc(var(--mfs)*.92);color:var(--mus-ink);background:color-mix(in srgb,var(--mus-frame) 9%,transparent)}
+.mw{cursor:pointer;border-radius:5px;transition:background-color .15s;-webkit-tap-highlight-color:transparent}
+.mw.sel{background:var(--mus-sel)}
+.mw.playing{background:var(--mus-play)}
+.mw.sel.playing{background:linear-gradient(var(--mus-sel),var(--mus-sel)),var(--mus-play)}
+.mw.flash{animation:muflash 2s ease}
+@keyframes muflash{0%,40%{background:var(--mus-sel)}100%{background:transparent}}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;margin-top:4px;border-top:1px solid var(--mus-edge);color:var(--muted)}
+.mfn{display:flex;flex-direction:column;align-items:center;gap:0}
+.mpn{width:44px;height:36px;border-color:transparent;background:transparent;color:var(--mus-ink)}
+.mpn:disabled{opacity:.3}
+.mtb{display:flex;gap:6px}
+.mfoot .lar{font-size:18px;color:var(--mus-ink);line-height:1.2}
+.mfoot small{font-size:11px}
+.mnav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:12px}
+.mnav .btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 10px}
+.mnav .btn svg{width:18px;height:18px;flex:none}
+.mnav .btn:disabled{opacity:.4}
+.mcred{text-align:center;margin:10px 0 0}
+/* ayah panel */
+.qay{z-index:25;max-height:62vh;overflow:auto;padding-left:16px;padding-right:16px;box-shadow:0 -10px 34px rgba(0,0,0,.25)}
+.qay-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qay-h b{display:block;font-size:17px}
+.qay-h small{font-size:12px}
+.qay-ar{font-family:var(--f-quran);font-size:24px;line-height:2;text-align:right;margin:8px 0 4px;color:var(--ink)}
+.qa-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:8px}
+.qa-b{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 2px 6px;font:inherit;font-size:11.5px;font-weight:600;min-height:52px;cursor:pointer}
+.qa-b svg{width:19px;height:19px}
+.qa-b.on{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--surface))}
+.qay-tabs{margin:12px 0 10px}
+.qay-body{padding-bottom:4px}
+.qa-box{border-left:3px solid var(--gold);background:var(--chip);border-radius:10px;padding:10px 12px;margin:10px 0}
+.qa-box p{margin:0 0 6px;line-height:1.6}
+.qa-box small,.qa-src{font-size:11.5px;color:var(--muted)}
+.qa-tl{font-style:italic;color:var(--muted);margin:10px 2px}
+.qa-tf{background:var(--chip);border-radius:12px;padding:10px 14px;margin:6px 0;line-height:1.7}
+.qa-tf[dir=rtl]{font-family:var(--f-quran);font-size:18px;line-height:2}
+.qa-tf p{margin:0 0 8px}
+.qa-src{margin:6px 2px 10px;line-height:1.5}
+.qay textarea{margin:4px 0 8px}
 </style>
 
 <div class="app">
@@ -985,14 +1073,15 @@ function yearSlice(y){const o={};for(const k in state.logs)if(k.startsWith(y+"-"
 function markDirty(id){saveLocal();if(auth)statsSoon();dirty.add(id);clearTimeout(flushT);flushT=setTimeout(flush,600)}
 async function flush(){if(!coll||writing)return;
   while(dirty.size){const id=dirty.values().next().value;dirty.delete(id);writing=id;
-    const body=id==="settings"?JSON.parse(JSON.stringify(state.settings)):id==="learn"?JSON.parse(JSON.stringify(state.learn)):{days:yearSlice(id.slice(1))};
-    try{await coll.doc(id).set(body);setSync("ok")}catch(e){setSync("err");dirty.add(id);writing=null;setTimeout(flush,8000);return}}
+    const t0=Date.now();const body=id==="settings"?JSON.parse(JSON.stringify(state.settings)):id==="learn"?JSON.parse(JSON.stringify(state.learn)):{days:yearSlice(id.slice(1))};
+    try{await coll.doc(id).set(body);setSync("ok");if(id==="learn"&&+lsGet("alibada.learnDirty",0)<=t0)lsSet("alibada.learnDirty",0)}catch(e){setSync("err");dirty.add(id);writing=null;setTimeout(flush,8000);return}}
   writing=null}
 function setSync(s){state.sync=s;const el=$("#sync");if(el)el.outerHTML=syncHTML()}
 function applyRemote(id,data,merge){let changed=false;
   if(id==="settings"){const merged=Object.assign({},state.settings,data);merged.alarms=Object.assign({},state.settings.alarms,data.alarms||{});merged.qada=normQada(data.qada||state.settings.qada);
     if(JSON.stringify(merged)!==JSON.stringify(state.settings)){state.settings=merged;timeCache.clear();changed=true}}
-  else if(id==="learn"){if(applyLearnRemote(data,merge)){changed=true;if(["learn","quran"].includes(state.tab))setTimeout(render,0)}}
+  else if(id==="learn"){const dl=!!(merge||+lsGet("alibada.learnDirty",0)||dirty.has("learn")||writing==="learn");if(applyLearnRemote(data,dl)){changed=true;if(["learn","quran"].includes(state.tab))setTimeout(render,0)}
+    if(dl&&!merge){if(JSON.stringify(normLearn(data))!==JSON.stringify(state.learn)){dirty.add("learn");clearTimeout(flushT);flushT=setTimeout(flush,600)}else lsSet("alibada.learnDirty",0)}}
   else if(/^y\d{4}$/.test(id)){const y=id.slice(1);const days=data.days||{};
     if(!merge)for(const k of Object.keys(state.logs))if(k.startsWith(y+"-")&&!(k in days)){delete state.logs[k];changed=true}
     for(const k in days){const v=merge?Object.assign({},days[k],state.logs[k]||{}):Object.assign({},days[k]);if(JSON.stringify(state.logs[k])!==JSON.stringify(v)){state.logs[k]=v;changed=true}}}
@@ -1025,7 +1114,7 @@ let lastPull=0;
 async function cloudSync(force){if(!FB_ON||!auth)return;if(!force&&Date.now()-lastPull<30000)return;lastPull=Date.now();
   if(!coll)setSync("wait");
   try{const remote=await fsGetAll();try{const pr=await fsReq("");const f=pr.fields||{};if(f.handle&&f.handle.stringValue)auth.handle=f.handle.stringValue;if(f.phone&&f.phone.stringValue)auth.phone=f.phone.stringValue;if(f.av&&"stringValue"in f.av){auth.av=f.av.stringValue;lsSet("alibada.av",auth.av)}else if(lsGet("alibada.av","")&&lsGet("alibada.cloudUid","")!==auth.uid){auth.av=lsGet("alibada.av","");fsSet("users/"+auth.uid,{av:auth.av},["av"]).catch(()=>{})}lsSet(AUTH_LS,auth)}catch{}const merge=lsGet("alibada.cloudUid","")!==auth.uid;let changed=false;
-    for(const id in remote){if(!merge&&(dirty.has(id)||writing===id))continue;if(applyRemote(id,remote[id],merge))changed=true}
+    for(const id in remote){if(!merge&&id!=="learn"&&(dirty.has(id)||writing===id))continue;if(applyRemote(id,remote[id],merge))changed=true}
     if(merge){new Set(Object.keys(state.logs).map(k=>k.slice(0,4))).forEach(y=>dirty.add("y"+y));dirty.add("settings");dirty.add("learn");lsSet("alibada.cloudUid",auth.uid);fsProfile().catch(()=>{})}
     coll=fbColl;setSync("ok");if(changed){saveLocal();render()}if(dirty.size)flush();ensureAwardStart();
     if(merge)publishEmail();publishStats();loadCommunity(true)}
@@ -1073,7 +1162,7 @@ async function initDb(){
     coll.onSnapshot(snap=>{
       let changed=false;const seen=new Set();
       snap.docs.forEach(doc=>{if(!doc.exists)return;const id=doc.id;seen.add(id);
-        if(dirty.has(id)||writing===id)return;const data=doc.data()||{};
+        if(id!=="learn"&&(dirty.has(id)||writing===id))return;const data=doc.data()||{};
         if(applyRemote(id,data,false))changed=true});
       if(!snap.metadata.fromCache){clearTimeout(timer);setSync("ok");
         if(firstServer){firstServer=false;// push anything this device logged before signing in
@@ -2122,9 +2211,13 @@ const jInfo=j=>{const m=QMETA.J[j-1];return{n:j,s1:m[0],a1:m[1],s2:m[2],a2:m[3],
 const surahOf=id=>{let lo=1,hi=114;while(lo<hi){const mid=(lo+hi+1)>>1;if(QMETA.S[mid-1][1]<=id)lo=mid;else hi=mid-1}return lo};
 const juzOf=id=>{for(let j=30;j>=1;j--)if(QMETA.J[j-1][4]<=id)return j;return 1};
 const refOf=id=>{const s=surahOf(id);return s+":"+(id-QMETA.S[s-1][1]+1)};
+/* Madani Mushaf (King Fahd Complex, 604 pages): global number of the first ayah on each page, from KFGQPC Hafs data v18.
+   The QCF V2 page layout used by the Mushaf view puts every one of the 6,236 ayahs on the same page. */
+const QPAGE=[1,8,13,24,32,37,45,56,65,69,77,84,91,96,101,109,113,120,127,134,142,149,153,161,171,177,184,189,194,198,204,210,218,223,227,232,238,241,245,253,256,260,264,267,272,277,282,289,290,294,303,309,316,323,331,339,346,355,364,371,377,385,394,402,409,415,426,434,442,447,451,459,467,474,480,488,494,500,505,508,513,517,520,527,531,538,545,553,559,568,573,580,585,588,595,599,607,615,621,628,634,641,648,656,664,669,672,675,679,683,687,693,701,706,711,715,720,727,734,740,747,753,760,765,773,778,783,790,798,808,817,825,834,842,849,858,863,871,880,884,891,900,908,914,920,927,932,936,941,947,955,966,977,985,992,998,1006,1012,1022,1028,1036,1042,1050,1059,1075,1085,1092,1098,1104,1110,1114,1118,1125,1133,1142,1150,1161,1169,1177,1186,1194,1201,1206,1213,1222,1230,1236,1242,1249,1256,1262,1267,1272,1276,1283,1290,1297,1304,1308,1315,1322,1329,1335,1342,1347,1353,1358,1365,1371,1379,1385,1390,1398,1407,1418,1426,1435,1443,1453,1462,1471,1479,1486,1493,1502,1511,1519,1527,1536,1545,1555,1562,1571,1582,1591,1601,1611,1619,1627,1634,1640,1649,1660,1666,1675,1683,1692,1700,1708,1713,1721,1726,1736,1742,1750,1756,1761,1769,1775,1784,1793,1803,1818,1834,1854,1873,1893,1908,1916,1928,1936,1944,1956,1966,1974,1981,1989,1995,2004,2012,2020,2030,2037,2047,2057,2068,2079,2088,2096,2105,2116,2126,2134,2145,2156,2161,2168,2175,2186,2194,2202,2215,2224,2238,2251,2262,2276,2289,2302,2315,2327,2346,2361,2386,2400,2413,2425,2436,2447,2462,2474,2484,2494,2508,2519,2528,2541,2556,2565,2574,2585,2596,2601,2611,2619,2626,2634,2642,2651,2660,2668,2674,2691,2701,2716,2733,2748,2763,2778,2792,2802,2812,2819,2823,2828,2835,2845,2850,2853,2858,2867,2876,2888,2899,2911,2923,2933,2952,2972,2993,3016,3044,3069,3092,3116,3139,3160,3173,3182,3195,3204,3215,3223,3236,3248,3258,3266,3274,3281,3288,3296,3303,3312,3323,3330,3337,3347,3355,3364,3371,3379,3386,3393,3404,3415,3425,3434,3442,3451,3460,3470,3481,3489,3498,3504,3515,3524,3534,3540,3549,3556,3564,3569,3577,3584,3588,3596,3607,3614,3621,3629,3638,3646,3655,3664,3672,3679,3691,3699,3705,3718,3733,3746,3760,3776,3789,3813,3840,3865,3891,3915,3942,3971,3987,3997,4013,4032,4054,4064,4069,4080,4090,4099,4106,4115,4126,4133,4141,4150,4159,4167,4174,4183,4192,4200,4211,4219,4230,4239,4248,4257,4265,4273,4283,4288,4295,4304,4317,4324,4336,4348,4359,4373,4386,4399,4415,4433,4454,4474,4487,4496,4506,4516,4525,4531,4539,4546,4557,4565,4575,4584,4593,4599,4607,4612,4617,4624,4631,4646,4666,4682,4706,4727,4750,4767,4785,4811,4829,4853,4874,4896,4920,4943,4971,4996,5030,5056,5079,5087,5094,5100,5105,5111,5116,5126,5130,5136,5143,5151,5156,5162,5169,5178,5186,5193,5200,5209,5218,5223,5230,5237,5242,5254,5268,5288,5314,5332,5359,5386,5416,5430,5448,5461,5476,5495,5514,5543,5571,5597,5617,5642,5673,5703,5729,5759,5799,5830,5853,5882,5909,5932,5959,5990,6016,6042,6068,6093,6119,6136,6152,6177,6194,6208,6222];
+const pageOf=id=>{let lo=0,hi=603;while(lo<hi){const mid=(lo+hi+1)>>1;if(QPAGE[mid]<=id)lo=mid;else hi=mid-1}return lo+1};
 
-function defLearn(){return{read:"",bm:{},last:null,hist:{},recent:[],salah:normSalah(null),p:{tr:"en",tl:true,fs:30,rec:"ar.alafasy",rep:1,auto:true,follow:true,theme:"",slRate:1,slLoop:false}}}
-function normLearn(L){const d=defLearn();L=L&&typeof L==="object"?L:{};const o=Object.assign(d,L);o.p=Object.assign(defLearn().p,L.p||{});o.bm=o.bm||{};o.hist=o.hist||{};o.recent=Array.isArray(o.recent)?o.recent:[];o.salah=normSalah(L.salah);return o}
+function defLearn(){return{read:"",bm:{},last:null,hist:{},recent:[],pos:{},notes:{},bmDel:{},salah:normSalah(null),p:{tr:"en",tl:true,fs:30,rec:"ar.alafasy",rep:1,auto:true,follow:true,theme:"",slRate:1,slLoop:false,mode:"list",mz:1,spd:1,trl:"en"}}}
+function normLearn(L){const d=defLearn();L=L&&typeof L==="object"?L:{};const o=Object.assign(d,L);o.p=Object.assign(defLearn().p,L.p||{});o.bm=o.bm||{};o.hist=o.hist||{};o.recent=Array.isArray(o.recent)?o.recent:[];const ob=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};o.pos=ob(o.pos);o.notes=ob(o.notes);o.bmDel=ob(o.bmDel);o.salah=normSalah(L.salah);return o}
 state.learn=normLearn(lsGet("alibada.learn",null));
 let qBits=null;
 function bits(){if(qBits)return qBits;qBits=new Uint8Array(Math.ceil((QTOTAL+1)/8));const s=state.learn.read||"";
@@ -2132,7 +2225,7 @@ function bits(){if(qBits)return qBits;qBits=new Uint8Array(Math.ceil((QTOTAL+1)/
 const isRead=id=>!!(bits()[id>>3]&(1<<(id&7)));
 function packBits(){let s="";const b=bits();let end=b.length;while(end>0&&!b[end-1])end--;for(let i=0;i<end;i++)s+=String.fromCharCode(b[i]);state.learn.read=end?btoa(s):""}
 let learnT=null;
-function learnSave(now){lsSet("alibada.learn",state.learn);clearTimeout(learnT);const go=()=>{if(coll)markDirty("learn");else saveLocal()};if(now)go();else learnT=setTimeout(go,3000)}
+function learnSave(now){lsSet("alibada.learn",state.learn);lsSet("alibada.learnDirty",Date.now());clearTimeout(learnT);const go=()=>{if(coll)markDirty("learn");else saveLocal()};if(now)go();else learnT=setTimeout(go,3000)}
 function setRead(id,on,quiet){const b=bits();const was=isRead(id);if(was===!!on)return false;if(on)b[id>>3]|=1<<(id&7);else b[id>>3]&=~(1<<(id&7));packBits();
   if(on){const k=keyOf(today0());state.learn.hist[k]=(state.learn.hist[k]||0)+1;const ks=Object.keys(state.learn.hist).sort();while(ks.length>200)delete state.learn.hist[ks.shift()]}
   const el=document.getElementById("ay-"+id);if(el)el.classList.toggle("done",!!on);if(!quiet){learnSave();qUpdateBar()}return true}
@@ -2143,8 +2236,11 @@ function learnStreak(){const h=state.learn.hist;let d=today0(),n=0;if(!h[keyOf(d
 function applyLearnRemote(data,merge){const R=normLearn(data);const L=state.learn;
   if(merge){const a=bits();let b;try{const s=atob(R.read||"");b=s}catch{b=""}for(let i=0;i<b.length&&i<a.length;i++)a[i]|=b.charCodeAt(i);packBits();
     Object.assign(R.bm,L.bm);for(const k in L.hist)R.hist[k]=Math.max(R.hist[k]||0,L.hist[k]);R.read=L.read;
-    if(L.last&&(!R.last||(L.last.t||0)>(R.last.t||0)))R.last=L.last;R.recent=mergeRecent(L.recent,R.recent);R.p=Object.assign({},R.p,L.p);R.salah=mergeSalah(L.salah,R.salah)}
+    if(L.last&&(!R.last||(L.last.t||0)>(R.last.t||0)))R.last=L.last;R.recent=mergeRecent(L.recent,R.recent);R.p=Object.assign({},R.p,L.p);R.salah=mergeSalah(L.salah,R.salah);
+    R.pos=mergeStamped(R.pos,L.pos);R.notes=mergeStamped(R.notes,L.notes);for(const k in L.bmDel)R.bmDel[k]=Math.max(R.bmDel[k]||0,L.bmDel[k]);
+    for(const k in R.bmDel){if(R.bm[k]&&R.bm[k]<=R.bmDel[k])delete R.bm[k]}const dk=Object.keys(R.bmDel).sort((x,y)=>R.bmDel[x]-R.bmDel[y]);while(dk.length>400)delete R.bmDel[dk.shift()]}
   if(JSON.stringify(R)===JSON.stringify(L))return false;state.learn=R;qBits=null;lsSet("alibada.learn",R);applyTheme();return true}
+function mergeStamped(a,b){const o=Object.assign({},a||{});for(const k in b||{}){if(!o[k]||(b[k].t||0)>(o[k].t||0))o[k]=b[k]}return o}
 function mergeRecent(a,b){const seen=new Set(),out=[];[...(a||[]),...(b||[])].sort((x,y)=>(y.t||0)-(x.t||0)).forEach(r=>{const k=r.m+r.n;if(!seen.has(k)&&out.length<6){seen.add(k);out.push(r)}});return out}
 function applyTheme(){const t=state.learn.p.theme;if(t)document.documentElement.dataset.theme=t;else if(document.documentElement.dataset.theme&&document.documentElement.dataset.alTheme)delete document.documentElement.dataset.theme;
   if(t)document.documentElement.dataset.alTheme="1";else delete document.documentElement.dataset.alTheme}
@@ -2184,6 +2280,17 @@ const IC={
   aa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l5-13 5 13M4.8 14.5h6.4M14.5 19l3.2-8 3.3 8M15.6 16.4h4.2"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>',
+  page:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h7M10.5 18h3"/></svg>',
+  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+  note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  replay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg>',
+  speed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l3.5-4"/></svg>',
+  chevL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  chevR:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
   rep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3 3-3 3"/><path d="M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3"/><path d="M4 18h12a4 4 0 0 0 4-4v-1"/></svg>'};
 const pbar=(p,cls)=>'<div class="lbar'+(cls?" "+cls:"")+'" role="progressbar" aria-valuenow="'+p+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+p+'%"></i></div>';
 const topbar=(back,title,right)=>'<div class="ltop"><a class="lback" href="'+back+'" aria-label="Back">'+IC.back+'</a><div class="lt">'+title+'</div>'+(right||'<span style="width:38px"></span>')+'</div>';
@@ -2250,77 +2357,250 @@ async function qFind(){const q=(state.qq||"").trim();const box=$("#q-found");if(
   catch(e){box.innerHTML='<p class="note">Search needs an internet connection. Please try again.</p>'}}
 
 /* ---------- reader settings sheet ---------- */
-function qSetHTML(){if(!state.qSet)return"";const P=state.learn.p;const seg=(k,opts)=>'<div class="lseg sm">'+opts.map(([v,t])=>'<button class="'+(String(P[k])===String(v)?"on":"")+'" data-act="q-p" data-k="'+k+'" data-v="'+v+'">'+t+'</button>').join("")+'</div>';
-  return '<div class="scrim lscrim" data-act="q-set"></div><div class="sheet wrap lset" role="dialog" aria-label="Reading settings"><div class="grab"></div><h2>Reading settings</h2>'+
-    '<div class="field"><label>Translation</label>'+seg("tr",[["en","English"],["ml","മലയാളം"],["both","Both"],["none","None"]])+'</div>'+
+const QSIZES=[[24,"Small"],[30,"Medium"],[38,"Large"],[46,"Extra large"]];
+const QSPD=[[0.75,"0.75×"],[1,"1×"],[1.25,"1.25×"]];
+const QZOOM=[1,1.25,1.5,1.75,2];
+function qSetHTML(){if(!state.qSet)return"";const P=state.learn.p;const mz=P.mode==="mushaf";
+  const seg=(k,opts)=>'<div class="lseg sm">'+opts.map(([v,t])=>'<button class="'+(String(P[k])===String(v)?"on":"")+'" data-act="q-p" data-k="'+k+'" data-v="'+v+'">'+t+'</button>').join("")+'</div>';
+  const sec=t=>'<h3 class="qs-h">'+t+'</h3>';const lang=P.tr==="none"?(P.trl||"en"):P.tr;
+  return '<div class="scrim lscrim" data-act="q-set"></div><div class="sheet wrap lset" role="dialog" aria-modal="true" aria-label="Reading settings"><div class="grab"></div><h2>Reading settings</h2>'+
+    sec("Reading mode")+'<div class="lseg qmode" role="radiogroup" aria-label="Reading mode">'+[["list","Existing view",IC.list],["mushaf","Mushaf page",IC.page]].map(([v,t,ic])=>{const on=(P.mode||"list")===v;return '<button role="radio" aria-checked="'+on+'" class="'+(on?"on":"")+'" data-act="q-mode" data-v="'+v+'">'+ic+'<span>'+t+'</span></button>'}).join("")+'</div>'+
+    '<p class="note">'+(mz?'The King Fahd Complex Madani Mushaf (1421 H print, 15 lines, 604 pages), page by page as printed. Tap an ayah for its translation, tafsir and audio.':'Ayah by ayah, with translation, transliteration and audio under each ayah.')+'</p>'+
+    (mz?sec("Page zoom")+'<div class="qzoom"><button class="lico" data-act="q-zoom" data-v="-1" aria-label="Zoom out">−</button><b class="num" id="q-mz">'+Math.round((P.mz||1)*100)+'%</b><button class="lico" data-act="q-zoom" data-v="1" aria-label="Zoom in">+</button><button class="btn sm" data-act="q-zoom" data-v="0">Fit to screen</button></div><p class="note">Zoom enlarges the whole page, so the printed lines and page boundaries stay exactly as they are. The text sizes below apply to the existing view.</p>':"")+
+    sec("Arabic text size")+'<div class="lseg sm" id="q-fsz">'+QSIZES.map(([v,t])=>'<button class="'+(+P.fs===v?"on":"")+'" data-act="q-fsz" data-v="'+v+'">'+t+'</button>').join("")+'</div>'+
+    '<div class="field" style="margin-top:10px"><label for="f-qfs">Fine-tune <span class="num" id="qfs-v">'+P.fs+'px</span></label><input type="range" id="f-qfs" min="20" max="48" step="2" value="'+P.fs+'"><p class="lprev" dir="rtl" lang="ar" style="font-size:'+P.fs+'px">'+BISM+'</p></div>'+
+    sec("Translation")+'<label class="toggle"><span>Show translation</span><input type="checkbox" data-act="q-tron"'+(P.tr!=="none"?" checked":"")+'></label>'+
+    '<div class="field" id="q-trl"'+(P.tr==="none"?" hidden":"")+'><label>Language</label><div class="lseg sm">'+[["en","English"],["ml","മലയാളം"],["both","Both"]].map(([v,t])=>'<button class="'+(lang===v?"on":"")+'" data-act="q-p" data-k="tr" data-v="'+v+'">'+t+'</button>').join("")+'</div></div>'+
     '<label class="toggle"><span>Transliteration</span><input type="checkbox" data-act="q-pt" data-k="tl"'+(P.tl?" checked":"")+'></label>'+
-    '<div class="field"><label for="f-qfs">Arabic text size <span class="num" id="qfs-v">'+P.fs+'px</span></label><input type="range" id="f-qfs" min="20" max="48" step="2" value="'+P.fs+'"><p class="lprev" dir="rtl" lang="ar" style="font-size:'+P.fs+'px">'+BISM+'</p></div>'+
+    '<p class="note">The Arabic text always stays visible.'+(mz?' In the Mushaf view, translations show when you tap an ayah.':'')+'</p>'+
+    sec("Appearance")+'<div class="field">'+seg("theme",[["","Follow system"],["light","Light"],["dark","Dark"]])+'</div>'+
+    sec("Reading preferences")+
     '<div class="field"><label for="f-qrec">Reciter</label><select id="f-qrec">'+RECITERS.map(([v,n])=>'<option value="'+v+'"'+(P.rec===v?" selected":"")+'>'+n+'</option>').join("")+'</select></div>'+
     '<div class="field"><label>Repeat each ayah</label>'+seg("rep",[[1,"1×"],[2,"2×"],[3,"3×"],[5,"5×"],[0,"∞"]])+'</div>'+
-    '<label class="toggle"><span>Mark ayahs read as I scroll past</span><input type="checkbox" data-act="q-pt" data-k="auto"'+(P.auto?" checked":"")+'></label>'+
+    '<div class="field"><label>Recitation speed</label>'+seg("spd",QSPD)+'</div>'+
+    '<label class="toggle"><span>'+(mz?'Mark a page as read when I turn it':'Mark ayahs read as I scroll past')+'</span><input type="checkbox" data-act="q-pt" data-k="auto"'+(P.auto?" checked":"")+'></label>'+
     '<label class="toggle"><span>Follow the recitation on screen</span><input type="checkbox" data-act="q-pt" data-k="follow"'+(P.follow?" checked":"")+'></label>'+
-    '<div class="field"><label>Theme</label>'+seg("theme",[["","Auto"],["light","Light"],["dark","Dark"]])+'</div>'+
-    '<button class="btn primary" style="width:100%;margin-top:6px" data-act="q-set">Done</button></div>'}
+    '<button class="btn primary" style="width:100%;margin-top:10px" data-act="q-set">Done</button></div>'}
+
+/* ---------- reading position ----------
+   pos[key] = the last ayah actually read in that Surah (s<n>) or Juz' (j<n>): {a, pg, t, mode}.
+   It is written only after real reading (scrolling on, turning a page, listening, or staying 20 s), never just on opening.
+   last = the overall last reading position; recent = the last opened Surahs and Juz'. Bookmarks are separate. */
+let qObs=null,qPosT=null,qSess=null,qDwellT=null;
+function qRange(){const a=state.arg||"s1";const m=a[0]==="j"?"j":"s";let n=parseInt(a.slice(1),10)||1;n=Math.max(1,Math.min(m==="s"?114:30,n));return{m,n}}
+const qInfo=(m,n)=>m==="s"?sInfo(n):jInfo(n);
+function qSaved(m,n){const i=qInfo(m,n);const L=state.learn;const c=[];const add=o=>{if(o&&o.a>=i.first&&o.a<=i.last)c.push(o)};
+  for(const k in L.pos)add(L.pos[k]);if(L.last)add({a:L.last.a,t:L.last.t||0,pg:L.last.pg});const r=L.recent.find(x=>x.m===m&&x.n===n);if(r&&r.a)add({a:r.a,t:r.t||0});
+  c.sort((x,y)=>(y.t||0)-(x.t||0));return c[0]||null}
+function qSavePos(a){if(!a)return;const{m,n}=qRange();const i=qInfo(m,n);const L=state.learn;const t=Date.now();const inR=a>=i.first&&a<=i.last;const o={a,pg:pageOf(a),t,mode:L.p.mode||"list"};
+  if(inR)L.pos[m+n]=Object.assign({},o);L.pos["s"+surahOf(a)]=Object.assign({},o);
+  L.last=inR?{m,n,a,t,pg:o.pg}:{m:"s",n:surahOf(a),a,t,pg:o.pg};
+  const r=L.recent.find(x=>x.m===L.last.m&&x.n===L.last.n);if(r){r.a=a;r.t=t}else L.recent=mergeRecent([{m:L.last.m,n:L.last.n,t,a}],L.recent);
+  learnSave()}
+function qCur(){for(const el of document.querySelectorAll(".ay")){if(el.getBoundingClientRect().bottom>90)return +el.dataset.id}return 0}
+function qTrack(force){if(state.tab!=="read"||!qSess||state.qCont||qSess.mode!=="list")return;const cur=qCur();if(!cur)return;
+  if(!qSess.started){if(!force&&cur===qSess.a0)return;qSess.started=true}
+  if(cur===qSess.last&&!force)return;qSess.last=cur;qSavePos(cur)}
+function qDwell(){clearTimeout(qDwellT);qDwellT=setTimeout(()=>{if(state.tab!=="read"||!qSess||state.qCont||document.visibilityState!=="visible")return;
+  if(qSess.mode==="mushaf"){if(!qSess.started){qSess.started=true;qSavePos(QPAGE[state.mp.page-1])}}else qTrack(true)},20000)}
+function qWhen(t){const d=new Date(t);const k=keyOf(d);const tm=d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",hour12:!state.settings.h24});
+  if(k===keyOf(today0()))return"today at "+tm;if(k===keyOf(addDays(today0(),-1)))return"yesterday at "+tm;
+  return"on "+d.toLocaleDateString(undefined,Object.assign({weekday:"short",day:"numeric",month:"short"},d.getFullYear()!==new Date().getFullYear()?{year:"numeric"}:{}))}
+function qContHTML(){const c=state.qCont;if(!c)return"";const{m,n}=qRange();if(c.key!==m+n)return"";const s=sInfo(surahOf(c.a));const an=c.a-s.first+1;
+  return '<div class="scrim qc-scrim" data-act="q-cont" data-v="0"></div><div class="sheet wrap qcont" role="dialog" aria-modal="true" aria-labelledby="qc-h"><div class="grab"></div><h2 id="qc-h">Continue reading?</h2>'+
+    '<div class="qc-card"><div class="qc-s"><b>'+esc(s.en)+'</b><span class="lar">'+s.ar+'</span></div>'+
+    '<div class="qc-meta"><span>Ayah <b class="num">'+an+'</b> of '+s.count+'</span><span>Page <b class="num">'+(c.pg||pageOf(c.a))+'</b></span><span>Juz\' <b class="num">'+juzOf(c.a)+'</b></span></div>'+
+    (c.t?'<p class="qc-when">Last read '+qWhen(c.t)+'</p>':'')+'</div>'+
+    '<button class="btn primary qc-go" data-act="q-cont" data-v="1">'+IC.play+' Continue reading</button><button class="btn qc-go" data-act="q-cont" data-v="0">Start from the beginning</button></div>'}
+/* who is opening: a fresh open shows the Continue sheet or jumps to the linked ayah; a re-render keeps the place */
+function qOpening(key,mode){const fresh=!qSess||qSess.nav!==state.qNav||qSess.key!==key;
+  if(fresh||qSess.mode!==mode){const go=state.qGoTo;state.qGoTo=0;qSess={nav:state.qNav,key,mode,a0:0,started:!fresh&&qSess.started,last:0,pageT:Date.now()};return{fresh,go,switched:!fresh}}
+  return null}
+function qOpenTarget(m,n){const i=qInfo(m,n);const hashA=+(location.hash.split("/")[2]||0);if(hashA>=i.first&&hashA<=i.last)return{go:hashA};
+  const sv=qSaved(m,n);if(sv&&sv.a>i.first)return{cont:Object.assign({key:m+n},sv)};return{}}
 
 /* ---------- reader ---------- */
-let qObs=null,qPosT=null;
-function qRange(){const a=state.arg||"s1";const m=a[0]==="j"?"j":"s";let n=parseInt(a.slice(1),10)||1;n=Math.max(1,Math.min(m==="s"?114:30,n));return{m,n}}
-function renderReader(){const{m,n}=qRange();const key=m+n;const info=m==="s"?sInfo(n):jInfo(n);const first=info.first,last=info.last;
+function renderReader(){if(state.learn.p.mode==="mushaf")return renderMushaf();
+  const{m,n}=qRange();const key=m+n;const info=qInfo(m,n);const first=info.first,last=info.last;
   const title=m==="s"?'<b>'+esc(info.en)+'</b><small class="lar">'+info.ar+'</small>':'<b>Juz\' '+n+'</b><small class="lar">الجزء '+arNum(n)+'</small>';
-  let h=topbar("#quran",title,'<button class="lico" data-act="q-set" aria-label="Reading settings">'+IC.aa+'</button>');
+  let h=topbar("#quran",title,'<button class="lico qset-btn" data-act="q-set" aria-label="Reading settings" title="Reading settings">'+IC.sliders+'</button>');
   h+='<div class="rhead"><div class="rsub muted">'+(m==="s"?(info.mecca?"Meccan":"Medinan")+" · "+info.count+" ayahs · "+esc(info.mean):esc(sInfo(info.s1).en)+" "+info.s1+":"+info.a1+" to "+esc(sInfo(info.s2).en)+" "+info.s2+":"+info.a2)+'</div>'+
     '<div id="r-bar">'+qBarHTML(first,last)+'</div><div class="btnrow" style="justify-content:center;margin-top:10px"><button class="btn primary" data-act="q-playall">'+IC.play+' Play '+(m==="s"?"surah":"juz'")+'</button></div></div>';
   const data=qMem.get(key);
   if(!data){h+='<div id="r-body" class="rbody"><div class="rload"><span class="spin"></span>Loading '+(m==="s"?esc(info.en):"Juz' "+n)+'…</div></div>';
     $("#view").innerHTML='<div class="learn reader" style="--afs:'+state.learn.p.fs+'px">'+h+'</div>'+qSetHTML()+qPlayerHTML();
-    qLoad(m,n).then(()=>{if(state.tab==="read"&&qRange().m+qRange().n===key)renderReader()}).catch(e=>{const b=$("#r-body");if(b)b.innerHTML='<div class="card" style="text-align:center"><p>Couldn\'t load the Quran text. Check your internet connection and try again.</p><p class="note">'+esc(e.message||e)+'</p><button class="btn primary" data-act="q-retry">Try again</button></div>'});
+    qLoad(m,n).then(()=>{if(state.tab==="read"&&state.learn.p.mode!=="mushaf"&&qRange().m+qRange().n===key)renderReader()}).catch(e=>{const b=$("#r-body");if(b)b.innerHTML='<div class="card" style="text-align:center"><p>Couldn\'t load the Quran text. Check your internet connection and try again.</p><p class="note">'+esc(e.message||e)+'</p><button class="btn primary" data-act="q-retry">Try again</button></div>'});
     return}
-  const P=state.learn.p;let prevS=0;
+  const P=state.learn.p;let prevS=0;const sy=window.scrollY;
   h+='<div id="r-body" class="rbody tr-'+P.tr+(P.tl?"":" no-tl")+'">'+data.map(x=>{let pre="";
     if(x.a===1&&(m==="j"||x.s!==prevS)){const s=sInfo(x.s);pre='<div class="rsurah"><span class="lar">'+s.ar+'</span><b>'+esc(s.en)+'</b><small class="muted">'+esc(s.mean)+' · '+s.count+' ayahs</small>'+(x.bism?'<p class="rbism" dir="rtl" lang="ar">'+BISM+'</p>':'')+'</div>'}
     else if(m==="j"&&!prevS){const s=sInfo(x.s);pre='<div class="rsurah cont"><b>'+esc(s.en)+' <span class="lar">'+s.ar+'</span></b><small class="muted">Continues from ayah '+x.a+' of '+s.count+'</small></div>'}
     else if(x.bism)pre='<p class="rbism" dir="rtl" lang="ar">'+BISM+'</p>';prevS=x.s;
-    return pre+'<article class="ay'+(isRead(x.id)?" done":"")+'" id="ay-'+x.id+'" data-id="'+x.id+'"><div class="ay-top"><span class="ay-n num">'+x.s+':'+x.a+(x.sajda?' <em class="sajda">Sajdah</em>':"")+'</span><span class="ay-acts">'+
+    return pre+'<article class="ay'+(isRead(x.id)?" done":"")+(state.qAy&&state.qAy.id===x.id?" sel":"")+'" id="ay-'+x.id+'" data-id="'+x.id+'"><div class="ay-top"><span class="ay-n num">'+x.s+':'+x.a+(x.sajda?' <em class="sajda">Sajdah</em>':"")+'</span><span class="ay-acts">'+
       '<button class="lico sm" data-act="q-play" data-id="'+x.id+'" aria-label="Play ayah '+x.a+'">'+IC.play+'</button>'+
       '<button class="lico sm bm'+(state.learn.bm[x.id]?" on":"")+'" data-act="q-bm" data-id="'+x.id+'" aria-label="Bookmark">'+(state.learn.bm[x.id]?IC.bmOn:IC.bm)+'</button>'+
-      '<button class="lico sm rd" data-act="q-rd" data-id="'+x.id+'" aria-label="Mark as read">'+IC.check+'</button></span></div>'+
+      '<button class="lico sm rd" data-act="q-rd" data-id="'+x.id+'" aria-label="Mark as read">'+IC.check+'</button>'+
+      '<button class="lico sm" data-act="q-ay" data-id="'+x.id+'" aria-label="Tafsir, notes and more for ayah '+x.a+'">'+IC.more+'</button></span></div>'+
       '<p class="ay-ar" dir="rtl" lang="ar">'+esc(x.ar)+' <span class="ay-end">﴿'+arNum(x.a)+'﴾</span></p>'+
-      '<p class="ay-tl">'+esc(x.tl)+'</p><p class="ay-en">'+esc(x.en)+'</p><p class="ay-ml" lang="ml">'+esc(x.ml)+'</p></article>'}).join("")+
+      '<p class="ay-tl">'+esc(x.tl)+'</p><p class="ay-en">'+esc(x.en)+'</p><p class="ay-ml" lang="ml">'+esc(x.ml)+'</p>'+(qNote(x.id)?'<p class="ay-note"><b>My note:</b> '+esc(qNote(x.id))+'</p>':'')+'</article>'}).join("")+
     '<div class="rend"><button class="btn" data-act="q-all" data-v="1">'+IC.check+' Mark all '+(m==="s"?"ayahs of this surah":"of this juz'")+' as read</button>'+
     '<div class="rnav">'+(n>1?'<a class="btn" href="#read/'+m+(n-1)+'">← '+(m==="s"?esc(sInfo(n-1).en):"Juz' "+(n-1))+'</a>':'<span></span>')+(n<(m==="s"?114:30)?'<a class="btn primary" href="#read/'+m+(n+1)+'">'+(m==="s"?esc(sInfo(n+1).en):"Juz' "+(n+1))+' →</a>':'<span></span>')+'</div>'+
     '<p class="note">Arabic: Tanzil Uthmani text. English: Saheeh International. Malayalam: Cheriyamundam Abdul Hameed &amp; Kunhi Mohammed Parappoor. Via Al Quran Cloud.</p></div></div>';
-  $("#view").innerHTML='<div class="learn reader" style="--afs:'+P.fs+'px">'+h+'</div>'+qSetHTML()+qPlayerHTML();
-  /* recent + position */
-  const L=state.learn;L.recent=mergeRecent([{m,n,t:Date.now()}],L.recent.filter(r=>!(r.m===m&&r.n===n)));
-  const target=+(location.hash.split("/")[2]||0)||(L.last&&L.last.m===m&&L.last.n===n?L.last.a:0);
-  if(target&&target>=first&&target<=last){requestAnimationFrame(()=>{const el=document.getElementById("ay-"+target);if(el){el.scrollIntoView({block:"start"});window.scrollBy(0,-70);el.classList.add("flash")}})}
-  L.last={m,n,a:target&&target>=first&&target<=last?target:first,t:Date.now()};learnSave();
-  qWatch()}
+  $("#view").innerHTML='<div class="learn reader" style="--afs:'+P.fs+'px">'+h+'</div>'+qSetHTML()+qPlayerHTML()+qContHTML()+qAyHTML();
+  const op=qOpening(key,"list");
+  if(!op){window.scrollTo(0,sy)}
+  else{const L=state.learn;
+    if(op.fresh){const old=L.recent.find(r=>r.m===m&&r.n===n);L.recent=mergeRecent([Object.assign({},old||{},{m,n,t:Date.now()})],L.recent.filter(r=>!(r.m===m&&r.n===n)));learnSave()}
+    const tg=op.go||(op.fresh?qOpenTarget(m,n):{});const go=typeof tg==="number"?tg:tg.go;
+    if(go&&go>=first&&go<=last){qSess.a0=go;qScrollTo(go,op.fresh)}
+    else if(tg.cont){qSess.a0=first;state.qCont=tg.cont;$("#view").insertAdjacentHTML("beforeend",qContHTML())}
+    else qSess.a0=first}
+  qWatch();qDwell()}
+function qScrollTo(id,flash){requestAnimationFrame(()=>{const el=document.getElementById("ay-"+id);if(!el)return;el.scrollIntoView({block:"start"});window.scrollBy(0,-70);if(flash)el.classList.add("flash");if(qSess){qSess.a0=qCur()||id}})}
 function qBarHTML(a,b){const p=pctIn(a,b);const r=readIn(a,b);return '<div class="rprog"><span class="num">'+r+' / '+(b-a+1)+' read</span><span class="num">'+p+'%</span></div>'+pbar(p)}
-function qUpdateBar(){if(state.tab!=="read")return;const{m,n}=qRange();const i=m==="s"?sInfo(n):jInfo(n);const el=$("#r-bar");if(el)el.innerHTML=qBarHTML(i.first,i.last)}
+function qUpdateBar(){if(state.tab!=="read")return;const{m,n}=qRange();const i=qInfo(m,n);const el=$("#r-bar");if(el)el.innerHTML=qBarHTML(i.first,i.last)}
 function qWatch(){if(qObs)qObs.disconnect();if(!("IntersectionObserver" in window))return;const seen=new Map();
   qObs=new IntersectionObserver(es=>{const now=Date.now();es.forEach(en=>{const id=+en.target.dataset.id;
       if(en.isIntersecting){if(!seen.has(id))seen.set(id,now)}
       else if(seen.has(id)){const t=now-seen.get(id);seen.delete(id);if(state.learn.p.auto&&en.boundingClientRect.top<0&&t>1500)setRead(id,true)}})},{threshold:0});
   document.querySelectorAll(".ay").forEach(el=>qObs.observe(el))}
-window.addEventListener("scroll",()=>{if(state.tab!=="read")return;clearTimeout(qPosT);qPosT=setTimeout(()=>{const els=document.querySelectorAll(".ay");let cur=null;
-  for(const el of els){if(el.getBoundingClientRect().bottom>90){cur=+el.dataset.id;break}}if(!cur)return;const{m,n}=qRange();state.learn.last={m,n,a:cur,t:Date.now()};
-  const r=state.learn.recent.find(x=>x.m===m&&x.n===n);if(r)r.a=cur;learnSave()},700)},{passive:true});
+window.addEventListener("scroll",()=>{if(state.tab!=="read")return;clearTimeout(qPosT);qPosT=setTimeout(()=>{qPosT=null;qTrack()},1200)},{passive:true});
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&state.tab==="read"){if(qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}learnSave(true)}});
+addEventListener("pagehide",()=>{if(state.tab==="read"&&qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}lsSet("alibada.learn",state.learn)});
+
+/* ---------- Mushaf page view ----------
+   King Fahd Glorious Quran Printing Complex (KFGQPC) Madani Mushaf, 1421 H print: QCF V2 page fonts (one font per page, unchanged)
+   and the word and line positions from the Quran.com database (packaged by zonetecde/mushaf-layout v2).
+   Page boundaries were checked against KFGQPC Hafs data v18: all 6,236 ayahs fall on the same page. The files are served from the Al Ibada website. */
+const MUS="https://hadiabidameri.github.io/al-ibada/mushaf/v2/";
+const musPages=new Map(),musFonts=new Map();let musRatio=0;
+async function musGet(url,bin){let c=null;try{c=await caches.open("quran-mushaf-v2")}catch{}
+  if(c){try{const hit=await c.match(url);if(hit)return bin?await hit.arrayBuffer():await hit.json()}catch{}}
+  const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);if(c){try{await c.put(url,r.clone())}catch{}}return bin?await r.arrayBuffer():await r.json()}
+function musFont(name,url){if(!musFonts.has(name))musFonts.set(name,musGet(url,true).then(buf=>{const f=new FontFace(name,buf);return f.load()}).then(f=>{document.fonts.add(f)}).catch(e=>{musFonts.delete(name);throw e}));return musFonts.get(name)}
+function musLoad(p){if(musPages.has(p))return musPages.get(p);const pp=String(p).padStart(3,"0");
+  const pr=musGet(MUS+"p/"+pp+".json").then(async d=>{await musFont("qcf2p"+pp,MUS+"f/p"+pp+".woff2");if(d.l.some(l=>l[1]==="b"))await musFont("qcf2bsml",MUS+"f/bsml.ttf");return d});
+  musPages.set(p,pr);pr.catch(()=>musPages.delete(p));if(musPages.size>16)musPages.delete(musPages.keys().next().value);return pr}
+const musFirst=p=>QPAGE[p-1],musLast=p=>p<604?QPAGE[p]-1:QTOTAL;
+function musPageHTML(d){const pp=String(d.p).padStart(3,"0");const sel=state.qAy?state.qAy.id:0;const pl=qa.playing&&qa.i>=0?qa.ids[qa.i]:0;
+  const ss=[...new Set([surahOf(musFirst(d.p)),surahOf(musLast(d.p))])].map(s=>sInfo(s));
+  return '<div class="mpage" data-p="'+d.p+'"><div class="mtop"><span>Juz\' <b class="num">'+juzOf(musFirst(d.p))+'</b></span><span class="lar">'+ss.map(s=>s.ar).join(" · ")+'</span></div>'+
+    '<div class="mpg'+(d.p<=2?" cen":"")+'" dir="rtl" lang="ar" style="font-family:qcf2p'+pp+'">'+d.l.map(l=>{
+      if(l[1]==="h"){const s=sInfo(l[2]);return '<div class="ml mh"><span class="mh-in" lang="ar">سُورَةُ '+s.ar+'</span></div>'}
+      if(l[1]==="b")return '<div class="ml mb" role="img" aria-label="'+BISM+'"><span aria-hidden="true">'+esc(l[2])+'</span></div>';
+      return '<div class="ml mx"><span class="vh">'+esc(l[3])+'</span>'+l[2].map(w=>'<span class="mw'+(w[0]===sel?" sel":"")+(w[0]===pl?" playing":"")+'" data-a="'+w[0]+'" aria-hidden="true">'+esc(w[1])+'</span>').join("")+'</div>'}).join("")+'</div>'+
+    '<div class="mfoot"><button class="lico mpn" data-act="q-pg" data-v="1"'+(d.p>=604?" disabled":"")+' aria-label="Next page">'+IC.chevL+'</button><span class="mfn"><span class="lar">'+arNum(d.p)+'</span><small>Page '+d.p+' of 604</small></span><button class="lico mpn" data-act="q-pg" data-v="-1"'+(d.p<=1?" disabled":"")+' aria-label="Previous page">'+IC.chevR+'</button></div></div>'}
+function musFit(){const pg=$(".mpg");const box=$(".mwrap");if(!pg||!box)return;const P=state.learn.p;const mz=+P.mz||1;const pageEl=pg.parentNode;
+  const cs=getComputedStyle(box);const avW=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);pageEl.style.width=Math.round(Math.min(avW,680)*mz)+"px";pg.style.setProperty("--mfs","20px");
+  if(!pg.classList.contains("cen")){pg.classList.add("measure");let M=0;pg.querySelectorAll(".mx").forEach(l=>{M=Math.max(M,l.scrollWidth)});pg.classList.remove("measure");if(M)musRatio=M/20}
+  const ratio=musRatio||17.3;const pad=pageEl.offsetWidth-pg.clientWidth;let fs=pg.clientWidth/ratio*0.985;
+  /* portrait phones: make the whole page fit between the top bar and the tab bar */
+  if(mz===1&&innerHeight>innerWidth){const tabs=$(".tabs");const tb=tabs&&getComputedStyle(tabs).display!=="none"?tabs.offsetHeight:0;const chrome=pageEl.offsetHeight-pg.offsetHeight;
+    const avail=innerHeight-(box.getBoundingClientRect().top+scrollY)-tb-chrome-8;const fsH=avail/(15*1.8);if(fsH<fs&&fsH>12){fs=fsH;pageEl.style.width=Math.round(fs*ratio/0.985+pad)+"px"}}
+  fs=Math.max(10,Math.floor(fs*10)/10);pg.style.setProperty("--mfs",fs+"px")}
+addEventListener("resize",()=>{if(state.tab==="read"&&state.learn.p.mode==="mushaf")musFit()});
+function renderMushaf(){const{m,n}=qRange();const key=m+n;const info=qInfo(m,n);const P=state.learn.p;
+  const op=qOpening(key,"mushaf");let cont=null;
+  if(op){let go=op.go||0;if(!go&&op.fresh){const tg=qOpenTarget(m,n);go=tg.go||0;cont=tg.cont||null;if(cont&&pageOf(cont.a)===pageOf(info.first))cont=null}
+    state.mp={page:go?pageOf(go):pageOf(info.first),sel:0,t:Date.now()};if(op.fresh){const L=state.learn;const old=L.recent.find(r=>r.m===m&&r.n===n);L.recent=mergeRecent([Object.assign({},old||{},{m,n,t:Date.now()})],L.recent.filter(r=>!(r.m===m&&r.n===n)));learnSave()}
+    if(cont)state.qCont=cont;if(go&&state.qAy===null&&op.fresh&&+(location.hash.split("/")[2]||0)===go)state.qFlash=go}
+  if(!state.mp)state.mp={page:pageOf(info.first),sel:0,t:Date.now()};const pg=state.mp.page;
+  const s=sInfo(surahOf(musFirst(pg)));
+  const title='<b>'+esc(s.en)+'</b><small class="lar">'+s.ar+'</small>';
+  let h=topbar("#quran",title,'<div class="mtb"><button class="lico qset-btn" data-act="q-pgplay" aria-label="Listen from this page" title="Listen from this page">'+IC.play+'</button><button class="lico qset-btn" data-act="q-set" aria-label="Reading settings" title="Reading settings">'+IC.sliders+'</button></div>');
+  h+='<div class="mwrap" id="mwrap"><div class="rload"><span class="spin"></span>Loading page '+pg+'…</div></div>'+
+    '<p class="note mcred">King Fahd Complex Madani Mushaf (1421 H). Page fonts © King Fahd Glorious Quran Printing Complex. Word and line layout: Quran.com.</p>';
+  $("#view").innerHTML='<div class="learn reader mus">'+h+'</div>'+qSetHTML()+qPlayerHTML()+qContHTML()+qAyHTML();
+  musShow(pg,0);qDwell()}
+async function musShow(p,dir){const box=$("#mwrap");if(!box)return;
+  try{const d=await musLoad(p);if(state.tab!=="read"||!state.mp||state.mp.page!==p)return;const b=$("#mwrap");if(!b)return;
+    b.innerHTML=musPageHTML(d);musFit();if(dir){const e=b.firstChild;e.classList.add(dir>0?"in-next":"in-prev")}
+    if(state.qFlash){const f=state.qFlash;state.qFlash=0;b.querySelectorAll('.mw[data-a="'+f+'"]').forEach(x=>x.classList.add("flash"))}
+    [p+1,p-1].filter(x=>x>=1&&x<=604).forEach(x=>musLoad(x).catch(()=>{}))}
+  catch(e){const b=$("#mwrap");if(b&&state.mp&&state.mp.page===p)b.innerHTML='<div class="card" style="text-align:center"><p>Couldn\'t load Mushaf page '+p+'. Check your internet connection and try again.</p><p class="note">'+esc(e.message||e)+'</p><div class="btnrow" style="justify-content:center"><button class="btn primary" data-act="q-pgretry">Try again</button><button class="btn" data-act="q-mode" data-v="list">Use the existing view</button></div></div>'}}
+function musGo(p,dir){p=Math.max(1,Math.min(604,p));const mp=state.mp;if(!mp||p===mp.page)return;const P=state.learn.p;
+  if(P.auto&&Date.now()-(mp.t||0)>8000&&dir>0){let c=0;for(let id=musFirst(mp.page);id<=musLast(mp.page);id++)if(setRead(id,true,true))c++;if(c)learnSave()}
+  if(qSess){qSess.started=true}qSavePos(musFirst(p));
+  if(state.qAy){state.qAy=null;document.querySelectorAll(".qay").forEach(x=>x.remove());qPlayerRefresh()}
+  musJump(p,dir);qDwell()}
+function musJump(p,dir){const mp=state.mp;mp.page=p;mp.t=Date.now();const s=sInfo(surahOf(musFirst(p)));const lt=$(".ltop .lt");if(lt)lt.innerHTML='<b>'+esc(s.en)+'</b><small class="lar">'+s.ar+'</small>';
+  document.querySelectorAll('[data-act="q-pg"]').forEach(b=>{b.disabled=+b.dataset.v>0?p>=604:p<=1});window.scrollTo(0,0);musShow(p,dir)}
+let musTouch=null;
+document.addEventListener("touchstart",e=>{const w=e.target.closest&&e.target.closest("#mwrap");musTouch=w&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),sl:w.scrollLeft,max:w.scrollWidth-w.clientWidth}:null},{passive:true});
+document.addEventListener("touchend",e=>{const s=musTouch;musTouch=null;if(!s||state.learn.p.mode!=="mushaf")return;const t=e.changedTouches[0];const dx=t.clientX-s.x,dy=t.clientY-s.y;
+  if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.6||Date.now()-s.t>800)return;
+  if(s.max>2){if(dx>0&&s.sl>2)return;if(dx<0&&s.sl<s.max-2)return}
+  musGo(state.mp.page+(dx>0?1:-1),dx>0?1:-1)},{passive:true});
+document.addEventListener("keydown",e=>{if(state.tab!=="read"||state.learn.p.mode!=="mushaf"||/input|textarea|select/i.test(e.target.tagName))return;
+  if(e.key==="ArrowLeft"){musGo(state.mp.page+1,1)}else if(e.key==="ArrowRight"){musGo(state.mp.page-1,-1)}else if(e.key==="Escape"&&state.qAy){qAyClose()}});
+
+/* ---------- ayah panel: translation, tafsir, audio, bookmark, copy, share, note ---------- */
+const TAF_BASE="https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/";
+const TAFS=[
+  {k:"en-tafsir-al-mukhtasar",l:"en",t:"Al-Mukhtasar (English)",n:"Al-Mukhtasar in Interpreting the Noble Quran, English",by:"Tafsir Center for Quranic Studies",q:266},
+  {k:"malayalam-mokhtasar",l:"ml",t:"Al-Mukhtasar (മലയാളം)",n:"Al-Mukhtasar (Abridged Explanation of the Quran), Malayalam",by:"Tafsir Center for Quranic Studies",q:256},
+  {k:"ar-tafsir-al-mukhtasar",l:"ar",t:"المختصر في التفسير",n:"المختصر في تفسير القرآن الكريم",by:"مركز تفسير للدراسات القرآنية",q:251},
+  {k:"ar-tafsir-muyassar",l:"ar",t:"التفسير الميسر",n:"التفسير الميسر",by:"نخبة من العلماء، مجمع الملك فهد لطباعة المصحف الشريف",q:38}];
+const tafMem=new Map();
+async function tafGet(k,id){const key=k+"/"+id;if(tafMem.has(key))return tafMem.get(key);const s=surahOf(id),a=id-sInfo(s).first+1;const url=TAF_BASE+k+"/"+s+"/"+a+".json";
+  let c=null;try{c=await caches.open("quran-tafsir-v1")}catch{}let txt=null;
+  if(c){try{const hit=await c.match(url);if(hit){txt=(await hit.json()).text||""}}catch{}}
+  if(txt===null){const r=await fetch(url);if(r.status===404)txt="";else{if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.clone().json();txt=j.text||"";if(c){try{await c.put(url,r)}catch{}}}}
+  tafMem.set(key,txt);return txt}
+const qNote=id=>{const o=state.learn.notes[id];return o&&o.x?o.x:""};
+function qAyRow(id){const a=qMem.get("s"+surahOf(id));let r=a&&a.find(x=>x.id===id);if(r)return r;for(const v of qMem.values()){r=v.find(x=>x.id===id);if(r)return r}return null}
+function qAyHTML(){const st=state.qAy;if(!st)return"";const id=st.id;const su=surahOf(id);const S=sInfo(su);const an=id-S.first+1;const P=state.learn.p;const d=qAyRow(id);
+  const bm=!!state.learn.bm[id];const playing=qa.playing&&qa.i>=0&&qa.ids[qa.i]===id;const tab=st.tab||"tr";
+  const btn=(act,ic,t,on,extra)=>'<button class="qa-b'+(on?" on":"")+'" data-act="'+act+'"'+(extra||"")+'>'+ic+'<span>'+t+'</span></button>';
+  let body="";
+  if(tab==="tr"){const lang=P.atr||(P.tr==="none"?(P.trl||"en"):P.tr);
+    body='<div class="lseg sm">'+[["en","English"],["ml","മലയാളം"],["both","Both"]].map(([v,t])=>'<button class="'+(lang===v?"on":"")+'" data-act="q-atr" data-v="'+v+'">'+t+'</button>').join("")+'</div>'+
+      (!d?'<div class="rload"><span class="spin"></span>Loading…</div>':
+      (P.tl&&d.tl?'<p class="qa-tl">'+esc(d.tl)+'</p>':'')+
+      (lang!=="ml"?'<div class="qa-box"><p>'+esc(d.en)+'</p><small>Saheeh International</small></div>':'')+
+      (lang!=="en"?'<div class="qa-box" lang="ml"><p>'+esc(d.ml)+'</p><small>Cheriyamundam Abdul Hameed &amp; Kunhi Mohammed Parappoor</small></div>':''))}
+  else if(tab==="tf"){const k=P.tf||(P.tr==="ml"?"malayalam-mokhtasar":"en-tafsir-al-mukhtasar");const T=TAFS.find(x=>x.k===k)||TAFS[0];const tk=T.k+"/"+id;const has=tafMem.has(tk);const txt=has?tafMem.get(tk):null;
+    body='<div class="field"><label for="f-qtf">Tafsir source</label><select id="f-qtf">'+TAFS.map(x=>'<option value="'+x.k+'"'+(x.k===T.k?" selected":"")+'>'+x.t+'</option>').join("")+'</select></div>'+
+      '<div class="qa-tf" id="qa-tf"'+(T.l==="ar"?' dir="rtl" lang="ar"':T.l==="ml"?' lang="ml"':'')+'>'+(!has?'<div class="rload"><span class="spin"></span>Loading tafsir…</div>':txt?'<p>'+esc(txt).replace(/\n+/g,"</p><p>")+'</p>':'<p class="muted">Tafsir is not available for this ayah in this source.</p>')+'</div>'+
+      '<p class="qa-src">'+esc(T.n)+' · '+esc(T.by)+'. Shown unchanged from <a href="https://qul.tarteel.ai/resources/tafsir/'+T.q+'" target="_blank" rel="noopener">Quranic Universal Library</a> (tafsir_api v1.2.3). Tafsir is a scholar\'s explanation, kept separate from the Quran text and its translation.</p>';
+    if(!has)tafGet(T.k,id).then(()=>{if(state.qAy&&state.qAy.id===id&&(state.qAy.tab||"tr")==="tf")qAyRefresh()}).catch(e=>{const b=$("#qa-tf");if(b)b.innerHTML='<p>Couldn\'t load the tafsir. Check your internet connection.</p><button class="btn sm" data-act="q-atab" data-v="tf">Try again</button>'})}
+  else{const o=state.learn.notes[id];body='<label class="vh" for="f-qnote">My note on ayah '+su+':'+an+'</label><textarea id="f-qnote" rows="4" maxlength="2000" placeholder="Write a private note for this ayah">'+esc(qNote(id))+'</textarea>'+
+      '<div class="btnrow"><button class="btn primary sm" data-act="q-nsave">Save note</button>'+(qNote(id)?'<button class="btn sm" data-act="q-ndel">Delete note</button>':'')+'</div>'+
+      '<p class="note">Notes are private. They sync to your account when you are signed in.'+(o&&o.x?' Last saved '+qWhen(o.t)+'.':'')+'</p>'}
+  return '<div class="sheet wrap qay" role="dialog" aria-label="Ayah '+su+':'+an+'"><div class="grab"></div>'+
+    '<div class="qay-h"><div><b>'+esc(S.en)+' '+su+':'+an+'</b><small class="muted">Page '+pageOf(id)+' · Juz\' '+juzOf(id)+'</small></div><button class="lico" data-act="q-ayx" aria-label="Close">✕</button></div>'+
+    (d?'<p class="qay-ar" dir="rtl" lang="ar">'+esc(d.ar)+' <span class="ay-end">﴿'+arNum(an)+'﴾</span></p>':'')+
+    '<div class="qa-row">'+btn("q-ayplay",playing?IC.pause:IC.play,playing?"Pause":"Play",playing)+btn("q-ayre",IC.replay,"Replay")+btn("q-rep",IC.rep,+P.rep===1?"No repeat":+P.rep?"Repeat "+P.rep+"×":"Loop")+btn("q-spd",IC.speed,"Speed "+(+P.spd||1)+"×")+btn("q-aycont",IC.next,"Listen on")+'</div>'+
+    '<div class="qa-row">'+btn("q-aybm",bm?IC.bmOn:IC.bm,bm?"Saved":"Bookmark",bm)+btn("q-aycopy",IC.copy,"Copy")+btn("q-ayshare",IC.share,"Share")+btn("q-atab",IC.note,qNote(id)?"Note •":"Note",tab==="nt",' data-v="nt"')+'</div>'+
+    '<div class="lseg sm qay-tabs">'+[["tr","Translation"],["tf","Tafsir"],["nt","My note"]].map(([v,t])=>'<button class="'+(tab===v?"on":"")+'" data-act="q-atab" data-v="'+v+'">'+t+'</button>').join("")+'</div>'+
+    '<div class="qay-body">'+body+'</div></div>'}
+function qAyRefresh(){const el=$(".qay");if(!state.qAy){if(el)el.remove();return}const sc=el?el.scrollTop:0;const html=qAyHTML();if(el){el.outerHTML=html;const n=$(".qay");if(n)n.scrollTop=sc}else $("#view").insertAdjacentHTML("beforeend",html)}
+function qAySel(id){document.querySelectorAll(".mw.sel,.ay.sel").forEach(x=>x.classList.remove("sel"));if(id){document.querySelectorAll('.mw[data-a="'+id+'"]').forEach(x=>x.classList.add("sel"));const a=document.getElementById("ay-"+id);if(a)a.classList.add("sel")}}
+function qAyOpen(id){state.qAy={id,tab:(state.qAy&&state.qAy.tab)||"tr"};qAySel(id);qAyRefresh();qPlayerRefresh();const su=surahOf(id);
+  if(!qAyRow(id))qLoad("s",su).then(()=>{if(state.qAy&&state.qAy.id===id)qAyRefresh()}).catch(()=>{if(state.qAy&&state.qAy.id===id){const b=$(".qay-body");if(b)b.innerHTML='<p>Couldn\'t load the translation. Check your internet connection.</p>'}});
+  requestAnimationFrame(()=>{const w=document.querySelector('.mw[data-a="'+id+'"]')||document.getElementById("ay-"+id);const sh=$(".qay");if(!w||!sh)return;const r=w.getBoundingClientRect();const top=sh.getBoundingClientRect().top;if(r.bottom>top-12||r.top<70)window.scrollBy({top:r.top-90,behavior:"smooth"})})}
+function qAyClose(){state.qAy=null;qAySel(0);qAyRefresh();qPlayerRefresh()}
+function qAyText(id){const d=qAyRow(id);const s=surahOf(id);const S=sInfo(s);const an=id-S.first+1;if(!d)return"";const P=state.learn.p;const lang=P.atr||(P.tr==="none"?(P.trl||"en"):P.tr);
+  return d.ar+" ﴿"+arNum(an)+"﴾"+(lang!=="ml"?"\n\n"+d.en+" (Saheeh International)":"")+(lang!=="en"?"\n\n"+d.ml+" (Abdul Hameed & Parappoor)":"")+"\n\nQuran "+s+":"+an+" · "+S.en}
 
 /* ---------- audio ---------- */
-const qa={el:null,ids:[],i:-1,left:1,playing:false,busy:false};
-function qPlayerHTML(){if(qa.i<0||!qa.ids.length)return"";const id=qa.ids[qa.i];const s=sInfo(surahOf(id));const P=state.learn.p;const rec=(RECITERS.find(r=>r[0]===P.rec)||RECITERS[0])[1];
-  return '<div class="qplayer" id="qplayer"><div class="qp-t"><b>'+esc(s.en)+' '+refOf(id)+'</b><small>'+esc(rec)+'</small></div>'+
+const qa={el:null,ids:[],i:-1,left:1,playing:false,busy:false,src:null};
+function qPlayerHTML(){if(qa.i<0||!qa.ids.length||state.qAy)return"";const id=qa.ids[qa.i];const s=sInfo(surahOf(id));const P=state.learn.p;const rec=(RECITERS.find(r=>r[0]===P.rec)||RECITERS[0])[1];
+  return '<div class="qplayer" id="qplayer"><div class="qp-t"><b>'+esc(s.en)+' '+refOf(id)+'</b><small>'+esc(rec)+((+P.spd||1)!==1?' · '+P.spd+'×':'')+'</small></div>'+
     '<button class="lico" data-act="q-prev" aria-label="Previous ayah">'+IC.prev+'</button><button class="lico big" data-act="q-toggle" aria-label="'+(qa.playing?"Pause":"Play")+'">'+(qa.busy?'<span class="spin"></span>':qa.playing?IC.pause:IC.play)+'</button>'+
     '<button class="lico" data-act="q-next" aria-label="Next ayah">'+IC.next+'</button><button class="lico rep" data-act="q-rep" aria-label="Repeat each ayah">'+IC.rep+'<em>'+(+P.rep?P.rep+"×":"∞")+'</em></button><button class="lico" data-act="q-stop" aria-label="Close player">✕</button></div>'}
 function qPlayerRefresh(){const el=$("#qplayer");const html=qPlayerHTML();if(el){if(html)el.outerHTML=html;else el.remove()}else if(html&&state.tab==="read"){$("#view").insertAdjacentHTML("beforeend",html)}
-  document.querySelectorAll(".ay.playing").forEach(e=>e.classList.remove("playing"));if(qa.i>=0&&qa.playing){const a=document.getElementById("ay-"+qa.ids[qa.i]);if(a)a.classList.add("playing")}}
-async function qPlayFrom(id){const{m,n}=qRange();const data=qMem.get(m+n);if(!data)return;qa.ids=data.map(x=>x.id);qa.i=Math.max(0,qa.ids.indexOf(id));qa.left=+state.learn.p.rep||Infinity;await qStart()}
-async function qStart(){const{m,n}=qRange();const id=qa.ids[qa.i];qa.busy=true;qa.playing=true;qPlayerRefresh();
-  try{const urls=await qAudioUrls(m,n,state.learn.p.rec);const u=urls[id];if(!u)throw new Error("no audio");
+  document.querySelectorAll(".ay.playing,.mw.playing").forEach(e=>e.classList.remove("playing"));if(qa.i>=0&&qa.playing){const id=qa.ids[qa.i];const a=document.getElementById("ay-"+id);if(a)a.classList.add("playing");document.querySelectorAll('.mw[data-a="'+id+'"]').forEach(x=>x.classList.add("playing"))}
+  if(state.qAy){const b=$('.qay [data-act="q-ayplay"]');if(b){const on=qa.playing&&qa.i>=0&&qa.ids[qa.i]===state.qAy.id;b.classList.toggle("on",on);b.innerHTML=(on?IC.pause:IC.play)+'<span>'+(on?"Pause":"Play")+'</span>'}}}
+async function qPlayFrom(id){const{m,n}=qRange();const data=qMem.get(m+n);if(!data)return;qa.src={m,n};qa.ids=data.map(x=>x.id);qa.i=Math.max(0,qa.ids.indexOf(id));qa.left=+state.learn.p.rep||Infinity;await qStart()}
+async function qPlayList(ids,id){qa.src={m:"s",n:surahOf(id)};qa.ids=ids;qa.i=Math.max(0,ids.indexOf(id));qa.left=+state.learn.p.rep||Infinity;await qStart()}
+async function qStart(){const src=qa.src||qRange();const id=qa.ids[qa.i];qa.busy=true;qa.playing=true;qPlayerRefresh();
+  try{const urls=await qAudioUrls(src.m,src.n,state.learn.p.rec);const u=urls[id];if(!u)throw new Error("no audio");
     if(!qa.el){qa.el=new Audio();qa.el.preload="auto";qa.el.addEventListener("ended",qEnded);qa.el.addEventListener("error",()=>{if(qa.playing){toast("Couldn't play this recitation");qa.playing=false;qa.busy=false;qPlayerRefresh()}})}
-    qa.el.src=u;await qa.el.play();qa.busy=false;qPlayerRefresh();
-    if(state.learn.p.follow){const a=document.getElementById("ay-"+id);if(a){const r=a.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-150)a.scrollIntoView({block:"center",behavior:"smooth"})}}
+    qa.el.src=u;const sp=+state.learn.p.spd||1;qa.el.defaultPlaybackRate=sp;qa.el.playbackRate=sp;await qa.el.play();qa.busy=false;qPlayerRefresh();
+    if(state.tab==="read"&&qSess){qSess.started=true;qSavePos(id)}
+    if(state.learn.p.follow){if(state.learn.p.mode==="mushaf"&&state.mp&&pageOf(id)!==state.mp.page&&state.tab==="read"&&!state.qAy)musGo(pageOf(id),pageOf(id)>state.mp.page?1:-1);
+      const a=document.getElementById("ay-"+id);if(a){const r=a.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-150)a.scrollIntoView({block:"center",behavior:"smooth"})}}
     const nx=urls[qa.ids[qa.i+1]];if(nx){const pre=new Audio();pre.preload="auto";pre.src=nx}}
   catch(e){qa.busy=false;qa.playing=false;qPlayerRefresh();toast(/play\(\)|NotAllowed/i.test(String(e))?"Tap play to start the recitation":"Couldn't load the recitation. Check your internet connection.")}}
 function qEnded(){const id=qa.ids[qa.i];if(state.learn.p.auto)setRead(id,true);
@@ -2329,31 +2609,64 @@ function qEnded(){const id=qa.ids[qa.i];if(state.learn.p.auto)setRead(id,true);
 function qStop(){if(qa.el){qa.el.pause()}qa.playing=false;qa.i=-1;qa.ids=[];qPlayerRefresh()}
 
 /* ---------- events ---------- */
-document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='q-']");if(!b)return;const a=b.dataset.act;const P=state.learn.p;
+function qSetRefresh(){const el=$(".lset");if(!el)return;const sc=el.scrollTop;document.querySelectorAll(".lset,.lscrim").forEach(x=>x.remove());$("#view").insertAdjacentHTML("beforeend",qSetHTML());const n=$(".lset");if(n)n.scrollTop=sc}
+function qBmToggle(id){const L=state.learn;if(L.bm[id]){delete L.bm[id];L.bmDel[id]=Date.now()}else{L.bm[id]=Date.now();delete L.bmDel[id]}learnSave(true);return!!L.bm[id]}
+document.addEventListener("click",e=>{const w=e.target.closest(".mpg .mw");if(w&&state.tab==="read"){const id=+w.dataset.a;if(state.qAy&&state.qAy.id===id)qAyClose();else qAyOpen(id);return}
+  const b=e.target.closest("[data-act^='q-']");if(!b)return;const a=b.dataset.act;const P=state.learn.p;
   if(a==="q-tab"){state.qTab=b.dataset.v;lsSet("alibada.qtab",state.qTab);const l=$("#q-list");if(l)l.innerHTML=qListHTML();document.querySelectorAll(".lseg [data-act=q-tab]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)})}
   else if(a==="q-find")qFind();
   else if(a==="q-set"){state.qSet=!state.qSet;document.querySelectorAll(".lset,.lscrim").forEach(x=>x.remove());if(state.qSet)$("#view").insertAdjacentHTML("beforeend",qSetHTML())}
-  else if(a==="q-p"){P[b.dataset.k]=b.dataset.k==="rep"?+b.dataset.v:b.dataset.v;if(b.dataset.k==="rep"&&qa.i>=0)qa.left=+P.rep||Infinity;if(b.dataset.k==="theme")applyTheme();learnSave(true);
+  else if(a==="q-p"){const k=b.dataset.k;P[k]=k==="rep"||k==="spd"?+b.dataset.v:b.dataset.v;if(k==="tr")P.trl=P.tr;if(k==="rep"&&qa.i>=0)qa.left=+P.rep||Infinity;if(k==="spd"&&qa.el){qa.el.defaultPlaybackRate=P.spd;qa.el.playbackRate=P.spd}if(k==="theme")applyTheme();learnSave(true);
     b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));qApplyPrefs();qPlayerRefresh()}
   else if(a==="q-pt"){P[b.dataset.k]=b.checked;learnSave(true);qApplyPrefs()}
-  else if(a==="q-bm"){const id=+b.dataset.id;if(state.learn.bm[id])delete state.learn.bm[id];else state.learn.bm[id]=Date.now();const on=!!state.learn.bm[id];b.classList.toggle("on",on);b.innerHTML=on?IC.bmOn:IC.bm;learnSave(true);toast(on?"Ayah "+refOf(id)+" saved":"Bookmark removed")}
-  else if(a==="q-unbm"){delete state.learn.bm[+b.dataset.id];learnSave(true);const l=$("#q-list");if(l)l.innerHTML=qListHTML();document.querySelectorAll("[data-v=b]").forEach(x=>x.textContent="Saved ("+Object.keys(state.learn.bm).length+")")}
+  else if(a==="q-tron"){if(b.checked)P.tr=P.trl||"en";else{if(P.tr!=="none")P.trl=P.tr;P.tr="none"}learnSave(true);const f=$("#q-trl");if(f)f.hidden=!b.checked;qApplyPrefs()}
+  else if(a==="q-fsz"){P.fs=+b.dataset.v;learnSave(true);const r=$(".reader");if(r)r.style.setProperty("--afs",P.fs+"px");const s=$("#f-qfs");if(s)s.value=P.fs;const v=$("#qfs-v");if(v)v.textContent=P.fs+"px";const pv=$(".lprev");if(pv)pv.style.fontSize=P.fs+"px";b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}
+  else if(a==="q-mode"){const v=b.dataset.v;if((P.mode||"list")===v)return;let cur=0;
+    if((P.mode||"list")==="mushaf")cur=state.qAy?state.qAy.id:state.mp?musFirst(state.mp.page):0;else cur=state.qAy?state.qAy.id:(qCur()||(qSess&&qSess.a0)||0);
+    P.mode=v;learnSave(true);state.qSet=false;state.qCont=null;state.qAy=null;const{m,n}=qRange();const i=qInfo(m,n);
+    if(cur&&(cur<i.first||cur>i.last)){location.hash="#read/s"+surahOf(cur)+"/"+cur;return}
+    state.qGoTo=cur;renderReader();if(v==="list"&&!cur)window.scrollTo(0,0)}
+  else if(a==="q-zoom"){const v=+b.dataset.v;let i=QZOOM.indexOf(+P.mz||1);if(i<0)i=0;P.mz=v===0?1:QZOOM[Math.max(0,Math.min(QZOOM.length-1,i+v))];learnSave(true);const z=$("#q-mz");if(z)z.textContent=Math.round(P.mz*100)+"%";musFit()}
+  else if(a==="q-cont"){const c=state.qCont;state.qCont=null;document.querySelectorAll(".qcont,.qc-scrim").forEach(x=>x.remove());if(!c)return;
+    if(b.dataset.v==="1"){if(qSess){qSess.started=true;qSess.last=c.a}if(P.mode==="mushaf"){const p=c.pg||pageOf(c.a);state.qFlash=c.a;if(state.mp&&p!==state.mp.page){musJump(p,0)}else{document.querySelectorAll('.mw[data-a="'+c.a+'"]').forEach(x=>x.classList.add("flash"));state.qFlash=0}}else qScrollTo(c.a,true)}
+    else{window.scrollTo(0,0);if(qSess){qSess.started=false;qSess.a0=qCur()||qSess.a0}}qDwell()}
+  else if(a==="q-pg"){musGo(state.mp.page+(+b.dataset.v),+b.dataset.v)}
+  else if(a==="q-pgretry"){musShow(state.mp.page,0)}
+  else if(a==="q-pgplay"){const f=musFirst(state.mp.page);const s=sInfo(surahOf(f));const ids=[];for(let i=f;i<=s.last;i++)ids.push(i);qPlayList(ids,f)}
+  else if(a==="q-ay"){const id=+b.dataset.id;if(state.qAy&&state.qAy.id===id)qAyClose();else qAyOpen(id)}
+  else if(a==="q-ayx")qAyClose();
+  else if(a==="q-atab"){if(!state.qAy)return;state.qAy.tab=b.dataset.v;qAyRefresh()}
+  else if(a==="q-atr"){P.atr=b.dataset.v;learnSave(true);qAyRefresh()}
+  else if(a==="q-ayplay"){const id=state.qAy&&state.qAy.id;if(!id)return;if(qa.i>=0&&qa.ids[qa.i]===id){if(qa.playing){qa.el.pause();qa.playing=false}else if(!qa.busy){qa.el.play().catch(()=>{});qa.playing=true}qPlayerRefresh()}else qPlayList([id],id)}
+  else if(a==="q-ayre"){const id=state.qAy&&state.qAy.id;if(id)qPlayList([id],id)}
+  else if(a==="q-aycont"){const id=state.qAy&&state.qAy.id;if(!id)return;const s=sInfo(surahOf(id));const ids=[];for(let i=id;i<=s.last;i++)ids.push(i);qPlayList(ids,id);toast("Playing from "+refOf(id)+" to the end of "+s.en)}
+  else if(a==="q-spd"){const o=QSPD.map(x=>x[0]);P.spd=o[(o.indexOf(+P.spd||1)+1)%o.length];if(qa.el){qa.el.defaultPlaybackRate=P.spd;qa.el.playbackRate=P.spd}learnSave(true);qAyRefresh();toast("Recitation speed "+P.spd+"×")}
+  else if(a==="q-aybm"){const id=state.qAy&&state.qAy.id;if(!id)return;const on=qBmToggle(id);qAyRefresh();const lb=$('.ay [data-act="q-bm"][data-id="'+id+'"]');if(lb){lb.classList.toggle("on",on);lb.innerHTML=on?IC.bmOn:IC.bm}toast(on?"Ayah "+refOf(id)+" saved":"Bookmark removed")}
+  else if(a==="q-aycopy"||a==="q-ayshare"){const id=state.qAy&&state.qAy.id;const t=id?qAyText(id):"";if(!t){toast("The ayah text is still loading");return}
+    if(a==="q-ayshare"&&navigator.share){navigator.share({title:"Quran "+refOf(id),text:t}).catch(()=>{})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>toast("Ayah "+refOf(id)+" copied")).catch(()=>toast("Couldn't copy"))}else toast("Copying isn't available here")}
+  else if(a==="q-nsave"||a==="q-ndel"){const id=state.qAy&&state.qAy.id;if(!id)return;const ta=$("#f-qnote");const x=a==="q-ndel"?"":(ta?ta.value.trim():"");state.learn.notes[id]={x,t:Date.now()};learnSave(true);qAyRefresh();toast(x?"Note saved":"Note deleted");
+    const card=document.getElementById("ay-"+id);if(card){const old=card.querySelector(".ay-note");if(old)old.remove();if(x)card.insertAdjacentHTML("beforeend",'<p class="ay-note"><b>My note:</b> '+esc(x)+'</p>')}}
+  else if(a==="q-bm"){const id=+b.dataset.id;const on=qBmToggle(id);b.classList.toggle("on",on);b.innerHTML=on?IC.bmOn:IC.bm;toast(on?"Ayah "+refOf(id)+" saved":"Bookmark removed")}
+  else if(a==="q-unbm"){const id=+b.dataset.id;delete state.learn.bm[id];state.learn.bmDel[id]=Date.now();learnSave(true);const l=$("#q-list");if(l)l.innerHTML=qListHTML();document.querySelectorAll("[data-v=b]").forEach(x=>x.textContent="Saved ("+Object.keys(state.learn.bm).length+")")}
   else if(a==="q-rd"){const id=+b.dataset.id;setRead(id,!isRead(id));learnSave(true)}
-  else if(a==="q-all"){const{m,n}=qRange();const i=m==="s"?sInfo(n):jInfo(n);let c=0;for(let id=i.first;id<=i.last;id++)if(setRead(id,true,true))c++;learnSave(true);qUpdateBar();toast(c?c+" ayahs marked as read":"Already all read")}
+  else if(a==="q-all"){const{m,n}=qRange();const i=qInfo(m,n);let c=0;for(let id=i.first;id<=i.last;id++)if(setRead(id,true,true))c++;learnSave(true);qUpdateBar();toast(c?c+" ayahs marked as read":"Already all read")}
   else if(a==="q-play"){const id=+b.dataset.id;if(qa.i>=0&&qa.ids[qa.i]===id&&qa.playing){qa.el.pause();qa.playing=false;qPlayerRefresh()}else qPlayFrom(id)}
-  else if(a==="q-playall"){const{m,n}=qRange();const i=m==="s"?sInfo(n):jInfo(n);qPlayFrom(i.first)}
+  else if(a==="q-playall"){const{m,n}=qRange();const i=qInfo(m,n);qPlayFrom(i.first)}
   else if(a==="q-toggle"){if(!qa.el||qa.busy)return;if(qa.playing){qa.el.pause();qa.playing=false}else{qa.el.play().catch(()=>{});qa.playing=true}qPlayerRefresh()}
   else if(a==="q-next"){if(qa.i<qa.ids.length-1){qa.i++;qa.left=+P.rep||Infinity;qStart()}}
   else if(a==="q-prev"){if(qa.i>0){qa.i--;qa.left=+P.rep||Infinity;qStart()}}
-  else if(a==="q-rep"){const o=[1,2,3,5,0];P.rep=o[(o.indexOf(+P.rep)+1)%o.length];qa.left=+P.rep||Infinity;learnSave(true);qPlayerRefresh();toast(+P.rep?"Repeat each ayah "+P.rep+"×":"Repeat this ayah until you stop it")}
+  else if(a==="q-rep"){const o=[1,2,3,5,0];P.rep=o[(o.indexOf(+P.rep)+1)%o.length];qa.left=+P.rep||Infinity;learnSave(true);qPlayerRefresh();if(state.qAy)qAyRefresh();toast(+P.rep?"Repeat each ayah "+P.rep+"×":"Repeat this ayah until you stop it")}
   else if(a==="q-stop")qStop();
   else if(a==="q-retry")renderReader()});
 document.addEventListener("input",e=>{const el=e.target;if(el.id==="f-qq"){state.qq=el.value;const l=$("#q-list");if(l)l.innerHTML=qListHTML()}
-  else if(el.id==="f-qfs"){state.learn.p.fs=+el.value;const v=$("#qfs-v");if(v)v.textContent=el.value+"px";const pv=$(".lprev");if(pv)pv.style.fontSize=el.value+"px";const r=$(".reader");if(r)r.style.setProperty("--afs",el.value+"px");learnSave()}});
-document.addEventListener("change",e=>{if(e.target.id==="f-qrec"){state.learn.p.rec=e.target.value;learnSave(true);if(qa.i>=0){const was=qa.playing;if(was)qStart();else qPlayerRefresh()}}});
+  else if(el.id==="f-qfs"){state.learn.p.fs=+el.value;const v=$("#qfs-v");if(v)v.textContent=el.value+"px";const pv=$(".lprev");if(pv)pv.style.fontSize=el.value+"px";const r=$(".reader");if(r)r.style.setProperty("--afs",el.value+"px");document.querySelectorAll("#q-fsz button").forEach(x=>x.classList.toggle("on",+x.dataset.v===+el.value));learnSave()}});
+document.addEventListener("change",e=>{if(e.target.id==="f-qrec"){state.learn.p.rec=e.target.value;learnSave(true);if(qa.i>=0){const was=qa.playing;if(was)qStart();else qPlayerRefresh()}}
+  else if(e.target.id==="f-qtf"){state.learn.p.tf=e.target.value;learnSave(true);qAyRefresh()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="f-qq"){e.preventDefault();qFind()}});
 function qApplyPrefs(){const P=state.learn.p;const b=$("#r-body");if(b){b.className="rbody tr-"+P.tr+(P.tl?"":" no-tl")}}
 state.qTab=lsGet("alibada.qtab","s");applyTheme();
+window.__qr=()=>({state,QPAGE,surahOf,pageOf,musFit,applyTheme,learnSave,render,lsSet,applyRemote,dirty,qa});
 
 /* ---------- Salah Learning: content lives in Firestore and is shown only after scholar review ---------- */
 const MH=[["hanafi","Hanafi","الحنفي"],["shafii","Shafiʿi","الشافعي"],["maliki","Maliki","المالكي"],["hanbali","Hanbali","الحنبلي"]];
@@ -2788,7 +3101,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^
 
 window.__sl=()=>({slAd,SL,SV,state,slA});
 const PAGES=["add","today","summary","profile","settings","account","qada","community","friend","chat","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","admin","avatar"];const DEPTH={today:0,summary:0,learn:0,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2,quran:1,salah:1,knowledge:1,read:2,lesson:2,practice:3,compare:3,madhhab:2,admin:2,avatar:2};
-function route(){let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";
+function route(){if(state.tab==="read"&&qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}state.qNav=(state.qNav||0)+1;state.qCont=null;state.qAy=null;state.mp=null;let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";
   if(h==="add"){state.addQ=arg?"@"+arg:"";state.found=null;lsSet("alibada.addq",state.addQ);history.replaceState(null,"","#community");h="community"}
   if(h==="community"&&FB_ON&&auth){const q=lsGet("alibada.addq","");if(q){state.addQ=q;lsSet("alibada.addq","");setTimeout(()=>{const i=$("#f-fr-q");if(i){i.value=q;findFriend()}},300)}}
   if(h!=="community"){state.found=null;state.addQ=""}const prev=state.tab;const nt=PAGES.includes(h)?h:"today";
