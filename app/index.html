@@ -1311,7 +1311,7 @@ async function claimHandle(h){if(h===auth.handle)return true;
   try{await fsSet("handles/"+h,{uid:auth.uid,name:myName()},null,true)}catch(e){if(e.code===409)return false;if(e.code===403){const x=await fsGet("handles/"+h).catch(()=>null);if(!x||x.uid!==auth.uid)return false}else throw e}
   if(auth.handle)fsDel("handles/"+auth.handle).catch(()=>{});auth.handle=h;lsSet(AUTH_LS,auth);return true}
 async function setPhone(p){if(p===(auth.phone||""))return true;
-  if(p){try{await fsSet("phones/"+p,{uid:auth.uid,name:myName(),handle:auth.handle||""},null,true)}catch(e){if(e.code===409||e.code===403)return false;throw e}}
+  if(p){try{await fsSet("phones/"+p,{uid:auth.uid,name:myName(),handle:auth.handle||""},null,true)}catch(e){if(e.code===409||e.code===403){const x=await fsGet("phones/"+p).catch(()=>null);if(!x||x.uid!==auth.uid)return false}else throw e}}
   if(auth.phone)fsDel("phones/"+auth.phone).catch(()=>{});auth.phone=p||"";lsSet(AUTH_LS,auth);return true}
 async function saveProfile(){const v=id=>(($(id)||{}).value||"").trim();const n=v("#f-pname").slice(0,40),h=normHandle(v("#f-phandle")),ph=v("#f-pphone");
   const err=m=>{const e=$("#pe-err");if(e){e.textContent=m;e.hidden=!m}};err("");
