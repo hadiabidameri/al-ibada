@@ -867,7 +867,8 @@ const JSTATUSES=[
   {k:"ontime",n:"Dhuhr instead",d:"Prayed Dhuhr instead, in its time"},
   {k:"jamaah",n:"Prayed Jumu'ah",d:"Attended the Friday prayer"}];
 const isFri=k=>{const[a,b,c]=String(k).split("-").map(Number);return new Date(a,b-1,c).getDay()===5};
-function pAt(k,pk,logs){const p=pinfo(pk);if(pk!=="dhuhr"||!isFri(k))return p;const d=(logs||state.logs)[k];return d&&d.dhuhr&&!d.jumuah?p:JUMUAH}
+const JUMUAH_FROM="2026-12-11";// first Friday with Jumu'ah tracking: unflagged Dhuhr logs before it stay Dhuhr
+function pAt(k,pk,logs){const p=pinfo(pk);if(pk!=="dhuhr"||!isFri(k))return p;const d=(logs||state.logs)[k];return d&&d.dhuhr&&!d.jumuah&&k<JUMUAH_FROM?p:JUMUAH}
 const stList=(k,pk)=>pAt(k,pk).jum?JSTATUSES:STATUSES;
 const stName=(k,pk,s)=>(stList(k,pk).find(x=>x.k===s)||{n:SNAME[s]||""}).n;
 const JIC='<svg class="jic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6.5a6 6 0 0 1 12 0V20"/><path d="M11 7.5V4.5"/><path d="M9.2 20v-2.6a1.8 1.8 0 0 1 3.6 0V20"/><path d="M20.5 20V10.5"/><path d="M19.3 10.5l1.2-2.6 1.2 2.6"/><path d="M2 20h20"/></svg>';
@@ -1143,7 +1144,7 @@ function blank(){return{missed:0,late:0,ontime:0,jamaah:0,none:0}}
 function computeStats(logs,start,end){
   const tot=blank(),per={},days=[];PRAYERS.forEach(p=>per[p.k]=blank());
   const tk=keyOf(today0());const ks=Object.keys(logs);const first=ks.length?ks.reduce((a,b)=>a<b?a:b):tk;
-  for(let d=new Date(start);d<=end;d=addDays(d,1)){const k=keyOf(d);const day={key:k,date:new Date(d),c:blank(),s:{},future:k>tk||k<first,jum:!!(logs[k]&&logs[k].jumuah&&isFri(k))};
+  for(let d=new Date(start);d<=end;d=addDays(d,1)){const k=keyOf(d);const day={key:k,date:new Date(d),c:blank(),s:{},future:k>tk||k<first,jum:!!(logs[k]&&logs[k].dhuhr&&isFri(k)&&(logs[k].jumuah||k>=JUMUAH_FROM))};
     if(!day.future)PRAYERS.forEach(p=>{const s=(logs[k]||{})[p.k];
       if(s){tot[s]++;per[p.k][s]++;day.c[s]++;day.s[p.k]=s}
       else if(passed(k,p.k)){tot.none++;per[p.k].none++;day.c.none++;day.s[p.k]="none"}});
