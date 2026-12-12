@@ -861,7 +861,9 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .mpage{margin:0 auto;position:relative;background:var(--mus-grain),radial-gradient(ellipse 80% 72% at 50% 46%,var(--mus-paper) 52%,var(--mus-paper2));background-color:var(--mus-paper);border-radius:3px;padding:6px 4px 2px;box-shadow:0 1px 2px rgba(70,45,0,.2),0 8px 22px rgba(70,45,0,.14);box-sizing:border-box;max-width:none;--mfs:20px;--mbw:14px;--mfw:7px}
 .mfo{border:var(--mfw) solid transparent;border-image:var(--mus-fleur) 12 / var(--mfw) round}
 .mfr{border:var(--mbw) solid transparent;border-image:var(--mus-band) 30 / var(--mbw) round;padding:calc(var(--mbw)*.2) calc(var(--mbw)*.32) calc(var(--mbw)*.28)}
-.mhd{display:flex;align-items:center;justify-content:center;height:calc(var(--mfs)*1.9);box-sizing:border-box;margin-bottom:calc(var(--mfs)*.25);background:var(--mus-arab) center/auto 100% repeat-x;border:1.5px solid var(--mus-frame);box-shadow:inset 0 0 0 1px #16216a}
+.mhd{position:relative;display:flex;align-items:center;justify-content:center;height:calc(var(--mfs)*1.8);box-sizing:border-box}
+.mhd::before{content:"";position:absolute;left:0;right:0;top:50%;height:calc(var(--mfs)*.2);transform:translateY(-50%);border-top:1px solid var(--mus-frame);border-bottom:1px solid var(--mus-frame)}
+.mhd .mcart{position:relative;--h:calc(var(--mfs)*1.3);font-size:calc(var(--mfs)*.8);min-width:40%}
 .mcart{--h:calc(var(--mfs)*1.42);display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:var(--h);min-width:44%;max-width:80%;border-style:solid;border-color:transparent;border-width:0 calc(var(--h)*.9167);border-image:var(--mus-cart) 0 22 fill / 0 calc(var(--h)*.9167) stretch;font-family:var(--f-quran);font-size:calc(var(--mfs)*.92);line-height:1;color:#3a2906;white-space:nowrap;padding-top:calc(var(--mfs)*.08)}
 .mpage.in-next{animation:musin-n .22s ease}
 .mpage.in-prev{animation:musin-p .22s ease}
@@ -875,18 +877,22 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .mpg.measure .ml{justify-content:flex-start;width:max-content}
 .mpg .mb{justify-content:center;font-family:qcf2bsml;font-size:calc(var(--mfs)*1.12)}
 .mpg .mh{justify-content:center}
-.mh-in{display:flex;align-items:center;justify-content:center;width:100%;height:84%;box-sizing:border-box;background:var(--mus-arab) center/auto 100% repeat-x;border:1.2px solid var(--mus-frame);box-shadow:inset 0 0 0 1px #16216a}
+.mpg .mh.mh2{height:calc(var(--mfs)*3.6)}
+.mh-in{display:flex;align-items:center;justify-content:center;width:100%;height:calc(var(--mfs)*1.5);box-sizing:border-box;background:var(--mus-arab) center/auto 100% repeat-x;border:1.2px solid var(--mus-frame);box-shadow:inset 0 0 0 1px #16216a}
 .mh-in .mcart{--h:calc(var(--mfs)*1.2);font-size:calc(var(--mfs)*.82);min-width:40%}
+.mh2 .mh-in{height:calc(var(--mfs)*1.95)}
+.mh2 .mh-in .mcart{--h:calc(var(--mfs)*1.55);font-size:calc(var(--mfs)*.98);min-width:46%}
+.mcen{display:flex;flex-direction:column;justify-content:center;height:calc(var(--mfs)*(1.8*14 - 1));margin:calc(var(--mfs)*.5) 0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,#fff 35%,transparent),transparent);box-shadow:inset 0 0 0 1.5px var(--mus-frame),inset 0 0 0 4.5px var(--mus-paper),inset 0 0 0 5.5px var(--mus-frame)}
+[data-theme="dark"] .mcen{background:radial-gradient(closest-side,rgba(255,255,255,.04),transparent)}
 .mw{cursor:pointer;border-radius:5px;transition:background-color .15s;-webkit-tap-highlight-color:transparent}
 .mw.sel{background:var(--mus-sel)}
 .mw.playing{background:var(--mus-play)}
 .mw.sel.playing{background:linear-gradient(var(--mus-sel),var(--mus-sel)),var(--mus-play)}
 .mw.flash{animation:muflash 2s ease}
 @keyframes muflash{0%,40%{background:var(--mus-sel)}100%{background:transparent}}
-.mfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:1px 0 0;color:var(--mus-muted)}
-.mfn{display:flex;align-items:center;gap:10px;font-size:12px;white-space:nowrap}
-.mmed{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--mus-med) center/contain no-repeat;font-family:var(--f-quran);font-size:14px;line-height:1;color:#1d1a14;padding-top:2px;box-sizing:border-box}
-.mmed.d3{font-size:11.5px}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:calc(var(--mfs)*.15) 0 calc(var(--mfs)*.05);color:var(--mus-muted)}
+.mmed{--m:calc(var(--mfs)*2.05);width:var(--m);height:var(--m);flex:none;display:flex;align-items:center;justify-content:center;background:var(--mus-med) center/contain no-repeat;font-family:var(--f-quran);font-size:calc(var(--mfs)*.74);line-height:1;color:#1d1a14;padding-top:calc(var(--mfs)*.1);box-sizing:border-box}
+.mmed.d3{font-size:calc(var(--mfs)*.62)}
 .mfoot .mpn{background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--mus-ink)}
 .mpn{width:44px;height:36px;border-color:transparent;background:transparent;color:var(--mus-ink)}
 .mpn:disabled{opacity:.3}
@@ -2488,22 +2494,26 @@ function musLoad(p){if(musPages.has(p))return musPages.get(p);const pp=String(p)
   musPages.set(p,pr);pr.catch(()=>musPages.delete(p));if(musPages.size>16)musPages.delete(musPages.keys().next().value);return pr}
 const musFirst=p=>QPAGE[p-1],musLast=p=>p<604?QPAGE[p]-1:QTOTAL;
 function musPageHTML(d){const pp=String(d.p).padStart(3,"0");const sel=state.qAy?state.qAy.id:0;const pl=qa.playing&&qa.i>=0?qa.ids[qa.i]:0;
-  const s0=sInfo(surahOf(musFirst(d.p)));
-  return '<div class="mpage" data-p="'+d.p+'"><div class="mfo"><div class="mfr"><div class="mhd"><span class="mcart" lang="ar" dir="rtl">'+s0.ar+'</span></div>'+
-    '<div class="mpg'+(d.p<=2?" cen":"")+'" dir="rtl" lang="ar" style="font-family:qcf2p'+pp+'">'+d.l.map(l=>{
-      if(l[1]==="h"){const s=sInfo(l[2]);return '<div class="ml mh"><span class="mh-in"><span class="mcart" lang="ar">سُورَةُ '+s.ar+'</span></span></div>'}
+  /* surah name appears once per page: a page that opens with a surah title (from the layout data) gets no running header */
+  const open=!!d.l[0]&&d.l[0][1]==="h";const cen=d.p<=2;const s0=sInfo(surahOf(musFirst(d.p)));
+  const line=(l,i)=>{
+      if(l[1]==="h"){const s=sInfo(l[2]);return '<div class="ml mh'+(i===0?" mh2":"")+'"><span class="mh-in"><span class="mcart" lang="ar">سُورَةُ '+s.ar+'</span></span></div>'}
       if(l[1]==="b")return '<div class="ml mb" role="img" aria-label="'+BISM+'"><span aria-hidden="true">'+esc(l[2])+'</span></div>';
-      return '<div class="ml mx"><span class="vh">'+esc(l[3])+'</span>'+l[2].map(w=>'<span class="mw'+(w[0]===sel?" sel":"")+(w[0]===pl?" playing":"")+'" data-a="'+w[0]+'" aria-hidden="true">'+esc(w[1])+'</span>').join("")+'</div>'}).join("")+'</div>'+
-    '</div></div>'+
-    '<div class="mfoot"><button class="lico mpn" data-act="q-pg" data-v="1"'+(d.p>=604?" disabled":"")+' aria-label="Next page">'+IC.chevL+'</button><span class="mfn"><span>Juz\' <b class="num">'+juzOf(musFirst(d.p))+'</b></span><span class="mmed'+(d.p>99?" d3":"")+'" lang="ar" aria-hidden="true">'+arNum(d.p)+'</span><span>Page '+d.p+' of 604</span></span><button class="lico mpn" data-act="q-pg" data-v="-1"'+(d.p<=1?" disabled":"")+' aria-label="Previous page">'+IC.chevR+'</button></div></div>'}
+      return '<div class="ml mx"><span class="vh">'+esc(l[3])+'</span>'+l[2].map(w=>'<span class="mw'+(w[0]===sel?" sel":"")+(w[0]===pl?" playing":"")+'" data-a="'+w[0]+'" aria-hidden="true">'+esc(w[1])+'</span>').join("")+'</div>'};
+  const body=cen&&open?line(d.l[0],0)+'<div class="mcen">'+d.l.slice(1).map((l,i)=>line(l,i+1)).join("")+'</div>':d.l.map(line).join("");
+  return '<div class="mpage" data-p="'+d.p+'"><div class="mfo"><div class="mfr">'+(open?'':'<div class="mhd"><span class="mcart" lang="ar" dir="rtl">سُورَةُ '+s0.ar+'</span></div>')+
+    '<div class="mpg'+(cen?" cen":"")+'" dir="rtl" lang="ar" style="font-family:qcf2p'+pp+'">'+body+'</div></div></div>'+
+    '<div class="mfoot"><button class="lico mpn" data-act="q-pg" data-v="1"'+(d.p>=604?" disabled":"")+' aria-label="Next page">'+IC.chevL+'</button><span class="mmed'+(d.p>99?" d3":"")+'"><span class="vh">Page '+d.p+' of 604</span><span aria-hidden="true">'+arNum(d.p)+'</span></span><button class="lico mpn" data-act="q-pg" data-v="-1"'+(d.p<=1?" disabled":"")+' aria-label="Previous page">'+IC.chevR+'</button></div></div>'}
+const musTitle=p=>{const a=musFirst(p);const s=sInfo(surahOf(a));return '<b>'+esc(s.en)+'</b><small><span class="lar">'+s.ar+'</span> · Juz\' '+juzOf(a)+'</small>'};
 function musFit(){const pg=$(".mpg");const box=$(".mwrap");if(!pg||!box)return;const P=state.learn.p;const mz=+P.mz||1;const pageEl=pg.closest(".mpage");
-  const cs=getComputedStyle(box);const avW=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const W=Math.round(Math.min(avW,680)*mz);pageEl.style.width=W+"px";
-  pageEl.style.setProperty("--mbw",Math.round(Math.max(13,Math.min(26,W*.036)))+"px");pageEl.style.setProperty("--mfw",Math.round(Math.max(5,Math.min(10,W*.016)))+"px");pageEl.style.setProperty("--mfs","20px");
+  const deco=W=>{pageEl.style.width=W+"px";pageEl.style.setProperty("--mbw",Math.max(10,Math.round(W*.036))+"px");pageEl.style.setProperty("--mfw",Math.max(4,Math.round(W*.016))+"px")};
+  const cs=getComputedStyle(box);const avW=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);deco(Math.round(Math.min(avW,680)*mz));pageEl.style.setProperty("--mfs","20px");
   if(!pg.classList.contains("cen")){pg.classList.add("measure");let M=0;pg.querySelectorAll(".mx").forEach(l=>{M=Math.max(M,l.scrollWidth)});pg.classList.remove("measure");if(M)musRatio=M/20}
-  const ratio=musRatio||17.3;const pad=pageEl.offsetWidth-pg.clientWidth;let fs=pg.clientWidth/ratio*0.985;
-  /* portrait phones: make the whole page fit between the top bar and the tab bar */
-  if(mz===1&&innerHeight>innerWidth){const tabs=$(".tabs");const tb=tabs&&getComputedStyle(tabs).display!=="none"?tabs.offsetHeight:0;const hd=pageEl.querySelector(".mhd");const hh=hd?hd.offsetHeight:0;const chrome=pageEl.offsetHeight-pg.offsetHeight-hh;
-    const avail=innerHeight-(box.getBoundingClientRect().top+scrollY)-tb-chrome-8;const fsH=avail/(15*1.8+hh/20);if(fsH<fs&&fsH>12){fs=fsH;pageEl.style.width=Math.round(fs*ratio/0.985+pad)+"px"}}
+  const ratio=musRatio||17.3;let fs=pg.clientWidth/ratio*0.985;
+  /* every page is a header slot + 15 line slots (16 x 1.8em), so all pages share one aspect ratio; fit the whole page on screen when text stays readable */
+  if(mz===1){const tabs=$(".tabs");const tb=tabs&&getComputedStyle(tabs).display!=="none"?tabs.offsetHeight:0;const hd=pageEl.querySelector(".mhd");const chrome=pageEl.offsetHeight-pg.offsetHeight-(hd?hd.offsetHeight:0);
+    const avail=innerHeight-(box.getBoundingClientRect().top+scrollY)-tb-chrome-8;const fsH=avail/(16*1.8);
+    if(fsH<fs&&fsH>(innerHeight>innerWidth?12:16)){fs=fsH;for(let k=0;k<2;k++){const pad=pageEl.offsetWidth-pg.clientWidth;deco(Math.round(fs*ratio/0.985+pad))}}}
   fs=Math.max(10,Math.floor(fs*10)/10);pageEl.style.setProperty("--mfs",fs+"px")}
 addEventListener("resize",()=>{if(state.tab==="read"&&state.learn.p.mode==="mushaf")musFit()});
 function renderMushaf(){const{m,n}=qRange();const key=m+n;const info=qInfo(m,n);const P=state.learn.p;
@@ -2512,8 +2522,7 @@ function renderMushaf(){const{m,n}=qRange();const key=m+n;const info=qInfo(m,n);
     state.mp={page:go?pageOf(go):pageOf(info.first),sel:0,t:Date.now()};if(op.fresh){const L=state.learn;const old=L.recent.find(r=>r.m===m&&r.n===n);L.recent=mergeRecent([Object.assign({},old||{},{m,n,t:Date.now()})],L.recent.filter(r=>!(r.m===m&&r.n===n)));learnSave()}
     if(cont)state.qCont=cont;if(go&&state.qAy===null&&op.fresh&&+(location.hash.split("/")[2]||0)===go)state.qFlash=go}
   if(!state.mp)state.mp={page:pageOf(info.first),sel:0,t:Date.now()};const pg=state.mp.page;
-  const s=sInfo(surahOf(musFirst(pg)));
-  const title='<b>'+esc(s.en)+'</b><small class="lar">'+s.ar+'</small>';
+  const title=musTitle(pg);
   let h=topbar("#quran",title,'<div class="mtb"><button class="lico qset-btn" data-act="q-pgplay" aria-label="Listen from this page" title="Listen from this page">'+IC.play+'</button><button class="lico qset-btn" data-act="q-set" aria-label="Reading settings" title="Reading settings">'+IC.sliders+'</button></div>');
   h+='<div class="mwrap" id="mwrap"><div class="rload"><span class="spin"></span>Loading page '+pg+'…</div></div>'+
     '<p class="note mcred">King Fahd Complex Madani Mushaf (1421 H). Page fonts © King Fahd Glorious Quran Printing Complex. Word and line layout: Quran.com.</p>';
@@ -2530,7 +2539,7 @@ function musGo(p,dir){p=Math.max(1,Math.min(604,p));const mp=state.mp;if(!mp||p=
   if(qSess){qSess.started=true}qSavePos(musFirst(p));
   if(state.qAy){state.qAy=null;document.querySelectorAll(".qay").forEach(x=>x.remove());qPlayerRefresh()}
   musJump(p,dir);qDwell()}
-function musJump(p,dir){const mp=state.mp;mp.page=p;mp.t=Date.now();const s=sInfo(surahOf(musFirst(p)));const lt=$(".ltop .lt");if(lt)lt.innerHTML='<b>'+esc(s.en)+'</b><small class="lar">'+s.ar+'</small>';
+function musJump(p,dir){const mp=state.mp;mp.page=p;mp.t=Date.now();const s=sInfo(surahOf(musFirst(p)));const lt=$(".ltop .lt");if(lt)lt.innerHTML=musTitle(p);
   document.querySelectorAll('[data-act="q-pg"]').forEach(b=>{b.disabled=+b.dataset.v>0?p>=604:p<=1});window.scrollTo(0,0);musShow(p,dir)}
 let musTouch=null;
 document.addEventListener("touchstart",e=>{const w=e.target.closest&&e.target.closest("#mwrap");musTouch=w&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),sl:w.scrollLeft,max:w.scrollWidth-w.clientWidth}:null},{passive:true});
@@ -2673,7 +2682,7 @@ document.addEventListener("change",e=>{if(e.target.id==="f-qrec"){state.learn.p.
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="f-qq"){e.preventDefault();qFind()}});
 function qApplyPrefs(){const P=state.learn.p;const b=$("#r-body");if(b){b.className="rbody tr-"+P.tr+(P.tl?"":" no-tl")}}
 state.qTab=lsGet("alibada.qtab","s");applyTheme();
-window.__qr=()=>({state,QPAGE,surahOf,pageOf,musFit,applyTheme,learnSave,render,lsSet,applyRemote,dirty,qa});
+window.__qr=()=>({state,QPAGE,surahOf,pageOf,musFit,musPageHTML,applyTheme,learnSave,render,lsSet,applyRemote,dirty,qa});
 
 /* ---------- Salah Learning: content lives in Firestore and is shown only after scholar review ---------- */
 const MH=[["hanafi","Hanafi","الحنفي"],["shafii","Shafiʿi","الشافعي"],["maliki","Maliki","المالكي"],["hanbali","Hanbali","الحنبلي"]];
