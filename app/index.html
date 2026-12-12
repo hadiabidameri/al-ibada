@@ -17,13 +17,13 @@ body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[h
 :root{
   --bg:#f3f5f8; --surface:#ffffff; --ink:#141a24; --muted:#5d6878; --line:#e2e6ec;
   --band:#0e1a2e; --band2:#1b2d4a; --band-ink:#eef2f8; --band-muted:#9fb0c8; --gold:#e3b24a;
-  --s-missed:#5d6676; --s-late:#ff6b7e; --s-ontime:#ffcd45; --s-jamaah:#22cc8a; --s-none:#dde3ea;
-  --sj1:#4ee8a0; --sj2:#17bf89; --so1:#ffea8f; --so2:#ffc23a; --sl1:#ffa293; --sl2:#ff5c79; --sm1:#7d879a; --sm2:#454d5d;
+  --s-missed:#5d6676; --s-late:#ff6b7e; --s-jamaah:#ffcd45; --s-ontime:#22cc8a; --s-none:#dde3ea;
+  --so1:#4ee8a0; --so2:#17bf89; --sj1:#ffea8f; --sj2:#ffc23a; --sl1:#ffa293; --sl2:#ff5c79; --sm1:#7d879a; --sm2:#454d5d;
   --g-jamaah:linear-gradient(135deg,var(--sj1),var(--sj2)); --g-ontime:linear-gradient(135deg,var(--so1),var(--so2));
   --g-late:linear-gradient(135deg,var(--sl1),var(--sl2)); --g-missed:linear-gradient(135deg,var(--sm1),var(--sm2));
-  --o-jamaah:#053a26; --o-ontime:#4a3300; --o-late:#4a0c18; --o-missed:#ffffff;
-  --t-jamaah:#0e9963; --t-ontime:#b48200; --t-late:#e0304f;
-  --gl-jamaah:rgba(30,210,140,.55); --gl-ontime:rgba(255,190,50,.55); --gl-late:rgba(255,92,121,.5); --gl-missed:rgba(60,68,84,.42);
+  --o-ontime:#053a26; --o-jamaah:#4a3300; --o-late:#4a0c18; --o-missed:#ffffff;
+  --t-ontime:#0e9963; --t-jamaah:#b48200; --t-late:#e0304f;
+  --gl-ontime:rgba(30,210,140,.55); --gl-jamaah:rgba(255,190,50,.55); --gl-late:rgba(255,92,121,.5); --gl-missed:rgba(60,68,84,.42);
   --jring:transparent; --chip:#eef1f5; --shadow:0 1px 2px rgba(14,26,46,.06),0 4px 14px rgba(14,26,46,.05);
   --f-display:"Reem Kufi","Instrument Sans",system-ui,sans-serif;
   --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -31,12 +31,12 @@ body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[h
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0b1018; --surface:#141b26; --ink:#e9eef5; --muted:#93a0b2; --line:#253041;
   --band:#08111f; --band2:#16253d; --s-none:#242d3c; --s-missed:#646d80; --sm1:#7b8599; --sm2:#495163; --jring:transparent; --chip:#1d2633;
-  --t-jamaah:#4ee8a0; --t-ontime:#ffd75e; --t-late:#ff8a9a; --gl-jamaah:rgba(46,232,150,.5); --gl-ontime:rgba(255,200,60,.45); --gl-late:rgba(255,100,128,.45); --gl-missed:rgba(0,0,0,.5);
+  --t-ontime:#4ee8a0; --t-jamaah:#ffd75e; --t-late:#ff8a9a; --gl-ontime:rgba(46,232,150,.5); --gl-jamaah:rgba(255,200,60,.45); --gl-late:rgba(255,100,128,.45); --gl-missed:rgba(0,0,0,.5);
   --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#0b1018; --surface:#141b26; --ink:#e9eef5; --muted:#93a0b2; --line:#253041;
   --band:#08111f; --band2:#16253d; --s-none:#242d3c; --s-missed:#646d80; --sm1:#7b8599; --sm2:#495163; --jring:transparent; --chip:#1d2633;
-  --t-jamaah:#4ee8a0; --t-ontime:#ffd75e; --t-late:#ff8a9a; --gl-jamaah:rgba(46,232,150,.5); --gl-ontime:rgba(255,200,60,.45); --gl-late:rgba(255,100,128,.45); --gl-missed:rgba(0,0,0,.5);
+  --t-ontime:#4ee8a0; --t-jamaah:#ffd75e; --t-late:#ff8a9a; --gl-ontime:rgba(46,232,150,.5); --gl-jamaah:rgba(255,200,60,.45); --gl-late:rgba(255,100,128,.45); --gl-missed:rgba(0,0,0,.5);
   --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark }
 *{box-sizing:border-box}
 html,body{background:var(--bg)}
@@ -312,7 +312,7 @@ a.btn{color:var(--ink)}
 .qrow .ar{font-family:var(--f-display);color:var(--muted)}
 .qrow .meta{font-size:12px;color:var(--muted);margin-top:1px}
 .qprog{grid-column:1/-1;height:7px;border-radius:6px;background:var(--chip);overflow:hidden}
-.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--sj1),var(--sj2));border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1);animation:growx .9s cubic-bezier(.2,.8,.2,1)}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,#4ee8a0,#17bf89);border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1);animation:growx .9s cubic-bezier(.2,.8,.2,1)}
 @keyframes growx{from{width:0}}
 .qact{display:flex;align-items:center;gap:6px}
 .qminus{width:36px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:18px;color:var(--muted)}
