@@ -856,11 +856,34 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .ay.sel{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 28%,transparent)}
 .ay-note{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--chip);font-size:13px;line-height:1.5}
 /* Mushaf */
-.reader.mus{padding-bottom:84px}
-.mwrap{overflow-x:auto;overflow-y:hidden;margin:0 -16px;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+html.mus-lock,html.mus-lock body{overflow:hidden;overscroll-behavior:none}
+.reader.mus{padding-bottom:0;gap:6px}
+/* Mushaf scroller: one snap point per printed page; scroll-snap-stop keeps every swipe or wheel turn to exactly one page */
+.mscr{--pw:360px;--msh:600px;height:600px;margin:0 -16px;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;outline:none}
+.mslot{height:var(--msh);box-sizing:border-box;padding:6px 4px;display:flex;scroll-snap-align:start;scroll-snap-stop:always;overflow-x:auto;overflow-y:hidden;position:relative}
+.mslot>.mpage,.mslot>.mfail{margin:auto}.mslot>.mpage{flex:none}
+.mph{margin:auto;color:var(--muted);font-size:13px;opacity:.45}
+.mbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px;padding:5px 0 2px}
+.mbar-c{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}.mbar.auto .mbar-c{gap:6px}@media (max-width:400px){.mbar.auto{gap:2px}.mbar.auto .mbar-c{gap:5px}.mbar.auto .mpn,.mbar .mstop{width:34px}.mbar .mplay{padding:6px 12px}.mbar.auto .mbar-n{min-width:0}}@media (max-width:350px){.mbar.auto .mbar-n{display:none}.mbar .mplay span{display:none}.mbar .mplay{padding:6px 11px}}
+.mbar-t{color:var(--muted);font-size:14px}
+.mbar-n{color:var(--muted);font-size:12px;min-width:46px;text-align:center}
+.mbar .mpn{background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--ink)}
+.mbar .mplay{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:20px}
+.mbar .mplay svg,.mctl svg{width:18px;height:18px;flex:none}
+.mbar .mstop svg{width:15px;height:15px}
+.mspd-c{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:3px 10px;white-space:nowrap;cursor:pointer}.mspd-c b{font-size:13px;font-weight:650}.mspd-c small{font-size:10.5px;color:var(--muted);font-weight:500}
+.mbar-prog{position:absolute;left:0;right:0;top:0;height:3px;border-radius:2px;background:var(--line);overflow:hidden;opacity:0;transition:opacity .2s}
+.mbar-prog.on{opacity:1}
+.mbar-prog i{display:block;height:100%;background:var(--mus-frame);transform-origin:left center;transform:scaleX(0)}
+.mspd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mspd button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);cursor:pointer}
+.mspd button b{font-size:12px;font-weight:600;line-height:1.2;text-align:center}.mspd button small{font-size:10.5px;color:var(--muted)}
+.mspd button.on{border-color:var(--mus-frame);background:color-mix(in srgb,var(--mus-frame) 16%,var(--surface));box-shadow:inset 0 0 0 1px var(--mus-frame)}
+.mctl{display:flex;gap:8px;margin-top:10px}.mctl .btn{display:inline-flex;align-items:center;gap:6px}
+.mcur{margin:12px 2px 4px;font-size:13px;color:var(--muted)}
 /* Mushaf page: one coordinate system. --pw (page width) drives every size, so the page keeps a fixed aspect ratio.
    Text width = 84.8% of --pw; font size fits the widest line of all 604 pages (16.37 em), so every page uses the same size. */
-.mpage{--pw:380px;--mpad:calc(var(--pw)*.012);--mfw:calc(var(--pw)*.016);--mbw:calc(var(--pw)*.036);--mfs:calc(var(--pw)*.848/16.37*.985);--mL:calc(var(--mfs)*1.8);
+.mpage{--mpad:calc(var(--pw)*.012);--mfw:calc(var(--pw)*.016);--mbw:calc(var(--pw)*.036);--mfs:calc(var(--pw)*.848/16.37*.985);--mL:calc(var(--mfs)*1.8);
   width:var(--pw);margin:0 auto;position:relative;box-sizing:border-box;padding:var(--mpad);background:var(--mus-grain),radial-gradient(ellipse 80% 72% at 50% 46%,var(--mus-paper) 52%,var(--mus-paper2));background-color:var(--mus-paper);border-radius:3px;box-shadow:0 1px 2px rgba(70,45,0,.2),0 8px 22px rgba(70,45,0,.14)}
 .mfo{border:var(--mfw) solid transparent;border-image:var(--mus-fleur) 12 / var(--mfw) round}
 .mfr{border:var(--mbw) solid transparent;border-image:var(--mus-band) 30 / var(--mbw) round;padding:0 var(--mpad)}
@@ -891,8 +914,6 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .mw.sel.playing{background:linear-gradient(var(--mus-sel),var(--mus-sel)),var(--mus-play)}
 .mw.flash{animation:muflash 2s ease}
 @keyframes muflash{0%,40%{background:var(--mus-sel)}100%{background:transparent}}
-.mnv{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px auto 0;max-width:100%;color:var(--muted);font-size:13px}
-.mnv .mpn{background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--ink)}
 .mpn{width:44px;height:36px;border-color:transparent;background:transparent;color:var(--mus-ink)}
 .mpn:disabled{opacity:.3}
 .mtb{display:flex;gap:6px}
@@ -2056,8 +2077,8 @@ function renderLayer(){const L=$("#layer");
       '<div class="actions">'+(s?'<button class="btn" data-act="log" data-s="">Clear</button>':"")+'<button class="btn grow" data-act="close">Cancel</button></div></div>';return}
   L.innerHTML=""}
 
-let toastT;function toast(msg){let el=$(".toast");if(!el){el=document.createElement("div");el.className="toast";el.setAttribute("role","status");document.body.appendChild(el)}
-  el.textContent=msg;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2200)}
+let toastT;function toast(msg,ms){let el=$(".toast");if(!el){el=document.createElement("div");el.className="toast";el.setAttribute("role","status");document.body.appendChild(el)}
+  el.textContent=msg;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),ms||2200)}
 
 /* ---------- alarms ---------- */
 let audioCtx=null,audioReady=false,chimeT=null,wakeLock=null;
@@ -2226,7 +2247,7 @@ const refOf=id=>{const s=surahOf(id);return s+":"+(id-QMETA.S[s-1][1]+1)};
 const QPAGE=[1,8,13,24,32,37,45,56,65,69,77,84,91,96,101,109,113,120,127,134,142,149,153,161,171,177,184,189,194,198,204,210,218,223,227,232,238,241,245,253,256,260,264,267,272,277,282,289,290,294,303,309,316,323,331,339,346,355,364,371,377,385,394,402,409,415,426,434,442,447,451,459,467,474,480,488,494,500,505,508,513,517,520,527,531,538,545,553,559,568,573,580,585,588,595,599,607,615,621,628,634,641,648,656,664,669,672,675,679,683,687,693,701,706,711,715,720,727,734,740,747,753,760,765,773,778,783,790,798,808,817,825,834,842,849,858,863,871,880,884,891,900,908,914,920,927,932,936,941,947,955,966,977,985,992,998,1006,1012,1022,1028,1036,1042,1050,1059,1075,1085,1092,1098,1104,1110,1114,1118,1125,1133,1142,1150,1161,1169,1177,1186,1194,1201,1206,1213,1222,1230,1236,1242,1249,1256,1262,1267,1272,1276,1283,1290,1297,1304,1308,1315,1322,1329,1335,1342,1347,1353,1358,1365,1371,1379,1385,1390,1398,1407,1418,1426,1435,1443,1453,1462,1471,1479,1486,1493,1502,1511,1519,1527,1536,1545,1555,1562,1571,1582,1591,1601,1611,1619,1627,1634,1640,1649,1660,1666,1675,1683,1692,1700,1708,1713,1721,1726,1736,1742,1750,1756,1761,1769,1775,1784,1793,1803,1818,1834,1854,1873,1893,1908,1916,1928,1936,1944,1956,1966,1974,1981,1989,1995,2004,2012,2020,2030,2037,2047,2057,2068,2079,2088,2096,2105,2116,2126,2134,2145,2156,2161,2168,2175,2186,2194,2202,2215,2224,2238,2251,2262,2276,2289,2302,2315,2327,2346,2361,2386,2400,2413,2425,2436,2447,2462,2474,2484,2494,2508,2519,2528,2541,2556,2565,2574,2585,2596,2601,2611,2619,2626,2634,2642,2651,2660,2668,2674,2691,2701,2716,2733,2748,2763,2778,2792,2802,2812,2819,2823,2828,2835,2845,2850,2853,2858,2867,2876,2888,2899,2911,2923,2933,2952,2972,2993,3016,3044,3069,3092,3116,3139,3160,3173,3182,3195,3204,3215,3223,3236,3248,3258,3266,3274,3281,3288,3296,3303,3312,3323,3330,3337,3347,3355,3364,3371,3379,3386,3393,3404,3415,3425,3434,3442,3451,3460,3470,3481,3489,3498,3504,3515,3524,3534,3540,3549,3556,3564,3569,3577,3584,3588,3596,3607,3614,3621,3629,3638,3646,3655,3664,3672,3679,3691,3699,3705,3718,3733,3746,3760,3776,3789,3813,3840,3865,3891,3915,3942,3971,3987,3997,4013,4032,4054,4064,4069,4080,4090,4099,4106,4115,4126,4133,4141,4150,4159,4167,4174,4183,4192,4200,4211,4219,4230,4239,4248,4257,4265,4273,4283,4288,4295,4304,4317,4324,4336,4348,4359,4373,4386,4399,4415,4433,4454,4474,4487,4496,4506,4516,4525,4531,4539,4546,4557,4565,4575,4584,4593,4599,4607,4612,4617,4624,4631,4646,4666,4682,4706,4727,4750,4767,4785,4811,4829,4853,4874,4896,4920,4943,4971,4996,5030,5056,5079,5087,5094,5100,5105,5111,5116,5126,5130,5136,5143,5151,5156,5162,5169,5178,5186,5193,5200,5209,5218,5223,5230,5237,5242,5254,5268,5288,5314,5332,5359,5386,5416,5430,5448,5461,5476,5495,5514,5543,5571,5597,5617,5642,5673,5703,5729,5759,5799,5830,5853,5882,5909,5932,5959,5990,6016,6042,6068,6093,6119,6136,6152,6177,6194,6208,6222];
 const pageOf=id=>{let lo=0,hi=603;while(lo<hi){const mid=(lo+hi+1)>>1;if(QPAGE[mid]<=id)lo=mid;else hi=mid-1}return lo+1};
 
-function defLearn(){return{read:"",bm:{},last:null,hist:{},recent:[],pos:{},notes:{},bmDel:{},salah:normSalah(null),p:{tr:"en",tl:true,fs:30,rec:"ar.alafasy",rep:1,auto:true,follow:true,theme:"",slRate:1,slLoop:false,mode:"list",mz:1,spd:1,trl:"en"}}}
+function defLearn(){return{read:"",bm:{},last:null,hist:{},recent:[],pos:{},notes:{},bmDel:{},salah:normSalah(null),p:{tr:"en",tl:true,fs:30,rec:"ar.alafasy",rep:1,auto:true,follow:true,theme:"",slRate:1,slLoop:false,mode:"list",mz:1,spd:1,trl:"en",scr:"manual",aspd:3,awake:true}}}
 function normLearn(L){const d=defLearn();L=L&&typeof L==="object"?L:{};const o=Object.assign(d,L);o.p=Object.assign(defLearn().p,L.p||{});o.bm=o.bm||{};o.hist=o.hist||{};o.recent=Array.isArray(o.recent)?o.recent:[];const ob=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};o.pos=ob(o.pos);o.notes=ob(o.notes);o.bmDel=ob(o.bmDel);o.salah=normSalah(L.salah);return o}
 state.learn=normLearn(lsGet("alibada.learn",null));
 let qBits=null;
@@ -2282,6 +2303,7 @@ const IC={
   know:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22c-2-3-1-7 2-8 2-.6 3 .5 4 2l4 6"/><path d="M34 22c2-3 1-7-2-8-2-.6-3 .5-4 2l-4 6"/><path d="M10 26c0 8 6 14 14 14s14-6 14-14"/><path d="M24 22v18"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
   pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
   prev:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg>',
   next:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg>',
   bm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>',
@@ -2376,6 +2398,7 @@ function qSetHTML(){if(!state.qSet)return"";const P=state.learn.p;const mz=P.mod
   return '<div class="scrim lscrim" data-act="q-set"></div><div class="sheet wrap lset" role="dialog" aria-modal="true" aria-label="Reading settings"><div class="grab"></div><h2>Reading settings</h2>'+
     sec("Reading mode")+'<div class="lseg qmode" role="radiogroup" aria-label="Reading mode">'+[["list","Existing view",IC.list],["mushaf","Mushaf page",IC.page]].map(([v,t,ic])=>{const on=(P.mode||"list")===v;return '<button role="radio" aria-checked="'+on+'" class="'+(on?"on":"")+'" data-act="q-mode" data-v="'+v+'">'+ic+'<span>'+t+'</span></button>'}).join("")+'</div>'+
     '<p class="note">'+(mz?'The King Fahd Complex Madani Mushaf (1421 H print, 15 lines, 604 pages), page by page as printed. Tap an ayah for its translation, tafsir and audio.':'Ayah by ayah, with translation, transliteration and audio under each ayah.')+'</p>'+
+    (mz?'<p class="note">Page fonts © King Fahd Glorious Quran Printing Complex. Word and line layout: Quran.com.</p>'+sec("Page scrolling")+'<div id="q-scrsec">'+musScrSecHTML()+'</div>':'')+
     (mz?sec("Page zoom")+'<div class="qzoom"><button class="lico" data-act="q-zoom" data-v="-1" aria-label="Zoom out">−</button><b class="num" id="q-mz">'+Math.round((P.mz||1)*100)+'%</b><button class="lico" data-act="q-zoom" data-v="1" aria-label="Zoom in">+</button><button class="btn sm" data-act="q-zoom" data-v="0">Fit to screen</button></div><p class="note">Zoom enlarges the whole page, so the printed lines and page boundaries stay exactly as they are. The text sizes below apply to the existing view.</p>':"")+
     sec("Arabic text size")+'<div class="lseg sm" id="q-fsz">'+QSIZES.map(([v,t])=>'<button class="'+(+P.fs===v?"on":"")+'" data-act="q-fsz" data-v="'+v+'">'+t+'</button>').join("")+'</div>'+
     '<div class="field" style="margin-top:10px"><label for="f-qfs">Fine-tune <span class="num" id="qfs-v">'+P.fs+'px</span></label><input type="range" id="f-qfs" min="20" max="48" step="2" value="'+P.fs+'"><p class="lprev" dir="rtl" lang="ar" style="font-size:'+P.fs+'px">'+BISM+'</p></div>'+
@@ -2430,7 +2453,7 @@ function qOpenTarget(m,n){const i=qInfo(m,n);const hashA=+(location.hash.split("
   const sv=qSaved(m,n);if(sv&&sv.a>i.first)return{cont:Object.assign({key:m+n},sv)};return{}}
 
 /* ---------- reader ---------- */
-function renderReader(){if(state.learn.p.mode==="mushaf")return renderMushaf();
+function renderReader(){if(state.learn.p.mode==="mushaf")return renderMushaf();document.documentElement.classList.remove("mus-lock");
   const{m,n}=qRange();const key=m+n;const info=qInfo(m,n);const first=info.first,last=info.last;
   const title=m==="s"?'<b>'+esc(info.en)+'</b><small class="lar">'+info.ar+'</small>':'<b>Juz\' '+n+'</b><small class="lar">الجزء '+arNum(n)+'</small>';
   let h=topbar("#quran",title,'<button class="lico qset-btn" data-act="q-set" aria-label="Reading settings" title="Reading settings">'+IC.sliders+'</button>');
@@ -2506,48 +2529,143 @@ function musPageHTML(d){const pp=String(d.p).padStart(3,"0");const sel=state.qAy
     (open?'':'<div class="mhd">'+ttl(s0)+'</div>')+body+
     '<div class="mft"><span class="mmed'+(d.p>99?" d3":"")+'"><span class="vh">Page '+d.p+' of 604</span><span aria-hidden="true">'+arNum(d.p)+'</span></span></div></div></div></div></div>'}
 const musTitle=p=>{const a=musFirst(p);const s=sInfo(surahOf(a));return '<b>'+esc(s.en)+'</b><small><span class="lar">'+s.ar+'</span> · Juz\' '+juzOf(a)+'</small>'};
-function musFit(){const pe=$(".mpage");const box=$(".mwrap");if(!pe||!box)return;const mz=+state.learn.p.mz||1;
-  const cs=getComputedStyle(box);const avW=Math.min(680,box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight));
-  pe.style.setProperty("--pw","400px");const K=pe.offsetHeight/400;let w=avW;/* K = height/width, the same for every page */
-  if(mz===1){const tabs=$(".tabs");const tb=tabs&&getComputedStyle(tabs).display!=="none"?tabs.offsetHeight:0;const nv=$(".mnv");
-    const avH=innerHeight-(box.getBoundingClientRect().top+scrollY)-tb-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-(nv?nv.offsetHeight+6:0)-16;const wH=avH/K;
-    if(wH<w&&wH*.848/16.37*.985>(innerHeight>innerWidth?12:16))w=wH}
-  w=Math.floor(w*mz);pe.style.setProperty("--pw",w+"px");pe.style.width=w+"px";const nv=$(".mnv");if(nv)nv.style.width=Math.min(w,avW)+"px"}
+/* ---------- Mushaf page scroller: one snap slot per printed page (1..604); manual snapping + automatic page turning ---------- */
+/* Seconds per page for automatic scrolling. Adjust here. */
+const MUS_SPEEDS=[[1,"Very slow",30],[2,"Slow",20],[3,"Normal",15],[4,"Fast",10],[5,"Very fast",5]];
+const musSpeed=()=>MUS_SPEEDS.find(s=>s[0]===+state.learn.p.aspd)||MUS_SPEEDS[2];
+const mauto={on:false,paused:false,wait:false,timer:0,fb:0,due:0,total:0,left:0,pausedOn:0,raf:0,wake:null};
+let musK=1.724,musSH=0,musScrT=0,musTarget=0,musSwipe=null;const musWh={acc:0,lock:0,t:0};
+const musSlotH=()=>musSH||(($("#mscr")||{}).clientHeight)||1;
+function musFit(force){const sc=$("#mscr");if(!sc||!state.mp)return;const mz=+state.learn.p.mz||1;
+  const tabs=$(".tabs");const tb=tabs&&getComputedStyle(tabs).display!=="none"?tabs.offsetHeight:0;const bar=$("#mbar");const pl=$("#qplayer");
+  const top=sc.getBoundingClientRect().top;const gap=parseFloat(getComputedStyle(sc.parentNode).rowGap)||0;let Hs=innerHeight-top-tb-(bar?bar.offsetHeight+gap:0)-(pl?pl.offsetHeight+8:0)-4;Hs=Math.max(160,Math.floor(Hs));
+  const pe=sc.querySelector(".mpage");if(pe&&pe.offsetWidth)musK=pe.offsetHeight/pe.offsetWidth;/* height/width, the same for every page */
+  const avW=Math.min(680,sc.clientWidth-8);let w=avW;const wH=(Hs-12)/musK;
+  if(mz===1&&wH<w&&wH*.848/16.37*.985>(innerHeight>innerWidth?12:16))w=wH;
+  w=Math.floor(w*mz);const sh=Math.max(Hs,Math.ceil(w*musK)+12);
+  const changed=sh!==musSH;if(sc.style.height!==Hs+"px")sc.style.height=Hs+"px";sc.style.setProperty("--pw",w+"px");sc.style.setProperty("--msh",sh+"px");musSH=sh;
+  /* only re-align when the slot size changed, so a page turn in progress is never interrupted */
+  if(changed||force){musTarget=0;const want=(state.mp.page-1)*sh;if(Math.abs(sc.scrollTop-want)>1)sc.scrollTop=want}}
 addEventListener("resize",()=>{if(state.tab==="read"&&state.learn.p.mode==="mushaf")musFit()});
+function musBarHTML(){const P=state.learn.p;const pg=state.mp?state.mp.page:1;const sp=musSpeed();const auto=P.scr==="auto";
+  const nav=(v,ic,l,dis)=>'<button class="lico mpn" data-act="q-pg" data-v="'+v+'"'+(dis?" disabled":"")+' aria-label="'+l+'" title="'+l+'">'+ic+'</button>';
+  let c;if(!auto)c='<span class="mbar-t" aria-live="polite">Page <b class="num">'+pg+'</b> of 604</span>';
+  else{const run=mauto.on&&!mauto.paused;const lab=!mauto.on?"Start":mauto.paused?"Resume":"Pause";
+    c=(mauto.on?'<button class="lico mstop" data-act="q-auto" data-v="stop" aria-label="Stop automatic scrolling" title="Stop">'+IC.stop+'</button>':'')+
+      '<button class="btn primary mplay'+(run?" on":"")+'" data-act="q-auto" data-v="'+(!mauto.on?"start":mauto.paused?"resume":"pause")+'" aria-label="'+lab+' automatic scrolling">'+(run?IC.pause:IC.play)+'<span>'+lab+'</span></button>'+
+      '<button class="chip mspd-c" data-act="q-aspd" data-v="next" aria-label="Speed: '+sp[1]+', '+sp[2]+' seconds per page. Tap to change.">'+'<b>'+sp[1]+'</b><small>'+sp[2]+' s / page</small></button>'+
+      '<span class="mbar-n num" aria-live="polite">'+pg+'/604</span>'}
+  return '<div class="mbar'+(auto?" auto":"")+'" id="mbar">'+(auto?'<div class="mbar-prog" aria-hidden="true"><i></i></div>':'')+nav(1,IC.chevL,"Next page",pg>=604)+'<div class="mbar-c">'+c+'</div>'+nav(-1,IC.chevR,"Previous page",pg<=1)+'</div>'}
+function musBarRefresh(){const b=$("#mbar");if(b){b.outerHTML=musBarHTML();mautoAnim();musFit()}const s=$("#q-scrsec");if(s)s.innerHTML=musScrSecHTML()}
+function musScrSecHTML(){const P=state.learn.p;const pg=state.mp?state.mp.page:1;const a=musFirst(pg);const s=sInfo(surahOf(a));const auto=P.scr==="auto";
+  const run=mauto.on&&!mauto.paused;
+  return '<div class="field"><label>Scrolling mode</label><div class="lseg sm" role="radiogroup" aria-label="Scrolling mode">'+[["manual","Manual"],["auto","Automatic"]].map(([v,t])=>{const on=(P.scr||"manual")===v;return '<button role="radio" aria-checked="'+on+'" class="'+(on?"on":"")+'" data-act="q-scr" data-v="'+v+'">'+t+'</button>'}).join("")+'</div></div>'+
+    '<p class="note">'+(auto?'The page turns by itself, one whole page at a time. Use the controls under the page to start, pause, resume or stop.':'Swipe up or down, scroll the mouse wheel or use the arrow keys. The Mushaf always moves exactly one page and never stops halfway.')+'</p>'+
+    '<div class="field"><label>Automatic speed</label><div class="mspd" role="radiogroup" aria-label="Automatic speed">'+MUS_SPEEDS.map(([v,t,sec])=>{const on=+P.aspd===v||(!P.aspd&&v===3);return '<button role="radio" aria-checked="'+on+'" class="'+(on?"on":"")+'" data-act="q-aspd" data-v="'+v+'"><b>'+t+'</b><small>'+sec+' s per page</small></button>'}).join("")+'</div></div>'+
+    (auto?'<div class="btnrow mctl">'+(!mauto.on?'<button class="btn primary" data-act="q-auto" data-v="start">'+IC.play+'Start</button>':(run?'<button class="btn primary" data-act="q-auto" data-v="pause">'+IC.pause+'Pause</button>':'<button class="btn primary" data-act="q-auto" data-v="resume">'+IC.play+'Resume</button>')+'<button class="btn" data-act="q-auto" data-v="stop">'+IC.stop+'Stop</button>')+'</div>':'')+
+    '<p class="mcur">Current page <b class="num">'+pg+'</b> of 604 · '+esc(s.en)+' · Juz\' '+juzOf(a)+(mauto.on?' · '+(run?'Scrolling':'Paused'):'')+'</p>'+
+    '<label class="toggle"><span>Keep the screen on during automatic reading</span><input type="checkbox" data-act="q-pt" data-k="awake"'+(P.awake!==false?" checked":"")+'></label>'+
+    ('wakeLock' in navigator?'':'<p class="note">This browser can\'t keep the screen on, so your device may dim as usual.</p>')}
 function renderMushaf(){const{m,n}=qRange();const key=m+n;const info=qInfo(m,n);const P=state.learn.p;
   const op=qOpening(key,"mushaf");let cont=null;
   if(op){let go=op.go||0;if(!go&&op.fresh){const tg=qOpenTarget(m,n);go=tg.go||0;cont=tg.cont||null;if(cont&&pageOf(cont.a)===pageOf(info.first))cont=null}
     state.mp={page:go?pageOf(go):pageOf(info.first),sel:0,t:Date.now()};if(op.fresh){const L=state.learn;const old=L.recent.find(r=>r.m===m&&r.n===n);L.recent=mergeRecent([Object.assign({},old||{},{m,n,t:Date.now()})],L.recent.filter(r=>!(r.m===m&&r.n===n)));learnSave()}
     if(cont)state.qCont=cont;if(go&&state.qAy===null&&op.fresh&&+(location.hash.split("/")[2]||0)===go)state.qFlash=go}
   if(!state.mp)state.mp={page:pageOf(info.first),sel:0,t:Date.now()};const pg=state.mp.page;
-  const title=musTitle(pg);
-  let h=topbar("#quran",title,'<div class="mtb"><button class="lico qset-btn" data-act="q-pgplay" aria-label="Listen from this page" title="Listen from this page">'+IC.play+'</button><button class="lico qset-btn" data-act="q-set" aria-label="Reading settings" title="Reading settings">'+IC.sliders+'</button></div>');
-  h+='<div class="mwrap" id="mwrap"><div class="rload"><span class="spin"></span>Loading page '+pg+'…</div></div>'+
-    '<div class="mnv"><button class="lico mpn" data-act="q-pg" data-v="1"'+(pg>=604?" disabled":"")+' aria-label="Next page">'+IC.chevL+'</button><span class="mnv-t">Page '+pg+' of 604</span><button class="lico mpn" data-act="q-pg" data-v="-1"'+(pg<=1?" disabled":"")+' aria-label="Previous page">'+IC.chevR+'</button></div>'+
-    '<p class="note mcred">King Fahd Complex Madani Mushaf (1421 H). Page fonts © King Fahd Glorious Quran Printing Complex. Word and line layout: Quran.com.</p>';
+  let h=topbar("#quran",musTitle(pg),'<div class="mtb"><button class="lico qset-btn" data-act="q-pgplay" aria-label="Listen from this page" title="Listen from this page">'+IC.play+'</button><button class="lico qset-btn" data-act="q-set" aria-label="Reading settings" title="Reading settings">'+IC.sliders+'</button></div>');
+  let sl="";for(let p=1;p<=604;p++)sl+='<div class="mslot" id="ms-'+p+'" data-p="'+p+'"><span class="mph">'+p+'</span></div>';
+  h+='<div class="mscr" id="mscr" aria-label="Mushaf pages">'+sl+'</div>'+musBarHTML();
+  document.documentElement.classList.add("mus-lock");window.scrollTo(0,0);
   $("#view").innerHTML='<div class="learn reader mus">'+h+'</div>'+qSetHTML()+qPlayerHTML()+qContHTML()+qAyHTML();
-  musShow(pg,0);qDwell()}
-async function musShow(p,dir){const box=$("#mwrap");if(!box)return;
-  try{const d=await musLoad(p);if(state.tab!=="read"||!state.mp||state.mp.page!==p)return;const b=$("#mwrap");if(!b)return;
-    b.innerHTML=musPageHTML(d);musFit();if(dir){const e=b.firstChild;e.classList.add(dir>0?"in-next":"in-prev")}
-    if(state.qFlash){const f=state.qFlash;state.qFlash=0;b.querySelectorAll('.mw[data-a="'+f+'"]').forEach(x=>x.classList.add("flash"))}
-    [p+1,p-1].filter(x=>x>=1&&x<=604).forEach(x=>musLoad(x).catch(()=>{}))}
-  catch(e){const b=$("#mwrap");if(b&&state.mp&&state.mp.page===p)b.innerHTML='<div class="card" style="text-align:center"><p>Couldn\'t load Mushaf page '+p+'. Check your internet connection and try again.</p><p class="note">'+esc(e.message||e)+'</p><div class="btnrow" style="justify-content:center"><button class="btn primary" data-act="q-pgretry">Try again</button><button class="btn" data-act="q-mode" data-v="list">Use the existing view</button></div></div>'}}
-function musGo(p,dir){p=Math.max(1,Math.min(604,p));const mp=state.mp;if(!mp||p===mp.page)return;const P=state.learn.p;
-  if(P.auto&&Date.now()-(mp.t||0)>8000&&dir>0){let c=0;for(let id=musFirst(mp.page);id<=musLast(mp.page);id++)if(setRead(id,true,true))c++;if(c)learnSave()}
+  const sc=$("#mscr");musSH=0;musFit();sc.addEventListener("scroll",()=>{clearTimeout(musScrT);musScrT=setTimeout(musSettle,140)},{passive:true});
+  if("onscrollend" in sc)sc.addEventListener("scrollend",()=>{clearTimeout(musScrT);musSettle()});
+  /* mouse wheel and trackpad: one gesture turns exactly one page (free scrolling only when a zoomed page is taller than the screen) */
+  sc.addEventListener("wheel",e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||musSH>sc.clientHeight+2)return;e.preventDefault();const now=Date.now();
+    if(now-musWh.t>250){musWh.acc=0;musWh.lock=0}musWh.t=now;if(musWh.lock)return;musWh.acc+=e.deltaMode===1?e.deltaY*30:e.deltaMode===2?e.deltaY*600:e.deltaY;
+    if(Math.abs(musWh.acc)>=40){musWh.lock=1;musStep(musWh.acc>0?1:-1)}},{passive:false});
+  musWin(pg);mautoAnim();qDwell()}
+/* keep the current page and its neighbours rendered; empty the rest */
+function musWin(p){document.querySelectorAll(".mslot[data-r]").forEach(el=>{if(Math.abs(+el.dataset.p-p)>3){el.removeAttribute("data-r");el.innerHTML='<span class="mph">'+el.dataset.p+'</span>'}});
+  [p,p+1,p-1,p+2,p-2].filter(x=>x>=1&&x<=604).forEach(musFill)}
+async function musFill(q,force){const el=$("#ms-"+q);if(!el||(el.dataset.r&&!force))return;el.dataset.r="1";
+  try{const d=await musLoad(q);if(!el.isConnected||el.dataset.r!=="1")return;el.innerHTML=musPageHTML(d);el.dataset.r="2";
+    if(state.mp&&state.mp.page===q){if(!musSH||Math.abs(musK-el.firstChild.offsetHeight/el.firstChild.offsetWidth)>.002)musFit();
+      if(state.qFlash){const f=state.qFlash;state.qFlash=0;el.querySelectorAll('.mw[data-a="'+f+'"]').forEach(x=>x.classList.add("flash"))}mautoShown(q)}}
+  catch(e){if(!el.isConnected)return;el.removeAttribute("data-r");el.innerHTML='<div class="card mfail"><p>Couldn\'t load Mushaf page '+q+'. Check your internet connection and try again.</p><p class="note">'+esc(e.message||e)+'</p><div class="btnrow" style="justify-content:center"><button class="btn primary" data-act="q-pgretry" data-v="'+q+'">Try again</button><button class="btn" data-act="q-mode" data-v="list">Use the existing view</button></div></div>'}}
+function musSettle(){clearTimeout(musScrT);const sc=$("#mscr");if(!sc||!state.mp||state.tab!=="read")return;const sh=musSlotH();const p=Math.max(1,Math.min(604,Math.floor((sc.scrollTop+Math.min(sc.clientHeight,sh)/2)/sh)+1));musTarget=0;
+  /* a deliberate but slow swipe that the browser snapped back still turns one page */
+  const sw=musSwipe;musSwipe=null;if(sw&&Date.now()-sw.t<1500&&p===sw.p0&&p===state.mp.page){musStep(sw.dir);return}
+  if(p!==state.mp.page)musArrive(p)}
+/* the page in view changed (swipe, wheel, keys, buttons, audio or automatic scrolling) */
+function musArrive(p){const mp=state.mp;const prev=mp.page;const dir=p>prev?1:-1;const P=state.learn.p;
+  if(P.auto&&Date.now()-(mp.t||0)>8000&&dir>0){let c=0;for(let id=musFirst(prev);id<=musLast(prev);id++)if(setRead(id,true,true))c++;if(c)learnSave()}
   if(qSess){qSess.started=true}qSavePos(musFirst(p));
   if(state.qAy){state.qAy=null;document.querySelectorAll(".qay").forEach(x=>x.remove());qPlayerRefresh()}
-  musJump(p,dir);qDwell()}
-function musJump(p,dir){const mp=state.mp;mp.page=p;mp.t=Date.now();const s=sInfo(surahOf(musFirst(p)));const lt=$(".ltop .lt");if(lt)lt.innerHTML=musTitle(p);
-  document.querySelectorAll('[data-act="q-pg"]').forEach(b=>{b.disabled=+b.dataset.v>0?p>=604:p<=1});const nt=$(".mnv-t");if(nt)nt.textContent="Page "+p+" of 604";window.scrollTo(0,0);musShow(p,dir)}
+  mp.page=p;mp.t=Date.now();const lt=$(".ltop .lt");if(lt)lt.innerHTML=musTitle(p);
+  document.querySelectorAll('[data-act="q-pg"]').forEach(b=>{b.disabled=+b.dataset.v>0?p>=604:p<=1});
+  const t=$(".mbar-t b");if(t)t.textContent=p;const nn=$(".mbar-n");if(nn)nn.textContent=p+"/604";const s=$("#q-scrsec");if(s)s.innerHTML=musScrSecHTML();
+  if(dir>0&&p===prev+1){const ns=[];for(let k=surahOf(musFirst(prev))+1;k<=114&&pageOf(sInfo(k).first)<=p;k++)if(pageOf(sInfo(k).first)===p)ns.push(k);
+    if(ns.length)toast("End of Surah "+sInfo(ns[0]-1).en+". Next: Surah "+sInfo(ns[0]).en,4000);else if(p===604&&mauto.on)toast("Last page of the Quran",4000)}
+  musWin(p);qDwell();mautoArrived(p)}
+function musGo(p,dir){p=Math.max(1,Math.min(604,p));const sc=$("#mscr");if(!sc||!state.mp)return;const cur=musTarget||state.mp.page;
+  if(p===cur){if(dir>0&&p===604)toast("This is the last page of the Quran",3000);return}
+  const far=Math.abs(p-cur)>2||matchMedia("(prefers-reduced-motion: reduce)").matches;musTarget=p;
+  sc.scrollTo({top:(p-1)*musSlotH(),behavior:far?"auto":"smooth"});if(far)musSettle()}
+/* relative step from the page we are already heading to, so two quick taps turn two pages */
+function musStep(d){if(state.mp)musGo((musTarget||state.mp.page)+d,d)}
+function musJump(p){musGo(p,0)}
+/* automatic scrolling: one timer, never two */
+/* when a page is taller than the screen (zoomed in, or a phone held sideways) it is read in screenfuls that overlap by one line;
+   the page's time is shared between them, so the speed still means seconds per page */
+function musInPage(){const sc=$("#mscr");if(!sc||!state.mp)return null;const sh=musSlotH(),vh=sc.clientHeight;if(sh<=vh+2)return null;
+  const ln=sc.querySelector("#ms-"+state.mp.page+" .ml");const step=Math.max(60,vh-(ln?ln.offsetHeight:30)-8);const base=(state.mp.page-1)*sh;
+  return{sc,base,off:sc.scrollTop-base,max:sh-vh,step,n:1+Math.ceil((sh-vh)/step)}}
+function mautoDwell(){const T=musSpeed()[2]*1000;const ip=musInPage();return ip?Math.max(1200,Math.round(T/ip.n)):T}
+function mautoArm(ms,total){clearTimeout(mauto.timer);clearTimeout(mauto.fb);mauto.fb=0;mauto.wait=false;mauto.total=total||ms;mauto.left=ms;mauto.due=Date.now()+ms;mauto.timer=setTimeout(mautoTick,ms);mautoAnim()}
+function mautoTick(){mauto.timer=0;if(!mauto.on||mauto.paused)return;const P=state.learn.p;
+  if(state.tab!=="read"||P.mode!=="mushaf"||!state.mp||!$("#mscr")){mautoStop();return}
+  if(qa.playing&&P.follow){mautoArm(mautoDwell());return}/* the recitation is turning the pages */
+  const ip=musInPage();if(ip&&ip.off<ip.max-2){ip.sc.scrollTo({top:ip.base+Math.min(ip.max,ip.off+ip.step),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});mautoArm(mautoDwell());return}/* next screenful of the same page */
+  const p=state.mp.page;if(p>=604){mautoStop();toast("You have reached the end of the Quran",5000);return}
+  mauto.wait=true;mautoAnim();musGo(p+1,1);
+  /* if the turn was interrupted (for example by a touch), carry on from wherever the reader is */
+  clearTimeout(mauto.fb);mauto.fb=setTimeout(()=>{mauto.fb=0;if(mauto.on&&!mauto.paused&&mauto.wait&&!mauto.timer&&state.mp)mautoArrived(state.mp.page)},3000)}
+function mautoArrived(p){if(!mauto.on||mauto.paused)return;clearTimeout(mauto.timer);mauto.timer=0;clearTimeout(mauto.fb);mauto.fb=0;mauto.wait=true;const el=$("#ms-"+p);if(el&&el.dataset.r==="2")mautoArm(mautoDwell());else mautoAnim()}
+function mautoShown(p){if(mauto.on&&!mauto.paused&&mauto.wait&&state.mp&&state.mp.page===p)mautoArm(mautoDwell())}
+function mautoStart(){const P=state.learn.p;if(P.mode!=="mushaf"||!state.mp)return;if(mauto.on){if(mauto.paused)mautoResume();return}
+  if(state.mp.page>=604){toast("This is the last page of the Quran");return}
+  if(P.scr!=="auto"){P.scr="auto";learnSave(true)}mauto.on=true;mauto.paused=false;const el=$("#ms-"+state.mp.page);
+  if(el&&el.dataset.r==="2")mautoArm(mautoDwell());else{mauto.wait=true}mautoWake(true);musBarRefresh()}
+function mautoPause(){if(!mauto.on||mauto.paused)return;mauto.paused=true;clearTimeout(mauto.fb);mauto.fb=0;if(mauto.timer){clearTimeout(mauto.timer);mauto.timer=0;mauto.left=Math.max(0,mauto.due-Date.now())}else mauto.left=0;
+  mauto.pausedOn=state.mp?state.mp.page:0;mautoWake(false);musBarRefresh()}
+function mautoResume(){if(!mauto.on||!mauto.paused)return;mauto.paused=false;const same=state.mp&&state.mp.page===mauto.pausedOn;
+  if(same&&mauto.left>400)mautoArm(mauto.left,mauto.total);else mautoArrived(state.mp.page);mautoWake(true);musBarRefresh()}
+function mautoStop(){clearTimeout(mauto.timer);mauto.timer=0;clearTimeout(mauto.fb);mauto.fb=0;mauto.on=false;mauto.paused=false;mauto.wait=false;cancelAnimationFrame(mauto.raf);mauto.raf=0;mautoWake(false);musBarRefresh()}
+function mautoSpeed(v){const P=state.learn.p;if(v==="next"){const i=MUS_SPEEDS.indexOf(musSpeed());v=MUS_SPEEDS[(i+1)%MUS_SPEEDS.length][0]}P.aspd=+v;learnSave(true);
+  const tot=mautoDwell();/* the next page turn uses the new speed */
+  if(mauto.on&&!mauto.paused&&mauto.timer){const done=mauto.total-(mauto.due-Date.now());mautoArm(Math.max(800,tot-done),tot)}
+  else if(mauto.on&&mauto.paused&&mauto.left>0){const done=mauto.total-mauto.left;mauto.total=tot;mauto.left=Math.max(800,tot-done)}musBarRefresh()}
+function mautoAnim(){cancelAnimationFrame(mauto.raf);mauto.raf=0;const i=$(".mbar-prog i");if(!i)return;
+  const f=()=>{const el=$(".mbar-prog i");if(!el){mauto.raf=0;return}let x=0;
+    if(mauto.on){if(mauto.paused)x=mauto.total?1-mauto.left/mauto.total:0;else if(mauto.timer)x=1-Math.max(0,mauto.due-Date.now())/mauto.total;else x=mauto.wait?1:0}
+    el.style.transform="scaleX("+Math.min(1,Math.max(0,x)).toFixed(4)+")";el.parentNode.classList.toggle("on",mauto.on);
+    if(mauto.on&&!mauto.paused&&mauto.timer)mauto.raf=requestAnimationFrame(f);else mauto.raf=0};f()}
+async function mautoWake(on){try{if(on&&state.learn.p.awake!==false&&navigator.wakeLock&&!mauto.wake&&document.visibilityState==="visible"){const w=await navigator.wakeLock.request("screen");
+    if(!mauto.on||mauto.paused){w.release();return}mauto.wake=w;w.addEventListener("release",()=>{if(mauto.wake===w)mauto.wake=null})}
+  else if(!on&&mauto.wake){const w=mauto.wake;mauto.wake=null;await w.release()}}catch{mauto.wake=null}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&mauto.on&&!mauto.paused)mautoPause()});
 let musTouch=null;
-document.addEventListener("touchstart",e=>{const w=e.target.closest&&e.target.closest("#mwrap");musTouch=w&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),sl:w.scrollLeft,max:w.scrollWidth-w.clientWidth}:null},{passive:true});
-document.addEventListener("touchend",e=>{const s=musTouch;musTouch=null;if(!s||state.learn.p.mode!=="mushaf")return;const t=e.changedTouches[0];const dx=t.clientX-s.x,dy=t.clientY-s.y;
+document.addEventListener("touchstart",e=>{const w=e.target.closest&&e.target.closest(".mslot");musTouch=w&&e.touches.length===1&&state.mp?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),sl:w.scrollLeft,max:w.scrollWidth-w.clientWidth,p0:state.mp.page}:null},{passive:true});
+document.addEventListener("touchend",e=>{const s=musTouch;musTouch=null;if(!s||state.learn.p.mode!=="mushaf"||!state.mp)return;const t=e.changedTouches[0];const dx=t.clientX-s.x,dy=t.clientY-s.y;
+  const sc=$("#mscr");if(Math.abs(dy)>70&&Math.abs(dy)>Math.abs(dx)*1.2&&sc&&musSH<=sc.clientHeight+2){musSwipe={p0:s.p0,dir:dy<0?1:-1,t:Date.now()};return}
   if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.6||Date.now()-s.t>800)return;
   if(s.max>2){if(dx>0&&s.sl>2)return;if(dx<0&&s.sl<s.max-2)return}
-  musGo(state.mp.page+(dx>0?1:-1),dx>0?1:-1)},{passive:true});
-document.addEventListener("keydown",e=>{if(state.tab!=="read"||state.learn.p.mode!=="mushaf"||/input|textarea|select/i.test(e.target.tagName))return;
-  if(e.key==="ArrowLeft"){musGo(state.mp.page+1,1)}else if(e.key==="ArrowRight"){musGo(state.mp.page-1,-1)}else if(e.key==="Escape"&&state.qAy){qAyClose()}});
+  musStep(dx>0?1:-1)},{passive:true});
+document.addEventListener("keydown",e=>{if(state.tab!=="read"||state.learn.p.mode!=="mushaf"||!state.mp||/input|textarea|select/i.test(e.target.tagName)||(e.target.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))||e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key;if(k==="Escape"){if(state.qAy)qAyClose();return}if(state.qSet)return;
+  if(k==="ArrowLeft"||k==="ArrowDown"||k==="PageDown"){e.preventDefault();musStep(1)}
+  else if(k==="ArrowRight"||k==="ArrowUp"||k==="PageUp"){e.preventDefault();musStep(-1)}
+  else if(k===" "){e.preventDefault();if(state.learn.p.scr==="auto")mauto.on&&!mauto.paused?mautoPause():mautoStart();else musStep(1)}});
 
 /* ---------- ayah panel: translation, tafsir, audio, bookmark, copy, share, note ---------- */
 const TAF_BASE="https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/";
@@ -2591,7 +2709,7 @@ function qAyHTML(){const st=state.qAy;if(!st)return"";const id=st.id;const su=su
     '<div class="qay-body">'+body+'</div></div>'}
 function qAyRefresh(){const el=$(".qay");if(!state.qAy){if(el)el.remove();return}const sc=el?el.scrollTop:0;const html=qAyHTML();if(el){el.outerHTML=html;const n=$(".qay");if(n)n.scrollTop=sc}else $("#view").insertAdjacentHTML("beforeend",html)}
 function qAySel(id){document.querySelectorAll(".mw.sel,.ay.sel").forEach(x=>x.classList.remove("sel"));if(id){document.querySelectorAll('.mw[data-a="'+id+'"]').forEach(x=>x.classList.add("sel"));const a=document.getElementById("ay-"+id);if(a)a.classList.add("sel")}}
-function qAyOpen(id){state.qAy={id,tab:(state.qAy&&state.qAy.tab)||"tr"};qAySel(id);qAyRefresh();qPlayerRefresh();const su=surahOf(id);
+function qAyOpen(id){if(mauto.on&&!mauto.paused)mautoPause();state.qAy={id,tab:(state.qAy&&state.qAy.tab)||"tr"};qAySel(id);qAyRefresh();qPlayerRefresh();const su=surahOf(id);
   if(!qAyRow(id))qLoad("s",su).then(()=>{if(state.qAy&&state.qAy.id===id)qAyRefresh()}).catch(()=>{if(state.qAy&&state.qAy.id===id){const b=$(".qay-body");if(b)b.innerHTML='<p>Couldn\'t load the translation. Check your internet connection.</p>'}});
   requestAnimationFrame(()=>{const w=document.querySelector('.mw[data-a="'+id+'"]')||document.getElementById("ay-"+id);const sh=$(".qay");if(!w||!sh)return;const r=w.getBoundingClientRect();const top=sh.getBoundingClientRect().top;if(r.bottom>top-12||r.top<70)window.scrollBy({top:r.top-90,behavior:"smooth"})})}
 function qAyClose(){state.qAy=null;qAySel(0);qAyRefresh();qPlayerRefresh()}
@@ -2605,6 +2723,7 @@ function qPlayerHTML(){if(qa.i<0||!qa.ids.length||state.qAy)return"";const id=qa
     '<button class="lico" data-act="q-prev" aria-label="Previous ayah">'+IC.prev+'</button><button class="lico big" data-act="q-toggle" aria-label="'+(qa.playing?"Pause":"Play")+'">'+(qa.busy?'<span class="spin"></span>':qa.playing?IC.pause:IC.play)+'</button>'+
     '<button class="lico" data-act="q-next" aria-label="Next ayah">'+IC.next+'</button><button class="lico rep" data-act="q-rep" aria-label="Repeat each ayah">'+IC.rep+'<em>'+(+P.rep?P.rep+"×":"∞")+'</em></button><button class="lico" data-act="q-stop" aria-label="Close player">✕</button></div>'}
 function qPlayerRefresh(){const el=$("#qplayer");const html=qPlayerHTML();if(el){if(html)el.outerHTML=html;else el.remove()}else if(html&&state.tab==="read"){$("#view").insertAdjacentHTML("beforeend",html)}
+  if(!!el!==!!html&&state.tab==="read"&&state.learn.p.mode==="mushaf")musFit();
   document.querySelectorAll(".ay.playing,.mw.playing").forEach(e=>e.classList.remove("playing"));if(qa.i>=0&&qa.playing){const id=qa.ids[qa.i];const a=document.getElementById("ay-"+id);if(a)a.classList.add("playing");document.querySelectorAll('.mw[data-a="'+id+'"]').forEach(x=>x.classList.add("playing"))}
   if(state.qAy){const b=$('.qay [data-act="q-ayplay"]');if(b){const on=qa.playing&&qa.i>=0&&qa.ids[qa.i]===state.qAy.id;b.classList.toggle("on",on);b.innerHTML=(on?IC.pause:IC.play)+'<span>'+(on?"Pause":"Play")+'</span>'}}}
 async function qPlayFrom(id){const{m,n}=qRange();const data=qMem.get(m+n);if(!data)return;qa.src={m,n};qa.ids=data.map(x=>x.id);qa.i=Math.max(0,qa.ids.indexOf(id));qa.left=+state.learn.p.rep||Infinity;await qStart()}
@@ -2633,20 +2752,24 @@ document.addEventListener("click",e=>{const w=e.target.closest(".mpg .mw");if(w&
   else if(a==="q-set"){state.qSet=!state.qSet;document.querySelectorAll(".lset,.lscrim").forEach(x=>x.remove());if(state.qSet)$("#view").insertAdjacentHTML("beforeend",qSetHTML())}
   else if(a==="q-p"){const k=b.dataset.k;P[k]=k==="rep"||k==="spd"?+b.dataset.v:b.dataset.v;if(k==="tr")P.trl=P.tr;if(k==="rep"&&qa.i>=0)qa.left=+P.rep||Infinity;if(k==="spd"&&qa.el){qa.el.defaultPlaybackRate=P.spd;qa.el.playbackRate=P.spd}if(k==="theme")applyTheme();learnSave(true);
     b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));qApplyPrefs();qPlayerRefresh()}
-  else if(a==="q-pt"){P[b.dataset.k]=b.checked;learnSave(true);qApplyPrefs()}
+  else if(a==="q-pt"){P[b.dataset.k]=b.checked;learnSave(true);qApplyPrefs();if(b.dataset.k==="awake")mautoWake(mauto.on&&!mauto.paused&&b.checked)}
   else if(a==="q-tron"){if(b.checked)P.tr=P.trl||"en";else{if(P.tr!=="none")P.trl=P.tr;P.tr="none"}learnSave(true);const f=$("#q-trl");if(f)f.hidden=!b.checked;qApplyPrefs()}
   else if(a==="q-fsz"){P.fs=+b.dataset.v;learnSave(true);const r=$(".reader");if(r)r.style.setProperty("--afs",P.fs+"px");const s=$("#f-qfs");if(s)s.value=P.fs;const v=$("#qfs-v");if(v)v.textContent=P.fs+"px";const pv=$(".lprev");if(pv)pv.style.fontSize=P.fs+"px";b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}
   else if(a==="q-mode"){const v=b.dataset.v;if((P.mode||"list")===v)return;let cur=0;
     if((P.mode||"list")==="mushaf")cur=state.qAy?state.qAy.id:state.mp?musFirst(state.mp.page):0;else cur=state.qAy?state.qAy.id:(qCur()||(qSess&&qSess.a0)||0);
+    if(v!=="mushaf"){mautoStop();document.documentElement.classList.remove("mus-lock")}
     P.mode=v;learnSave(true);state.qSet=false;state.qCont=null;state.qAy=null;const{m,n}=qRange();const i=qInfo(m,n);
     if(cur&&(cur<i.first||cur>i.last)){location.hash="#read/s"+surahOf(cur)+"/"+cur;return}
     state.qGoTo=cur;renderReader();if(v==="list"&&!cur)window.scrollTo(0,0)}
-  else if(a==="q-zoom"){const v=+b.dataset.v;let i=QZOOM.indexOf(+P.mz||1);if(i<0)i=0;P.mz=v===0?1:QZOOM[Math.max(0,Math.min(QZOOM.length-1,i+v))];learnSave(true);const z=$("#q-mz");if(z)z.textContent=Math.round(P.mz*100)+"%";musFit()}
+  else if(a==="q-zoom"){const v=+b.dataset.v;let i=QZOOM.indexOf(+P.mz||1);if(i<0)i=0;P.mz=v===0?1:QZOOM[Math.max(0,Math.min(QZOOM.length-1,i+v))];learnSave(true);const z=$("#q-mz");if(z)z.textContent=Math.round(P.mz*100)+"%";musFit(true)}
   else if(a==="q-cont"){const c=state.qCont;state.qCont=null;document.querySelectorAll(".qcont,.qc-scrim").forEach(x=>x.remove());if(!c)return;
-    if(b.dataset.v==="1"){if(qSess){qSess.started=true;qSess.last=c.a}if(P.mode==="mushaf"){const p=c.pg||pageOf(c.a);state.qFlash=c.a;if(state.mp&&p!==state.mp.page){musJump(p,0)}else{document.querySelectorAll('.mw[data-a="'+c.a+'"]').forEach(x=>x.classList.add("flash"));state.qFlash=0}}else qScrollTo(c.a,true)}
+    if(b.dataset.v==="1"){if(qSess){qSess.started=true;qSess.last=c.a}if(P.mode==="mushaf"){const p=c.pg||pageOf(c.a);state.qFlash=c.a;if(state.mp&&p!==state.mp.page)musJump(p);const el=$("#ms-"+p);if(el&&el.dataset.r==="2"){el.querySelectorAll('.mw[data-a="'+c.a+'"]').forEach(x=>x.classList.add("flash"));state.qFlash=0}}else qScrollTo(c.a,true)}
     else{window.scrollTo(0,0);if(qSess){qSess.started=false;qSess.a0=qCur()||qSess.a0}}qDwell()}
-  else if(a==="q-pg"){musGo(state.mp.page+(+b.dataset.v),+b.dataset.v)}
-  else if(a==="q-pgretry"){musShow(state.mp.page,0)}
+  else if(a==="q-pg"){musStep(+b.dataset.v)}
+  else if(a==="q-pgretry"){musFill(+b.dataset.v||state.mp.page,true)}
+  else if(a==="q-scr"){if((P.scr||"manual")===b.dataset.v)return;P.scr=b.dataset.v;if(P.scr!=="auto")mautoStop();learnSave(true);musBarRefresh()}
+  else if(a==="q-aspd"){mautoSpeed(b.dataset.v)}
+  else if(a==="q-auto"){const v=b.dataset.v;if(v==="start")mautoStart();else if(v==="pause")mautoPause();else if(v==="resume")mautoResume();else mautoStop()}
   else if(a==="q-pgplay"){const f=musFirst(state.mp.page);const s=sInfo(surahOf(f));const ids=[];for(let i=f;i<=s.last;i++)ids.push(i);qPlayList(ids,f)}
   else if(a==="q-ay"){const id=+b.dataset.id;if(state.qAy&&state.qAy.id===id)qAyClose();else qAyOpen(id)}
   else if(a==="q-ayx")qAyClose();
@@ -2681,7 +2804,7 @@ document.addEventListener("change",e=>{if(e.target.id==="f-qrec"){state.learn.p.
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="f-qq"){e.preventDefault();qFind()}});
 function qApplyPrefs(){const P=state.learn.p;const b=$("#r-body");if(b){b.className="rbody tr-"+P.tr+(P.tl?"":" no-tl")}}
 state.qTab=lsGet("alibada.qtab","s");applyTheme();
-window.__qr=()=>({state,QPAGE,surahOf,pageOf,musFit,musPageHTML,sInfo,applyTheme,learnSave,render,lsSet,applyRemote,dirty,qa});
+window.__qr=()=>({mauto,musStep,musGo,MUS_SPEEDS,state,QPAGE,surahOf,pageOf,musFit,musPageHTML,sInfo,applyTheme,learnSave,render,lsSet,applyRemote,dirty,qa});
 
 /* ---------- Salah Learning: content lives in Firestore and is shown only after scholar review ---------- */
 const MH=[["hanafi","Hanafi","الحنفي"],["shafii","Shafiʿi","الشافعي"],["maliki","Maliki","المالكي"],["hanbali","Hanbali","الحنبلي"]];
@@ -3116,7 +3239,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^
 
 window.__sl=()=>({slAd,SL,SV,state,slA});
 const PAGES=["add","today","summary","profile","settings","account","qada","community","friend","chat","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","admin","avatar"];const DEPTH={today:0,summary:0,learn:0,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2,quran:1,salah:1,knowledge:1,read:2,lesson:2,practice:3,compare:3,madhhab:2,admin:2,avatar:2};
-function route(){if(state.tab==="read"&&qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}state.qNav=(state.qNav||0)+1;state.qCont=null;state.qAy=null;state.mp=null;let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";
+function route(){if(mauto.on)mautoStop();document.documentElement.classList.remove("mus-lock");if(state.tab==="read"&&qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}state.qNav=(state.qNav||0)+1;state.qCont=null;state.qAy=null;state.mp=null;let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";
   if(h==="add"){state.addQ=arg?"@"+arg:"";state.found=null;lsSet("alibada.addq",state.addQ);history.replaceState(null,"","#community");h="community"}
   if(h==="community"&&FB_ON&&auth){const q=lsGet("alibada.addq","");if(q){state.addQ=q;lsSet("alibada.addq","");setTimeout(()=>{const i=$("#f-fr-q");if(i){i.value=q;findFriend()}},300)}}
   if(h!=="community"){state.found=null;state.addQ=""}const prev=state.tab;const nt=PAGES.includes(h)?h:"today";
