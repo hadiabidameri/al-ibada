@@ -1019,7 +1019,7 @@ body.mid .app{max-width:760px}
 .xrow>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
 .xrow small{font-size:12px;line-height:1.4}
 .xbtns{display:flex;gap:8px;flex-wrap:wrap}.xbtns .btn{flex:none}
-.btn.sm{padding:6px 10px;font-size:13px;border-radius:10px;flex:none}
+.fpage .btn.sm{padding:6px 10px;font-size:13px;border-radius:10px;flex:none}
 .xbadge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap;flex:none}
 .xbadge.ok{background:var(--fc-quran);color:var(--fc-quran-i)}
 .xgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
@@ -2526,7 +2526,7 @@ function renderLearnSoon(kind){const S=kind==="salah";
 /* ---------- Quran index: Surah / Juz' / Saved ---------- */
 const normQ=s=>String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9؀-ۿഀ-ൿ]/g,"");
 function renderQuran(){const tab=state.qTab||"s";const q=state.qq||"";
-  let h=topbar("#alquran","The Holy Quran",'<button class="lico" data-act="q-set" aria-label="Reading settings">'+IC.aa+'</button>');
+  let h=topbar("#home","The Holy Quran",'<button class="lico" data-act="q-set" aria-label="Reading settings">'+IC.aa+'</button>');
   h+='<div class="lsearch">'+IC.search+'<input id="f-qq" type="search" placeholder="Search surah, juz\', 2:255 or words" value="'+esc(q)+'" autocomplete="off" enterkeyhint="search"></div>';
   h+='<div class="lseg" role="tablist">'+[["s","Surah (114)"],["j","Juz' (30)"],["b","Saved ("+Object.keys(state.learn.bm).length+")"]].map(([k,t])=>'<button role="tab" aria-selected="'+(tab===k)+'" class="'+(tab===k?"on":"")+'" data-act="q-tab" data-v="'+k+'">'+t+'</button>').join("")+'</div>';
   h+='<div id="q-list">'+qListHTML()+'</div>';
@@ -3425,7 +3425,7 @@ const XI={
   ai:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M32 4l7.1 10.8 12.7-2.6-2.6 12.7L60 32l-10.8 7.1 2.6 12.7-12.7-2.6L32 60l-7.1-10.8-12.7 2.6 2.6-12.7L4 32l10.8-7.1-2.6-12.7 12.7 2.6z" stroke-width="2"/><circle cx="32" cy="32" r="12.5" stroke-width="1.4" opacity=".7"/><g stroke-width="1.4" stroke-linecap="round"><path d="M26 28.5l6-3.5 6 3.5v7l-6 3.5-6-3.5z"/><path d="M32 25v-5M38 28.5l4.3-2.5M38 35.5l4.3 2.5M32 39v5M26 35.5l-4.3 2.5M26 28.5l-4.3-2.5"/></g><g fill="currentColor" stroke="none"><circle cx="32" cy="20" r="1.8"/><circle cx="42.3" cy="26" r="1.8"/><circle cx="42.3" cy="38" r="1.8"/><circle cx="32" cy="44" r="1.8"/><circle cx="21.7" cy="38" r="1.8"/><circle cx="21.7" cy="26" r="1.8"/><circle cx="32" cy="32" r="2.4"/></g></svg>'};
 const DASH=[
   {k:"salah",h:"#today",t:"Salah Tracker",d:"Manage daily prayers and worship progress."},
-  {k:"quran",h:"#alquran",t:"Al Quran",d:"Read, listen and understand the Holy Quran."},
+  {k:"quran",h:"#quran",t:"Al Quran",d:"Read, listen and understand the Holy Quran."},
   {k:"dhikr",h:"#dhikr",t:"Dhikr & Dua",d:"Daily remembrance, supplications and Tasbih."},
   {k:"cal",h:"#calendar",t:"Islamic Calendar",d:"Explore Hijri dates and important Islamic occasions."},
   {k:"fast",h:"#fasting",t:"Fasting",d:"Sunnah fasting dates and your fasting tracker."},
@@ -3538,7 +3538,7 @@ function renderAlQuran(){const L=state.learn;const read=totalRead();const pq=Mat
 /* ---------- Learn Islam ---------- */
 function renderLearnIslam(){const read=totalRead();const pq=Math.floor(read*1000/QTOTAL)/10;let sp=null;try{if(SL&&SL.lessons&&Object.keys(SL.lessons).length)sp=slProg()}catch{}
   let h=fpHead("#home","Learn Islam","Explore Islamic knowledge and educational resources. Everything here comes from verified sources with references.","learn");
-  h+=fGroup("Learn",[{e:"🕌",t:"Salah Academy",d:"Learn to pray step by step, by Madhhab",h:"#salah"},{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#alquran"},
+  h+=fGroup("Learn",[{e:"🕌",t:"Salah Academy",d:"Learn to pray step by step, by Madhhab",h:"#salah"},{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#quran"},
     {e:"🤲",t:"Dua memorisation",d:"Learn duas with audio and repetition",soon:1},{e:"📜",t:"Hadith learning",d:"Short hadith with references",soon:1},
     {e:"💡",t:"Islamic knowledge",d:"Teachings, good habits, 99 Names",h:"#knowledge"}],"Sections marked coming soon are being prepared from verified sources only. Nothing is written by AI.");
   h+='<div class="card"><h2>Learning progress</h2><div class="lpro2"><div><b class="num">'+pq+'%</b><span>of the Quran read</span></div><div><b class="num">'+(sp?sp.d+'<small>/'+sp.n+'</small>':'–')+'</b><span>Salah lessons done</span></div></div>'+
@@ -3819,7 +3819,7 @@ document.addEventListener("submit",e=>{const f=e.target.closest("form[data-form]
   else if(k==="ch-goal"){const C=chS();const cur=g("cur");const m=xn(g("m")),y=xn(g("y"));if(m)C.goals.m={amt:m,cur};else delete C.goals.m;if(y)C.goals.y={amt:y,cur};else delete C.goals.y;xSave();renderCharity();toast("Goals saved")}});
 
 const PAGES=["add","home","ai","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","today","summary","profile","settings","account","qada","community","friend","chat","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","admin","avatar"];const DEPTH={home:0,ai:0,today:1,alquran:1,dhikr:1,tasbih:2,calendar:1,fasting:1,zakat:1,charity:1,summary:0,learn:1,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2,quran:2,salah:2,knowledge:2,read:3,lesson:3,practice:4,compare:4,madhhab:3,admin:2,avatar:2};
-function route(){if(mauto.on)mautoStop();document.documentElement.classList.remove("mus-lock");if(state.tab==="read"&&qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}state.qNav=(state.qNav||0)+1;state.qCont=null;state.qAy=null;state.mp=null;let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";
+function route(){if(mauto.on)mautoStop();document.documentElement.classList.remove("mus-lock");if(state.tab==="read"&&qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}state.qNav=(state.qNav||0)+1;state.qCont=null;state.qAy=null;state.mp=null;let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";if(h==="alquran"){history.replaceState(null,"","#quran");h="quran"}
   if(h==="add"){state.addQ=arg?"@"+arg:"";state.found=null;lsSet("alibada.addq",state.addQ);history.replaceState(null,"","#community");h="community"}
   if(h==="community"&&FB_ON&&auth){const q=lsGet("alibada.addq","");if(q){state.addQ=q;lsSet("alibada.addq","");setTimeout(()=>{const i=$("#f-fr-q");if(i){i.value=q;findFriend()}},300)}}
   if(h!=="community"){state.found=null;state.addQ=""}const prev=state.tab;const nt=PAGES.includes(h)?h:"home";
