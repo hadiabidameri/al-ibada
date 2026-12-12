@@ -943,6 +943,172 @@ html.mus-lock,html.mus-lock body{overflow:hidden;overscroll-behavior:none}
 .qa-tf p{margin:0 0 8px}
 .qa-src{margin:6px 2px 10px;line-height:1.5}
 .qay textarea{margin:4px 0 8px}
+/* ---------- Dashboard, feature pages, AI Islamic (2026-12-12) ---------- */
+:root{--fc-salah:#e6f3ec;--fc-salah-i:#23794d;--fc-quran:#e8f0e6;--fc-quran-i:#2f6b45;--fc-dhikr:#eef0fb;--fc-dhikr-i:#4b55a8;--fc-cal:#e5f0f7;--fc-cal-i:#256a93;
+  --fc-fast:#fbeee3;--fc-fast-i:#a65a1d;--fc-zakat:#f6efdc;--fc-zakat-i:#94680c;--fc-charity:#fbe9ee;--fc-charity-i:#a63a5a;--fc-learn:#ece8f6;--fc-learn-i:#5b4597}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fc-salah:#15291f;--fc-salah-i:#6fd29d;--fc-quran:#18291f;--fc-quran-i:#7fd0a0;--fc-dhikr:#1b1f36;--fc-dhikr-i:#a3abf0;--fc-cal:#142433;--fc-cal-i:#7cc0ea;
+  --fc-fast:#2e2015;--fc-fast-i:#f0aa6c;--fc-zakat:#2b2416;--fc-zakat-i:#e9c278;--fc-charity:#2e1820;--fc-charity-i:#f19ab3;--fc-learn:#221c33;--fc-learn-i:#b9a6f0}}
+:root[data-theme="dark"]{--fc-salah:#15291f;--fc-salah-i:#6fd29d;--fc-quran:#18291f;--fc-quran-i:#7fd0a0;--fc-dhikr:#1b1f36;--fc-dhikr-i:#a3abf0;--fc-cal:#142433;--fc-cal-i:#7cc0ea;
+  --fc-fast:#2e2015;--fc-fast-i:#f0aa6c;--fc-zakat:#2b2416;--fc-zakat-i:#e9c278;--fc-charity:#2e1820;--fc-charity-i:#f19ab3;--fc-learn:#221c33;--fc-learn-i:#b9a6f0}
+body.wide .app{max-width:1120px}
+body.mid .app{max-width:760px}
+.dash{padding-top:4px}
+.dhead{background:radial-gradient(120% 120% at 90% 0%,var(--band2),var(--band) 70%);color:var(--band-ink);border-radius:20px;padding:14px 16px 14px;position:relative;overflow:hidden}
+.dhead::after{content:"";position:absolute;right:-50px;top:-70px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(227,178,74,.22);box-shadow:0 0 0 20px rgba(227,178,74,.05),0 0 0 40px rgba(227,178,74,.03);pointer-events:none}
+.dh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.dh-brand{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-size:20px}
+.dh-brand b{font-weight:600}
+.dh-logo{color:var(--gold);font-size:22px;line-height:1}
+.dh-act{display:flex;align-items:center;gap:8px;min-width:0}
+.dh-act .sync{max-width:130px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dh-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--band-ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);position:relative;flex:none}
+.dh-ic svg{width:20px;height:20px}
+.dh-dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.dh-hi{margin-top:12px;font-family:var(--f-display);font-size:22px;font-weight:600;line-height:1.2;position:relative;z-index:1}
+.dh-sal{color:var(--band-muted);font-size:13px;margin-top:2px;position:relative;z-index:1}
+.dh-dates{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:8px;font-size:13px;position:relative;z-index:1}
+.dh-dates .dh-h{color:var(--gold)}
+.dh-next{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--band-ink);text-decoration:none;position:relative;z-index:1}
+.dh-next>span{display:flex;flex-direction:column}.dh-next small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--band-muted)}.dh-next b{font-family:var(--f-display);font-size:20px;font-weight:600}
+.dh-next .next{margin:0}.dh-next .next .cd{margin:0}.dh-next .next .cd .left{font-size:20px}.dh-next .next .cd .at{font-size:14px}
+.dsh-t{font-family:var(--f-display);font-size:17px;font-weight:600;margin:18px 2px 10px}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:640px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media (min-width:980px){.dgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.dcard{position:relative;display:flex;flex-direction:column;gap:4px;min-height:168px;padding:14px 14px 12px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.dcard:active{transform:scale(.98)}
+@media (hover:hover){.dcard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(14,26,46,.06),0 10px 24px rgba(14,26,46,.09)}}
+.dcard:focus-visible,.ftile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dc-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:6px;flex:none}
+.dc-ic svg{width:28px;height:28px}
+.dcard b{font-family:var(--f-display);font-size:16px;font-weight:600;line-height:1.2;padding-right:18px}
+.dc-d{font-size:12.5px;color:var(--muted);line-height:1.35}
+.dc-m{margin-top:auto;padding-top:6px;font-size:11.5px;font-weight:600;color:var(--ink);opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dc-go{position:absolute;top:14px;right:10px;width:22px;height:22px;color:var(--muted);opacity:.7}
+.dc-go svg{width:100%;height:100%}
+.dc-salah .dc-ic{background:var(--fc-salah);color:var(--fc-salah-i)}.dc-quran .dc-ic{background:var(--fc-quran);color:var(--fc-quran-i)}.dc-dhikr .dc-ic{background:var(--fc-dhikr);color:var(--fc-dhikr-i)}.dc-cal .dc-ic{background:var(--fc-cal);color:var(--fc-cal-i)}
+.dc-fast .dc-ic{background:var(--fc-fast);color:var(--fc-fast-i)}.dc-zakat .dc-ic{background:var(--fc-zakat);color:var(--fc-zakat-i)}.dc-charity .dc-ic{background:var(--fc-charity);color:var(--fc-charity-i)}.dc-learn .dc-ic{background:var(--fc-learn);color:var(--fc-learn-i)}
+@media (max-width:359px){.dgrid{gap:10px}.dcard{padding:12px 11px 10px;min-height:160px}.dc-d{font-size:12px}}
+.fp-intro{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+.fp-intro p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.fp-ic .dc-ic{margin:0;width:44px;height:44px}
+.fgrp{margin:0 0 16px}
+.fgrp h3{font-family:var(--f-display);font-size:15px;font-weight:600;margin:0 2px 8px;color:var(--muted);letter-spacing:.02em}
+.fgrp>.note{margin:8px 2px 0}
+.fgrid{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:600px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ftile{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);color:inherit;text-decoration:none;font:inherit;cursor:pointer;min-height:62px}
+.ftile:active{transform:scale(.99)}
+.ft-e{width:38px;height:38px;border-radius:11px;background:var(--chip);display:grid;place-items:center;font-size:19px;flex:none}
+.ft-b{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.ft-b b{font-weight:600;font-size:14.5px}
+.ft-b small{font-size:12px;color:var(--muted);line-height:1.35}
+.ft-go{width:18px;height:18px;color:var(--muted);flex:none}.ft-go svg{width:100%;height:100%}
+.ftile.soon{cursor:default;box-shadow:none;background:transparent;border-style:dashed}
+.ftile.soon .ft-b,.ftile.soon .ft-e{opacity:.6}
+.ft-soon{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap;flex:none}
+.aq-start{display:flex;justify-content:flex-end;margin:-4px 0 14px}.aq-start .btn{flex:none}
+.lpro2{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.lpro2>div{background:var(--chip);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.lpro2 b{font-family:var(--f-display);font-size:22px;font-weight:600}.lpro2 b small{font-size:13px;color:var(--muted)}
+.lpro2 span{font-size:12px;color:var(--muted)}
+.fsub{font-size:14px;font-weight:700;margin:14px 0 8px}
+.xlist{display:flex;flex-direction:column}
+.xrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.xrow:last-child{border-bottom:0}
+.xrow>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.xrow small{font-size:12px;line-height:1.4}
+.xbtns{display:flex;gap:8px;flex-wrap:wrap}.xbtns .btn{flex:none}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:10px;flex:none}
+.xbadge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap;flex:none}
+.xbadge.ok{background:var(--fc-quran);color:var(--fc-quran-i)}
+.xgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+@media (max-width:340px){.xgrid2{grid-template-columns:1fr}}
+.xform{margin-top:10px}.xform .btn[type=submit]{width:100%}
+.xinl{display:flex;align-items:flex-end;gap:8px}.xinl .btn[type=submit]{width:auto;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.xref{display:inline-block;font-size:12.5px;font-weight:700;color:var(--fc-cal-i);text-decoration:none;margin-top:4px}
+/* tasbih */
+.tb-sel{margin:4px 0 10px}
+.tb-run{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--fc-dhikr);color:var(--fc-dhikr-i);border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:13px}
+.tb-main{display:grid;place-items:center;margin:6px 0 10px}
+.tb-tap{position:relative;width:min(78vw,290px);aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 50% 35%,var(--surface),var(--chip));box-shadow:var(--shadow),inset 0 -6px 20px rgba(0,0,0,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;font:inherit;padding:30px}
+.tb-tap:active{transform:scale(.97)}
+.tb-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tb-ring circle{fill:none;stroke:var(--line);stroke-width:4}
+.tb-ring circle.on{stroke:var(--fc-dhikr-i);stroke-linecap:round;transition:stroke-dasharray .2s}
+.tb-ar{font-family:var(--f-quran);font-size:22px;line-height:1.6;min-height:1.6em;text-align:center}
+.tb-n{font-family:var(--f-display);font-size:60px;font-weight:600;line-height:1}
+.tb-of{font-size:13px;color:var(--muted)}
+.tb-tl{font-size:12.5px;color:var(--muted);text-align:center;margin-top:4px;max-width:85%}
+.tb-ctl{display:flex;justify-content:center;gap:10px;margin-bottom:10px}.tb-ctl .btn{flex:none;min-width:110px}
+.tb-tg{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}.tb-tg .lseg{min-width:260px}
+.tb-hist{height:90px}
+.tb-per{display:flex;flex-direction:column}.tb-per>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.tb-per>div:last-child{border:0}
+.tb-ar2{font-family:var(--f-quran);font-size:18px}
+/* calendar */
+.cal-today{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cal-today>div{display:flex;flex-direction:column;gap:2px}
+.cal-hd{font-family:var(--f-display);font-size:22px;font-weight:600}
+.cal-ar{font-family:var(--f-quran);font-size:18px;color:var(--fc-zakat-i)}
+.cal-ram{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,var(--fc-zakat),var(--surface))}
+.cal-ram>div{display:flex;flex-direction:column;gap:2px}.cal-ram span{font-size:13px;color:var(--muted)}.cr-ic{font-size:28px}
+.cal-mode{margin-bottom:10px}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cal-nav>div{display:flex;flex-direction:column;align-items:center;text-align:center}.cal-nav small{font-size:12px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-wd{font-size:11px;font-weight:700;color:var(--muted);text-align:center;padding:2px 0}
+.cal-d{position:relative;aspect-ratio:1/1.05;border-radius:10px;border:1px solid transparent;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;min-width:0}
+.cal-d b{font-size:15px;font-weight:700;line-height:1.1}.cal-d small{font-size:10px;color:var(--muted)}
+.cal-d.ram{background:var(--fc-zakat)}
+.cal-d.ev{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cal-d.today{background:var(--band);color:var(--band-ink)}.cal-d.today small{color:var(--band-muted)}
+.cal-d.sel{border-color:var(--fc-cal-i);border-width:2px}
+.cal-d .cf{position:absolute;bottom:3px;right:4px}
+.cf{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fc-fast-i);opacity:.75}
+.cf.done{background:var(--s-ontime);opacity:1}
+.cal-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--muted)}
+.cal-key span{display:flex;align-items:center;gap:6px}.k-ev{display:inline-block;width:12px;height:12px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cal-det h2{margin-top:0}.cal-dl{margin:4px 0 8px;line-height:1.7}
+.cal-evr{padding:6px 0;font-size:14px}
+/* fasting */
+.fs-today{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fs-today>div{display:flex;flex-direction:column;gap:2px}.fs-today b{font-family:var(--f-display);font-size:18px;font-weight:600}.fs-today .btn{flex:none}
+.fs-occ details{border-bottom:1px solid var(--line);padding:8px 0}.fs-occ details:last-child{border:0}
+.fs-occ summary{cursor:pointer;display:flex;flex-direction:column;gap:1px;list-style:none}.fs-occ summary::-webkit-details-marker{display:none}
+.fs-occ summary b::after{content:" ›";color:var(--muted)}.fs-occ details[open] summary b::after{content:" ⌄"}
+.fs-occ blockquote{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--gold);background:var(--chip);border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.55}
+/* zakat & charity */
+.zk-tabs{margin:0 0 12px}
+.zk h2{margin-top:0}
+.zk-ex{margin-top:8px;font-size:13px}.zk-ex summary{cursor:pointer;font-weight:700;color:var(--fc-cal-i)}.zk-ex ul{margin:6px 0 0;padding-left:18px;line-height:1.55;color:var(--muted)}.zk-ex li{margin-bottom:4px}
+.zk-gr{display:grid;grid-template-columns:1fr 92px auto auto;gap:0 8px;align-items:end}
+.zk-gr .field{margin-bottom:8px}
+.zk-j{display:flex;align-items:center;gap:6px;font-size:12.5px;margin-bottom:18px;white-space:nowrap}
+@media (max-width:420px){.zk-gr{grid-template-columns:1fr 84px auto}.zk-j{grid-column:1/-1;margin:-4px 0 10px}}
+.zk-res{border-color:var(--gold)}
+.zk-big{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px;border-radius:14px;background:var(--fc-zakat);color:var(--ink);margin-bottom:10px}
+.zk-big small{font-size:12px;color:var(--muted)}.zk-big b{font-family:var(--f-display);font-size:30px;font-weight:600;color:var(--fc-zakat-i)}.zk-big span{font-size:13px}
+.zk-tb{width:100%;border-collapse:collapse;font-size:13.5px}.zk-tb td{padding:6px 0;border-bottom:1px solid var(--line)}.zk-tb td:last-child{text-align:right;padding-left:10px}
+.zk-tb tr.t td{font-weight:700}
+.ch-goal{margin-bottom:12px}.ch-gh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.ch-bar{height:10px;border-radius:999px;background:var(--chip);overflow:hidden;margin-top:6px}.ch-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--fc-charity-i),#f3a3b9)}
+/* AI Islamic */
+.aip{padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+.ai-hero{position:relative;overflow:hidden;border-radius:24px;padding:34px 20px 30px;text-align:center;color:var(--band-ink);background:radial-gradient(90% 80% at 50% 0%,#28457a 0%,var(--band2) 45%,var(--band) 100%)}
+.ai-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(227,178,74,.35) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);opacity:.6}
+.ai-orb{position:relative;width:118px;height:118px;margin:0 auto 14px;color:var(--gold);filter:drop-shadow(0 0 18px rgba(227,178,74,.35))}
+.ai-orb svg{width:100%;height:100%}
+.ai-hero h1{position:relative;font-family:var(--f-display);font-size:32px;font-weight:600;margin:0}
+.ai-hero p{position:relative;margin:6px 0 0;color:var(--band-muted);font-size:15px}
+.ai-note{margin-top:14px}.ai-note p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+/* Salah Tracker title in the band */
+.brand .bk{display:flex;align-items:center;gap:8px;color:var(--band-ink);text-decoration:none}
+.brand .bk i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-style:normal;font-size:18px}
+.salah-more{margin-top:16px}
+.dh-brand,.brand .bk h1{white-space:nowrap}
+@media (max-width:520px){.dh-act .sync{font-size:0;gap:0;padding:0;background:none;border:0}.band .bandacct .sync{max-width:120px}}
+.tb-ring circle.on[style*="dasharray:0.00"]{display:none}
 </style>
 
 <div class="app">
@@ -951,9 +1117,9 @@ html.mus-lock,html.mus-lock body{overflow:hidden;overscroll-behavior:none}
   <main class="wrap" id="view"></main>
 </div>
 <nav class="tabs" aria-label="Sections"><div class="in">
-  <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 0 12 6 6 0 0 1 0-12z" transform="translate(2 1)"/><path d="M3 20h18"/></svg>Today</a>
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 13.2a3.8 3.8 0 1 0 3.3 5.6 3.2 3.2 0 0 1-3.3-5.6z"/></svg>Dashboard</a>
   <a href="#summary" data-tab="summary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Summary</a>
-  <a href="#learn" data-tab="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7C10 5.5 7.1 5 3.5 5.3v12.9c3.6-.3 6.5.2 8.5 1.7 2-1.5 4.9-2 8.5-1.7V5.3C16.9 5 14 5.5 12 7z"/><path d="M12 7v12.9"/><path d="M12 2.2l.8 1.6 1.6.8-1.6.8-.8 1.6-.8-1.6-1.6-.8 1.6-.8z" fill="currentColor" stroke="none"/></svg>Learn</a>
+  <a href="#ai" data-tab="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.6 3.9 4.6-.9-.9 4.6 3.9 2.6-3.9 2.6.9 4.6-4.6-.9-2.6 3.9-2.6-3.9-4.6.9.9-4.6L1.3 12.7l3.9-2.6-.9-4.6 4.6.9z"/><path d="M12 8.6l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9z" fill="currentColor" stroke="none"/></svg>AI Islamic</a>
   <a href="#profile" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</a>
 </div></nav>
 <div id="layer"></div>
@@ -1095,7 +1261,7 @@ function guessCity(){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().ti
 function defaults(){const c=guessCity();return{city:c[0],lat:c[1],lng:c[2],tz:c[3],method:c[4],asr:c[5],h24:false,weekStart:1,
   alarmsOn:true,alarms:{fajr:true,sunrise:false,dhuhr:true,asr:true,maghrib:true,isha:true},alarmBefore:0,keepAwake:false,setupSeen:false,palette:"classic",glass:true,qada:{backlog:{},madeUp:{}}}}
 const LS="alibada.v1";
-const state={logs:{},settings:defaults(),sync:"local",tab:"today",dayKey:keyOf(today0()),period:"week",anchor:today0(),sheet:null,expanded:null};let justLogged=null;
+const state={logs:{},settings:defaults(),sync:"local",tab:"home",dayKey:keyOf(today0()),period:"week",anchor:today0(),sheet:null,expanded:null};let justLogged=null;
 (function loadLocal(){const j=lsGet(LS,null);if(j){state.logs=j.logs||{};Object.assign(state.settings,j.settings||{});state.settings.alarms=Object.assign(defaults().alarms,(j.settings||{}).alarms||{});state.settings.qada=normQada(state.settings.qada)}})();
 const saveLocal=()=>lsSet(LS,{logs:state.logs,settings:state.settings});
 
@@ -1111,7 +1277,7 @@ function setSync(s){state.sync=s;const el=$("#sync");if(el)el.outerHTML=syncHTML
 function applyRemote(id,data,merge){let changed=false;
   if(id==="settings"){const merged=Object.assign({},state.settings,data);merged.alarms=Object.assign({},state.settings.alarms,data.alarms||{});merged.qada=normQada(data.qada||state.settings.qada);
     if(JSON.stringify(merged)!==JSON.stringify(state.settings)){state.settings=merged;timeCache.clear();changed=true}}
-  else if(id==="learn"){const dl=!!(merge||+lsGet("alibada.learnDirty",0)||dirty.has("learn")||writing==="learn");if(applyLearnRemote(data,dl)){changed=true;if(["learn","quran"].includes(state.tab))setTimeout(render,0)}
+  else if(id==="learn"){const dl=!!(merge||+lsGet("alibada.learnDirty",0)||dirty.has("learn")||writing==="learn");if(applyLearnRemote(data,dl)){changed=true;if(["learn","quran","alquran","home"].includes(state.tab))setTimeout(render,0)}
     if(dl&&!merge){if(JSON.stringify(normLearn(data))!==JSON.stringify(state.learn)){dirty.add("learn");clearTimeout(flushT);flushT=setTimeout(flush,600)}else lsSet("alibada.learnDirty",0)}}
   else if(/^y\d{4}$/.test(id)){const y=id.slice(1);const days=data.days||{};
     if(!merge)for(const k of Object.keys(state.logs))if(k.startsWith(y+"-")&&!(k in days)){delete state.logs[k];changed=true}
@@ -1276,7 +1442,7 @@ const bellSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const bellOffSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8c0 2.7.4 4.6 1 6M17 17H3s3-2 3-9c0-.8.1-1.5.4-2.2M10.3 21a1.94 1.94 0 0 0 3.4 0M2 2l20 20"/></svg>';
 function syncHTML(){const m={local:["",NATIVE?"Saved on this phone":"Saved on this device"],wait:["","Connecting…"],ok:["ok",auth?"Synced to "+(auth.name||"your account"):"Synced to your account"],err:["err","Can't reach sync, saved here"]}[state.sync]||["",""];
   return'<div id="sync" class="sync '+m[0]+'"><i></i>'+esc(m[1])+'</div>'}
-function hijri(d){try{return new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch{return""}}
+function hijri(d){try{return hStr(d)}catch{return""}}
 function nextPrayer(){const now=Date.now();for(let i=0;i<2;i++){const k=keyOf(addDays(today0(),i));const T=prayerTimes(k);
   for(const p of PRAYERS){const at=atDate(k,T[p.k]);if(at.getTime()>now)return{p:pAt(k,p.k),at,k}}}return null}
 function fmtDur(ms){const m=Math.max(0,Math.round(ms/60000));const h=Math.floor(m/60);return h?h+"h "+pad(m%60)+"m":m+" min"}
@@ -1304,7 +1470,7 @@ function renderBand(){
     [0,45,90,135,180,225,270,315].map(a=>'<line x1="'+(sx+7*Math.cos(a*Math.PI/180)).toFixed(1)+'" y1="'+(18+7*Math.sin(a*Math.PI/180)).toFixed(1)+'" x2="'+(sx+10*Math.cos(a*Math.PI/180)).toFixed(1)+'" y2="'+(18+10*Math.sin(a*Math.PI/180)).toFixed(1)+'" stroke="#e3b24a" stroke-width="1.4" stroke-linecap="round"/>').join("")}
   tl+='<line x1="'+x(nowH).toFixed(1)+'" x2="'+x(nowH).toFixed(1)+'" y1="6" y2="30" stroke="#e3b24a" stroke-width="2"/>'+
     '<circle cx="'+x(nowH).toFixed(1)+'" cy="6" r="3" fill="#e3b24a"/></svg>';
-  $("#band").innerHTML='<div class="brand"><h1>Al Ibada <span>Namaz</span></h1><div class="bandacct">'+syncHTML()+(FB_ON?(auth?'<a href="#profile" aria-label="Profile">'+avatarHTML(myName(),auth.uid,30)+'</a>':'<a class="loginchip" href="#account">Log in</a>'):'')+'</div></div>'+
+  $("#band").innerHTML='<div class="brand">'+(state.tab==="today"?'<a class="bk" href="#home" aria-label="Back to Dashboard"><i>‹</i><h1>Salah <span>Tracker</span></h1></a>':'<h1>Al Ibada <span>Namaz</span></h1>')+'<div class="bandacct">'+syncHTML()+(FB_ON?(auth?'<a href="#profile" aria-label="Profile">'+avatarHTML(myName(),auth.uid,30)+'</a>':'<a class="loginchip" href="#account">Log in</a>'):'')+'</div></div>'+
     '<div class="dates"><b>'+esc(g)+'</b> · '+esc(hijri(t))+'</div>'+
     '<div class="next"><div><div class="lbl">Next prayer</div><div class="big">'+(np?esc(np.p.n)+' <span style="font-size:22px;color:var(--band-muted)">'+esc(np.p.ar)+'</span>':"")+'</div>'+
     cdHTML(np)+'</div>'+
@@ -1862,6 +2028,7 @@ function renderToday(){
   h+=awardCard();
   h+=qadaCard();
   h+='<p class="note" style="margin:0">Times for '+esc(S.city)+'. Tap a prayer name to log it.</p>';
+  h+='<div class="salah-more">'+salahMoreHTML()+'</div>';
   $("#view").innerHTML=h}
 
 function sentence(t){const parts=[];
@@ -2051,11 +2218,11 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
   $("#view").innerHTML=h}
 
 function render(){setTimeout(maybeCelebrateWeek,600);applyLook();
-  const T=state.tab;const hi=T==="qada"?(state.qFrom||"summary"):["settings","account","community","friend","chat","avatar"].includes(T)?"profile":["quran","read","salah","knowledge","lesson","practice","compare","madhhab"].includes(T)?"learn":T==="admin"?"profile":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
-  document.body.classList.toggle("no-band",!["today","summary"].includes(T));renderBand();
+  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar"].includes(T)?"profile":["today","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab"].includes(T)?"home":T==="admin"?"profile":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
+  document.body.classList.toggle("no-band",!["today","summary"].includes(T));document.body.classList.toggle("wide",T==="home");document.body.classList.toggle("mid",["alquran","dhikr","calendar","fasting","zakat","charity","learn","ai"].includes(T));renderBand();
   if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin"].includes(T))slStop();
   if(T==="summary")renderSummary();else if(T==="settings")renderPrefs();else if(T==="qada")renderQada(state.qAnim);else if(T==="profile")renderProfile();else if(T==="account")renderAccount();
-  else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else if(T==="learn")renderLearn();else if(T==="quran")renderQuran();else if(T==="read")renderReader();else if(T==="salah")renderSalah();else if(T==="lesson")renderLesson();else if(T==="practice")renderPractice();else if(T==="compare")renderCompare();else if(T==="madhhab")renderMadhhab();else if(T==="admin")renderAdmin();else if(T==="avatar")renderAvatar();else if(T==="knowledge")renderLearnSoon(T);else renderToday();state.qAnim=false;updateDots();
+  else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else if(T==="learn")renderLearnIslam();else if(T==="home")renderDash();else if(T==="ai")renderAI();else if(T==="alquran")renderAlQuran();else if(T==="dhikr")renderDhikr();else if(T==="tasbih")renderTasbih();else if(T==="calendar")renderCalendar();else if(T==="fasting")renderFasting();else if(T==="zakat")renderZakat();else if(T==="charity")renderCharity();else if(T==="quran")renderQuran();else if(T==="read")renderReader();else if(T==="salah")renderSalah();else if(T==="lesson")renderLesson();else if(T==="practice")renderPractice();else if(T==="compare")renderCompare();else if(T==="madhhab")renderMadhhab();else if(T==="admin")renderAdmin();else if(T==="avatar")renderAvatar();else if(T==="knowledge")renderLearnSoon(T);else renderToday();state.qAnim=false;updateDots();
   renderLayer()}
 
 /* ---------- sheet & alarm layer ---------- */
@@ -2359,7 +2526,7 @@ function renderLearnSoon(kind){const S=kind==="salah";
 /* ---------- Quran index: Surah / Juz' / Saved ---------- */
 const normQ=s=>String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9؀-ۿഀ-ൿ]/g,"");
 function renderQuran(){const tab=state.qTab||"s";const q=state.qq||"";
-  let h=topbar("#learn","The Holy Quran",'<button class="lico" data-act="q-set" aria-label="Reading settings">'+IC.aa+'</button>');
+  let h=topbar("#alquran","The Holy Quran",'<button class="lico" data-act="q-set" aria-label="Reading settings">'+IC.aa+'</button>');
   h+='<div class="lsearch">'+IC.search+'<input id="f-qq" type="search" placeholder="Search surah, juz\', 2:255 or words" value="'+esc(q)+'" autocomplete="off" enterkeyhint="search"></div>';
   h+='<div class="lseg" role="tablist">'+[["s","Surah (114)"],["j","Juz' (30)"],["b","Saved ("+Object.keys(state.learn.bm).length+")"]].map(([k,t])=>'<button role="tab" aria-selected="'+(tab===k)+'" class="'+(tab===k?"on":"")+'" data-act="q-tab" data-v="'+k+'">'+t+'</button>').join("")+'</div>';
   h+='<div id="q-list">'+qListHTML()+'</div>';
@@ -3238,20 +3405,433 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^
       slAd.imp="Done: "+nl+" new lessons, "+nv+" new draft versions, "+skip+" already there"+(nf?", source details added to "+nf+" versions":"")+(held?", "+held+" versions in review or published were left alone":"")+"."},"Drafts imported")}});
 
 window.__sl=()=>({slAd,SL,SV,state,slA});
-const PAGES=["add","today","summary","profile","settings","account","qada","community","friend","chat","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","admin","avatar"];const DEPTH={today:0,summary:0,learn:0,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2,quran:1,salah:1,knowledge:1,read:2,lesson:2,practice:3,compare:3,madhhab:2,admin:2,avatar:2};
+/* ================= Dashboard, feature pages and AI Islamic (2026-12-12) =================
+   New data lives in the existing settings doc (users/{uid}/docs/settings, private to the user):
+   settings.cal {m,adj,conf}  settings.tasbih {...}  settings.fast {days}  settings.zakat {...}  settings.charity {...} */
+const xSave=()=>markDirty("settings");
+const xn=v=>{const n=parseFloat(String(v==null?"":v).replace(/,/g,""));return isFinite(n)&&n>0?n:0};
+const xid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const XI={
+  salah:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c-3.2 2.3-6 4.3-6 7.8h12c0-3.5-2.8-5.5-6-7.8z"/><path d="M12 1.6v1.6M4 21v-9M20 21v-9M8 21v-3.5a4 4 0 0 1 8 0V21M2 21h20"/></svg>',
+  quran:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C10 4.5 7 4 3 4.3v12.4c4-.3 7 .2 9 1.7 2-1.5 5-2 9-1.7V4.3C17 4 14 4.5 12 6z"/><path d="M12 6v12.4M6 21.2l6-2.8 6 2.8"/></svg>',
+  dhikr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="6.5" stroke-width="2.6" stroke-dasharray=".01 3.35"/><path d="M12 16v3.2M10.2 21.5h3.6M12 19.2l-1.8 2.3M12 19.2l1.8 2.3" stroke-width="1.7"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M14.6 12.6a3 3 0 1 0 1.4 5.3 3.4 3.4 0 0 1-1.4-5.3z"/></svg>',
+  fast:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M5 20a7 7 0 0 1 14 0"/><path d="M12 5v3M5.6 8.2l1.8 1.8M18.4 8.2 16.6 10"/><path d="M16.5 2.8a2.2 2.2 0 1 0 2.2 3 2.6 2.6 0 0 1-2.2-3z"/></svg>',
+  zakat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M7.5 20.5h9M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/><circle cx="12" cy="3" r=".6" fill="currentColor"/></svg>',
+  charity:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 14.5h3l4 2h4a1.5 1.5 0 0 0 0-3h-3"/><path d="M5.5 20.5h9l6-4a1.5 1.5 0 0 0-2-2.2l-4 2.4"/><path d="M15 10.5c-1.8-1.5-3.2-2.7-3.2-4.3A2.1 2.1 0 0 1 15 4.6a2.1 2.1 0 0 1 3.2 1.6c0 1.6-1.4 2.8-3.2 4.3z"/></svg>',
+  learn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.2v4.8c3.3 2.2 8.7 2.2 12 0v-4.8M22 9v6"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+  go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  ai:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M32 4l7.1 10.8 12.7-2.6-2.6 12.7L60 32l-10.8 7.1 2.6 12.7-12.7-2.6L32 60l-7.1-10.8-12.7 2.6 2.6-12.7L4 32l10.8-7.1-2.6-12.7 12.7 2.6z" stroke-width="2"/><circle cx="32" cy="32" r="12.5" stroke-width="1.4" opacity=".7"/><g stroke-width="1.4" stroke-linecap="round"><path d="M26 28.5l6-3.5 6 3.5v7l-6 3.5-6-3.5z"/><path d="M32 25v-5M38 28.5l4.3-2.5M38 35.5l4.3 2.5M32 39v5M26 35.5l-4.3 2.5M26 28.5l-4.3-2.5"/></g><g fill="currentColor" stroke="none"><circle cx="32" cy="20" r="1.8"/><circle cx="42.3" cy="26" r="1.8"/><circle cx="42.3" cy="38" r="1.8"/><circle cx="32" cy="44" r="1.8"/><circle cx="21.7" cy="38" r="1.8"/><circle cx="21.7" cy="26" r="1.8"/><circle cx="32" cy="32" r="2.4"/></g></svg>'};
+const DASH=[
+  {k:"salah",h:"#today",t:"Salah Tracker",d:"Manage daily prayers and worship progress."},
+  {k:"quran",h:"#alquran",t:"Al Quran",d:"Read, listen and understand the Holy Quran."},
+  {k:"dhikr",h:"#dhikr",t:"Dhikr & Dua",d:"Daily remembrance, supplications and Tasbih."},
+  {k:"cal",h:"#calendar",t:"Islamic Calendar",d:"Explore Hijri dates and important Islamic occasions."},
+  {k:"fast",h:"#fasting",t:"Fasting",d:"Sunnah fasting dates and your fasting tracker."},
+  {k:"zakat",h:"#zakat",t:"Zakat Calculator",d:"Calculate and manage personal Zakat."},
+  {k:"charity",h:"#charity",t:"Charity Manager",d:"Manage personal charity and Sadaqah contributions."},
+  {k:"learn",h:"#learn",t:"Learn Islam",d:"Explore Islamic knowledge and educational resources."}];
+
+/* ---------- Hijri calendar helpers (Intl calendars; user method + day adjustment) ---------- */
+const HM=["Muharram","Safar","Rabi' al-Awwal","Rabi' al-Thani","Jumada al-Ula","Jumada al-Akhirah","Rajab","Sha'ban","Ramadan","Shawwal","Dhu al-Qa'dah","Dhu al-Hijjah"];
+const HMA=["مُحَرَّم","صَفَر","رَبِيع الأَوَّل","رَبِيع الآخِر","جُمَادَى الأُولَى","جُمَادَى الآخِرَة","رَجَب","شَعْبَان","رَمَضَان","شَوَّال","ذُو القَعْدَة","ذُو الحِجَّة"];
+const CAL_M=[["islamic-umalqura","Umm al-Qura (Saudi Arabia)","The official calculated calendar of Saudi Arabia. Most apps use it."],["islamic-civil","Tabular (civil)","A fixed arithmetic calendar (30-year cycle). It can differ from sighting by a day or two."],["islamic-tbla","Tabular (astronomical epoch)","The same arithmetic cycle, starting one day earlier."]];
+function calS(){const s=state.settings;if(!s.cal||typeof s.cal!=="object")s.cal={};const c=s.cal;if(!CAL_M.some(m=>m[0]===c.m))c.m="islamic-umalqura";c.adj=Math.max(-2,Math.min(2,+c.adj||0));if(!c.conf||typeof c.conf!=="object")c.conf={};return c}
+const hFmt={},hMemo=new Map();
+function hParts(d){const c=calS();const key=c.m+(c.adj||0)+"|"+d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();let o=hMemo.get(key);if(o)return o;
+  let f=hFmt[c.m];if(!f){try{f=new Intl.DateTimeFormat("en-u-ca-"+c.m+"-nu-latn",{day:"numeric",month:"numeric",year:"numeric",timeZone:"UTC"});f.formatToParts(new Date())}catch{f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric",timeZone:"UTC"})}hFmt[c.m]=f}
+  o={};f.formatToParts(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()+(c.adj||0),12))).forEach(p=>{if(p.type==="day")o.d=+p.value;else if(p.type==="month")o.m=+p.value;else if(p.type==="year"||p.type==="relatedYear")o.y=o.y||parseInt(p.value)});
+  if(hMemo.size>5000)hMemo.clear();hMemo.set(key,o);return o}
+function hStr(d,ar){const h=hParts(d);if(!h.y)return"";return ar?arNum(h.d)+" "+HMA[h.m-1]+" "+arNum(h.y)+" هـ":h.d+" "+HM[h.m-1]+" "+h.y+" AH"}
+/* the Gregorian date of a Hijri date (searches around an estimate) */
+function hToG(y,m,d){const t=today0();const h=hParts(t);const est=Math.round(((y-h.y)*12+(m-h.m))*29.5306+(d-h.d));
+  for(let r=0;r<=40;r++)for(const s of r?[1,-1]:[1]){const g=addDays(t,est+s*r);const x=hParts(g);if(x.y===y&&x.m===m&&x.d===d)return g}return null}
+const hConfirmed=(y,m)=>!!calS().conf[y+"-"+m];
+const EVT=[[1,1,"Islamic New Year","1 Muharram"],[1,9,"Tasu'a","9 Muharram, Sunnah fast"],[1,10,"Day of Ashura","10 Muharram, Sunnah fast"],[9,1,"Ramadan begins","1 Ramadan"],
+  [9,21,"Last ten days of Ramadan","From 21 Ramadan"],[10,1,"Eid al-Fitr","1 Shawwal"],[12,1,"First ten days of Dhu al-Hijjah","1 Dhu al-Hijjah"],[12,8,"Day of Tarwiyah","8 Dhu al-Hijjah, Hajj begins"],
+  [12,9,"Day of Arafah","9 Dhu al-Hijjah, Sunnah fast"],[12,10,"Eid al-Adha","10 Dhu al-Hijjah"],[12,11,"Days of Tashriq","11 to 13 Dhu al-Hijjah"]];
+function evOn(h){return EVT.filter(e=>e[0]===h.m&&e[1]===h.d)}
+function upcomingEvents(n){const out=[];const t=today0();let h=hParts(t);
+  for(let i=0;i<2&&out.length<n;i++)EVT.forEach(e=>{const y=h.y+i;const g=hToG(y,e[0],e[1]);if(g&&g>=t)out.push({e,g,y})});
+  return out.sort((a,b)=>a.g-b.g).slice(0,n)}
+function ramadanInfo(){const t=today0();const h=hParts(t);if(h.m===9)return{in:true,day:h.d};const y=h.m<9?h.y:h.y+1;const g=hToG(y,9,1);return{in:false,g,days:g?Math.round((g-t)/864e5):null,y}}
+
+/* ---------- Sunnah fasting (each occasion with its hadith reference; English from the sunnah.com translations) ---------- */
+const FREF={
+  mon:{r:"Sahih Muslim 1162",u:"https://sunnah.com/muslim:1162c",q:"Abu Qatada Ansari reported that Allah's Messenger (ﷺ) was asked about fasting on Monday, whereupon he said: It is (the day) when I was born and revelation was sent down to me."},
+  thu:{r:"Jami' at-Tirmidhi 747",u:"https://sunnah.com/tirmidhi:747",q:"Abu Hurairah narrated that the Messenger of Allah said: \"Deeds are presented on Monday and Thursday, and I love that my deeds be presented while I am fasting.\""},
+  beed:{r:"Jami' at-Tirmidhi 761",u:"https://sunnah.com/tirmidhi:761",q:"Abu Dharr narrated that the Messenger of Allah said: \"O Abu Dharr! When you fast three days out of a month, then fast the thirteenth, fourteenth, and fifteenth.\""},
+  shaw:{r:"Sahih Muslim 1164",u:"https://sunnah.com/muslim:1164",q:"Abu Ayyub al-Ansari reported Allah's Messenger (ﷺ) as saying: He who observed the fast of Ramadan and then followed it with six (fasts) of Shawwal, it would be as if he fasted perpetually."},
+  arafah:{r:"Sahih Muslim 1162",u:"https://sunnah.com/muslim:1162b",q:"He was asked about fasting on the day of 'Arafa (9th of Dhu'l-Hijja), whereupon he said: It expiates the sins of the preceding year and the coming year."},
+  ashura:{r:"Sahih Muslim 1162",u:"https://sunnah.com/muslim:1162b",q:"He was asked about fasting on the day of 'Ashura (10th of Muharram), whereupon he said: It expiates the sins of the preceding year."},
+  tasua:{r:"Sahih Muslim 1134",u:"https://sunnah.com/muslim:1134b",q:"Abdullah b. 'Abbas reported that the Messenger of Allah (ﷺ) had said: If I live till the next (year), I would definitely observe fast on the 9th."},
+  muh:{r:"Sahih Muslim 1163",u:"https://sunnah.com/muslim:1163a",q:"The most excellent fast after Ramadan is God's month, al-Muharram, and the most excellent prayer after what is prescribed is prayer during the night."},
+  dawud:{r:"Sahih Muslim 1162",u:"https://sunnah.com/muslim:1162b",q:"He was then asked about fasting for a day and breaking on the other, whereupon he said: That is the fasting of my brother David (peace be upon him)."},
+  eid:{r:"Sahih Muslim 1138",u:"https://sunnah.com/muslim:1138a",q:"Abu Huraira reported that the Messenger of Allah (ﷺ) forbade fasting on these two days: 'Id-ul-Adha and 'Id-ul-Fitr."},
+  tash:{r:"Sahih Muslim 1141",u:"https://sunnah.com/muslim:1141a",q:"Nubaisha al-Hudhali reported Allah's Messenger (ﷺ) as saying: The days of Tashriq are the days of eating and drinking."}};
+const FNAME={mon:"Monday fast",thu:"Thursday fast",beed:"Ayyam al-Beed",shaw:"Six days of Shawwal",arafah:"Day of Arafah",ashura:"Day of Ashura",tasua:"Tasu'a (9 Muharram)"};
+const noFast=h=>(h.m===10&&h.d===1)||(h.m===12&&h.d>=10&&h.d<=13);
+function fastKinds(g){const h=hParts(g);if(!h.y||noFast(h)||h.m===9)return[];const k=[];
+  if(h.m===12&&h.d===9)k.push("arafah");if(h.m===1&&h.d===10)k.push("ashura");if(h.m===1&&h.d===9)k.push("tasua");
+  if(h.m===10&&h.d>=2)k.push("shaw");if(h.d>=13&&h.d<=15)k.push("beed");const w=g.getDay();if(w===1)k.push("mon");if(w===4)k.push("thu");return k}
+function fastS(){const s=state.settings;if(!s.fast||typeof s.fast!=="object")s.fast={};if(!s.fast.days||typeof s.fast.days!=="object")s.fast.days={};return s.fast}
+
+/* ---------- Dashboard ---------- */
+function renderDash(){const t=today0(),tk=keyOf(t),np=nextPrayer();const signed=FB_ON&&!!auth;const hr=new Date().getHours();
+  const day=state.logs[tk]||{};const logged=PRAYERS.filter(p=>day[p.k]).length;const L=state.learn;
+  const nf=(()=>{for(let i=0;i<60;i++){const g=addDays(t,i);const k=fastKinds(g);if(k.length)return{g,k}}return null})();
+  const meta={salah:logged+" of 5 prayers logged today",cal:hStr(t),
+    quran:L.last?"Continue: "+sInfo(surahOf(L.last.a)).en:"",
+    fast:nf?(nf.g.getTime()===t.getTime()?"Today: ":keyOf(nf.g)===keyOf(addDays(t,1))?"Tomorrow: ":nf.g.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})+": ")+FNAME[nf.k[0]]:"",
+    dhikr:(()=>{const n=tbDayTotal(tk);return n?n.toLocaleString()+" dhikr counted today":""})()};
+  let h='<div class="dhead"><div class="dh-top"><div class="dh-brand"><span class="dh-logo">☾</span><b>Al Ibada</b></div><div class="dh-act">'+syncHTML()+
+    '<a class="dh-ic" href="#settings" data-act="tosound" aria-label="Notifications and prayer alarms">'+XI.bell+(state.settings.alarmsOn?'<i class="dh-dot"></i>':'')+'</a>'+
+    (FB_ON?(signed?'<a href="#profile" aria-label="Profile">'+avatarHTML(myName(),auth.uid,32)+'</a>':'<a class="loginchip" href="#account">Log in</a>'):'')+'</div></div>'+
+    '<div class="dh-hi">'+(hr<12?"Good morning":hr<17?"Good afternoon":"Good evening")+(signed?", "+esc(myName()):"")+'</div>'+
+    '<div class="dh-sal">Assalamu alaikum. Your worship, all in one place.</div>'+
+    '<div class="dh-dates"><span>'+esc(t.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+'</span><span class="dh-h">'+esc(hStr(t))+' · <span dir="rtl" lang="ar">'+esc(hStr(t,true))+'</span></span></div>'+
+    (np?'<a class="dh-next" href="#today"><span><small>Next prayer</small><b>'+esc(np.p.n)+'</b></span><div class="next">'+cdHTML(np)+'</div></a>':'')+'</div>';
+  h+='<h2 class="dsh-t">Features</h2><div class="dgrid">'+DASH.map(c=>'<a class="dcard dc-'+c.k+'" href="'+c.h+'"><span class="dc-ic">'+XI[c.k]+'</span><b>'+c.t+'</b><span class="dc-d">'+c.d+'</span>'+
+    (meta[c.k]?'<small class="dc-m">'+esc(meta[c.k])+'</small>':'')+'<span class="dc-go" aria-hidden="true">'+XI.go+'</span></a>').join("")+'</div>';
+  $("#view").innerHTML='<div class="dash">'+h+'</div>'}
+
+/* ---------- shared page pieces ---------- */
+function fpHead(back,title,sub,ic){return topbar(back,'<b>'+title+'</b>')+(sub?'<div class="fp-intro"><span class="fp-ic dc-'+ic+'"><span class="dc-ic">'+XI[ic]+'</span></span><p>'+sub+'</p></div>':'')}
+function fTile(o){const inner='<span class="ft-e">'+o.e+'</span><span class="ft-b"><b>'+o.t+'</b>'+(o.d?'<small>'+o.d+'</small>':'')+'</span>';
+  if(o.soon)return'<div class="ftile soon" aria-disabled="true">'+inner+'<em class="ft-soon">Coming soon</em></div>';
+  if(o.act)return'<button class="ftile" data-act="'+o.act+'"'+(o.v?' data-v="'+o.v+'"':'')+'>'+inner+'<span class="ft-go">'+XI.go+'</span></button>';
+  return'<a class="ftile" href="'+o.h+'"'+(o.x||'')+'>'+inner+'<span class="ft-go">'+XI.go+'</span></a>'}
+const fGroup=(t,tiles,note)=>'<section class="fgrp"><h3>'+t+'</h3><div class="fgrid">'+tiles.map(fTile).join("")+'</div>'+(note?'<p class="note">'+note+'</p>':'')+'</section>';
+
+/* ---------- Salah Tracker extras (the page itself is the existing Today page) ---------- */
+function salahMoreHTML(){return fGroup("More for your Salah",[
+  {e:"📊",t:"History & statistics",d:"Weekly, monthly and yearly charts",h:"#summary"},
+  {e:"🔁",t:"Qada prayers",d:"Missed prayers you are making up",h:"#qada"},
+  {e:"🔔",t:"Prayer reminders",d:"Alarms, sounds and notifications",h:"#settings",x:' data-act="tosound"'},
+  {e:"🕌",t:"Prayer times & Jumu'ah",d:"City, calculation method, mosque time",h:"#settings"},
+  {e:"📖",t:"Salah Academy",d:"Learn to pray step by step",h:"#salah"}])}
+
+/* ---------- Al Quran hub ---------- */
+function renderAlQuran(){const L=state.learn;const read=totalRead();const pq=Math.floor(read*1000/QTOTAL)/10;const nbm=Object.keys(L.bm).length;const P=L.p;
+  let h=fpHead("#home","Al Quran","Read, listen and understand the Holy Quran.","quran");
+  if(L.last){const s=sInfo(surahOf(L.last.a));const p=pctIn(s.first,s.last);
+    h+='<a class="card lcont" href="#read/'+L.last.m+L.last.n+'/'+L.last.a+'"><div class="lcont-t"><span class="lkick">Continue reading</span><b>'+esc(s.en)+' <span class="lar">'+s.ar+'</span></b>'+
+      '<span class="muted num">Ayah '+refOf(L.last.a)+(L.last.m==="j"?" · Juz' "+L.last.n:"")+'</span>'+pbar(p)+'</div><span class="lgo">'+IC.play+'</span></a>'}
+  h+='<div class="aq-start"><a class="btn" href="#read/s1">'+(L.last?"New start from Al-Fatihah":"Start reading from Al-Fatihah")+'</a></div>';
+  h+=fGroup("Read",[{e:"📜",t:"Surah list",d:"All 114 surahs",act:"x-qtab",v:"s"},{e:"🧩",t:"Juz' list",d:"The 30 parts",act:"x-qtab",v:"j"},
+    {e:"🕋",t:"Traditional Mushaf view",d:(P.mode==="mushaf"?"In use · ":"")+"Madani printed pages, page by page",act:"x-qmode",v:"mushaf"},
+    {e:"📱",t:"Modern reading view",d:(P.mode!=="mushaf"?"In use · ":"")+"Ayah by ayah with translation",act:"x-qmode",v:"list"}],
+    "Mushaf view turns pages by hand or automatically, with five speeds. Open the reading settings (Aa) inside the reader to switch.");
+  h+=fGroup("Listen & understand",[{e:"🎧",t:"Audio recitation",d:"Choose a reciter in the reader",h:L.last?"#read/"+L.last.m+L.last.n+"/"+L.last.a:"#read/s1"},
+    {e:"🌐",t:"Translation",d:"English and Malayalam",h:L.last?"#read/"+L.last.m+L.last.n+"/"+L.last.a:"#read/s1"},
+    {e:"📚",t:"Tafsir",d:"Al-Mukhtasar and al-Muyassar. Tap an ayah in the reader",h:L.last?"#read/"+L.last.m+L.last.n+"/"+L.last.a:"#read/s1"}]);
+  h+=fGroup("My reading",[{e:"🔖",t:"Bookmarks",d:nbm+" saved ayah"+(nbm===1?"":"s"),act:"x-qtab",v:"b"},{e:"📈",t:"Reading progress",d:pq+"% of the Quran read",h:"#alquran",x:' data-act="x-qprog"'}]);
+  h+='<div class="card" id="aq-prog"><h2>Reading progress</h2><div class="lprog"><div class="lring" style="--p:'+Math.min(100,pq)+'"><b class="num">'+pq+'%</b><small>of the Quran</small></div>'+
+    '<div class="lstats"><div><b class="num">'+read.toLocaleString()+'</b><span>ayahs read</span></div><div><b class="num">'+nbm+'</b><span>saved ayahs</span></div></div></div>'+
+    '<div class="lhist">'+histBars()+'</div><p class="note" style="margin:8px 0 0">Ayahs read each day, last 14 days.</p></div>';
+  if(L.recent.length){h+='<div class="card"><h2>Recently opened</h2><div class="lrec">'+L.recent.map(r=>{const t=r.m==="s"?sInfo(r.n):null;
+      return '<a href="#read/'+r.m+r.n+(r.a?"/"+r.a:"")+'"><b>'+(t?esc(t.en):"Juz' "+r.n)+'</b><span class="muted">'+(t?"Surah "+r.n:"الجزء "+arNum(r.n))+'</span></a>'}).join("")+'</div></div>'}
+  h+='<p class="note" style="text-align:center">Quran text, translations and recitations from the Al Quran Cloud library (Tanzil Uthmani text, Saheeh International, Abdul Hameed &amp; Parappoor Malayalam). Mushaf pages: King Fahd Complex (KFGQPC) Madani layout.</p>';
+  $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
+
+/* ---------- Learn Islam ---------- */
+function renderLearnIslam(){const read=totalRead();const pq=Math.floor(read*1000/QTOTAL)/10;let sp=null;try{if(SL&&SL.lessons&&Object.keys(SL.lessons).length)sp=slProg()}catch{}
+  let h=fpHead("#home","Learn Islam","Explore Islamic knowledge and educational resources. Everything here comes from verified sources with references.","learn");
+  h+=fGroup("Learn",[{e:"🕌",t:"Salah Academy",d:"Learn to pray step by step, by Madhhab",h:"#salah"},{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#alquran"},
+    {e:"🤲",t:"Dua memorisation",d:"Learn duas with audio and repetition",soon:1},{e:"📜",t:"Hadith learning",d:"Short hadith with references",soon:1},
+    {e:"💡",t:"Islamic knowledge",d:"Teachings, good habits, 99 Names",h:"#knowledge"}],"Sections marked coming soon are being prepared from verified sources only. Nothing is written by AI.");
+  h+='<div class="card"><h2>Learning progress</h2><div class="lpro2"><div><b class="num">'+pq+'%</b><span>of the Quran read</span></div><div><b class="num">'+(sp?sp.d+'<small>/'+sp.n+'</small>':'–')+'</b><span>Salah lessons done</span></div></div>'+
+    (sp?'':'<p class="note" style="margin:8px 0 0">Open the Salah Academy once to load your lesson progress.</p>')+'</div>';
+  $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
+
+/* ---------- AI Islamic (placeholder only) ---------- */
+function renderAI(){$("#view").innerHTML='<div class="aip"><div class="ai-hero"><div class="ai-orb">'+XI.ai+'</div><h1>AI Islamic</h1><p>Your intelligent Islamic companion.</p></div>'+
+  '<div class="card ai-note"><b>Being prepared</b><p>This space is reserved for AI-powered Islamic features. They will appear here once they are designed and checked, with clear sources for anything religious.</p></div></div>'}
+
+/* ---------- Dhikr & Dua ---------- */
+const TB_PRE=[{id:"sub",t:"SubhanAllah",ar:"سُبْحَانَ اللَّهِ",m:"Glory be to Allah"},{id:"ham",t:"Alhamdulillah",ar:"الْحَمْدُ لِلَّهِ",m:"All praise is for Allah"},
+  {id:"akb",t:"Allahu Akbar",ar:"اللَّهُ أَكْبَرُ",m:"Allah is the Greatest"},{id:"tah",t:"La ilaha illallah",ar:"لَا إِلَٰهَ إِلَّا اللَّهُ",m:"There is no god but Allah"},
+  {id:"ist",t:"Astaghfirullah",ar:"أَسْتَغْفِرُ اللَّهَ",m:"I seek Allah's forgiveness"},{id:"sal",t:"Salawat",ar:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",m:"O Allah, send blessings upon Muhammad"},
+  {id:"free",t:"Free count",ar:"",m:"Count anything"}];
+function tbS(){const s=state.settings;let T=s.tasbih;if(!T||typeof T!=="object")T=s.tasbih={};if(!Array.isArray(T.custom))T.custom=[];if(!Array.isArray(T.cols))T.cols=[];if(!T.log||typeof T.log!=="object")T.log={};
+  if(T.tgt==null)T.tgt=33;if(!T.cur)T.cur="sub";T.n=+T.n||0;return T}
+const tbAll=()=>TB_PRE.concat(tbS().custom);
+const tbGet=id=>tbAll().find(x=>x.id===id)||TB_PRE[0];
+function tbDayTotal(k){const d=((state.settings.tasbih||{}).log||{})[k]||{};let n=0;for(const i in d)n+=+d[i]||0;return n}
+let tbUndo=[];
+function renderDhikr(){const tk=keyOf(today0());const T=tbS();let mon=0;const pre=tk.slice(0,7);for(const k in T.log)if(k.startsWith(pre))mon+=tbDayTotal(k);
+  let h=fpHead("#home","Dhikr &amp; Dua","Daily remembrance, supplications and Tasbih.","dhikr");
+  h+=fGroup("Digital Tasbih",[{e:"📿",t:"Tasbih counter",d:"Today "+tbDayTotal(tk).toLocaleString()+" · this month "+mon.toLocaleString(),h:"#tasbih"},{e:"🗂️",t:"My dhikr & collections",d:T.custom.length+" custom dhikr · "+T.cols.length+" collection"+(T.cols.length===1?"":"s"),h:"#tasbih/mine"}]);
+  h+=fGroup("Adhkar",[{e:"🌅",t:"Morning Adhkar",d:"Arabic, transliteration, meaning, audio",soon:1},{e:"🌇",t:"Evening Adhkar",d:"Arabic, transliteration, meaning, audio",soon:1},{e:"🕌",t:"After Salah Adhkar",d:"Remembrance after the obligatory prayer",soon:1}],
+    "The Adhkar will be taken from Hisn al-Muslim with each hadith reference, repetition count and audio. Malayalam meanings will be added only from a reviewed translation.");
+  h+=fGroup("Duas",[{e:"🤲",t:"Daily Duas",d:"Duas for daily occasions, with references",soon:1},{e:"⭐",t:"Favourite Duas",d:"Duas you save",soon:1},{e:"🧠",t:"Memorisation",d:"Learn duas by heart",soon:1},{e:"🔊",t:"Audio pronunciation",d:"Hear each dua",soon:1}]);
+  h+=fGroup("Reminders",[{e:"⏰",t:"Personal reminders",d:"Reminders for your daily dhikr",soon:1}]);
+  $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
+function renderTasbih(){const T=tbS();if(state.arg==="mine")return renderTbMine();const tk=keyOf(today0());const cur=tbGet(T.cur);
+  const run=T.run&&T.cols.find(c=>c.id===T.run.c);const step=run?run.it[T.run.i]:null;const tgt=step?+step[1]:+T.tgt||0;
+  let h=topbar("#dhikr","<b>Tasbih</b>",'<a class="lico" href="#tasbih/mine" aria-label="My dhikr and collections">🗂️</a>');
+  h+='<div class="tb-sel"><label class="field" style="margin:0"><span class="sr">Dhikr</span><select data-x="tb-cur" aria-label="Dhikr">'+tbAll().map(x=>'<option value="'+esc(x.id)+'"'+(x.id===cur.id?" selected":"")+'>'+esc(x.t)+'</option>').join("")+'</select></label></div>';
+  if(run)h+='<div class="tb-run"><span>Collection: <b>'+esc(run.n)+'</b> · step '+(T.run.i+1)+' of '+run.it.length+'</span><button class="btn sm" data-act="x-tb-stop">Stop</button></div>';
+  const pct=tgt?Math.min(100,T.n*100/tgt):0;
+  h+='<div class="tb-main"><button class="tb-tap" data-act="x-tb-tap" aria-label="Count. Current count '+T.n+'"><svg class="tb-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="100"/><circle class="on" cx="50" cy="50" r="46" pathLength="100" style="stroke-dasharray:'+pct.toFixed(2)+' 100"/></svg>'+
+    '<span class="tb-ar" dir="rtl" lang="ar">'+esc(cur.ar||"")+'</span><span class="tb-n num" id="tb-n">'+T.n.toLocaleString()+'</span><span class="tb-of">'+(tgt?"of "+tgt.toLocaleString():"no target")+'</span><span class="tb-tl">'+esc(cur.t)+(cur.m?' · '+esc(cur.m):'')+'</span></button></div>';
+  h+='<div class="tb-ctl"><button class="btn" data-act="x-tb-undo"'+(T.n?"":" disabled")+'>↶ Undo</button><button class="btn" data-act="x-tb-reset"'+(T.n?"":" disabled")+'>Reset</button></div>';
+  if(!run)h+='<div class="tb-tg"><span class="muted">Target</span><div class="lseg sm">'+[0,33,100,500,1000].map(v=>'<button class="'+(+T.tgt===v?"on":"")+'" data-act="x-tb-tgt" data-v="'+v+'">'+(v?v:"None")+'</button>').join("")+'</div></div>';
+  h+='<p class="note" style="text-align:center;margin:4px 0 14px">Your count saves automatically'+(FB_ON&&auth?" to your account":" on this device")+'. Tap the circle, or press the space bar.</p>';
+  /* statistics */
+  const days=Array.from({length:30},(_,i)=>addDays(today0(),i-29));const vals=days.map(d=>tbDayTotal(keyOf(d)));const mx=Math.max(1,...vals);
+  let mon=0,all=0;const per={};const pre=tk.slice(0,7);for(const k in T.log){const n=tbDayTotal(k);all+=n;if(k.startsWith(pre)){mon+=n;for(const i in T.log[k])per[i]=(per[i]||0)+(+T.log[k][i]||0)}}
+  h+='<div class="card"><h2>Statistics</h2><div class="lpro2"><div><b class="num">'+tbDayTotal(tk).toLocaleString()+'</b><span>today</span></div><div><b class="num">'+mon.toLocaleString()+'</b><span>this month</span></div><div><b class="num">'+all.toLocaleString()+'</b><span>all time</span></div></div>'+
+    '<div class="lhist tb-hist">'+days.map((d,i)=>'<div title="'+esc(d.toLocaleDateString(undefined,{day:"numeric",month:"short"}))+': '+vals[i]+'"><i style="height:'+(vals[i]?Math.max(8,vals[i]*100/mx):3)+'%"'+(vals[i]?' class="on"':'')+'></i><span>'+(i%5?"":d.getDate())+'</span></div>').join("")+'</div>'+
+    '<p class="note" style="margin:6px 0 10px">Dhikr counted each day, last 30 days.</p>'+
+    (Object.keys(per).length?'<h3 class="fsub">This month by dhikr</h3><div class="tb-per">'+Object.keys(per).sort((a,b)=>per[b]-per[a]).map(i=>'<div><span>'+esc(tbGet(i).t)+'</span><b class="num">'+per[i].toLocaleString()+'</b></div>').join("")+'</div>':'')+'</div>';
+  $("#view").innerHTML='<div class="learn fpage tbp">'+h+'</div>'}
+function renderTbMine(){const T=tbS();let h=topbar("#tasbih","<b>My dhikr &amp; collections</b>");
+  h+='<div class="card"><h2>My dhikr</h2>'+(T.custom.length?'<div class="xlist">'+T.custom.map(x=>'<div class="xrow"><div><b>'+esc(x.t)+'</b>'+(x.ar?'<span class="tb-ar2" dir="rtl" lang="ar">'+esc(x.ar)+'</span>':'')+(x.m?'<small class="muted">'+esc(x.m)+'</small>':'')+'</div><button class="btn sm" data-act="x-tb-del" data-v="'+x.id+'">Delete</button></div>').join("")+'</div>':'<p class="note">No custom dhikr yet.</p>')+
+    '<form class="xform" data-form="tb-add"><div class="field"><label>Name</label><input name="t" maxlength="60" required placeholder="e.g. SubhanAllahi wa bihamdihi"></div><div class="field"><label>Arabic (optional)</label><input name="ar" dir="rtl" lang="ar" maxlength="200"></div><div class="field"><label>Meaning or note (optional)</label><input name="m" maxlength="120"></div><button class="btn primary" type="submit">Add dhikr</button></form>'+
+    '<p class="note">Please copy any Arabic text from a trusted source. It stays private to you.</p></div>';
+  h+='<div class="card"><h2>Collections</h2><p class="note" style="margin-top:0">A collection runs several dhikr one after another, each with its own count. The counter moves to the next one when a count is reached.</p>'+
+    (T.cols.length?'<div class="xlist">'+T.cols.map(c=>'<div class="xrow"><div><b>'+esc(c.n)+'</b><small class="muted">'+c.it.map(i=>esc(tbGet(i[0]).t)+" ×"+i[1]).join(" · ")+'</small></div><div class="xbtns"><button class="btn sm primary" data-act="x-tb-run" data-v="'+c.id+'">Start</button><button class="btn sm" data-act="x-tb-cdel" data-v="'+c.id+'">Delete</button></div></div>').join("")+'</div>':'')+
+    '<form class="xform" data-form="tb-col"><div class="field"><label>Collection name</label><input name="n" maxlength="50" required placeholder="e.g. My evening dhikr"></div>'+
+    [0,1,2,3].map(i=>'<div class="xgrid2"><div class="field"><label>Dhikr '+(i+1)+(i?" (optional)":"")+'</label><select name="d'+i+'"><option value="">–</option>'+tbAll().filter(x=>x.id!=="free").map(x=>'<option value="'+esc(x.id)+'">'+esc(x.t)+'</option>').join("")+'</select></div><div class="field"><label>Count</label><input name="c'+i+'" type="number" inputmode="numeric" min="1" max="100000" value="33"></div></div>').join("")+
+    '<button class="btn primary" type="submit">Save collection</button></form></div>';
+  $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
+function tbTap(){const T=tbS();const tk=keyOf(today0());tbUndo.push([T.cur,T.n,T.run?Object.assign({},T.run):null]);if(tbUndo.length>200)tbUndo.shift();
+  T.n++;const d=T.log[tk]||(T.log[tk]={});d[T.cur]=(+d[T.cur]||0)+1;
+  const run=T.run&&T.cols.find(c=>c.id===T.run.c);const tgt=run?+run.it[T.run.i][1]:+T.tgt||0;
+  if(tgt&&T.n===tgt){try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch{}
+    if(run){if(T.run.i+1<run.it.length){T.run.i++;T.cur=run.it[T.run.i][0];T.n=0;toast("Next: "+tbGet(T.cur).t)}else{T.run=null;T.n=0;toast("Collection complete. May Allah accept it.")}}
+    else toast("Target of "+tgt+" reached")}
+  else{try{navigator.vibrate&&navigator.vibrate(8)}catch{}}
+  xSave();renderTasbih()}
+
+/* ---------- Islamic Calendar ---------- */
+function renderCalendar(){const c=calS();const t=today0();const th=hParts(t);
+  const v=state.calV||(state.calV={mode:"h",y:th.y,m:th.m,gy:t.getFullYear(),gm:t.getMonth(),sel:keyOf(t)});
+  let h=fpHead("#home","Islamic Calendar","Explore Hijri dates and important Islamic occasions.","cal");
+  const conf=hConfirmed(th.y,th.m);
+  h+='<div class="card cal-today"><div><small class="muted">Today</small><b class="cal-hd">'+esc(hStr(t))+'</b><span dir="rtl" lang="ar" class="cal-ar">'+esc(hStr(t,true))+'</span><span class="muted">'+esc(t.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+'</span></div>'+
+    '<span class="xbadge '+(conf?"ok":"")+'">'+(conf?"Confirmed by you":"Predicted")+'</span></div>';
+  const R=ramadanInfo();
+  h+='<div class="card cal-ram"><span class="cr-ic">🌙</span><div>'+(R.in?'<b>Ramadan Mubarak</b><span>Today is day '+R.day+' of Ramadan.</span>':R.g?'<b>'+(R.days===0?"Ramadan begins today":R.days+" day"+(R.days===1?"":"s")+" until Ramadan")+'</b><span>1 Ramadan '+R.y+' AH is predicted for '+esc(R.g.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+'. The actual start depends on the moon sighting where you live.</span>':'')+'</div></div>';
+  /* month grid */
+  let days=[],title="",sub="";
+  if(v.mode==="h"){const g1=hToG(v.y,v.m,1);if(g1){let g=g1;while(true){const x=hParts(g);if(x.m!==v.m||x.y!==v.y)break;days.push(g);g=addDays(g,1)}}
+    title=HM[v.m-1]+" "+v.y+" AH";sub=days.length?days[0].toLocaleDateString(undefined,{day:"numeric",month:"short"})+" – "+days[days.length-1].toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):""}
+  else{const n=new Date(v.gy,v.gm+1,0).getDate();for(let i=1;i<=n;i++)days.push(new Date(v.gy,v.gm,i));title=days[0].toLocaleDateString(undefined,{month:"long",year:"numeric"});
+    const a=hParts(days[0]),b=hParts(days[days.length-1]);sub=HM[a.m-1]+(a.m!==b.m?" – "+HM[b.m-1]:"")+" "+b.y+" AH"}
+  const ws=[0,1,6].includes(+state.settings.weekStart)?+state.settings.weekStart:1;const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];const wd=WD.map((_,i)=>WD[(i+ws)%7]);
+  h+='<div class="card cal-card"><div class="lseg sm cal-mode"><button class="'+(v.mode==="h"?"on":"")+'" data-act="x-cal-mode" data-v="h">Hijri month</button><button class="'+(v.mode==="g"?"on":"")+'" data-act="x-cal-mode" data-v="g">Gregorian month</button></div>'+
+    '<div class="cal-nav"><button class="iconbtn" data-act="x-cal-mv" data-v="-1" aria-label="Previous month">‹</button><div><b>'+esc(title)+'</b><small class="muted">'+esc(sub)+'</small></div><button class="iconbtn" data-act="x-cal-mv" data-v="1" aria-label="Next month">›</button></div>'+
+    '<div class="cal-grid" role="grid">'+wd.map(x=>'<span class="cal-wd">'+x+'</span>').join("");
+  if(days.length){const lead=(days[0].getDay()-ws+7)%7;for(let i=0;i<lead;i++)h+='<span></span>';
+    days.forEach(g=>{const x=hParts(g);const k=keyOf(g);const ev=evOn(x).length;const fk=fastKinds(g).length;const fd=fastS().days[k];
+      h+='<button class="cal-d'+(k===keyOf(t)?" today":"")+(k===v.sel?" sel":"")+(ev?" ev":"")+(x.m===9?" ram":"")+'" data-act="x-cal-sel" data-v="'+k+'"><b>'+(v.mode==="h"?x.d:g.getDate())+'</b><small>'+(v.mode==="h"?g.getDate():x.d)+'</small>'+(fd?'<i class="cf done"></i>':fk?'<i class="cf"></i>':'')+'</button>'})}
+  h+='</div><div class="cal-key"><span><i class="k-ev"></i>Islamic occasion</span><span><i class="cf"></i>Sunnah fast</span><span><i class="cf done"></i>You fasted</span></div></div>';
+  /* selected day details */
+  const sd=parseKey(v.sel);const sx=hParts(sd);const sev=evOn(sx);const sf=fastKinds(sd);
+  h+='<div class="card cal-det"><h2>'+esc(sd.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+'</h2>'+
+    '<p class="cal-dl"><b>'+esc(hStr(sd))+'</b> <span dir="rtl" lang="ar">'+esc(hStr(sd,true))+'</span> <span class="xbadge '+(hConfirmed(sx.y,sx.m)?"ok":"")+'">'+(hConfirmed(sx.y,sx.m)?"Confirmed by you":"Predicted")+'</span></p>'+
+    (sev.length?sev.map(e=>'<div class="cal-evr">⭐ <b>'+esc(e[2])+'</b> <span class="muted">'+esc(e[3])+'</span></div>').join(""):'')+
+    (sf.length?'<div class="cal-evr">🌙 Sunnah fasting day: <b>'+sf.map(k=>FNAME[k]).join(", ")+'</b> · <a href="#fasting">Fasting</a></div>':noFast(sx)?'<div class="cal-evr">🚫 Fasting is not allowed on this day ('+(sx.m===10?"Eid al-Fitr":sx.d===10?"Eid al-Adha":"Days of Tashriq")+').</div>':'')+
+    (!sev.length&&!sf.length&&!noFast(sx)?'<p class="note" style="margin:0">No special occasion on this day.</p>':'')+'</div>';
+  /* upcoming events */
+  const up=upcomingEvents(8);
+  h+='<div class="card"><h2>Important Islamic occasions</h2><div class="xlist">'+up.map(u=>{const d=Math.round((u.g-t)/864e5);return'<div class="xrow"><div><b>'+esc(u.e[2])+'</b><small class="muted">'+esc(u.e[3])+' '+u.y+' AH · '+esc(u.g.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"}))+'</small></div><span class="xbadge '+(hConfirmed(u.y,u.e[0])?"ok":"")+'">'+(d===0?"Today":d===1?"Tomorrow":"in "+d+" days")+'</span></div>'}).join("")+'</div>'+
+    '<p class="note">All dates are <b>predicted</b> from the '+esc(CAL_M.find(m=>m[0]===c.m)[1])+' calendar'+(c.adj?" with a "+(c.adj>0?"+":"")+c.adj+" day adjustment":"")+'. The start of each month depends on the moon sighting announced where you live.</p></div>';
+  h+=fGroup("More",[{e:"🌙",t:"Sunnah fasting dates & tracker",d:"Mondays, Thursdays, Ayyam al-Beed and more",h:"#fasting"},{e:"⏰",t:"Islamic event reminders",d:"Get reminded before occasions",soon:1}]);
+  /* settings */
+  h+='<div class="card" id="cal-set"><h2>Calendar settings</h2><div class="field"><label>Calculation method</label><select data-x="cal-m">'+CAL_M.map(m=>'<option value="'+m[0]+'"'+(m[0]===c.m?" selected":"")+'>'+m[1]+'</option>').join("")+'</select><span class="note">'+esc(CAL_M.find(m=>m[0]===c.m)[2])+'</span></div>'+
+    '<div class="field"><label>Hijri date adjustment (local moon sighting)</label><div class="lseg sm">'+[-2,-1,0,1,2].map(a=>'<button class="'+(c.adj===a?"on":"")+'" data-act="x-cal-adj" data-v="'+a+'">'+(a>0?"+":"")+a+'</button>').join("")+'</div><span class="note">If your local announcement started the month a day earlier or later, move the dates here. Today would be '+esc(hStr(t))+'.</span></div>'+
+    '<label class="toggle"><span>My local authority has announced the start of '+esc(HM[th.m-1])+' '+th.y+' AH and the dates above match it</span><input type="checkbox" data-x="cal-conf"'+(conf?" checked":"")+'></label>'+
+    '<p class="note" style="margin:6px 0 0">Ticking this marks this month as confirmed (by you). Other months stay predicted.</p></div>';
+  $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
+
+/* ---------- Fasting ---------- */
+function renderFasting(){const t=today0();const tk=keyOf(t);const th=hParts(t);const F=fastS();
+  let h=fpHead("#home","Fasting","Sunnah fasting dates and your personal fasting tracker.","fast");
+  const tf=fastKinds(t);const R=ramadanInfo();
+  h+='<div class="card fs-today"><div><small class="muted">Today · '+esc(hStr(t))+'</small><b>'+(th.m===9?"Ramadan, day "+th.d:noFast(th)?"Fasting is not allowed today":tf.length?tf.map(k=>FNAME[k]).join(" · "):"No Sunnah fast marked today")+'</b>'+
+    (th.m===9?'<span class="muted">The obligatory fast of Ramadan.</span>':noFast(th)?'<span class="muted">'+(th.m===10?"Eid al-Fitr":th.d===10?"Eid al-Adha":"Days of Tashriq")+'.</span>':'<span class="muted">You can record any voluntary fast.</span>')+'</div>'+
+    (noFast(th)?'':'<button class="btn '+(F.days[tk]?"":"primary")+'" data-act="x-fs-tog" data-v="'+tk+'">'+(F.days[tk]?"✓ Fasted today":"I am fasting today")+'</button>')+'</div>';
+  /* stats */
+  const yr=String(t.getFullYear());let ny=0,nm=0,nbeed=0,nshaw=0;for(const k in F.days){if(!F.days[k])continue;const g=parseKey(k);const x=hParts(g);if(k.startsWith(yr))ny++;if(x.y===th.y&&x.m===th.m){nm++;if(x.d>=13&&x.d<=15)nbeed++}
+    if(x.m===10&&x.d>=2&&x.y===(th.m>=10?th.y:th.y-1))nshaw++}
+  h+='<div class="card"><h2>My fasting</h2><div class="lpro2"><div><b class="num">'+nm+'</b><span>in '+esc(HM[th.m-1])+'</span></div><div><b class="num">'+ny+'</b><span>in '+yr+'</span></div><div><b class="num">'+nbeed+'<small>/3</small></b><span>Ayyam al-Beed this month</span></div><div><b class="num">'+Math.min(6,nshaw)+'<small>/6</small></b><span>Shawwal '+(th.m>=10?th.y:th.y-1)+'</span></div></div></div>';
+  /* upcoming */
+  const up=[];for(let i=0;i<45&&up.length<14;i++){const g=addDays(t,i);const k=fastKinds(g);if(k.length)up.push({g,k})}
+  h+='<div class="card"><h2>Upcoming Sunnah fasting dates</h2><div class="xlist">'+up.map(u=>{const k=keyOf(u.g);const x=hParts(u.g);const d=Math.round((u.g-t)/864e5);
+    return'<div class="xrow"><div><b>'+u.k.map(z=>FNAME[z]).join(" · ")+'</b><small class="muted">'+esc(u.g.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"}))+' · '+x.d+' '+esc(HM[x.m-1])+'</small></div>'+
+      (d===0?'<button class="btn sm'+(F.days[k]?"":" primary")+'" data-act="x-fs-tog" data-v="'+k+'">'+(F.days[k]?"✓ Fasted":"Mark fasted")+'</button>':'<span class="xbadge">'+(d===1?"Tomorrow":"in "+d+" days")+'</span>')+'</div>'}).join("")+'</div>'+
+    '<p class="note">Hijri dates are predicted ('+esc(CAL_M.find(m=>m[0]===calS().m)[1])+(calS().adj?", adjusted "+(calS().adj>0?"+":"")+calS().adj:"")+'). Change this in the <a href="#calendar">Islamic Calendar</a> settings to match your local moon sighting.</p></div>';
+  /* recent record */
+  const past=Object.keys(F.days).filter(k=>F.days[k]).sort().reverse().slice(0,12);
+  h+='<div class="card"><h2>Record a fast</h2><form class="xform xinl" data-form="fs-add"><div class="field" style="margin:0;flex:1"><label>Date</label><input type="date" name="d" max="'+tk+'" value="'+tk+'" required></div><button class="btn primary" type="submit">Add</button></form>'+
+    (past.length?'<h3 class="fsub">Recent fasts</h3><div class="xlist">'+past.map(k=>{const g=parseKey(k);const fk=fastKinds(g);return'<div class="xrow"><div><b>'+esc(g.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"}))+'</b><small class="muted">'+esc(hStr(g))+(fk.length?" · "+fk.map(z=>FNAME[z]).join(", "):" · Voluntary")+'</small></div><button class="btn sm" data-act="x-fs-tog" data-v="'+k+'">Remove</button></div>'}).join("")+'</div>':'<p class="note">Fasts you record appear here.</p>')+'</div>';
+  /* occasions with references */
+  const occ=[["mon","Monday","Every Monday"],["thu","Thursday","Every Thursday"],["beed","Ayyam al-Beed","13th, 14th and 15th of every Hijri month (in Dhu al-Hijjah the 13th is a Day of Tashriq)"],["shaw","Six days of Shawwal","Any six days of Shawwal after Eid"],
+    ["arafah","Day of Arafah","9 Dhu al-Hijjah"],["ashura","Day of Ashura","10 Muharram"],["tasua","Tasu'a","9 Muharram, with Ashura"],["muh","The month of Muharram","Fasting in Muharram"],["dawud","The fast of Dawud","Fasting every other day"]];
+  h+='<div class="card"><h2>Sunnah fasting occasions</h2><div class="fs-occ">'+occ.map(o=>'<details><summary><b>'+o[1]+'</b><small class="muted">'+o[2]+'</small></summary><blockquote>'+esc(FREF[o[0]].q)+'</blockquote><a class="xref" href="'+FREF[o[0]].u+'" target="_blank" rel="noopener">'+FREF[o[0]].r+'</a></details>').join("")+'</div>'+
+    '<h3 class="fsub">Days when fasting is not allowed</h3><div class="fs-occ"><details><summary><b>The two Eids</b><small class="muted">1 Shawwal and 10 Dhu al-Hijjah</small></summary><blockquote>'+esc(FREF.eid.q)+'</blockquote><a class="xref" href="'+FREF.eid.u+'" target="_blank" rel="noopener">'+FREF.eid.r+'</a></details>'+
+    '<details><summary><b>Days of Tashriq</b><small class="muted">11, 12 and 13 Dhu al-Hijjah</small></summary><blockquote>'+esc(FREF.tash.q)+'</blockquote><a class="xref" href="'+FREF.tash.u+'" target="_blank" rel="noopener">'+FREF.tash.r+'</a></details></div>'+
+    '<p class="note">English translations as published on sunnah.com. Details of these rulings (for example for pilgrims, or for someone who still owes Ramadan fasts) differ between scholars, so ask a qualified scholar about your situation.</p></div>';
+  h+=fGroup("More",[{e:"📅",t:"Islamic Calendar",d:"Hijri dates and occasions",h:"#calendar"},{e:"⏰",t:"Fasting reminders",d:"A reminder the evening before",soon:1}]);
+  $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
+
+/* ---------- money helpers ---------- */
+const CURS=["AED","INR","SAR","QAR","KWD","OMR","BHD","PKR","BDT","LKR","MYR","IDR","TRY","EGP","USD","EUR","GBP","CAD","AUD"];
+function money(n,c){try{return new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:2}).format(n||0)}catch{return(c||"")+" "+(+n||0).toFixed(2)}}
+const curSel=(name,v,attr)=>'<select '+(attr||'name="'+name+'"')+'>'+CURS.map(c=>'<option'+(c===v?" selected":"")+'>'+c+'</option>').join("")+'</select>';
+const defCur=()=>{const z=state.settings.zakat;if(z&&z.cur)return z.cur;const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");return/Kolkata|Calcutta/.test(tz)?"INR":/Dubai/.test(tz)?"AED":/Riyadh/.test(tz)?"SAR":/Karachi/.test(tz)?"PKR":/London/.test(tz)?"GBP":"AED"};
+
+/* ---------- Zakat ---------- */
+const ZNIS={std:{g:85,s:595,n:"85 g gold / 595 g silver"},alt:{g:87.48,s:612.36,n:"87.48 g gold / 612.36 g silver"}};
+const ZF=[["cash","Cash in hand"],["bank","Bank balances"],["sav","Savings & deposits"],["inv","Eligible investments"],["biz","Business inventory"],["rec","Eligible receivables"],["oth","Other Zakatable assets"]];
+function zS(){const s=state.settings;let z=s.zakat;if(!z||typeof z!=="object")z=s.zakat={};if(!z.cur)z.cur=defCur();if(!["gold","silver"].includes(z.basis))z.basis="silver";if(!ZNIS[z.w])z.w="std";if(!["lunar","solar"].includes(z.rate))z.rate="lunar";
+  if(!["inc","exc"].includes(z.jew))z.jew="inc";if(z.debt==null)z.debt=true;if(!Array.isArray(z.gold)||!z.gold.length)z.gold=[{k:22,w:"",j:false}];if(!Array.isArray(z.saved))z.saved=[];if(!Array.isArray(z.pay))z.pay=[];return z}
+function zCalc(){const z=zS();const g24=xn(z.g24),sp=xn(z.sp);const N=ZNIS[z.w];
+  let gW=0,gJ=0;z.gold.forEach(r=>{const w=xn(r.w)*(+r.k||24)/24;if(r.j)gJ+=w;else gW+=w});const gInc=gW+(z.jew==="inc"?gJ:0);
+  const goldV=xn(z.gman)?xn(z.gman):gInc*g24;const silW=xn(z.sw)+(z.jew==="inc"?xn(z.sj):0);const silV=xn(z.sman)?xn(z.sman):silW*sp;
+  const rows=[["Gold ("+(xn(z.gman)?"your valuation":gInc.toFixed(2)+" g of pure gold")+")",goldV],["Silver ("+(xn(z.sman)?"your valuation":silW.toFixed(2)+" g")+")",silV]].concat(ZF.map(f=>[f[1],xn(z[f[0]])]));
+  const assets=rows.reduce((a,r)=>a+r[1],0);const ded=z.debt?xn(z.debts):0;const net=Math.max(0,assets-ded);
+  const nis=z.basis==="gold"?(g24?N.g*g24:0):(sp?N.s*sp:0);const rate=z.rate==="solar"?0.02577:0.025;
+  let hawl=null;if(z.hawl&&/^\d{4}-\d{2}-\d{2}$/.test(z.hawl)){const s=parseKey(z.hawl);const x=hParts(s);const e=x.y?hToG(x.y+1,x.m,Math.min(x.d,29)):null;if(e){const left=Math.round((e-today0())/864e5);hawl={s,e,left,done:left<=0}}}
+  const above=nis>0&&net>=nis;const zak=above?net*rate:0;return{rows,assets,ded,net,nis,rate,above,zak,hawl,gJ,N,missing:!nis}}
+function renderZakat(){const z=zS();const C=zCalc();const cur=z.cur;
+  let h=fpHead("#home","Zakat Calculator","Calculate and manage your personal Zakat. Results are estimates to help you; ask a qualified scholar when you are unsure.","zakat");
+  h+='<div class="lseg zk-tabs">'+[["calc","Calculator"],["saved","Saved ("+z.saved.length+")"],["pay","Payments ("+z.pay.length+")"]].map(([k,t])=>'<button class="'+((state.zTab||"calc")===k?"on":"")+'" data-act="x-z-tab" data-v="'+k+'">'+t+'</button>').join("")+'</div>';
+  const tab=state.zTab||"calc";
+  if(tab==="saved"){h+=zSavedHTML()}else if(tab==="pay"){h+=zPayHTML()}else{
+  h+='<div class="card zk"><h2>Method</h2><div class="xgrid2"><div class="field"><label>Currency</label>'+curSel("",cur,'data-z="cur"')+'</div><div class="field"><label>Nisab based on</label><select data-z="basis"><option value="silver"'+(z.basis==="silver"?" selected":"")+'>Silver</option><option value="gold"'+(z.basis==="gold"?" selected":"")+'>Gold</option></select></div></div>'+
+    '<div class="field"><label>Nisab weights</label><select data-z="w">'+Object.keys(ZNIS).map(k=>'<option value="'+k+'"'+(z.w===k?" selected":"")+'>'+ZNIS[k].n+'</option>').join("")+'</select></div>'+
+    '<div class="field"><label>Year used for Zakat</label><select data-z="rate"><option value="lunar"'+(z.rate==="lunar"?" selected":"")+'>Hijri (lunar) year · 2.5%</option><option value="solar"'+(z.rate==="solar"?" selected":"")+'>Gregorian (solar) year · 2.577%</option></select></div>'+
+    '<details class="zk-ex"><summary>How these choices differ</summary><ul><li><b>Nisab:</b> the Nisab is 20 mithqal of gold or 200 dirhams of silver. Converted to grams this is usually given as 85 g gold and 595 g silver; some scholars calculate 87.48 g and 612.36 g. Some scholars advise using silver because it is lower and so benefits more of the poor; others use gold, especially when your wealth is mainly money.</li>'+
+    '<li><b>Rate:</b> Zakat is 2.5% for each Hijri year. Some scholars adjust it to about 2.577% if you use the Gregorian year, which is about 11 days longer.</li><li>These are matters of scholarly difference. If you are unsure which applies to you, ask a qualified scholar.</li></ul></details></div>';
+  h+='<div class="card zk"><h2>Gold & silver</h2><div class="xgrid2"><div class="field"><label>Gold price per gram (24K), '+cur+'</label><input type="number" inputmode="decimal" min="0" step="any" data-z="g24" value="'+esc(z.g24||"")+'" placeholder="0"></div>'+
+    '<div class="field"><label>Silver price per gram, '+cur+'</label><input type="number" inputmode="decimal" min="0" step="any" data-z="sp" value="'+esc(z.sp||"")+'" placeholder="0"></div></div>'+
+    '<p class="note" style="margin-top:-4px">Market valuation: enter today\'s price from your local market or bank. Live prices are not connected yet.</p>'+
+    '<h3 class="fsub">Gold you own</h3>'+z.gold.map((r,i)=>'<div class="zk-gr"><div class="field"><label>Weight (g)</label><input type="number" inputmode="decimal" min="0" step="any" data-zg="'+i+'" data-k="w" value="'+esc(r.w||"")+'" placeholder="0"></div>'+
+      '<div class="field"><label>Purity</label><select data-zg="'+i+'" data-k="k">'+[24,22,21,18].map(k=>'<option value="'+k+'"'+(+r.k===k?" selected":"")+'>'+k+'K</option>').join("")+'</select></div>'+
+      '<label class="zk-j"><input type="checkbox" data-zg="'+i+'" data-k="j"'+(r.j?" checked":"")+'> Jewellery I wear</label>'+(z.gold.length>1?'<button class="iconbtn plain" data-act="x-zg-del" data-v="'+i+'" aria-label="Remove">✕</button>':'')+'</div>').join("")+
+    '<button class="btn sm" data-act="x-zg-add">+ Add gold item</button>'+
+    '<div class="field" style="margin-top:12px"><label>Or your own valuation of all gold, '+cur+' (optional)</label><input type="number" inputmode="decimal" min="0" step="any" data-z="gman" value="'+esc(z.gman||"")+'" placeholder="Leave empty to use weight × price"></div>'+
+    '<h3 class="fsub">Silver you own</h3><div class="xgrid2"><div class="field"><label>Silver (g)</label><input type="number" inputmode="decimal" min="0" step="any" data-z="sw" value="'+esc(z.sw||"")+'" placeholder="0"></div><div class="field"><label>Silver jewellery I wear (g)</label><input type="number" inputmode="decimal" min="0" step="any" data-z="sj" value="'+esc(z.sj||"")+'" placeholder="0"></div></div>'+
+    '<div class="field"><label>Or your own valuation of all silver, '+cur+' (optional)</label><input type="number" inputmode="decimal" min="0" step="any" data-z="sman" value="'+esc(z.sman||"")+'" placeholder="Leave empty to use weight × price"></div>'+
+    '<div class="field"><label>Jewellery worn for personal use</label><select data-z="jew"><option value="inc"'+(z.jew==="inc"?" selected":"")+'>Include it (the Hanafi view)</option><option value="exc"'+(z.jew==="exc"?" selected":"")+'>Do not include it (the Maliki, Shafi\'i and Hanbali view)</option></select>'+
+    '<span class="note">Scholars differ here. In the Hanafi school Zakat is due on gold and silver jewellery. In the Maliki, Shafi\'i and Hanbali schools, permissible jewellery worn for personal use is generally exempt. Follow your school or ask a scholar.</span></div></div>';
+  h+='<div class="card zk"><h2>Money & other assets</h2><p class="note" style="margin-top:0">Enter today\'s value in '+cur+'.</p><div class="xgrid2">'+ZF.map(f=>'<div class="field"><label>'+f[1]+'</label><input type="number" inputmode="decimal" min="0" step="any" data-z="'+f[0]+'" value="'+esc(z[f[0]]||"")+'" placeholder="0"></div>').join("")+'</div>'+
+    '<details class="zk-ex"><summary>What counts here</summary><ul><li><b>Eligible investments:</b> shares and funds held for trading count at market value. For long-term shares scholars differ (some count only the Zakatable part of the company); enter the amount you have been advised.</li><li><b>Business inventory:</b> goods held for sale, at their current selling value.</li><li><b>Eligible receivables:</b> money owed to you that you expect to get back.</li><li>Your home, car, furniture and other things you use are not Zakatable.</li></ul></details></div>';
+  h+='<div class="card zk"><h2>Deductions & liabilities</h2><div class="field"><label>Debts and bills due now, '+cur+'</label><input type="number" inputmode="decimal" min="0" step="any" data-z="debts" value="'+esc(z.debts||"")+'" placeholder="0"></div>'+
+    '<label class="toggle"><span>Deduct these debts</span><input type="checkbox" data-z="debt"'+(z.debt?" checked":"")+'></label><p class="note">Scholars differ on whether debts reduce Zakat, and on long-term loans such as a mortgage. Many deduct only what is due now. Ask a scholar if you are unsure.</p></div>';
+  h+='<div class="card zk"><h2>Hawl (one Hijri year)</h2><div class="field"><label>Date your wealth first reached the Nisab</label><input type="date" data-z="hawl" value="'+esc(z.hawl||"")+'"></div><div id="zk-hawl">'+zHawlHTML(C)+'</div>'+
+    '<div class="xrow" style="padding:6px 0 0"><div><b>Zakat due reminder</b><small class="muted">A reminder when your Hawl completes</small></div><em class="ft-soon">Coming soon</em></div></div>';
+  h+='<div class="card zk-res" id="zk-res">'+zResHTML(C)+'</div>';
+  h+='<p class="note" style="text-align:center">This calculator follows the choices you make above. It is a help, not a fatwa. For your own situation, please consult a qualified scholar.</p>'}
+  $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
+function zHawlHTML(C){if(!C.hawl)return'<p class="note" style="margin:0">Add the date to see when your Hawl completes.</p>';const H=C.hawl;
+  return'<p class="cal-dl" style="margin:0"><b>'+(H.done?"Hawl complete":"Hawl in progress: "+H.left+" day"+(H.left===1?"":"s")+" left")+'</b><br><span class="muted">'+esc(hStr(H.s))+' → '+esc(hStr(H.e))+' ('+esc(H.e.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}))+', predicted)</span></p>'}
+function zResHTML(C){const z=zS();const c=z.cur;const pct=(C.rate*100).toFixed(C.rate===0.025?1:3)+"%";
+  let st=C.missing?"Enter the "+(z.basis==="gold"?"gold":"silver")+" price to work out the Nisab.":!C.above?"Your net wealth is below the Nisab, so no Zakat is due.":C.hawl&&!C.hawl.done?"Above the Nisab. Zakat becomes due when your Hawl completes.":"Zakat is due"+(C.hawl?"":" if a full Hijri year has passed")+".";
+  return'<h2>Result</h2><div class="zk-big"><small>Estimated Zakat</small><b class="num">'+money(C.zak,c)+'</b><span>'+esc(st)+'</span></div>'+
+    '<table class="zk-tb"><tbody>'+C.rows.filter(r=>r[1]).map(r=>'<tr><td>'+esc(r[0])+'</td><td class="num">'+money(r[1],c)+'</td></tr>').join("")+
+    '<tr class="t"><td>Total eligible assets</td><td class="num">'+money(C.assets,c)+'</td></tr><tr><td>Eligible deductions</td><td class="num">− '+money(C.ded,c)+'</td></tr>'+
+    '<tr class="t"><td>Net Zakatable wealth</td><td class="num">'+money(C.net,c)+'</td></tr><tr><td>Nisab threshold ('+(z.basis==="gold"?C.N.g+" g gold":C.N.s+" g silver")+')</td><td class="num">'+(C.nis?money(C.nis,c):"–")+'</td></tr>'+
+    '<tr><td>Hawl status</td><td>'+(C.hawl?(C.hawl.done?"Complete":C.hawl.left+" days left"):"Not set")+'</td></tr><tr><td>Rate</td><td class="num">'+pct+'</td></tr>'+
+    '<tr class="t"><td>Estimated Zakat</td><td class="num">'+money(C.zak,c)+'</td></tr></tbody></table>'+
+    (z.jew==="exc"&&C.gJ?'<p class="note">'+C.gJ.toFixed(2)+' g of pure gold in worn jewellery was left out, as you chose.</p>':'')+
+    '<div class="xbtns" style="margin-top:10px"><button class="btn primary" data-act="x-z-save">Save this calculation</button><button class="btn" data-act="x-z-tab" data-v="pay">Record a payment</button></div>'}
+function zSavedHTML(){const z=zS();if(!z.saved.length)return'<div class="card"><p class="note" style="margin:0">Saved calculations appear here, grouped by Hijri year. Use “Save this calculation” on the calculator.</p></div>';
+  const by={};z.saved.slice().sort((a,b)=>b.at-a.at).forEach(s=>{(by[s.hy]=by[s.hy]||[]).push(s)});
+  return Object.keys(by).sort((a,b)=>b-a).map(y=>'<div class="card"><h2>'+y+' AH'+(+y===hParts(today0()).y?" · this year":"")+'</h2><div class="xlist">'+by[y].map(s=>'<div class="xrow"><div><b>'+money(s.zak,s.cur)+'</b><small class="muted">'+esc(new Date(s.at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}))+' · net '+money(s.net,s.cur)+' · Nisab '+(s.nis?money(s.nis,s.cur):"–")+' ('+(s.basis==="gold"?"gold":"silver")+') · '+(s.rate*100).toFixed(s.rate===0.025?1:3)+'%</small></div><button class="btn sm" data-act="x-z-sdel" data-v="'+s.id+'">Delete</button></div>').join("")+'</div></div>').join("")}
+function zPayHTML(){const z=zS();const tk=keyOf(today0());const tot={};z.pay.forEach(p=>{const y=p.d.slice(0,4);(tot[y]=tot[y]||{})[p.cur]=((tot[y]||{})[p.cur]||0)+(+p.amt||0)});
+  let h='<div class="card"><h2>Record a Zakat payment</h2><form class="xform" data-form="z-pay"><div class="xgrid2"><div class="field"><label>Amount</label><input name="amt" type="number" inputmode="decimal" min="0.01" step="any" required></div><div class="field"><label>Currency</label>'+curSel("cur",z.cur)+'</div>'+
+    '<div class="field"><label>Date</label><input name="d" type="date" value="'+tk+'" max="'+tk+'" required></div><div class="field"><label>Paid to (optional)</label><input name="to" maxlength="80"></div></div><div class="field"><label>Note (optional)</label><input name="note" maxlength="140"></div><button class="btn primary" type="submit">Save payment</button></form>'+
+    '<p class="note">Zakat payments are kept separate from your voluntary Sadaqah in the Charity Manager.</p></div>';
+  if(z.pay.length){h+='<div class="card"><h2>Payment history</h2>'+Object.keys(tot).sort().reverse().map(y=>'<p class="cal-dl"><b>'+y+':</b> '+Object.keys(tot[y]).map(c=>money(tot[y][c],c)).join(" + ")+'</p>').join("")+
+    '<div class="xlist">'+z.pay.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(p=>'<div class="xrow"><div><b>'+money(p.amt,p.cur)+'</b><small class="muted">'+esc(parseKey(p.d).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}))+(p.to?" · "+esc(p.to):"")+(p.note?" · "+esc(p.note):"")+'</small></div><button class="btn sm" data-act="x-z-pdel" data-v="'+p.id+'">Delete</button></div>').join("")+'</div></div>'}
+  return h}
+
+/* ---------- Charity Manager (voluntary Sadaqah; separate from Zakat) ---------- */
+const CH_CAT=["General Sadaqah","Feeding the poor","Orphans","Masjid","Education","Water","Medical help","Relief & emergencies","Family & relatives","Other"];
+function chS(){const s=state.settings;let c=s.charity;if(!c||typeof c!=="object")c=s.charity={};if(!Array.isArray(c.recs))c.recs=[];if(!c.goals||typeof c.goals!=="object")c.goals={};if(!c.cur)c.cur=defCur();return c}
+function renderCharity(){const C=chS();const t=today0(),tk=keyOf(t);const mk=tk.slice(0,7),yk=tk.slice(0,4);
+  const sum=(pre,cur)=>C.recs.filter(r=>r.d.startsWith(pre)&&r.cur===cur).reduce((a,r)=>a+(+r.amt||0),0);
+  let h=fpHead("#home","Charity Manager","Record your voluntary Sadaqah and set personal goals. Zakat is kept separately in the Zakat Calculator.","charity");
+  const goal=(k,lbl,pre)=>{const g=C.goals[k];const done=g?sum(pre,g.cur):0;const p=g&&g.amt?Math.min(100,done*100/g.amt):0;
+    return'<div class="ch-goal"><div class="ch-gh"><b>'+lbl+'</b>'+(g?'<span class="num">'+money(done,g.cur)+' of '+money(g.amt,g.cur)+'</span>':'<span class="muted">No goal set</span>')+'</div>'+(g?'<div class="ch-bar"><i style="width:'+p.toFixed(1)+'%"></i></div>':'')+'</div>'};
+  h+='<div class="card"><h2>Goals</h2>'+goal("m","This month ("+t.toLocaleDateString(undefined,{month:"long"})+")",mk)+goal("y","This year ("+yk+")",yk)+
+    '<details class="zk-ex"><summary>Set goals</summary><form class="xform" data-form="ch-goal"><div class="xgrid2"><div class="field"><label>Monthly goal</label><input name="m" type="number" inputmode="decimal" min="0" step="any" value="'+esc(C.goals.m?C.goals.m.amt:"")+'"></div><div class="field"><label>Yearly goal</label><input name="y" type="number" inputmode="decimal" min="0" step="any" value="'+esc(C.goals.y?C.goals.y.amt:"")+'"></div></div>'+
+    '<div class="field"><label>Currency for goals</label>'+curSel("cur",(C.goals.m||C.goals.y||{}).cur||C.cur)+'</div><button class="btn primary" type="submit">Save goals</button></form><p class="note">Progress counts gifts in the goal\'s currency.</p></details></div>';
+  h+='<div class="card"><h2>Record Sadaqah</h2><form class="xform" data-form="ch-add"><div class="xgrid2"><div class="field"><label>Amount</label><input name="amt" type="number" inputmode="decimal" min="0.01" step="any" required></div><div class="field"><label>Currency</label>'+curSel("cur",C.cur)+'</div>'+
+    '<div class="field"><label>Category</label><select name="cat">'+CH_CAT.map(c=>'<option>'+c+'</option>').join("")+'</select></div><div class="field"><label>Date</label><input name="d" type="date" value="'+tk+'" max="'+tk+'" required></div></div>'+
+    '<div class="field"><label>Recipient or organisation (optional)</label><input name="to" maxlength="80"></div><div class="field"><label>Personal note (optional)</label><input name="note" maxlength="140"></div><button class="btn primary" type="submit">Save</button></form></div>';
+  /* this year by category */
+  const byc={};C.recs.filter(r=>r.d.startsWith(yk)).forEach(r=>{const k=r.cat+"|"+r.cur;byc[k]=(byc[k]||0)+(+r.amt||0)});
+  if(Object.keys(byc).length)h+='<div class="card"><h2>'+yk+' by category</h2><div class="tb-per">'+Object.keys(byc).sort((a,b)=>byc[b]-byc[a]).map(k=>{const[c,cu]=k.split("|");return'<div><span>'+esc(c)+'</span><b class="num">'+money(byc[k],cu)+'</b></div>'}).join("")+'</div></div>';
+  h+='<div class="card"><h2>Donation history</h2>'+(C.recs.length?'<div class="xlist">'+C.recs.slice().sort((a,b)=>b.d.localeCompare(a.d)||b.at-a.at).slice(0,state.chMore?1000:20).map(r=>'<div class="xrow"><div><b>'+money(r.amt,r.cur)+' · '+esc(r.cat)+'</b><small class="muted">'+esc(parseKey(r.d).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}))+(r.to?" · "+esc(r.to):"")+(r.note?" · "+esc(r.note):"")+'</small></div><button class="btn sm" data-act="x-ch-del" data-v="'+r.id+'">Delete</button></div>').join("")+'</div>'+
+    (C.recs.length>20&&!state.chMore?'<button class="btn sm" data-act="x-ch-more" style="margin-top:8px">Show all '+C.recs.length+'</button>':''):'<p class="note" style="margin:0">Your Sadaqah records appear here. They are private to you.</p>')+'</div>';
+  h+=fGroup("More",[{e:"⏰",t:"Charity reminders",d:"A gentle reminder to give",soon:1},{e:"⚖️",t:"Zakat Calculator",d:"Obligatory Zakat, kept separately",h:"#zakat"}]);
+  $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
+
+/* ---------- events for the new pages ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='x-']");if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+  if(a==="x-tb-tap"){tbTap();return}
+  if(a==="x-tb-undo"){const T=tbS();const u=tbUndo.pop();const tk=keyOf(today0());const d=T.log[tk]||{};
+    if(u){const id=T.cur;if(d[id]>0){d[id]--;if(!d[id])delete d[id]}T.cur=u[0];T.n=u[1];T.run=u[2]}else if(T.n>0){T.n--;if(d[T.cur]>0){d[T.cur]--;if(!d[T.cur])delete d[T.cur]}}xSave();renderTasbih();return}
+  if(a==="x-tb-reset"){if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to reset";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Reset"}},3000);return}const T=tbS();T.n=0;tbUndo=[];xSave();renderTasbih();toast("Counter reset. Today's total is kept.");return}
+  if(a==="x-tb-tgt"){const T=tbS();T.tgt=+v;xSave();renderTasbih();return}
+  if(a==="x-tb-stop"){const T=tbS();T.run=null;T.n=0;xSave();renderTasbih();return}
+  if(a==="x-tb-run"){const T=tbS();const c=T.cols.find(x=>x.id===v);if(!c)return;T.run={c:c.id,i:0};T.cur=c.it[0][0];T.n=0;tbUndo=[];xSave();location.hash="#tasbih";return}
+  if(a==="x-tb-del"){const T=tbS();T.custom=T.custom.filter(x=>x.id!==v);if(T.cur===v)T.cur="sub";T.cols.forEach(c=>c.it=c.it.filter(i=>i[0]!==v));T.cols=T.cols.filter(c=>c.it.length);xSave();renderTbMine();return}
+  if(a==="x-tb-cdel"){const T=tbS();T.cols=T.cols.filter(x=>x.id!==v);if(T.run&&T.run.c===v)T.run=null;xSave();renderTbMine();return}
+  if(a==="x-qtab"){state.qTab=v;lsSet("alibada.qtab",v);location.hash="#quran";return}
+  if(a==="x-qmode"){state.learn.p.mode=v;learnSave(true);const L=state.learn;location.hash=L.last?"#read/"+L.last.m+L.last.n+"/"+L.last.a:"#read/s1";return}
+  if(a==="x-qprog"){e.preventDefault();const el=$("#aq-prog");el&&el.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"});return}
+  if(a==="x-cal-mode"){state.calV.mode=v;renderCalendar();return}
+  if(a==="x-cal-mv"){const V=state.calV;const d=+v;if(V.mode==="h"){V.m+=d;if(V.m>12){V.m=1;V.y++}if(V.m<1){V.m=12;V.y--}}else{V.gm+=d;if(V.gm>11){V.gm=0;V.gy++}if(V.gm<0){V.gm=11;V.gy--}}renderCalendar();return}
+  if(a==="x-cal-sel"){state.calV.sel=v;renderCalendar();return}
+  if(a==="x-cal-adj"){calS().adj=+v;hMemo.clear();state.calV=null;xSave();renderCalendar();toast("Hijri dates adjusted by "+(+v>0?"+":"")+v);return}
+  if(a==="x-fs-tog"){const F=fastS();if(F.days[v])delete F.days[v];else F.days[v]=1;xSave();render();return}
+  if(a==="x-z-tab"){state.zTab=v;renderZakat();window.scrollTo(0,0);return}
+  if(a==="x-zg-add"){zS().gold.push({k:22,w:"",j:false});xSave();renderZakat();return}
+  if(a==="x-zg-del"){zS().gold.splice(+v,1);xSave();renderZakat();return}
+  if(a==="x-z-save"){const z=zS();const C=zCalc();if(!C.assets){toast("Enter your assets first");return}z.saved.push({id:xid(),at:Date.now(),hy:hParts(today0()).y,cur:z.cur,assets:C.assets,ded:C.ded,net:C.net,nis:C.nis,basis:z.basis,rate:C.rate,zak:C.zak});xSave();renderZakat();toast("Calculation saved");return}
+  if(a==="x-z-sdel"||a==="x-z-pdel"||a==="x-ch-del"){if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Delete"}},3000);return}
+    if(a==="x-ch-del"){const C=chS();C.recs=C.recs.filter(r=>r.id!==v);xSave();renderCharity()}else{const z=zS();const k=a==="x-z-sdel"?"saved":"pay";z[k]=z[k].filter(r=>r.id!==v);xSave();renderZakat()}toast("Deleted");return}
+  if(a==="x-ch-more"){state.chMore=true;renderCharity();return}});
+document.addEventListener("keydown",e=>{if(state.tab==="tasbih"&&state.arg!=="mine"&&(e.code==="Space"||e.key===" ")&&!e.target.closest("input,select,textarea,button,a")){e.preventDefault();tbTap()}});
+document.addEventListener("change",e=>{const el=e.target;if(!el.closest||!el.closest("#view"))return;const x=el.dataset.x;
+  if(x==="tb-cur"){const T=tbS();T.cur=el.value;T.n=0;T.run=null;tbUndo=[];xSave();renderTasbih()}
+  else if(x==="cal-m"){calS().m=el.value;hMemo.clear();state.calV=null;xSave();renderCalendar()}
+  else if(x==="cal-conf"){const c=calS();const h=hParts(today0());const k=h.y+"-"+h.m;if(el.checked)c.conf[k]=1;else delete c.conf[k];xSave();renderCalendar()}
+  else if(el.dataset.z!=null||el.dataset.zg!=null){zInput(el);if(el.tagName==="SELECT"||el.type==="checkbox"||el.dataset.z==="cur")renderZakat()}});
+document.addEventListener("input",e=>{const el=e.target;if(!el.closest||!el.closest("#view"))return;if((el.dataset.z!=null||el.dataset.zg!=null)&&el.tagName==="INPUT"&&el.type!=="checkbox")zInput(el)});
+function zInput(el){const z=zS();if(el.dataset.zg!=null){const r=z.gold[+el.dataset.zg];if(!r)return;const k=el.dataset.k;r[k]=k==="j"?el.checked:k==="k"?+el.value:el.value}
+  else{const k=el.dataset.z;z[k]=el.type==="checkbox"?el.checked:el.value}xSave();const C=zCalc();const r=$("#zk-res");if(r)r.innerHTML=zResHTML(C);const hw=$("#zk-hawl");if(hw)hw.innerHTML=zHawlHTML(C)}
+document.addEventListener("submit",e=>{const f=e.target.closest("form[data-form]");if(!f)return;e.preventDefault();const k=f.dataset.form;const fd=new FormData(f);const g=n=>String(fd.get(n)||"").trim();
+  if(k==="tb-add"){const t=g("t");if(!t)return;tbS().custom.push({id:"c"+xid(),t,ar:g("ar"),m:g("m")});xSave();renderTbMine();toast("Dhikr added")}
+  else if(k==="tb-col"){const n=g("n");const it=[0,1,2,3].map(i=>[g("d"+i),Math.max(1,Math.min(100000,parseInt(g("c"+i))||33))]).filter(x=>x[0]);if(!n||!it.length){toast("Give it a name and at least one dhikr");return}
+    tbS().cols.push({id:"k"+xid(),n,it});xSave();renderTbMine();toast("Collection saved")}
+  else if(k==="fs-add"){const d=g("d");if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;const h=hParts(parseKey(d));if(noFast(h)){toast("Fasting is not allowed on that day");return}fastS().days[d]=1;xSave();renderFasting();toast("Fast recorded")}
+  else if(k==="z-pay"){const amt=xn(g("amt"));const d=g("d");if(!amt||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;zS().pay.push({id:xid(),amt,cur:g("cur"),d,to:g("to"),note:g("note")});xSave();renderZakat();toast("Payment saved")}
+  else if(k==="ch-add"){const amt=xn(g("amt"));const d=g("d");if(!amt||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;const C=chS();C.cur=g("cur");C.recs.push({id:xid(),at:Date.now(),amt,cur:g("cur"),cat:g("cat"),d,to:g("to"),note:g("note")});xSave();renderCharity();toast("Sadaqah recorded. May Allah accept it.")}
+  else if(k==="ch-goal"){const C=chS();const cur=g("cur");const m=xn(g("m")),y=xn(g("y"));if(m)C.goals.m={amt:m,cur};else delete C.goals.m;if(y)C.goals.y={amt:y,cur};else delete C.goals.y;xSave();renderCharity();toast("Goals saved")}});
+
+const PAGES=["add","home","ai","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","today","summary","profile","settings","account","qada","community","friend","chat","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","admin","avatar"];const DEPTH={home:0,ai:0,today:1,alquran:1,dhikr:1,tasbih:2,calendar:1,fasting:1,zakat:1,charity:1,summary:0,learn:1,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2,quran:2,salah:2,knowledge:2,read:3,lesson:3,practice:4,compare:4,madhhab:3,admin:2,avatar:2};
 function route(){if(mauto.on)mautoStop();document.documentElement.classList.remove("mus-lock");if(state.tab==="read"&&qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}state.qNav=(state.qNav||0)+1;state.qCont=null;state.qAy=null;state.mp=null;let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";
   if(h==="add"){state.addQ=arg?"@"+arg:"";state.found=null;lsSet("alibada.addq",state.addQ);history.replaceState(null,"","#community");h="community"}
   if(h==="community"&&FB_ON&&auth){const q=lsGet("alibada.addq","");if(q){state.addQ=q;lsSet("alibada.addq","");setTimeout(()=>{const i=$("#f-fr-q");if(i){i.value=q;findFriend()}},300)}}
-  if(h!=="community"){state.found=null;state.addQ=""}const prev=state.tab;const nt=PAGES.includes(h)?h:"today";
+  if(h!=="community"){state.found=null;state.addQ=""}const prev=state.tab;const nt=PAGES.includes(h)?h:"home";
   if(nt==="qada"&&prev!=="qada"){state.qFrom=["profile","settings"].includes(prev)?"profile":prev==="today"?"today":"summary";state.qShow=14;state.qAnim=true}
   state.qSet=false;if(state.menu){state.menu=false}if(nt!=="community")state.newGroup=false;if(nt!=="profile")state.editProfile=false;if(nt==="avatar"&&prev!=="avatar")AE=null;
-  if(nt==="madhhab"&&prev!=="madhhab")state.mhBack=state.lastHash&&!state.lastHash.startsWith("#madhhab")?state.lastHash:"#salah";if(nt==="practice"&&prev!=="practice")state.slPr=null;state.lastHash=location.hash||"#today";state.tab=nt;state.arg=arg||null;render();window.scrollTo(0,0);
+  if(nt==="madhhab"&&prev!=="madhhab")state.mhBack=state.lastHash&&!state.lastHash.startsWith("#madhhab")?state.lastHash:"#salah";if(nt==="practice"&&prev!=="practice")state.slPr=null;state.lastHash=location.hash||"#home";state.tab=nt;state.arg=arg||null;render();window.scrollTo(0,0);
   const v=$("#view");if(v&&prev&&prev!==nt){v.classList.remove("pg-in","pg-back","pg-fade");void v.offsetWidth;const a=DEPTH[nt]||0,b=DEPTH[prev]||0;v.classList.add(a>b?"pg-in":a<b?"pg-back":"pg-fade")}}
 window.addEventListener("hashchange",route);
 
 /* ---------- tick ---------- */
 setInterval(()=>{checkAlarms();const np=nextPrayer();const el=$("#countdown");if(el&&np)el.outerHTML=cdHTML(np);
-  const nid=np?np.k+np.p.k:"";if(nid!==lastNp){lastNp=nid;if(state.tab==="today"&&!ringing){renderBand();renderToday()}}
+  const nid=np?np.k+np.p.k:"";if(nid!==lastNp){lastNp=nid;if(state.tab==="today"&&!ringing){renderBand();renderToday()}else if(state.tab==="home"&&!ringing)renderDash()}
   if(keyOf(today0())!==lastDay){lastDay=keyOf(today0());state.dayKey=lastDay;render()}},10000);
 let lastDay=keyOf(today0());setInterval(()=>{if(document.visibilityState==="visible")loadCommunity()},60000);let lastNp=(()=>{const n=nextPrayer();return n?n.k+n.p.k:""})();
 setInterval(()=>{if(!state.sheet&&!ringing&&state.tab==="today")renderBand()},60000);
