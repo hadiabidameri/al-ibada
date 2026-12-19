@@ -89,6 +89,46 @@ h3{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute
 .daynav .t{text-align:center}
 .daynav .t b{display:block;font-size:16px}
 .daynav .t small{color:var(--muted)}
+/* Salah Tracker date bar: tap to open a compact month calendar */
+.daynav.dn-cal{position:relative;z-index:40}
+.daynav .t.dbar{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:4px 10px;border-radius:12px;min-width:0}
+.daynav .t.dbar:hover,.daynav .t.dbar[aria-expanded="true"]{background:var(--chip)}
+.daynav .t.dbar .cv{display:inline-block;margin-left:4px;font-size:11px;color:var(--muted);transition:transform .2s}
+.daynav .t.dbar[aria-expanded="true"] .cv{transform:rotate(180deg)}
+.calpop{position:absolute;z-index:30;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:min(320px,calc(100vw - 24px));background:linear-gradient(var(--surface),var(--surface)),var(--bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(14,26,46,.18),var(--shadow);padding:10px 10px 8px;animation:calin .16s ease-out}
+@keyframes calin{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.calpop{animation:none}}
+.calpop .ch{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.calpop .ch b{font-size:15px}
+.calpop .ch .iconbtn{width:34px;height:34px;font-size:16px;border-radius:10px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.calgrid .wd{font-size:11px;color:var(--muted);font-weight:600;padding:2px 0 4px}
+.calgrid button{position:relative;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;height:38px;border-radius:10px;cursor:pointer;padding:0 0 6px}
+.calgrid button:hover:not(:disabled){background:var(--chip)}
+.calgrid button:disabled{color:var(--muted);opacity:.38;cursor:default}
+.calgrid button.today{font-weight:700;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.calgrid button.sel{background:var(--band);color:var(--band-ink);font-weight:700}
+.calgrid button i{position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%}
+.calgrid .c-done i{background:var(--s-ontime)}
+.calgrid .c-miss i{background:var(--s-missed)}
+.calgrid .c-part i{background:none;box-shadow:inset 0 0 0 1.2px var(--gold)}
+.calpop .ckey{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:11px;color:var(--muted);margin-top:6px}
+.calpop .ckey i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.calpop .cfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--muted)}
+.calpop .cfoot button{border:0;background:var(--chip);color:var(--ink);font:inherit;font-weight:600;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer}
+.dtag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:1px;background:var(--chip);color:var(--muted)}
+.dtag.past{background:color-mix(in srgb,var(--s-missed) 14%,transparent)}
+.pill.auto{outline:2px dashed var(--s-missed);outline-offset:2px;opacity:.9}
+.autonote{font-size:12.5px;color:var(--muted);margin:-2px 2px 12px}
+.qpend{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px;text-align:center}
+.qpend div{background:var(--chip);border-radius:12px;padding:8px 2px}
+.qpend b{display:block;font-size:19px}
+.qpend span{font-size:11.5px;color:var(--muted)}
+.qrec{display:grid;grid-template-columns:64px 1fr auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.qrec:first-of-type{border-top:0}
+.qrec small{color:var(--muted);display:block}
+.qrec .st{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.qrec .st.done{color:var(--t-ontime);background:color-mix(in srgb,var(--s-ontime) 14%,transparent)}
 
 /* prayer list */
 .plist{display:flex;flex-direction:column;gap:10px}
@@ -1267,7 +1307,7 @@ const saveLocal=()=>lsSet(LS,{logs:state.logs,settings:state.settings});
 
 let coll=null;const dirty=new Set();let writing=null,flushT=null,firstServer=true;
 function yearSlice(y){const o={};for(const k in state.logs)if(k.startsWith(y+"-"))o[k]=state.logs[k];return o}
-function markDirty(id){saveLocal();if(auth)statsSoon();dirty.add(id);clearTimeout(flushT);flushT=setTimeout(flush,600)}
+function markDirty(id){logRev++;saveLocal();if(auth)statsSoon();dirty.add(id);clearTimeout(flushT);flushT=setTimeout(flush,600)}
 async function flush(){if(!coll||writing)return;
   while(dirty.size){const id=dirty.values().next().value;dirty.delete(id);writing=id;
     const t0=Date.now();const body=id==="settings"?JSON.parse(JSON.stringify(state.settings)):id==="learn"?JSON.parse(JSON.stringify(state.learn)):{days:yearSlice(id.slice(1))};
@@ -1313,7 +1353,7 @@ async function cloudSync(force){if(!FB_ON||!auth)return;if(!force&&Date.now()-la
   try{const remote=await fsGetAll();try{const pr=await fsReq("");const f=pr.fields||{};if(f.handle&&f.handle.stringValue)auth.handle=f.handle.stringValue;if(f.phone&&f.phone.stringValue)auth.phone=f.phone.stringValue;if(f.av&&"stringValue"in f.av){auth.av=f.av.stringValue;lsSet("alibada.av",auth.av)}else if(lsGet("alibada.av","")&&lsGet("alibada.cloudUid","")!==auth.uid){auth.av=lsGet("alibada.av","");fsSet("users/"+auth.uid,{av:auth.av},["av"]).catch(()=>{})}lsSet(AUTH_LS,auth)}catch{}const merge=lsGet("alibada.cloudUid","")!==auth.uid;let changed=false;
     for(const id in remote){if(!merge&&id!=="learn"&&(dirty.has(id)||writing===id))continue;if(applyRemote(id,remote[id],merge))changed=true}
     if(merge){new Set(Object.keys(state.logs).map(k=>k.slice(0,4))).forEach(y=>dirty.add("y"+y));dirty.add("settings");dirty.add("learn");lsSet("alibada.cloudUid",auth.uid);fsProfile().catch(()=>{})}
-    coll=fbColl;setSync("ok");if(changed){saveLocal();render()}if(dirty.size)flush();ensureAwardStart();
+    coll=fbColl;setSync("ok");loadAcctCreated();if(changed){saveLocal();render()}if(dirty.size)flush();ensureAwardStart();
     if(merge)publishEmail();publishStats();loadCommunity(true)}
   catch(e){if(auth)setSync("err")}}
 async function signOut(silent){if(auth)lsSet("alibada.av","");if(coll===fbColl&&dirty.size){try{clearTimeout(flushT);await flush()}catch{}}
@@ -1369,6 +1409,41 @@ async function initDb(){
     },()=>{clearTimeout(timer);setSync("err")});
   }catch(e){}}
 
+/* ---------- Tracking start + automatic "Not prayed" ----------
+   Tracking starts on the date the Al Ibada account was created: the createdAt timestamp of the Firebase
+   Authentication account (accounts:lookup), converted to the user's configured time zone (settings.tz).
+   It is read from the auth server, never from first sign-in, first open, install or the first log, so it
+   is the same on every device and after signing out and in. Without a signed-in account (or until the
+   date can be read) nothing is auto-marked and a note says why.
+   A prayer day D ends at Fajr of D+1 (settings.tz, calculated times, DST-aware). Every one of the five
+   prayers from the tracking start up to the last ended prayer day that has NO status is treated as
+   "Not prayed". This is derived on read (never written over records), so it is idempotent, works
+   offline, never duplicates, never overwrites a recorded status, and gives the same answer on every
+   device. Logging any status replaces it; clearing a past status makes it Not prayed again. */
+const ACCT_LS="alibada.acct";let acct=lsGet(ACCT_LS,null);let acctBusy=false;
+function acctCreated(){return FB_ON&&auth&&acct&&acct.uid===auth.uid&&+acct.created>0?+acct.created:0}
+async function loadAcctCreated(){if(!FB_ON||!auth||acctBusy)return;acctBusy=true;
+  try{const j=await fbPost("lookup",{idToken:await idToken()});const u=(j.users||[])[0]||{};const c=+u.createdAt;
+    if(auth&&u.localId===auth.uid&&c>0){const ch=!acct||acct.uid!==auth.uid||+acct.created!==c;acct={uid:auth.uid,created:c};lsSet(ACCT_LS,acct);if(ch){logRev++;render()}}}
+  catch(e){}finally{acctBusy=false}}
+function tzParts(ms){try{const f=new Intl.DateTimeFormat("en-US",{timeZone:state.settings.tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+    const p={};f.formatToParts(new Date(ms)).forEach(x=>p[x.type]=x.value);return{k:p.year+"-"+p.month+"-"+p.day,h:(+p.hour%24)+(+p.minute)/60}}
+  catch{const d=new Date(ms);return{k:keyOf(d),h:d.getHours()+d.getMinutes()/60}}}
+function trackStart(){const c=acctCreated();return c?tzParts(c).k:""}
+function lastClosedKey(now){const n=tzParts(now||Date.now());const f=prayerTimes(n.k).fajr;return keyOf(addDays(parseKey(n.k),isNaN(f)||n.h>=f?-1:-2))}
+let logRev=0,effC=null;
+function effLogs(){const ts=trackStart(),lc=ts?lastClosedKey():"";const sig=logRev+"|"+ts+"|"+lc+"|"+state.settings.tz;
+  if(effC&&effC.sig===sig)return effC.logs;const out={},auto={};
+  for(const k in state.logs)if(!ts||k>=ts)out[k]=state.logs[k];
+  if(ts&&lc>=ts)for(let d=parseKey(ts),e=parseKey(lc);d<=e;d=addDays(d,1)){const k=keyOf(d),day=state.logs[k]||{};let x=null;
+    PRAYERS.forEach(p=>{if(!day[p.k]){x=x||Object.assign({},day);x[p.k]="missed";(auto[k]||(auto[k]={}))[p.k]=1}});if(x)out[k]=x}
+  effC={sig,logs:out,auto};return out}
+const isAuto=(k,pk)=>{effLogs();return!!(effC.auto[k]&&effC.auto[k][pk])};
+const autoCount=()=>{effLogs();let n=0;for(const k in effC.auto)n+=Object.keys(effC.auto[k]).length;return n};
+function preStartMissed(){const ts=trackStart();let n=0;if(ts)for(const k in state.logs)if(k<ts)for(const p of PRAYERS)if(state.logs[k][p.k]==="missed")n++;return n}
+function trackNote(){if(!FB_ON)return"Missed prayers are counted automatically for signed-in Al Ibada accounts. Here only prayers you log as Not prayed are counted.";
+  if(!auth)return"Log in to your Al Ibada account so unlogged prayers are counted automatically from the day your account was created.";
+  if(!acctCreated())return"Your account creation date could not be read yet (you may be offline). Until it loads, only prayers logged as Not prayed are counted.";return""}
 function setStatus(dateKey,pk,s){const jum=pAt(dateKey,pk).jum;
   const day=Object.assign({},state.logs[dateKey]||{});
   if(s)day[pk]=s;else delete day[pk];
@@ -1429,7 +1504,7 @@ function passed(dateKey,pk){const tk=keyOf(today0());if(dateKey<tk)return true;i
 function blank(){return{missed:0,late:0,ontime:0,jamaah:0,none:0}}
 function computeStats(logs,start,end){
   const tot=blank(),per={},days=[];PRAYERS.forEach(p=>per[p.k]=blank());
-  const tk=keyOf(today0());const ks=Object.keys(logs);const first=ks.length?ks.reduce((a,b)=>a<b?a:b):tk;
+  const tk=keyOf(today0());const ks=Object.keys(logs);const ts=logs===sampleLogs?"":trackStart();const first=ts||(ks.length?ks.reduce((a,b)=>a<b?a:b):tk);
   for(let d=new Date(start);d<=end;d=addDays(d,1)){const k=keyOf(d);const day={key:k,date:new Date(d),c:blank(),s:{},future:k>tk||k<first,jum:!!(logs[k]&&logs[k].dhuhr&&isFri(k)&&(logs[k].jumuah||k>=JUMUAH_FROM))};
     if(!day.future)PRAYERS.forEach(p=>{const s=(logs[k]||{})[p.k];
       if(s){tot[s]++;per[p.k][s]++;day.c[s]++;day.s[p.k]=s}
@@ -1524,10 +1599,31 @@ function qcCard(){const c=qcState(),q=normQada(state.settings.qada);
     '<p class="note" style="margin-top:-4px">Days with no prayer due are for periods such as menstruation. Leave 0 if it doesn\'t apply.</p>'+
     '<div id="qc-result">'+qcResultHTML()+'</div>'+
     '<div class="field" style="margin:14px 0 0"><label for="f-qc-perday">How many Qada will you pray each day?</label><select id="f-qc-perday" data-qperday="1">'+[1,2,3,4,5,6,8,10,15,20,25,30].map(n=>'<option value="'+n+'"'+(q.perDay===n?" selected":"")+'>'+n+' a day</option>').join("")+'</select></div></div>'}
-function qadaCounts(){const q=normQada(state.settings.qada);const missed={};PRAYERS.forEach(p=>missed[p.k]=0);
-  for(const k in state.logs)for(const p of PRAYERS)if(state.logs[k][p.k]==="missed")missed[p.k]++;
+function qadaCounts(){const q=normQada(state.settings.qada);const missed={};PRAYERS.forEach(p=>missed[p.k]=0);const L=effLogs();
+  for(const k in L)for(const p of PRAYERS)if(L[k][p.k]==="missed")missed[p.k]++;
   const owe={};let total=0,done=0;PRAYERS.forEach(p=>{owe[p.k]=Math.max(0,q.backlog[p.k]+missed[p.k]-q.madeUp[p.k]);total+=owe[p.k];done+=q.madeUp[p.k]});
   return{q,missed,owe,total,done}}
+function qadaLedger(){const q=normQada(state.settings.qada),L=effLogs();const rows=[];
+  PRAYERS.forEach(p=>{const miss=Object.keys(L).filter(k=>L[k][p.k]==="missed").sort();
+    const dated=[];Object.keys(q.log).sort().forEach(d=>{for(let i=0;i<(q.log[d][p.k]||0);i++)dated.push(d)});
+    const C=Math.max(0,q.madeUp[p.k]);const comp=C>=dated.length?Array(C-dated.length).fill("").concat(dated):dated.slice(dated.length-C);
+    const B=Math.max(0,q.backlog[p.k]);// entered-manually (older) prayers are owed first
+    miss.forEach((k,j)=>{const i=B+j;rows.push({k,p:p.k,auto:isAuto(k,p.k),done:i<comp.length,on:i<comp.length?comp[i]:""})})});
+  return rows.sort((a,b)=>a.k<b.k?1:a.k>b.k?-1:PRAYERS.findIndex(x=>x.k===a.p)-PRAYERS.findIndex(x=>x.k===b.p))}
+function qadaRecordCard(){const rows=qadaLedger();const show=state.qrShow||12;const pre=preStartMissed();const ts=trackStart();
+  let h='<div class="card" id="qada-rec"><h3>Missed prayer record</h3><p class="note" style="margin-top:0">Every missed prayer keeps its date. When you make up a prayer, the oldest one you owe for that prayer is marked made up. Nothing is deleted.</p>';
+  if(!rows.length)h+='<p class="note" style="margin:0">No dated missed prayers.</p>';
+  else h+=rows.slice(0,show).map(r=>'<div class="qrec"><b>'+pn(r.p)+'</b><span>'+esc(fmtD(r.k,{weekday:"short",day:"numeric",month:"short",year:"numeric"}))+'<small>'+(r.auto?"Not logged by the end of the prayer day":"Logged as Not prayed")+'</small></span>'+
+    (r.done?'<span class="st done">Made up'+(r.on?' · '+esc(fmtD(r.on,{day:"numeric",month:"short"})):'')+'</span>':'<span class="st">Pending</span>')+'</div>').join("")+
+    (rows.length>show?'<button class="btn" style="width:100%;margin-top:8px" data-act="qrmore">Show more</button>':'');
+  if(ts)h+='<p class="note" style="margin:10px 0 0">Tracking started on '+esc(fmtD(ts,{day:"numeric",month:"long",year:"numeric"}))+', the day your Al Ibada account was created.'+(pre?' '+pre+' prayer'+(pre===1?'':'s')+' logged as Not prayed before that date '+(pre===1?'is':'are')+' kept in your history but not counted. Add them under Edit counts if you owe them.':'')+'</p>';
+  else{const n=trackNote();if(n)h+='<p class="note" style="margin:10px 0 0">'+esc(n)+'</p>'}
+  return h+'</div>'}
+function qadaPendingCard(){const Q=qadaCounts();const n=trackNote();
+  return'<a class="card qsum" href="#qada" id="qada-pending" aria-label="Open Qada page"><div class="row between"><h3 style="margin:0">Prayers to Make Up (Qada)</h3><span class="qopen">Open ›</span></div>'+
+    '<div class="headline" style="margin-top:6px">'+(Q.total?'<b class="num">'+Q.total.toLocaleString()+'</b> pending Qada prayer'+(Q.total===1?'':'s'):'<b style="color:var(--t-jamaah)">Nothing pending.</b> Alhamdulillah.')+'</div>'+
+    '<div class="qpend">'+PRAYERS.map(p=>'<div><b class="num"'+(Q.owe[p.k]?'':' style="color:var(--t-jamaah)"')+'>'+Q.owe[p.k].toLocaleString()+'</b><span>'+p.n+'</span></div>').join("")+'</div>'+
+    '<p class="note" style="margin:8px 0 0">All missed prayers'+(trackStart()?' since '+esc(fmtD(trackStart(),{day:"numeric",month:"short",year:"numeric"}))+' (logged as Not prayed or left unlogged after the prayer day ended)':' logged as Not prayed')+(PRAYERS.some(p=>Q.q.backlog[p.k])?', plus older ones you entered':'')+', minus '+Q.done.toLocaleString()+' made up.'+(n?' '+esc(n):'')+'</p></a>'}
 function qadaCard(){const Q=qadaCounts();const max=Math.max(1,...PRAYERS.map(p=>Q.owe[p.k]));
   return'<div class="card" id="qada"><div class="row between" style="align-items:flex-start"><div><h3 style="margin-bottom:4px">Prayers to make up · Qada</h3>'+
     '<div class="headline">'+(Q.total?'You have <b class="num" style="color:var(--ink)">'+Q.total.toLocaleString()+'</b> prayer'+(Q.total===1?"":"s")+' to make up.':'<b style="color:var(--t-jamaah)">Nothing to make up.</b> Alhamdulillah.')+'</div></div>'+
@@ -1544,7 +1640,7 @@ function qadaAdd(q,p,m,src){const e={d:keyOf(today0()),src:src||"manual"};let an
   if(m){const c={};for(const k in m)if(m[k]){c[k]=m[k];any=true}if(Object.keys(c).length)e.m=c}
   if(any){q.adds.push(e);if(q.adds.length>400)q.adds=q.adds.slice(-400)}}
 function qadaData(){const Q=qadaCounts(),q=Q.q;const days={};const D=k=>days[k]||(days[k]={k,miss:[],made:{},adds:[]});
-  for(const k in state.logs)for(const p of PRAYERS)if(state.logs[k][p.k]==="missed")D(k).miss.push(p.k);
+  {const L=effLogs();for(const k in L)for(const p of PRAYERS)if(L[k][p.k]==="missed")D(k).miss.push(p.k)}
   for(const k in q.log)Object.assign(D(k).made,q.log[k]);
   q.adds.forEach(a=>D(a.d).adds.push(a));
   const keys=Object.keys(days).sort().reverse();
@@ -1560,7 +1656,7 @@ function qadaData(){const Q=qadaCounts(),q=Q.q;const days={};const D=k=>days[k]|
   const manual=sumObj(q.backlog),logged=sumObj(Q.missed);
   return Object.assign(Q,{days,keys,early,todayN,streak,best,bestK,avg30:last30/30,manual,logged,ever:manual+logged})}
 function qBuckets(mode){const q=normQada(state.settings.qada);const out=[];const t=today0();
-  const missOn=k=>{const d=state.logs[k];return d?PRAYERS.filter(p=>d[p.k]==="missed").length:0};
+  const L=effLogs();const missOn=k=>{const d=L[k];return d?PRAYERS.filter(p=>d[p.k]==="missed").length:0};
   if(mode==="months"){for(let i=11;i>=0;i--){const m=new Date(t.getFullYear(),t.getMonth()-i,1);const b={l:m.toLocaleDateString(undefined,{month:"narrow"}),t:m.toLocaleDateString(undefined,{month:"long",year:"numeric"}),made:0,miss:0};
       const n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();for(let d=1;d<=n;d++){const k=keyOf(new Date(m.getFullYear(),m.getMonth(),d));b.made+=logTot(q.log[k]);b.miss+=missOn(k)}out.push(b)}}
   else{const n=mode==="week"?7:30;for(let i=n-1;i>=0;i--){const d=addDays(t,-i),k=keyOf(d);out.push({l:n===7?d.toLocaleDateString(undefined,{weekday:"narrow"}):(i%5===0?String(d.getDate()):""),t:d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}),made:logTot(q.log[k]),miss:missOn(k),today:i===0})}}
@@ -1587,14 +1683,16 @@ function qDayHTML(d,i){const made=logTot(d.made),miss=d.miss.length;let addN=0,a
   const tk=keyOf(today0());const lbl=d.k===tk?"Today":d.k===keyOf(addDays(today0(),-1))?"Yesterday":fmtD(d.k);
   let c='';
   if(made)c+='<span class="qchip made"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Made up '+made+'<small>'+Object.entries(d.made).filter(([,n])=>n).map(([k,n])=>k==="_"?"prayer not recorded":pn(k)+(n>1?" ×"+n:"")).join(" · ")+'</small></span>';
-  if(miss)c+='<span class="qchip miss">+'+miss+' not prayed · from your log<small>'+d.miss.map(pn).join(" · ")+'</small></span>';
+  {const au=d.miss.filter(pk=>isAuto(d.k,pk)),lg=d.miss.filter(pk=>!isAuto(d.k,pk));
+  if(lg.length)c+='<span class="qchip miss">+'+lg.length+' not prayed · from your log<small>'+lg.map(pn).join(" · ")+'</small></span>';
+  if(au.length)c+='<span class="qchip miss">+'+au.length+' not logged by the end of the day<small>'+au.map(pn).join(" · ")+'</small></span>'}
   d.adds.forEach(a=>{const ap=sumObj(a.p),am=sumObj(a.m);const src=a.src==="calc"?"from calculator":"entered manually";
     if(ap)c+='<span class="qchip man">'+(ap>0?"+":"−")+Math.abs(ap).toLocaleString()+' '+src+'<small>'+Object.entries(a.p).map(([k,n])=>pn(k)+" "+(n>0?"+":"−")+Math.abs(n)).join(" · ")+'</small></span>';
     if(am)c+='<span class="qchip man">Made-up count '+(am>0?"+":"−")+Math.abs(am)+' · entered manually<small>'+Object.entries(a.m).map(([k,n])=>pn(k)+" "+(n>0?"+":"−")+Math.abs(n)).join(" · ")+'</small></span>'});
   return'<div class="qday" style="--c:'+col+';animation-delay:'+Math.min(i,12)*30+'ms"><i class="qdot"></i><div><div class="qd-date"><b>'+esc(lbl)+'</b> <small>'+esc(d.k===tk||lbl==="Yesterday"?fmtD(d.k,{day:"numeric",month:"short"})+" · ":"")+esc(hijri(parseKey(d.k)))+'</small></div><div class="qd-items">'+c+'</div></div>'+
     '<b class="qnet num" style="color:'+(net>0?"var(--ink)":net<0?"var(--t-jamaah)":"var(--muted)")+'" title="Change in prayers to make up">'+(net>0?"+":net<0?"−":"")+Math.abs(net).toLocaleString()+'</b></div>'}
 function qadaSummaryCard(start,end,word){const q=normQada(state.settings.qada);const Q=qadaCounts();let made=0,miss=0,man=0;const b=[];
-  const tk=keyOf(today0());let i=0;for(let d=new Date(start);d<=end;d=addDays(d,1),i++){const k=keyOf(d);const m=logTot(q.log[k]);const x=state.logs[k]?PRAYERS.filter(p=>state.logs[k][p.k]==="missed").length:0;made+=m;miss+=x;
+  const tk=keyOf(today0());let i=0;for(let d=new Date(start);d<=end;d=addDays(d,1),i++){const k=keyOf(d);const m=logTot(q.log[k]);const EL=effLogs()[k];const x=EL?PRAYERS.filter(p=>EL[p.k]==="missed").length:0;made+=m;miss+=x;
     b.push({made:m,miss:x,l:word==="week"?d.toLocaleDateString(undefined,{weekday:"narrow"}):word==="month"?(d.getDate()%5===1?String(d.getDate()):""):"",t:fmtD(k),today:k===tk})}
   q.adds.forEach(a=>{const dd=parseKey(a.d);if(dd>=start&&dd<=end)man+=sumObj(a.p)});
   let bars=b;if(b.length>40){bars=[];for(let i=0;i<b.length;i+=7){const s=b.slice(i,i+7);bars.push({made:s.reduce((a,x)=>a+x.made,0),miss:s.reduce((a,x)=>a+x.miss,0),l:"",t:"Week of "+s[0].t,today:s.some(x=>x.today)})}}
@@ -1640,7 +1738,7 @@ function renderQada(anim){const Q=qadaData(),q=Q.q;const tk=keyOf(today0());cons
       (sumObj(Q.early.m)?'<span class="qchip made">Made up '+sumObj(Q.early.m).toLocaleString()+(Q.early.m._?'':'<small>'+Object.entries(Q.early.m).map(([k,n])=>pn(k)+" "+n).join(" · ")+'</small>')+'</span>':'')+'</div></div><span></span></div>':'')+
     '</div>'+(ks.length>show?'<button class="btn" style="width:100%;margin-top:4px" data-act="qmore">Show more days</button>':''):'<p class="note" style="margin:0">Nothing yet. When you log a prayer as Not prayed, or make up a Qada, it shows here with its date.</p>')+
     '<p class="note" style="margin:10px 0 0"><b style="color:var(--ink)">+</b> adds to what you owe, <b style="color:var(--t-jamaah)">−</b> takes away.</p></div>';
-  h+=qadaManageCard();h+=qcCard();
+  h+=qadaRecordCard();h+=qadaManageCard();h+=qcCard();
   $("#view").innerHTML=h;if(anim)countUp()}
 function countUp(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   document.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count;if(!to)return;const t0=performance.now();
@@ -1692,7 +1790,7 @@ function medalTally(){const S=state.settings,t={gold:0,silver:0,bronze:0,grow:0}
   for(let m=monday(addDays(today0(),-7));m>=start;m=addDays(m,-7))t[weekAward(m).medal]++;return t}
 function badgeTally(){const S=state.settings,t={fajr:0,masjid:0,rising:0,qada:0,perfect:0};if(!S.awardStart)return t;const start=parseKey(S.awardStart);
   for(let m=monday(addDays(today0(),-7));m>=start;m=addDays(m,-7)){const w=weekAward(m);BADGES.forEach(b=>{if(w.badges[b.k])t[b.k]++});t.perfect+=w.perfect}return t}
-function myStats(){const w=weekAward(monday(today0()));const r=periodRange("month",today0());const mt=computeStats(state.logs,r.start,r.end).tot;
+function myStats(){const w=weekAward(monday(today0()));const r=periodRange("month",today0());const mt=computeStats(effLogs(),r.start,r.end).tot;
   let prayed=0;for(const k in state.logs)for(const p of PRAYERS){const s=state.logs[k][p.k];if(s&&s!=="missed")prayed++}
   const last7=[];for(let i=6;i>=0;i--){const d=state.logs[keyOf(addDays(today0(),-i))]||{};last7.push(PRAYERS.map(p=>d[p.k]||"").join(","))}
   return{name:myName(),handle:auth.handle||"",av:auth.av||"",city:state.settings.city,updated:new Date(),week:{points:w.points,medal:w.medal,jamaah:w.c.jamaah,ontime:w.c.ontime,late:w.c.late,missed:w.c.missed+w.c.none,perfect:w.perfect,badges:BADGES.filter(b=>w.badges[b.k]).map(b=>b.k)},
@@ -1995,23 +2093,25 @@ function playAlarmSound(){if(!audioCtx)return;const S=state.settings;const s=SOU
   s.notes.forEach(([f,dt])=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=s.type;o.frequency.value=f;
     g.gain.setValueAtTime(0,t0+dt);g.gain.linearRampToValueAtTime(v,t0+dt+.03);g.gain.exponentialRampToValueAtTime(.001,t0+dt+s.dur);o.connect(g).connect(audioCtx.destination);o.start(t0+dt);o.stop(t0+dt+s.dur+.1)})}
 function renderToday(){
-  const S=state.settings,k=state.dayKey,tk=keyOf(today0()),T=prayerTimes(k),day=state.logs[k]||{},d=parseKey(k);
+  const S=state.settings,tk=keyOf(today0()),ts0=trackStart();if(ts0&&state.dayKey<ts0)state.dayKey=ts0<tk?ts0:tk;if(state.dayKey>tk)state.dayKey=tk;
+  const k=state.dayKey,T=prayerTimes(k),day=state.logs[k]||{},d=parseKey(k);
   const np=nextPrayer();const isToday=k===tk;
   const label=isToday?"Today":k===keyOf(addDays(today0(),-1))?"Yesterday":d.toLocaleDateString(undefined,{weekday:"long"});
   let h='';
   if(!S.setupSeen)h+='<div class="banner"><span>Prayer times are set for <b>'+esc(S.city)+'</b>. Change your city in Settings if that is wrong.</span><span class="btnrow2"><a class="btn" href="#prefs" data-act="seen">Settings</a><button class="bx" data-act="seenx" aria-label="Close">✕</button></span></div>';
   if(S.alarmsOn&&!audioReady&&!NATIVE)h+='<div class="banner" id="sound-banner"><span>Tap here once so alarms can play sound while this page is open.</span><button class="btn" data-act="unlock">Enable sound</button></div>';
-  h+='<div class="daynav"><button class="iconbtn" data-act="day" data-n="-1" aria-label="Previous day">‹</button>'+
-    '<div class="t"><b>'+esc(label)+'</b><small>'+esc(d.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}))+' · '+esc(hijri(d))+'</small></div>'+
+  h+='<div class="daynav dn-cal"><button class="iconbtn" data-act="day" data-n="-1" aria-label="Previous day" '+(ts0&&k<=ts0?"disabled":"")+'>‹</button>'+
+    '<button class="t dbar" data-act="cal" aria-haspopup="dialog" aria-expanded="'+(!!state.calOpen)+'" aria-label="Choose a date. Showing '+esc(d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+'"><b>'+esc(label)+(isToday?'':'<span class="dtag past">Past</span>')+'<span class="cv" aria-hidden="true">▾</span></b><small>'+esc(d.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}))+' · '+esc(hijri(d))+'</small></button>'+
+    (state.calOpen?calPopHTML():'')+
     '<button class="iconbtn" data-act="day" data-n="1" aria-label="Next day" '+(isToday?"disabled":"")+'>›</button></div>';
   h+='<div class="plist">';
-  PRAYERS.forEach(p0=>{const p=pAt(k,p0.k);const s=day[p.k];const isNext=isToday&&np&&np.k===k&&np.p.k===p.k;const can=passed(k,p.k);
+  let anyAuto=false;PRAYERS.forEach(p0=>{const p=pAt(k,p0.k);const s=day[p.k];const au=!s&&isAuto(k,p.k);if(au)anyAuto=true;const isNext=isToday&&np&&np.k===k&&np.p.k===p.k;const can=passed(k,p.k);
     const al=S.alarmsOn&&S.alarms[p.k];const op=state.expanded===p.k;
-    h+='<div class="prayer'+(isNext?" next-p":"")+(op?" open":"")+(p.jum?" jum":"")+'" id="row-'+p.k+'"><div class="stripe" style="background:'+(s?"var(--g-"+s+")":"var(--s-none)")+(p.jum?";grid-row:1/span "+(2+(op?1:0)+(op&&s?1:0)):"")+'"></div>'+
+    h+='<div class="prayer'+(isNext?" next-p":"")+(op?" open":"")+(p.jum?" jum":"")+'" id="row-'+p.k+'"><div class="stripe" style="background:'+(s?"var(--g-"+s+")":au?"var(--g-missed)":"var(--s-none)")+(p.jum?";grid-row:1/span "+(2+(op?1:0)+(op&&s?1:0)):"")+'"></div>'+
       '<button class="pmain" data-act="open" data-p="'+p.k+'"'+(p.jum?' aria-label="'+esc(p.full)+'"':"")+'><span class="pname">'+(p.jum?'<b class="jmn">'+JIC+esc(p.n):'<b>'+esc(p.n))+'</b><span class="ar">'+p.ar+'</span>'+'</span>'+
       '<span class="ptime num">'+(p.jum?'<span class="jtag">Friday</span> Dhuhr begins ':"")+esc(fmtH(T[p.k]))+(isNext?'<span class="tag">Next</span>':"")+'</span></button>'+
       '<button class="bell'+(al?" on":"")+'" data-act="bell" data-p="'+p.k+'" aria-label="'+(al?"Turn off":"Turn on")+' '+p.n+' alarm" aria-pressed="'+(al?"true":"false")+'">'+(al?bellSVG:bellOffSVG)+'</button>'+
-      '<button class="pill '+(s?"s-"+s+" ico":"")+(justLogged===p.k?" pop":"")+'" data-act="open" data-p="'+p.k+'" aria-expanded="'+(state.expanded===p.k)+'"'+(s?' aria-label="'+esc(p.n)+': '+esc(stName(k,p.k,s))+'. Tap to change" title="'+esc(stName(k,p.k,s))+'"':"")+'>'+(s?ICONS[s]:(can?"Tap to log":'<span class="lock">🔒 '+esc(fmtH(T[p.k]))+'</span>'))+'</button>'+
+      '<button class="pill '+(s?"s-"+s+" ico":au?"s-missed ico auto":"")+(justLogged===p.k?" pop":"")+'" data-act="open" data-p="'+p.k+'" aria-expanded="'+(state.expanded===p.k)+'"'+(s?' aria-label="'+esc(p.n)+': '+esc(stName(k,p.k,s))+'. Tap to change" title="'+esc(stName(k,p.k,s))+'"':au?' aria-label="'+esc(p.n)+': Not prayed, not logged by the end of the prayer day. Tap to change" title="Not prayed (not logged by the end of the prayer day)"':"")+'>'+(s?ICONS[s]:au?ICONS.missed:(can?"Tap to log":'<span class="lock">🔒 '+esc(fmtH(T[p.k]))+'</span>'))+'</button>'+
       (p.jum?'<div class="jinfo">'+(jmNote()?'<b>'+esc(jmNote())+'</b> · time you entered. <a href="#prefs" data-jmset="1">Change</a>':'The time above is when Dhuhr begins (calculated), not a mosque time. <a href="#prefs" data-jmset="1">Add your mosque\'s Jumu\'ah time</a>')+'</div>':"")+
       (state.expanded===p.k?'<div class="popts" role="group" aria-label="How did you pray '+esc(p.n)+'?">'+stList(k,p.k).map(st=>'<button class="lopt s-'+st.k+(s===st.k?" sel":"")+'" data-act="pick" data-p="'+p.k+'" data-s="'+st.k+'" aria-pressed="'+(s===st.k)+'">'+ICONS[st.k]+'<span>'+st.n+'</span>'+(s===st.k?'<i class="tick">✓</i>':"")+'</button>').join("")+'</div>'+
         (s?'<button class="pclear" data-act="pick" data-p="'+p.k+'" data-s="">Clear</button>':""):"")+'</div>';
@@ -2021,8 +2121,9 @@ function renderToday(){
         '<button class="bell'+(sal?" on":"")+'" data-act="bell" data-p="sunrise" aria-label="'+(sal?"Turn off":"Turn on")+' sunrise alarm" aria-pressed="'+(sal?"true":"false")+'">'+(sal?bellSVG:bellOffSVG)+'</button>'+
         '<span class="sunnote">'+(up&&Date.now()>=atDate(k,T.fajr).getTime()?"Fajr ends in "+fmtDur(atDate(k,T.sunrise)-Date.now()):"Fajr time ends")+'</span></div>'}});
   h+='</div>';justLogged=null;
+  if(anyAuto)h+='<p class="autonote">Prayers with a dashed outline were not logged by the end of the prayer day, so they count as Not prayed and are added to Qada. Tap one to change it.</p>';
   // day ring + week glance
-  const wr=periodRange("week",today0());const ws=computeStats(state.logs,wr.start,wr.end).tot;
+  const wr=periodRange("week",today0());const ws=computeStats(effLogs(),wr.start,wr.end).tot;
   h+='<div class="card dayring">'+ring(day,120)+'<div class="txt"><h3>This week so far</h3><div class="headline">'+sentence(ws)+'</div>'+
     '<a class="btn" style="display:inline-block;margin-top:10px;text-decoration:none" href="#summary">See full summary</a></div></div>';
   h+=awardCard();
@@ -2031,6 +2132,21 @@ function renderToday(){
   h+='<div class="salah-more">'+salahMoreHTML()+'</div>';
   $("#view").innerHTML=h}
 
+function calDayState(k,tk,L){if(k>tk)return"";const x=L[k];const st=PRAYERS.map(p=>x&&x[p.k]);
+  if(st.some(s=>s==="missed"))return"miss";if(st.every(s=>s&&s!=="missed"))return"done";if(st.some(Boolean)||k===tk)return"part";return""}
+function calPopHTML(){const tk=keyOf(today0()),ts=trackStart(),L=effLogs();const sel=state.dayKey;
+  const m=state.calMonth||sel.slice(0,7);const[y,mo]=m.split("-").map(Number);const first=new Date(y,mo-1,1),n=new Date(y,mo,0).getDate();
+  const ws=+state.settings.weekStart||0;const lead=(first.getDay()-ws+7)%7;
+  const prevOk=!ts||keyOf(new Date(y,mo-1,0))>=ts,nextOk=keyOf(new Date(y,mo,1))<=tk;
+  let h='<div class="calpop" role="dialog" aria-label="Choose a date"><div class="ch"><button class="iconbtn" data-act="calm" data-n="-1" aria-label="Previous month" '+(prevOk?"":"disabled")+'>‹</button><b>'+esc(first.toLocaleDateString(undefined,{month:"long",year:"numeric"}))+'</b><button class="iconbtn" data-act="calm" data-n="1" aria-label="Next month" '+(nextOk?"":"disabled")+'>›</button></div><div class="calgrid">';
+  for(let i=0;i<7;i++)h+='<span class="wd">'+esc(new Date(2024,0,7+((i+ws)%7)).toLocaleDateString(undefined,{weekday:"narrow"}))+'</span>';
+  for(let i=0;i<lead;i++)h+='<span></span>';
+  for(let dd=1;dd<=n;dd++){const k=keyOf(new Date(y,mo-1,dd));const off=k>tk||(ts&&k<ts);const cs=off?"":calDayState(k,tk,L);
+    const lbl=parseKey(k).toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})+(cs==="done"?", all prayed":cs==="miss"?", missed prayers":cs==="part"?", some prayers not logged yet":"")+(k>tk?", future":ts&&k<ts?", before your account was created":"");
+    h+='<button data-act="calpick" data-k="'+k+'" class="'+(cs?"c-"+cs:"")+(k===tk?" today":"")+(k===sel?" sel":"")+'" '+(off?"disabled ":"")+'aria-label="'+esc(lbl)+'"'+(k===sel?' aria-current="date"':'')+'>'+dd+(cs?'<i></i>':'')+'</button>'}
+  h+='</div><div class="ckey"><span><i style="background:var(--s-ontime)"></i>All prayed</span><span><i style="background:var(--s-missed)"></i>Missed</span><span><i style="box-shadow:inset 0 0 0 1.2px var(--gold)"></i>Pending</span></div>';
+  h+='<div class="cfoot"><span>'+(ts?'Tracking since '+esc(fmtD(ts,{day:"numeric",month:"short",year:"numeric"})):'')+'</span>'+(sel!==tk?'<button data-act="calpick" data-k="'+tk+'">Today</button>':'')+'</div></div>';
+  return h}
 function sentence(t){const parts=[];
   [["ontime","on time"],["jamaah","in Jamaah"],["late","late"],["missed","not prayed"]].forEach(([k,w])=>parts.push('<b style="color:'+(k==="missed"?"var(--ink)":"var(--t-"+k+")")+'">'+t[k]+'</b> '+w));
   let s=parts.slice(0,3).join(", ")+" and "+parts[3]+".";if(t.none)s+=' <span class="muted">'+t.none+' not logged yet.</span>';return s}
@@ -2142,7 +2258,7 @@ function maybeCelebrateWeek(){const S=state.settings;if(!S.awardStart||ringing)r
     '<button class="btn primary" data-act="weekok" style="background:var(--gold);color:var(--band);border-color:var(--gold);padding:12px 28px">Continue</button>';
   document.body.appendChild(el);if(w.medal==="gold"||w.medal==="silver")setTimeout(()=>{const m=el.querySelector("svg");celebrate("jamaah",m?m.getBoundingClientRect():null,true)},300)}
 function renderSummary(){
-  const sample=!hasReal();const logs=sample?getSample():state.logs;
+  const sample=!hasReal()&&!Object.keys(effLogs()).length;const logs=sample?getSample():effLogs();
   const{start,end}=periodRange(state.period,state.anchor);const st=computeStats(logs,start,end),t=st.tot;
   const prev=periodRange(state.period,shiftAnchor(state.period,state.anchor,-1));const pt=computeStats(logs,prev.start,prev.end).tot;
   const atEnd=end>=today0();const word={week:"week",month:"month",year:"year"}[state.period];
@@ -2164,6 +2280,7 @@ function renderSummary(){
     return'<div><div class="bp-h"><span><b>'+p.n+'</b><span class="ar">'+p.ar+'</span></span><span class="pct num">'+(lg?Math.round(100*(c.jamaah+c.ontime)/lg):0)+'% on time or Jamaah</span></div>'+
       '<div class="stack">'+["jamaah","ontime","late","missed"].map(k=>c[k]?'<i class="s-'+k+'" style="width:'+(100*c[k]/(tot||1)).toFixed(2)+'%" title="'+SNAME[k]+': '+c[k]+'"></i>':"").join("")+'</div>'+
       '<div class="bp-c num">'+["jamaah","ontime","late","missed"].map(k=>'<span><i class="sw s-'+k+'"></i>'+c[k]+' '+SNAME[k].toLowerCase()+'</span>').join("")+(c.none?'<span><i class="sw s-none"></i>'+c.none+' not logged</span>':"")+'</div></div>'}).join("")+'</div></div>';
+  if(!sample)h+=qadaPendingCard();
   h+=qadaSummaryCard(start,end,word);
   h+=trophyShelf();
   $("#view").innerHTML=h}
@@ -2217,7 +2334,7 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
     '<div class="btnrow"><button class="btn" data-act="export">Download backup</button><label class="btn" for="f-import" style="display:inline-block">Restore backup</label><input type="file" id="f-import" accept="application/json,.json" hidden></div></div>';
   $("#view").innerHTML=h}
 
-function render(){setTimeout(maybeCelebrateWeek,600);applyLook();
+function render(){logRev++;setTimeout(maybeCelebrateWeek,600);applyLook();
   const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar"].includes(T)?"profile":["today","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab"].includes(T)?"home":T==="admin"?"profile":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
   document.body.classList.toggle("no-band",!["today","summary"].includes(T));document.body.classList.toggle("wide",T==="home");document.body.classList.toggle("mid",["alquran","dhikr","calendar","fasting","zakat","charity","learn","ai"].includes(T));renderBand();
   if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin"].includes(T))slStop();
@@ -2250,7 +2367,7 @@ let toastT;function toast(msg,ms){let el=$(".toast");if(!el){el=document.createE
 /* ---------- alarms ---------- */
 let audioCtx=null,audioReady=false,chimeT=null,wakeLock=null;
 function unlockAudio(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume&&audioCtx.resume();
-  if(!audioReady){const o=audioCtx.createOscillator(),g=audioCtx.createGain();g.gain.value=0;o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.05);audioReady=true;const bn=document.getElementById("sound-banner");if(bn)bn.hidden=true}}catch{}}
+  if(!audioReady){const o=audioCtx.createOscillator(),g=audioCtx.createGain();g.gain.value=0;o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.05);audioReady=true;const bn=document.getElementById("sound-banner");if(bn){const hide=()=>{bn.hidden=true};document.addEventListener("click",hide,{once:true});setTimeout(hide,1200)}}}catch{}}
 function chime(){return playAlarmSound()}
 function chimeOld(){if(!audioCtx)return;const t0=audioCtx.currentTime;[[587.33,0],[783.99,.45],[987.77,.9],[783.99,1.5]].forEach(([f,dt])=>{
   const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=f;
@@ -2299,6 +2416,8 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 /* ---------- events ---------- */
 document.addEventListener("pointerdown",unlockAudio);
 document.addEventListener("click",e=>{if(e.target.closest("[data-jmset]"))setTimeout(()=>{const c=document.getElementById("jm-set");if(c)c.scrollIntoView({block:"center",behavior:"smooth"})},350)});
+document.addEventListener("click",e=>{if(state.calOpen&&!e.target.closest(".calpop,[data-act='cal']")){state.calOpen=false;if(state.tab==="today")renderToday()}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&state.calOpen){state.calOpen=false;e.stopImmediatePropagation();if(state.tab==="today"){renderToday();const t=document.querySelector(".daynav .dbar");t&&t.focus({preventScroll:true})}}},true);
 document.addEventListener("keydown",e=>{unlockAudio();if(e.key==="Escape"){if(ringing)stopRing();else if(state.sheet){state.sheet=null;renderLayer()}else if(state.expanded){state.expanded=null;renderToday()}}});
 document.addEventListener("click",async e=>{if(state.menu&&e.target.closest(".menu a")&&!e.target.closest("[data-act]")){state.menu=false;setTimeout(renderLayer,0)}const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="open"){const k=state.dayKey,pk=b.dataset.p;if(!passed(k,pk)){toast(pAt(k,pk).n+" can be logged from "+fmtH(prayerTimes(k)[pk]));return}
@@ -2309,7 +2428,11 @@ document.addEventListener("click",async e=>{if(state.menu&&e.target.closest(".me
     toast(b.dataset.s?pAt(k,p).n+": "+stName(k,p,b.dataset.s):"Cleared")}
   else if(a==="jmclear"){setSetting({jumuah:{name:"",times:[]}});renderPrefs();toast("Mosque time cleared")}
   else if(a==="close"){state.sheet=null;renderLayer()}
-  else if(a==="day"){const n=+b.dataset.n;const d=addDays(parseKey(state.dayKey),n);if(d>today0())return;state.dayKey=keyOf(d);state.expanded=null;renderToday()}
+  else if(a==="day"){const n=+b.dataset.n;const d=addDays(parseKey(state.dayKey),n);if(d>today0())return;const ts=trackStart();if(ts&&keyOf(d)<ts)return;state.dayKey=keyOf(d);state.expanded=null;state.calOpen=false;renderToday()}
+  else if(a==="cal"){state.calOpen=!state.calOpen;state.calMonth=state.dayKey.slice(0,7);renderToday();if(state.calOpen){const c=document.querySelector(".calpop .sel")||document.querySelector(".calpop button");c&&c.focus({preventScroll:true})}}
+  else if(a==="calm"){const[y,m]=(state.calMonth||state.dayKey.slice(0,7)).split("-").map(Number);state.calMonth=keyOf(new Date(y,m-1+(+b.dataset.n),1)).slice(0,7);renderToday()}
+  else if(a==="calpick"){const k=b.dataset.k,ts=trackStart();if(!k||k>keyOf(today0())||(ts&&k<ts))return;state.dayKey=k;state.calOpen=false;state.expanded=null;renderToday();const t=document.querySelector(".daynav .dbar");t&&t.focus({preventScroll:true})}
+  else if(a==="qrmore"){state.qrShow=(state.qrShow||12)+24;const y=scrollY;renderQada();scrollTo(0,y)}
   else if(a==="bell"){const pk=b.dataset.p;const al=Object.assign({},state.settings.alarms);const on=!(state.settings.alarmsOn&&al[pk]);al[pk]=on;
     setSetting(on?{alarms:al,alarmsOn:true}:{alarms:al});renderToday();toast(pinfo(pk).n+" alarm "+(on?"on":"off"))}
   else if(a==="period"){state.period=b.dataset.v;state.anchor=today0();renderSummary()}
