@@ -1,0 +1,464 @@
+{
+ "v": 1,
+ "built": "2026-12-19",
+ "books": [
+  {
+   "slug": "tahawiyya",
+   "title": "متن العقيدة الطحاوية",
+   "sub": "Matn al-Aqida al-Tahawiyya",
+   "author": "أبو جعفر الطحاوي",
+   "cats": [
+    "aqeedah"
+   ],
+   "desc": "The creed of Ahl al-Sunna wa al-Jama'a by Imam Abu Ja'far al-Tahawi (d. 321 AH), Arabic text. Section headings are from the Wikisource edition.",
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "text",
+   "chN": 1,
+   "size": 23654,
+   "src": "https://ar.wikisource.org/wiki/%D9%85%D8%AA%D9%86_%D8%A7%D9%84%D8%B9%D9%82%D9%8A%D8%AF%D8%A9_%D8%A7%D9%84%D8%B7%D8%AD%D8%A7%D9%88%D9%8A%D8%A9",
+   "lic": {
+    "name": "CC BY-SA 4.0",
+    "holder": "Wikisource contributors",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Original work in the public domain. Text typed by Arabic Wikisource volunteers from a printed edition; shared under CC BY-SA 4.0. Copied on 2026-12-19 from 1 page(s), latest revision 611017. Changes: laid out in chapters for the app; Wikisource navigation, editors' notes and page headers removed."
+   }
+  },
+  {
+   "slug": "abu-shuja",
+   "title": "متن أبي شجاع",
+   "sub": "Matn Abi Shuja' (al-Ghaya wa al-Taqrib), with a French translation",
+   "author": "أبو شجاع الأصفهاني",
+   "cats": [
+    "fiqh"
+   ],
+   "desc": "The classic primer of Shafi'i fiqh by Abu Shuja' al-Asfahani (d. 593 AH). Scanned pages of S. Keijzer's 1859 Leiden edition: the full Arabic text is on pages 33 to 80, followed by Keijzer's French translation and notes.",
+   "year": 1859,
+   "publisher": "E. J. Brill, Leiden",
+   "edition": "Arabic text with French translation and notes by S. Keijzer (Précis de jurisprudence musulmane selon le rite chaféite)",
+   "toc": [
+    {
+     "t": "Introduction (French)",
+     "pg": 2
+    },
+    {
+     "t": "متن أبي شجاع (النص العربي)",
+     "pg": 33
+    },
+    {
+     "t": "Traduction (French translation)",
+     "pg": 81
+    }
+   ],
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "pdf",
+   "file": {
+    "url": "https://upload.wikimedia.org/wikisource/ar/a/ac/%D9%85%D8%AA%D9%86_%D8%A3%D8%A8%D9%8A_%D8%B4%D8%AC%D8%A7%D8%B9_%D9%81%D9%8A_%D8%A7%D9%84%D9%81%D9%82%D9%87_%D8%A7%D9%84%D8%B4%D8%A7%D9%81%D8%B9%D9%8A.pdf",
+    "type": "pdf"
+   },
+   "size": 6339819,
+   "pages": 198,
+   "scan": true,
+   "src": "https://ar.wikisource.org/wiki/%D9%85%D9%84%D9%81%3A%D9%85%D8%AA%D9%86_%D8%A3%D8%A8%D9%8A_%D8%B4%D8%AC%D8%A7%D8%B9_%D9%81%D9%8A_%D8%A7%D9%84%D9%81%D9%82%D9%87_%D8%A7%D9%84%D8%B4%D8%A7%D9%81%D8%B9%D9%8A.pdf",
+   "lic": {
+    "name": "Public domain",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Scan of a printed edition of a public-domain work, from Arabic Wikisource. File page: https://ar.wikisource.org/wiki/%D9%85%D9%84%D9%81%3A%D9%85%D8%AA%D9%86_%D8%A3%D8%A8%D9%8A_%D8%B4%D8%AC%D8%A7%D8%B9_%D9%81%D9%8A_%D8%A7%D9%84%D9%81%D9%82%D9%87_%D8%A7%D9%84%D8%B4%D8%A7%D9%81%D8%B9%D9%8A.pdf"
+   }
+  },
+  {
+   "slug": "adab-tilawa",
+   "title": "كتاب آداب تلاوة القرآن",
+   "sub": "Kitab Adab Tilawat al-Quran (from Ihya Ulum al-Din)",
+   "author": "أبو حامد الغزالي",
+   "cats": [
+    "quran-studies"
+   ],
+   "desc": "The book on the etiquette of reciting the Quran from Ihya Ulum al-Din by Imam al-Ghazali (d. 505 AH), in four chapters. Arabic text.",
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "text",
+   "chN": 4,
+   "size": 99884,
+   "src": "https://ar.wikisource.org/wiki/%D8%A5%D8%AD%D9%8A%D8%A7%D8%A1_%D8%B9%D9%84%D9%88%D9%85_%D8%A7%D9%84%D8%AF%D9%8A%D9%86/%D9%83%D8%AA%D8%A7%D8%A8_%D8%A2%D8%AF%D8%A7%D8%A8_%D8%AA%D9%84%D8%A7%D9%88%D8%A9_%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86",
+   "lic": {
+    "name": "CC BY-SA 4.0",
+    "holder": "Wikisource contributors",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Original work in the public domain. Text typed by Arabic Wikisource volunteers from a printed edition; shared under CC BY-SA 4.0. Copied on 2026-12-19 from 4 page(s), latest revision 280412. Changes: laid out in chapters for the app; Wikisource navigation, editors' notes and page headers removed."
+   }
+  },
+  {
+   "slug": "jalalayn",
+   "title": "تفسير الجلالين",
+   "sub": "Tafsir al-Jalalayn",
+   "author": "جلال الدين المحلي وجلال الدين السيوطي",
+   "cats": [
+    "tafsir"
+   ],
+   "desc": "The concise tafsir begun by Jalal al-Din al-Mahalli (d. 864 AH) and completed by Jalal al-Din al-Suyuti (d. 911 AH). Scanned pages of an old printed Arabic edition; the file's details name it as the Cairo printing of 1278 AH.",
+   "edition": "Cairo printing of 1278 AH (1861/62), corrected by Ridwan ibn Hasan ibn Ali al-Hifnawi (as noted in the file's details)",
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "pdf",
+   "file": {
+    "url": "https://upload.wikimedia.org/wikisource/ar/f/f3/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1_%D8%A7%D9%84%D8%AC%D9%84%D8%A7%D9%84%D9%8A%D9%86.pdf",
+    "type": "pdf"
+   },
+   "size": 49079327,
+   "pages": 788,
+   "scan": true,
+   "src": "https://ar.wikisource.org/wiki/%D9%85%D9%84%D9%81%3A%D8%AA%D9%81%D8%B3%D9%8A%D8%B1_%D8%A7%D9%84%D8%AC%D9%84%D8%A7%D9%84%D9%8A%D9%86.pdf",
+   "lic": {
+    "name": "Public domain",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Scan of a printed edition of a public-domain work, from Arabic Wikisource. File page: https://ar.wikisource.org/wiki/%D9%85%D9%84%D9%81%3A%D8%AA%D9%81%D8%B3%D9%8A%D8%B1_%D8%A7%D9%84%D8%AC%D9%84%D8%A7%D9%84%D9%8A%D9%86.pdf"
+   }
+  },
+  {
+   "slug": "arbain-nawawi",
+   "title": "الأربعون النووية",
+   "sub": "al-Arba'in al-Nawawiyya (Forty Hadith)",
+   "author": "يحيى بن شرف النووي",
+   "cats": [
+    "hadith"
+   ],
+   "desc": "The forty-two hadith collected by Imam al-Nawawi (d. 676 AH), Arabic text. The Wikisource page also has a commentary by an unnamed author; it is left out here, so only the hadith are included.",
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "text",
+   "chN": 42,
+   "size": 28846,
+   "src": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D9%88%D9%86_%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D8%A9",
+   "lic": {
+    "name": "CC BY-SA 4.0",
+    "holder": "Wikisource contributors",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Original work in the public domain. Text typed by Arabic Wikisource volunteers from a printed edition; shared under CC BY-SA 4.0. Copied on 2026-12-19 from 1 page(s), latest revision 500107. Changes: laid out in chapters for the app; Wikisource navigation, editors' notes and page headers removed."
+   }
+  },
+  {
+   "slug": "riyad-salihin",
+   "title": "رياض الصالحين",
+   "sub": "Riyad al-Salihin",
+   "author": "يحيى بن شرف النووي",
+   "cats": [
+    "hadith"
+   ],
+   "desc": "Imam al-Nawawi's (d. 676 AH) collection of hadith on character, worship and manners, arranged in chapters with the Quranic verses for each. Arabic text. The Wikisource copy is missing 5 of the 1,896 hadith (numbers 90, 456, 521, 1638 and 1654); they are not added here.",
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "text",
+   "chN": 371,
+   "size": 1256285,
+   "src": "https://ar.wikisource.org/wiki/%D8%B1%D9%8A%D8%A7%D8%B6_%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD%D9%8A%D9%86",
+   "lic": {
+    "name": "CC BY-SA 4.0",
+    "holder": "Wikisource contributors",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Original work in the public domain. Text typed by Arabic Wikisource volunteers from a printed edition; shared under CC BY-SA 4.0. Copied on 2026-12-19 from 386 page(s), latest revision 621590. Changes: laid out in chapters for the app; Wikisource navigation, editors' notes and page headers removed."
+   }
+  },
+  {
+   "slug": "nur-al-yaqin",
+   "title": "نور اليقين في سيرة سيد المرسلين",
+   "sub": "Nur al-Yaqin fi Sirat Sayyid al-Mursalin",
+   "author": "محمد الخضري بك",
+   "cats": [
+    "seerah"
+   ],
+   "desc": "A concise biography of the Prophet ﷺ by Shaykh Muhammad al-Khudari Bek (d. 1927). Scanned pages of the Arabic edition printed in Kazan in 1905.",
+   "year": 1905,
+   "publisher": "Kazan",
+   "edition": "Kazan printing of 1905",
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "pdf",
+   "file": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/%D0%9A%D0%B8%D1%82%D0%B0%D0%B1_%D0%9D%D1%83%D1%80_%D0%B0%D0%BB%D1%8C-%D0%B9%D0%B0%D0%BA%D1%8B%D0%BD_%D1%84%D0%B8_%D1%81%D0%B8%D1%80%D0%B0_%D1%81%D0%B0%D0%B9%D0%B8%D0%B4_%D0%B0%D0%BB%D1%8C-%D0%BC%D1%83%D1%80%D1%81%D0%B0%D0%BB%D0%B8%D0%BD._%D9%83%D8%AA%D8%A7%D8%A8_%D9%86%D9%88%D8%B1_%D8%A7%D9%84%D9%8A%D9%82%D9%8A%D9%86_%D9%81%D9%8A_%D8%B3%D9%8A%D8%B1%D8%A9_%D8%B3%D9%8A%D9%91%D8%AF_%D8%A7%D9%84%D9%85%D8%B1%D8%B3%D9%84%D9%8A%D9%86.pdf",
+    "type": "pdf"
+   },
+   "size": 41195648,
+   "pages": 352,
+   "scan": true,
+   "src": "https://ar.wikisource.org/wiki/%D9%85%D9%84%D9%81%3A%D0%9A%D0%B8%D1%82%D0%B0%D0%B1_%D0%9D%D1%83%D1%80_%D0%B0%D0%BB%D1%8C-%D0%B9%D0%B0%D0%BA%D1%8B%D0%BD_%D1%84%D0%B8_%D1%81%D0%B8%D1%80%D0%B0_%D1%81%D0%B0%D0%B9%D0%B8%D0%B4_%D0%B0%D0%BB%D1%8C-%D0%BC%D1%83%D1%80%D1%81%D0%B0%D0%BB%D0%B8%D0%BD._%D9%83%D8%AA%D8%A7%D8%A8_%D9%86%D9%88%D8%B1_%D8%A7%D9%84%D9%8A%D9%82%D9%8A%D9%86_%D9%81%D9%8A_%D8%B3%D9%8A%D8%B1%D8%A9_%D8%B3%D9%8A%D9%91%D8%AF_%D8%A7%D9%84%D9%85%D8%B1%D8%B3%D9%84%D9%8A%D9%86.pdf",
+   "lic": {
+    "name": "Public domain",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Scan of a printed edition of a public-domain work, from Arabic Wikisource. File page: https://ar.wikisource.org/wiki/%D9%85%D9%84%D9%81%3A%D0%9A%D0%B8%D1%82%D0%B0%D0%B1_%D0%9D%D1%83%D1%80_%D0%B0%D0%BB%D1%8C-%D0%B9%D0%B0%D0%BA%D1%8B%D0%BD_%D1%84%D0%B8_%D1%81%D0%B8%D1%80%D0%B0_%D1%81%D0%B0%D0%B9%D0%B8%D0%B4_%D0%B0%D0%BB%D1%8C-%D0%BC%D1%83%D1%80%D1%81%D0%B0%D0%BB%D0%B8%D0%BD._%D9%83%D8%AA%D8%A7%D8%A8_%D9%86%D9%88%D8%B1_%D8%A7%D9%84%D9%8A%D9%82%D9%8A%D9%86_%D9%81%D9%8A_%D8%B3%D9%8A%D8%B1%D8%A9_%D8%B3%D9%8A%D9%91%D8%AF_%D8%A7%D9%84%D9%85%D8%B1%D8%B3%D9%84%D9%8A%D9%86.pdf"
+   }
+  },
+  {
+   "slug": "tarikh-khulafa",
+   "title": "تاريخ الخلفاء",
+   "sub": "Tarikh al-Khulafa (History of the Caliphs)",
+   "author": "جلال الدين السيوطي",
+   "cats": [
+    "history"
+   ],
+   "desc": "History of the caliphs from Abu Bakr onwards by Jalal al-Din al-Suyuti (d. 911 AH). Scanned pages of an old printed Arabic edition; the file's details date it 1322 AH.",
+   "edition": "Printing of 1322 AH (1904/05), as noted in the file's details",
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "pdf",
+   "file": {
+    "url": "https://upload.wikimedia.org/wikisource/ar/8/8d/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D8%A7%D9%84%D8%AE%D9%84%D9%81%D8%A7%D8%A1.pdf",
+    "type": "pdf"
+   },
+   "size": 19480012,
+   "pages": 544,
+   "scan": true,
+   "src": "https://ar.wikisource.org/wiki/%D9%85%D9%84%D9%81%3A%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D8%A7%D9%84%D8%AE%D9%84%D9%81%D8%A7%D8%A1.pdf",
+   "lic": {
+    "name": "Public domain",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Scan of a printed edition of a public-domain work, from Arabic Wikisource. File page: https://ar.wikisource.org/wiki/%D9%85%D9%84%D9%81%3A%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D8%A7%D9%84%D8%AE%D9%84%D9%81%D8%A7%D8%A1.pdf"
+   }
+  },
+  {
+   "slug": "preaching-of-islam",
+   "title": "The Preaching of Islam",
+   "sub": "A History of the Propagation of the Muslim Faith (2nd edition, 1913)",
+   "author": "T. W. Arnold",
+   "cats": [
+    "history"
+   ],
+   "desc": "Sir Thomas W. Arnold's (d. 1930) history of how Islam spread through peaceful preaching. English. The book's index (page numbers) is left out.",
+   "year": 1913,
+   "publisher": "Charles Scribner's Sons",
+   "lang": "en",
+   "olang": "en",
+   "orig": true,
+   "fmt": "text",
+   "chN": 19,
+   "size": 1103890,
+   "src": "https://www.gutenberg.org/ebooks/66960",
+   "lic": {
+    "name": "Public domain",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Public domain (author/translator died more than 70 years ago). Text from Project Gutenberg eBook #66960; the Project Gutenberg header and licence are removed."
+   }
+  },
+  {
+   "slug": "qisas-anbiya",
+   "title": "قصص الأنبياء",
+   "sub": "Qisas al-Anbiya (Stories of the Prophets)",
+   "author": "إسماعيل بن كثير",
+   "cats": [
+    "prophets"
+   ],
+   "desc": "The stories of the prophets by Imam Ibn Kathir (d. 774 AH), as collected from his al-Bidaya wa al-Nihaya. Arabic text in two parts.",
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "text",
+   "chN": 72,
+   "size": 1530077,
+   "src": "https://ar.wikisource.org/wiki/%D9%82%D8%B5%D8%B5_%D8%A7%D9%84%D8%A3%D9%86%D8%A8%D9%8A%D8%A7%D8%A1_%D9%84%D8%A7%D8%A8%D9%86_%D9%83%D8%AB%D9%8A%D8%B1",
+   "lic": {
+    "name": "CC BY-SA 4.0",
+    "holder": "Wikisource contributors",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Original work in the public domain. Text typed by Arabic Wikisource volunteers from a printed edition; shared under CC BY-SA 4.0. Copied on 2026-12-19 from 2 page(s), latest revision 304708. Changes: laid out in chapters for the app; Wikisource navigation, editors' notes and page headers removed."
+   }
+  },
+  {
+   "slug": "ayyuha-al-walad",
+   "title": "أيها الولد",
+   "sub": "Ayyuha al-Walad (O Dear Son)",
+   "author": "أبو حامد الغزالي",
+   "cats": [
+    "manners"
+   ],
+   "desc": "Imam al-Ghazali's (d. 505 AH) letter of advice to a student on knowledge, action and sincerity. Arabic text.",
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "text",
+   "chN": 1,
+   "size": 20875,
+   "src": "https://ar.wikisource.org/wiki/%D8%A3%D9%8A%D9%87%D8%A7_%D8%A7%D9%84%D9%88%D9%84%D8%AF",
+   "lic": {
+    "name": "CC BY-SA 4.0",
+    "holder": "Wikisource contributors",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Original work in the public domain. Text typed by Arabic Wikisource volunteers from a printed edition; shared under CC BY-SA 4.0. Copied on 2026-12-19 from 1 page(s), latest revision 426675. Changes: laid out in chapters for the app; Wikisource navigation, editors' notes and page headers removed."
+   }
+  },
+  {
+   "slug": "adhkar-nawawi",
+   "title": "الأذكار المنتخب من كلام سيد الأبرار",
+   "sub": "al-Adhkar",
+   "author": "يحيى بن شرف النووي",
+   "cats": [
+    "duas"
+   ],
+   "desc": "Imam al-Nawawi's (d. 676 AH) book of the remembrances and supplications of the Prophet ﷺ for every part of the day and life. Scanned pages of an old printed Arabic edition; the file's details name it as the Egyptian printing of 1312 AH.",
+   "edition": "Egyptian printing of 1312 AH (1894/95), as noted in the file's details",
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "pdf",
+   "file": {
+    "url": "https://upload.wikimedia.org/wikisource/ar/5/5f/%D8%A7%D9%84%D8%A3%D8%B0%D9%83%D8%A7%D8%B1_%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AE%D8%A8_%D9%85%D9%86_%D9%83%D9%84%D8%A7%D9%85_%D8%B3%D9%8A%D8%AF_%D8%A7%D9%84%D8%A3%D8%A8%D8%B1%D8%A7%D8%B1.pdf",
+    "type": "pdf"
+   },
+   "size": 10653472,
+   "pages": 188,
+   "scan": true,
+   "src": "https://ar.wikisource.org/wiki/%D9%85%D9%84%D9%81%3A%D8%A7%D9%84%D8%A3%D8%B0%D9%83%D8%A7%D8%B1_%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AE%D8%A8_%D9%85%D9%86_%D9%83%D9%84%D8%A7%D9%85_%D8%B3%D9%8A%D8%AF_%D8%A7%D9%84%D8%A3%D8%A8%D8%B1%D8%A7%D8%B1.pdf",
+   "lic": {
+    "name": "Public domain",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Scan of a printed edition of a public-domain work, from Arabic Wikisource. File page: https://ar.wikisource.org/wiki/%D9%85%D9%84%D9%81%3A%D8%A7%D9%84%D8%A3%D8%B0%D9%83%D8%A7%D8%B1_%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AE%D8%A8_%D9%85%D9%86_%D9%83%D9%84%D8%A7%D9%85_%D8%B3%D9%8A%D8%AF_%D8%A7%D9%84%D8%A3%D8%A8%D8%B1%D8%A7%D8%B1.pdf"
+   }
+  },
+  {
+   "slug": "ajurrumiyya",
+   "title": "الآجرومية في قواعد علم العربية",
+   "sub": "al-Ajurrumiyya",
+   "author": "ابن آجروم",
+   "cats": [
+    "arabic"
+   ],
+   "desc": "The short classic text of Arabic grammar by Ibn Ajurrum (d. 723 AH), fully vowelled. Arabic text.",
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "text",
+   "chN": 1,
+   "size": 26499,
+   "src": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A2%D8%AC%D8%B1%D9%88%D9%85%D9%8A%D8%A9_%D9%81%D9%8A_%D9%82%D9%88%D8%A7%D8%B9%D8%AF_%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+   "lic": {
+    "name": "CC BY-SA 4.0",
+    "holder": "Wikisource contributors",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Original work in the public domain. Text typed by Arabic Wikisource volunteers from a printed edition; shared under CC BY-SA 4.0. Copied on 2026-12-19 from 1 page(s), latest revision 490040. Changes: laid out in chapters for the app; Wikisource navigation, editors' notes and page headers removed."
+   }
+  },
+  {
+   "slug": "tuhfat-al-mawdud",
+   "title": "تحفة المودود بأحكام المولود",
+   "sub": "Tuhfat al-Mawdud bi Ahkam al-Mawlud",
+   "author": "ابن قيم الجوزية",
+   "cats": [
+    "family"
+   ],
+   "desc": "Ibn Qayyim al-Jawziyya's (d. 751 AH) book on the rulings for newborns: welcoming the child, adhan, tahnik, aqiqah, naming, circumcision and upbringing. Arabic text.",
+   "lang": "ar",
+   "olang": "ar",
+   "orig": true,
+   "fmt": "text",
+   "chN": 18,
+   "size": 455217,
+   "src": "https://ar.wikisource.org/wiki/%D9%83%D8%AA%D8%A7%D8%A8_%D8%AA%D8%AD%D9%81%D8%A9_%D8%A7%D9%84%D9%85%D9%88%D8%AF%D9%88%D8%AF",
+   "lic": {
+    "name": "CC BY-SA 4.0",
+    "holder": "Wikisource contributors",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Original work in the public domain. Text typed by Arabic Wikisource volunteers from a printed edition; shared under CC BY-SA 4.0. Copied on 2026-12-19 from 1 page(s), latest revision 97451. Changes: laid out in chapters for the app; Wikisource navigation, editors' notes and page headers removed."
+   }
+  },
+  {
+   "slug": "confessions-ghazali",
+   "title": "The Confessions of Al Ghazzali",
+   "sub": "al-Munqidh min al-Dalal",
+   "author": "Abu Hamid al-Ghazali",
+   "translator": "Claud Field",
+   "cats": [
+    "general"
+   ],
+   "desc": "Imam al-Ghazali's (d. 505 AH) account of his search for certainty, translated into English by Claud Field (d. 1941) in 1909.",
+   "year": 1909,
+   "publisher": "John Murray",
+   "lang": "en",
+   "olang": "ar",
+   "orig": false,
+   "fmt": "text",
+   "chN": 10,
+   "size": 72913,
+   "src": "https://www.gutenberg.org/ebooks/58977",
+   "lic": {
+    "name": "Public domain",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Public domain (author/translator died more than 70 years ago). Text from Project Gutenberg eBook #58977; the Project Gutenberg header and licence are removed."
+   }
+  }
+ ]
+}
