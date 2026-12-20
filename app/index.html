@@ -1624,6 +1624,223 @@ html[data-theme="dark"] .cw.ok{color:#6fdc9d}html[data-theme="dark"] .cw.bad{col
 .ai-fi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--chip);flex:none}
 .ai-fb{flex:1;min-width:0}.ai-fb b{display:block;font-size:16px;margin-bottom:2px}.ai-fb small{display:block;color:var(--muted);font-size:13px;line-height:1.45}
 .ai-fgo{font-size:26px;color:var(--muted)}
+
+/* ================= 2026-12-20: Al Ihsan Relief (emerald, ivory, gold; follows light/dark) ================= */
+:root{--rf-em:#0d5c45;--rf-em2:#14805f;--rf-gold:#b8892f;--rf-gold2:#e3c47e;--rf-ivory:#fbf7ee;--rf-mint:#e5f1ea;--rf-txt:#0d5c45;
+  --rf-art1:#fbf7ee;--rf-art2:#e0eee6;--rf-arch:#d3e8dc;--rf-cloud:#ffffff;--fc-relief:#e2f1e8;--fc-relief-i:#0d6a4d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--rf-em:#1d8a64;--rf-em2:#35b083;--rf-gold:#c99c43;--rf-gold2:#e8cb8a;--rf-ivory:#14211b;--rf-mint:#173327;--rf-txt:#74d8ab;
+  --rf-art1:#132520;--rf-art2:#183c2e;--rf-arch:#1d4636;--rf-cloud:#dfeee6;--fc-relief:#10271d;--fc-relief-i:#74d8ab}}
+:root[data-theme="dark"]{--rf-em:#1d8a64;--rf-em2:#35b083;--rf-gold:#c99c43;--rf-gold2:#e8cb8a;--rf-ivory:#14211b;--rf-mint:#173327;--rf-txt:#74d8ab;
+  --rf-art1:#132520;--rf-art2:#183c2e;--rf-arch:#1d4636;--rf-cloud:#dfeee6;--fc-relief:#10271d;--fc-relief-i:#74d8ab}
+.dc-relief .dc-ic{background:var(--fc-relief);color:var(--fc-relief-i);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rf-gold) 30%,transparent)}
+.rf-defs{position:absolute;width:0;height:0;overflow:hidden}
+.rf h2 svg{width:20px;height:20px;vertical-align:-4px;margin-right:8px;color:var(--rf-txt)}
+.rf .card{margin-bottom:12px}
+.rf textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font:inherit;color:inherit;resize:vertical;line-height:1.45}
+.rf .btn.primary,.rf .btn.rf-give{background:var(--rf-em);border-color:var(--rf-em);color:#fff}
+:root[data-glass="1"]:not(#_) .rf .btn.primary,:root[data-glass="1"]:not(#_) .rf .btn.rf-give{background:linear-gradient(135deg,var(--rf-em2),var(--rf-em));box-shadow:0 8px 20px -8px color-mix(in srgb,var(--rf-em) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.18)}
+.rf .btn:disabled{opacity:.55;cursor:not-allowed}
+.rf .btn svg{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.rf .btn .spin{width:14px;height:14px;vertical-align:-2px;border-color:rgba(255,255,255,.35);border-top-color:#fff}
+.rf-wide{width:100%;display:block;text-align:center;text-decoration:none;margin-top:6px}
+.rf-warn{color:var(--t-late)!important;font-weight:600}
+.rf .rload.sm{padding:22px 0;min-height:0}
+/* hero */
+.rf-hero{position:relative;overflow:hidden;border-radius:22px;margin:4px 0 14px;padding:28px 18px 24px;text-align:center;color:#fbf7ee;
+  background:radial-gradient(130% 100% at 50% 0%,#17855f 0%,#0b5a43 48%,#05301f 100%);box-shadow:0 12px 32px rgba(5,48,31,.22)}
+.rf-hero::before{content:"";position:absolute;inset:8px;border:1px solid rgba(227,196,126,.42);border-radius:16px;pointer-events:none;z-index:1}
+.rf-hero-pt{position:absolute;inset:0;width:100%;height:100%}
+.rf-hero-pt path{fill:none;stroke:rgba(227,196,126,.15);stroke-width:1}
+.rf-hero-in{position:relative;z-index:2}
+.rf-ar{font-family:"Reem Kufi",var(--f-quran);font-size:46px;line-height:1.25;font-weight:600;color:#ecd294;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.rf-name{font-family:var(--f-display);letter-spacing:.26em;font-size:21px;font-weight:600;margin-top:2px;padding-left:.26em}
+.rf-cat{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,247,238,.78);margin-top:6px;padding-left:.2em}
+.rf-tag{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f-display);font-size:17px;color:#ecd294;margin-top:12px}
+.rf-tag::before,.rf-tag::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(236,210,148,.8))}
+.rf-tag::after{transform:scaleX(-1)}
+.rf-mode{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 11px;border-radius:99px;background:rgba(251,247,238,.1);border:1px solid rgba(236,210,148,.5);color:#f4e3b5}
+@media (min-width:700px){.rf-hero{padding:40px 24px 34px}.rf-ar{font-size:58px}.rf-name{font-size:25px}}
+.rf-intro{background:var(--rf-ivory);border-color:color-mix(in srgb,var(--rf-gold) 30%,var(--line))}
+.rf-lead{font-size:15.5px;line-height:1.62;margin:0}
+.rf-pv{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 12px;border-radius:12px;background:color-mix(in srgb,var(--rf-gold) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--rf-gold) 45%,transparent)}
+.rf-pv>span svg{width:20px;height:20px;color:var(--rf-gold);margin-top:1px}
+.rf-pv b{display:block;font-size:14px}.rf-pv div span{display:block;font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+.rf>.rf-pv{margin:0 0 12px}
+.rf-two{display:grid;gap:12px;margin:12px 0}.rf-two>.card{margin:0}
+@media (min-width:760px){.rf-two{grid-template-columns:1fr 1fr}}
+.rf-who p,.rf-how p{line-height:1.55;font-size:14px}
+.rf-legal{background:var(--chip);border-radius:10px;padding:9px 11px}
+.rf-steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.rf-steps li{counter-increment:s;position:relative;padding:0 0 11px 36px;line-height:1.45;font-size:14px}
+.rf-steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--rf-mint);color:var(--rf-txt);font-weight:700;font-size:12.5px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rf-gold) 40%,transparent)}
+.rf-sec{margin:20px 0}
+.rf-sh h2{margin:0 0 2px}.rf-sh p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.45}
+/* activities */
+.rf-acts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:339px){.rf-acts{grid-template-columns:1fr}}
+@media (min-width:640px){.rf-acts{gap:12px}}
+@media (min-width:1000px){.rf-acts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rf-act{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+@media (hover:hover){.rf-act:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(14,26,46,.06),0 10px 24px rgba(14,26,46,.09)}}
+.rf-act-art{display:block;line-height:0}
+.rf-art{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.rf-act-b{padding:11px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+@media (min-width:640px){.rf-act-b{padding:12px 14px 14px;gap:6px}}
+.rf .rf-act h3{font-family:var(--f-display);font-size:15px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);margin:0;line-height:1.25}
+.rf-act p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.42}
+.rf-act-m{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.3;font-weight:600;color:var(--ink)}
+.rf-act-m svg{width:14px;height:14px;flex:none;color:var(--muted)}
+.rf-dot{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--muted) 60%,transparent);flex:none}
+.rf-dot-active{background:#1fa774}.rf-dot-completed{background:var(--rf-gold)}.rf-dot-planned{background:#5b7fd0}
+.rf-act-btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
+.rf .rf-act-btns .btn{text-decoration:none;flex:1 1 100px;text-align:center}
+/* illustration parts */
+.rf-a-st path{fill:none;stroke:var(--rf-gold);stroke-opacity:.38;stroke-width:1.2}
+.rf-a-arch{fill:var(--rf-arch)}.rf-a-arl{fill:none;stroke:var(--rf-gold);stroke-opacity:.55;stroke-width:1.2}
+.rf-a-gr{stroke:var(--rf-em);stroke-opacity:.22;stroke-width:2;stroke-linecap:round}
+.rf-a-e{fill:url(#rf-em)}.rf-a-e2{fill:var(--rf-em2)}.rf-a-g{fill:url(#rf-gd)}.rf-a-iv{fill:var(--rf-ivory)}
+.rf-a-l{fill:none;stroke:var(--rf-ivory);stroke-width:3;stroke-linecap:round;opacity:.55}
+.rf-a-l2{fill:none;stroke:var(--rf-em);stroke-width:4;stroke-linecap:round}
+.rf-a-w path{fill:var(--rf-gold);stroke:var(--rf-gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rf-a-cl{fill:var(--rf-cloud);stroke:var(--rf-em2);stroke-width:2}
+.rf-a-dr path{stroke:var(--rf-em2);stroke-width:3;stroke-linecap:round}
+.rf-a-pl{fill:none;stroke:var(--rf-gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rf-a-rf{fill:none;stroke:var(--rf-em);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.rf-a-hl{fill:none;stroke:#fff;stroke-opacity:.7;stroke-width:4;stroke-linecap:round}
+.rf-a-wv{fill:none;stroke:var(--rf-em2);stroke-width:3.5;stroke-linecap:round;opacity:.75}
+.rf-a-dr2{fill:var(--rf-em2)}
+.rf-a-pg path{fill:none;stroke:var(--rf-ivory);stroke-width:2.5;stroke-linecap:round;opacity:.72}
+.rf-a-hd{fill:none;stroke:var(--rf-gold);stroke-width:5;stroke-linecap:round}
+/* detail pages */
+.rf-dhead{border-radius:18px;overflow:hidden;margin:4px 0 12px;border:1px solid var(--line);line-height:0;background:var(--rf-ivory)}
+.rf-dhead .rf-art,.rf-big{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.rf-ptitle{margin:8px 0 2px}
+.rf-body p{line-height:1.62;margin:10px 0 0}
+.rf-closed{margin:12px 0 0}
+.rf-prow{display:flex;gap:12px;align-items:flex-start;color:inherit;text-decoration:none;padding:12px}
+.rf-pimg{flex:none;width:118px;border-radius:12px;overflow:hidden;line-height:0;background:var(--rf-ivory)}
+.rf-pimg .rf-art,.rf-pimg img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.rf-pb{display:flex;flex-direction:column;gap:5px;min-width:0}
+.rf-pb b{font-family:var(--f-display);font-size:16px;font-weight:600;line-height:1.25}
+.rf-pb>span{font-size:13px;color:var(--muted);line-height:1.4}
+.rf-pm{display:flex;flex-wrap:wrap;gap:6px}
+.rf-st,.rf-ds{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--chip);color:var(--muted);white-space:nowrap;line-height:1.35}
+.rf-st-active,.rf-ds-ok{background:color-mix(in srgb,#1fa774 17%,var(--surface));color:color-mix(in srgb,#1fa774 62%,var(--ink))}
+.rf-st-completed{background:color-mix(in srgb,var(--rf-gold) 22%,var(--surface));color:color-mix(in srgb,var(--rf-gold) 62%,var(--ink))}
+.rf-st-verifying,.rf-st-planned{background:color-mix(in srgb,#5b7fd0 16%,var(--surface));color:color-mix(in srgb,#5b7fd0 66%,var(--ink))}
+.rf-st-paused,.rf-ds-wait{background:color-mix(in srgb,#e08a1e 18%,var(--surface));color:color-mix(in srgb,#e08a1e 62%,var(--ink))}
+.rf-st-cancelled,.rf-ds-bad{background:color-mix(in srgb,#d0505f 15%,var(--surface));color:color-mix(in srgb,#d0505f 66%,var(--ink))}
+.rf-st-open{background:var(--rf-em);color:#fff}
+.rf-loc{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.rf-loc svg{width:14px;height:14px}
+.rf-vf{font-size:10.5px;font-weight:700;color:var(--rf-txt);background:var(--rf-mint);padding:1px 7px;border-radius:99px}
+.rf-kv{display:grid;margin:10px 0}
+.rf-kv>div{display:grid;grid-template-columns:minmax(110px,38%) 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rf-kv>div:last-child{border-bottom:0}
+.rf-kv dt{color:var(--muted);font-size:13px;font-weight:600}.rf-kv dd{margin:0;font-size:14px;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+.rf-kv-s>div{grid-template-columns:104px 1fr;padding:6px 0}
+.rf-tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.rf-tl li{margin:0}
+.rf-tl li b{display:block;font-family:var(--f-display);font-size:16px;font-weight:600;margin:2px 0}
+.rf-tl li p{margin:6px 0 0;line-height:1.55}
+.rf-doc{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rf-doc:last-child{border-bottom:0}
+.rf-doc-ic svg{width:22px;height:22px;color:var(--rf-txt);display:block}
+.rf-doc-b{flex:1;min-width:150px;display:flex;flex-direction:column;gap:1px}.rf-doc-b small{color:var(--muted);font-size:12.5px}
+.rf-doc .btn{text-decoration:none}
+/* transparency */
+.rf-tr-h{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.rf-tr-h b{font-family:var(--f-display);font-size:17px;font-weight:600}
+.rf-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media (min-width:700px){.rf-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rf-tile{border-radius:14px;padding:12px;background:var(--chip);min-width:0;--k:var(--muted)}
+.rf-tile small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--k);margin-right:6px;vertical-align:0}
+.rf-tile small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.rf-tile b{display:block;font-family:var(--f-display);font-size:20px;font-weight:600;margin:5px 0 3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rf-tile span{font-size:12px;color:var(--muted);line-height:1.35;display:block}
+.rf-t-rec{--k:#1fa774}.rf-t-alloc{--k:#5b7fd0}.rf-t-spent{--k:var(--rf-gold)}.rf-t-rem{--k:var(--rf-em2)}
+.rf-tiles-0 .rf-tile b{color:var(--muted)}
+.rf-defs-l{display:grid;gap:6px 16px;margin:8px 0 14px;font-size:13px;line-height:1.45}
+@media (min-width:640px){.rf-defs-l{grid-template-columns:1fr 1fr}}
+.rf-defs-l div{display:flex;gap:8px}.rf-defs-l dt{font-weight:700;min-width:80px}.rf-defs-l dd{margin:0;color:var(--muted)}
+.rf-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.rf-bar .lseg{flex:1 1 220px}
+.rf .rf-h3{font-family:var(--f-display);font-size:15px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);margin:16px 0 6px}
+.rf-tabw{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.rf-tab{width:100%;border-collapse:collapse;font-size:13.5px}
+.rf-tab th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rf-tab td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.rf-tab td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rf-tab a{color:var(--rf-txt);font-weight:600}
+.rf-repl{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.rf-repl:last-child{border-bottom:0}.rf-repl small{color:var(--muted);font-size:12.5px}.rf-repl.on b{color:var(--rf-txt)}
+/* give */
+.rf-givebox{display:flex;flex-direction:column;gap:12px;background:linear-gradient(135deg,var(--rf-ivory),var(--rf-mint));border-color:color-mix(in srgb,var(--rf-gold) 35%,var(--line))}
+.rf-givebox h2{margin-bottom:4px}.rf-givebox p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
+@media (min-width:700px){.rf-givebox{flex-direction:row;align-items:center;justify-content:space-between}}
+.rf .rf-givebtn{text-align:center;text-decoration:none;white-space:nowrap;padding:12px 20px}
+.rf-links{display:grid;gap:8px;margin-top:12px}
+@media (min-width:600px){.rf-links{grid-template-columns:1fr 1fr}}
+.rf-sup{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media (min-width:600px){.rf-sup{grid-template-columns:1fr 1fr}}
+.rf-sup b{display:block;font-size:14px}.rf-sup small{color:var(--muted);font-size:12.5px}
+.rf-foot{font-size:12.5px;color:var(--muted);text-align:center;margin:20px 8px 6px;line-height:1.5}
+.rf-empty{text-align:center;padding:20px 12px;color:var(--muted)}
+.rf-empty-ic{font-size:28px;display:block;line-height:1}.rf-empty-ic svg{width:30px;height:30px;color:var(--rf-gold)}
+.rf-empty b{display:block;color:var(--ink);font-family:var(--f-display);font-size:16px;font-weight:600;margin:8px 0 4px}
+.rf-empty p{margin:0 auto 10px;max-width:440px;font-size:13.5px;line-height:1.5}
+.rf-empty .btn{text-decoration:none}
+.rf-fs{border:0;padding:0;margin:0 0 12px;min-width:0}
+.rf-fs legend{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;padding:0}
+.rf-amts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (min-width:520px){.rf-amts{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.rf-amt{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 4px;font-weight:700;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer}
+.rf-amt.on{border-color:var(--rf-em);background:var(--rf-mint);color:var(--rf-txt);box-shadow:inset 0 0 0 1px var(--rf-em)}
+.rf-amt:focus-visible,.rf-radio:focus-within{outline:2px solid var(--rf-gold);outline-offset:2px}
+.rf-radio{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.rf-radio input{margin-top:3px;accent-color:var(--rf-em);width:17px;height:17px;flex:none}
+.rf-radio b{display:block;font-size:14px}.rf-radio small{color:var(--muted);font-size:12.5px}
+.rf-radio:has(input:checked){border-color:var(--rf-em);background:color-mix(in srgb,var(--rf-mint) 60%,var(--surface))}
+.rf-once{margin:0}
+.rf-kv dd.rf-big-amt{font-family:var(--f-display);font-size:22px;font-weight:600}
+.rf-where{background:var(--chip);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13.5px}
+.rf-where p{margin:4px 0 0;color:var(--muted);line-height:1.5}
+.rf-pv-sm{margin:12px 0}
+.rf-row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rf-row2>*{flex:1 1 170px;text-align:center;text-decoration:none}
+.rf-done{text-align:center}.rf-done p{line-height:1.55}
+.rf-done-ic svg{width:46px;height:46px;color:var(--rf-em2)}
+.rf-done .rload{padding:8px 0 0}
+.rf-don-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rf-don-h b{font-family:var(--f-display);font-size:19px;font-weight:600}
+.rf-priv ul{padding-left:20px;margin:6px 0 10px;line-height:1.6}.rf-priv p{line-height:1.6;margin:0 0 6px}
+/* admin */
+.rf-atabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.rf-atabs .chip{display:inline-flex;padding:7px 12px;border-radius:99px;background:var(--chip);color:var(--ink);font-weight:600;font-size:13px;border:1px solid var(--line);text-decoration:none}
+.rf-atabs .chip.on{background:var(--rf-em);color:#fff;border-color:var(--rf-em)}
+.rf-abar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.rf-abar .btn{text-decoration:none}
+.rf-cb{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.rf-cb input{margin-top:3px;accent-color:var(--rf-em);width:18px;height:18px;flex:none}
+.rf-cb b{display:block;font-size:14px}.rf-cb small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+.rf-chk{border-top:1px solid var(--line);padding:10px 0}.rf-chk .xinl{margin:4px 0 2px}
+.rf-aimg{display:block;max-width:240px;border-radius:10px;margin-top:8px}
+.rf-led{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.rf-led small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+.rf-led.rv b{color:var(--t-late)}.rf-led.gone>div:first-child{opacity:.55;text-decoration:line-through}
+.rf-drow{border-bottom:1px solid var(--line);padding:8px 0}
+.rf-drow summary{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;cursor:pointer;font-size:13.5px}
+.rf-drow summary small{color:var(--muted)}
+.rf-pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:var(--chip);border-radius:10px;padding:8px;max-height:260px;overflow:auto;margin:4px 0 8px}
+.rf-iss{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.rf-iss small{display:block;color:var(--muted);font-size:12.5px}
+.rfa .xinl input,.rfa .xinl select,#rfa-q,.rfa select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;min-width:0;font:inherit;color:inherit}
+.rfa .xinl input{flex:1}
+#rfa-q{width:100%;margin:6px 0 10px}
+.rfa select[multiple]{min-height:96px;width:100%}
+.rfa .field input[type=file]{padding:8px}
+.rf-curf{max-width:220px}
+.rf-rfr{margin-left:auto}
+
+.rf .rf-pv-test{border-style:dashed;border-color:var(--rf-em2)}
+.rf .rf-rfq{margin:8px 0 4px;padding-left:18px;font-size:13.5px}
+.rf .rf-rfq li{margin:2px 0}
 </style>
 
 <div class="app">
@@ -1836,7 +2053,7 @@ async function cloudSync(force){if(!FB_ON||!auth)return;if(!force&&Date.now()-la
 async function signOut(silent){if(auth)lsSet("alibada.av","");if(coll===fbColl&&dirty.size){try{clearTimeout(flushT);await flush()}catch{}}
   auth=null;lsSet(AUTH_LS,null);comm={friends:[],incoming:[],outgoing:[],chats:[],stats:{}};lsSet(COMM_LS,comm);chatMsgs={};clearInterval(chatPoll);lsSet("alibada.cloudUid","");coll=null;dirty.clear();
   state.logs={};const keep=state.settings;state.settings=Object.assign(defaults(),{city:keep.city,lat:keep.lat,lng:keep.lng,tz:keep.tz,method:keep.method,asr:keep.asr,h24:keep.h24,weekStart:keep.weekStart,alarmsOn:keep.alarmsOn,alarms:keep.alarms,palette:keep.palette,glass:keep.glass,alarmBefore:keep.alarmBefore,setupSeen:true});
-  state.settings.qada=normQada(null);libSignedOut();coSignedOut();{const kp=state.learn.p;const km=(state.learn.salah||{}).mh||"";state.learn=defLearn();state.learn.p=kp;state.learn.salah.mh=km;slRole=null;lsSet("alibada.lrole",null);state.slRoleAt=0;state.adLoaded=0;SV={at:0,list:{}};qBits=null;lsSet("alibada.learn",state.learn);if(typeof qStop==="function")qStop()}saveLocal();setSync("local");render();if(["community","friend","chat","account"].includes(state.tab))location.hash="#profile";if(!silent)toast("Logged out. Your record is safe in your account.")}
+  state.settings.qada=normQada(null);libSignedOut();rlSignedOut();coSignedOut();{const kp=state.learn.p;const km=(state.learn.salah||{}).mh||"";state.learn=defLearn();state.learn.p=kp;state.learn.salah.mh=km;slRole=null;lsSet("alibada.lrole",null);state.slRoleAt=0;state.adLoaded=0;SV={at:0,list:{}};qBits=null;lsSet("alibada.learn",state.learn);if(typeof qStop==="function")qStop()}saveLocal();setSync("local");render();if(["community","friend","chat","account"].includes(state.tab))location.hash="#profile";if(!silent)toast("Logged out. Your record is safe in your account.")}
 async function doAuth(kind){if(authBusy)return;const v=id=>((document.getElementById(id)||{}).value||"").trim();
   const email=v("f-au-email"),pass=(document.getElementById("f-au-pass")||{}).value||"",name=v("f-au-name");
   const err=m=>{const e=$("#au-err");if(e){e.textContent=m;e.hidden=!m}};err("");
@@ -2812,18 +3029,18 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
   $("#view").innerHTML=h}
 
 function render(){logRev++;setTimeout(maybeCelebrateWeek,600);applyLook();
-  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar"].includes(T)?"profile":["today","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
-  document.body.classList.toggle("no-band",!["today","summary"].includes(T));document.body.classList.toggle("wide",T==="home"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["alquran","dhikr","calendar","fasting","zakat","charity","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin"].includes(T));renderBand();
+  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar"].includes(T)?"profile":["today","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","relief","reliefadmin","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
+  document.body.classList.toggle("no-band",!["today","summary"].includes(T));document.body.classList.toggle("wide",T==="home"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["alquran","dhikr","calendar","fasting","zakat","charity","relief","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin"].includes(T));renderBand();
   if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin"].includes(T))slStop();if(T!=="qibla")compStop();if(T!=="lread")rdClose();if(T!=="tafsir"&&T!=="qtopic"&&typeof tfIO!=="undefined"&&tfIO){tfIO.disconnect();tfIO=null}if(T!=="arabic")try{arA.pause()}catch{}
   if(T==="summary")renderSummary();else if(T==="settings")renderPrefs();else if(T==="qada")renderQada(state.qAnim);else if(T==="profile")renderProfile();else if(T==="account")renderAccount();
-  else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else if(T==="learn")renderLearnHub();else if(LXR[T])LXR[T]();else if(LBR[T])LBR[T]();else if(T==="home")renderDash();else if(T==="ai")renderAI();else if(T==="alquran")renderAlQuran();else if(T==="dhikr")renderDhikr();else if(T==="tasbih")renderTasbih();else if(T==="calendar")renderCalendar();else if(T==="fasting")renderFasting();else if(T==="zakat")renderZakat();else if(T==="charity")renderCharity();else if(T==="quran")renderQuran();else if(T==="read")renderReader();else if(T==="salah")renderSalah();else if(T==="lesson")renderLesson();else if(T==="practice")renderPractice();else if(T==="compare")renderCompare();else if(T==="madhhab")renderMadhhab();else if(T==="admin")renderAdmin();else if(T==="avatar")renderAvatar();else if(T==="knowledge")renderLearnSoon(T);else renderToday();state.qAnim=false;updateDots();
+  else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else if(T==="learn")renderLearnHub();else if(LXR[T])LXR[T]();else if(LBR[T])LBR[T]();else if(T==="home")renderDash();else if(T==="ai")renderAI();else if(T==="alquran")renderAlQuran();else if(T==="dhikr")renderDhikr();else if(T==="tasbih")renderTasbih();else if(T==="calendar")renderCalendar();else if(T==="fasting")renderFasting();else if(T==="zakat")renderZakat();else if(T==="quran")renderQuran();else if(T==="read")renderReader();else if(T==="salah")renderSalah();else if(T==="lesson")renderLesson();else if(T==="practice")renderPractice();else if(T==="compare")renderCompare();else if(T==="madhhab")renderMadhhab();else if(T==="admin")renderAdmin();else if(T==="avatar")renderAvatar();else if(T==="knowledge")renderLearnSoon(T);else renderToday();state.qAnim=false;updateDots();
   renderLayer()}
 
 /* ---------- sheet & alarm layer ---------- */
 let ringing=null;
 function renderLayer(){const L=$("#layer");
   if(state.menu&&!ringing){L.innerHTML='<div class="menu-scrim" data-act="menuclose"></div><nav class="menu" aria-label="Menu"><div class="mh">'+(FB_ON&&auth?avatarHTML(myName(),auth.uid,44)+'<div style="min-width:0"><b>'+esc(myName())+'</b><div class="muted" style="font-size:12px;overflow:hidden;text-overflow:ellipsis">'+esc(auth.email)+'</div></div>':'<b>Al Ibada <span style="color:var(--gold)">Namaz</span></b>')+'</div>'+
-    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>'+(slAdmin()?'<a href="#admin"><span class="mi-e">🛠️</span>Content admin</a><a href="#libadmin"><span class="mi-e">📚</span>Library admin</a>':slStaff()?'<a href="#admin"><span class="mi-e">📝</span>Review lessons</a>':'')+
+    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>'+(rlCanAdmin()?'<a href="#reliefadmin"><span class="mi-e">🤲</span>Relief admin</a>':'')+(slAdmin()?'<a href="#admin"><span class="mi-e">🛠️</span>Content admin</a><a href="#libadmin"><span class="mi-e">📚</span>Library admin</a>':slStaff()?'<a href="#admin"><span class="mi-e">📝</span>Review lessons</a>':'')+
     (FB_ON?(auth?'<a href="#account"><span class="mi-e">👤</span>Account</a><button class="mi" data-act="au-out"><span class="mi-e">↩︎</span>Log out</button>':'<a href="#account"><span class="mi-e">🔑</span>Log in or create account</a>'):'')+'</nav>';return}
   if(ringing){const p=pAt(ringing.k,ringing.p);const s=(state.logs[ringing.k]||{})[p.k];const sun=p.k==="sunrise";
     L.innerHTML='<div class="alarm" role="alertdialog" aria-label="'+p.n+' alarm"><div class="pulse">'+bellSVG.replace("<svg",'<svg width="40" height="40" style="color:var(--gold)"')+'</div>'+
@@ -4035,7 +4252,7 @@ const DASH=[
   {k:"cal",h:"#calendar",t:"Islamic Calendar",d:"Explore Hijri dates and important Islamic occasions."},
   {k:"fast",h:"#fasting",t:"Fasting",d:"Sunnah fasting dates and your fasting tracker."},
   {k:"zakat",h:"#zakat",t:"Zakat Calculator",d:"Calculate and manage personal Zakat."},
-  {k:"charity",h:"#charity",t:"Charity Manager",d:"Manage personal charity and Sadaqah contributions."},
+  {k:"relief",h:"#relief",t:"Relief",d:"Together, we can make a difference."},
   {k:"find",h:"#find",t:"Find",d:"Qibla direction and nearby mosques."}];
 
 /* ---------- Hijri calendar helpers (Intl calendars; user method + day adjustment) ---------- */
@@ -4089,7 +4306,7 @@ function renderDash(){const t=today0(),tk=keyOf(t),np=nextPrayer();const signed=
   const meta={salah:logged+" of 5 prayers logged today",cal:hStr(t),
     quran:L.last?"Continue: "+sInfo(surahOf(L.last.a)).en:"",
     fast:nf?(nf.g.getTime()===t.getTime()?"Today: ":keyOf(nf.g)===keyOf(addDays(t,1))?"Tomorrow: ":nf.g.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})+": ")+FNAME[nf.k[0]]:"",
-    dhikr:(()=>{const n=tbDayTotal(tk);return n?n.toLocaleString()+" dhikr counted today":""})(),lib:libDashMeta()};
+    dhikr:(()=>{const n=tbDayTotal(tk);return n?n.toLocaleString()+" dhikr counted today":""})(),lib:libDashMeta(),relief:rlDashMeta()};
   let h='<div class="dhead"><div class="dh-top"><div class="dh-brand"><span class="dh-logo">☾</span><b>Al Ibada</b></div><div class="dh-act">'+syncHTML()+
     '<a class="dh-ic" href="#settings" data-act="tosound" aria-label="Notifications and prayer alarms">'+XI.bell+(state.settings.alarmsOn?'<i class="dh-dot"></i>':'')+'</a>'+
     (FB_ON?(signed?'<a href="#profile" aria-label="Profile">'+avatarHTML(myName(),auth.uid,32)+'</a>':'<a class="loginchip" href="#account">Log in</a>'):'')+'</div></div>'+
@@ -4353,32 +4570,14 @@ function zSavedHTML(){const z=zS();if(!z.saved.length)return'<div class="card"><
 function zPayHTML(){const z=zS();const tk=keyOf(today0());const tot={};z.pay.forEach(p=>{const y=p.d.slice(0,4);(tot[y]=tot[y]||{})[p.cur]=((tot[y]||{})[p.cur]||0)+(+p.amt||0)});
   let h='<div class="card"><h2>Record a Zakat payment</h2><form class="xform" data-form="z-pay"><div class="xgrid2"><div class="field"><label>Amount</label><input name="amt" type="number" inputmode="decimal" min="0.01" step="any" required></div><div class="field"><label>Currency</label>'+curSel("cur",z.cur)+'</div>'+
     '<div class="field"><label>Date</label><input name="d" type="date" value="'+tk+'" max="'+tk+'" required></div><div class="field"><label>Paid to (optional)</label><input name="to" maxlength="80"></div></div><div class="field"><label>Note (optional)</label><input name="note" maxlength="140"></div><button class="btn primary" type="submit">Save payment</button></form>'+
-    '<p class="note">Zakat payments are kept separate from your voluntary Sadaqah in the Charity Manager.</p></div>';
+    '<p class="note">Zakat payments are recorded here, separately from any voluntary Sadaqah.</p></div>';
   if(z.pay.length){h+='<div class="card"><h2>Payment history</h2>'+Object.keys(tot).sort().reverse().map(y=>'<p class="cal-dl"><b>'+y+':</b> '+Object.keys(tot[y]).map(c=>money(tot[y][c],c)).join(" + ")+'</p>').join("")+
     '<div class="xlist">'+z.pay.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(p=>'<div class="xrow"><div><b>'+money(p.amt,p.cur)+'</b><small class="muted">'+esc(parseKey(p.d).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}))+(p.to?" · "+esc(p.to):"")+(p.note?" · "+esc(p.note):"")+'</small></div><button class="btn sm" data-act="x-z-pdel" data-v="'+p.id+'">Delete</button></div>').join("")+'</div></div>'}
   return h}
 
-/* ---------- Charity Manager (voluntary Sadaqah; separate from Zakat) ---------- */
+/* ---------- earlier personal Sadaqah notes (old Charity Manager data; shown read-only in Al Ihsan Relief) ---------- */
 const CH_CAT=["General Sadaqah","Feeding the poor","Orphans","Masjid","Education","Water","Medical help","Relief & emergencies","Family & relatives","Other"];
 function chS(){const s=state.settings;let c=s.charity;if(!c||typeof c!=="object")c=s.charity={};if(!Array.isArray(c.recs))c.recs=[];if(!c.goals||typeof c.goals!=="object")c.goals={};if(!c.cur)c.cur=defCur();return c}
-function renderCharity(){const C=chS();const t=today0(),tk=keyOf(t);const mk=tk.slice(0,7),yk=tk.slice(0,4);
-  const sum=(pre,cur)=>C.recs.filter(r=>r.d.startsWith(pre)&&r.cur===cur).reduce((a,r)=>a+(+r.amt||0),0);
-  let h=fpHead("#home","Charity Manager","Record your voluntary Sadaqah and set personal goals. Zakat is kept separately in the Zakat Calculator.","charity");
-  const goal=(k,lbl,pre)=>{const g=C.goals[k];const done=g?sum(pre,g.cur):0;const p=g&&g.amt?Math.min(100,done*100/g.amt):0;
-    return'<div class="ch-goal"><div class="ch-gh"><b>'+lbl+'</b>'+(g?'<span class="num">'+money(done,g.cur)+' of '+money(g.amt,g.cur)+'</span>':'<span class="muted">No goal set</span>')+'</div>'+(g?'<div class="ch-bar"><i style="width:'+p.toFixed(1)+'%"></i></div>':'')+'</div>'};
-  h+='<div class="card"><h2>Goals</h2>'+goal("m","This month ("+t.toLocaleDateString(undefined,{month:"long"})+")",mk)+goal("y","This year ("+yk+")",yk)+
-    '<details class="zk-ex"><summary>Set goals</summary><form class="xform" data-form="ch-goal"><div class="xgrid2"><div class="field"><label>Monthly goal</label><input name="m" type="number" inputmode="decimal" min="0" step="any" value="'+esc(C.goals.m?C.goals.m.amt:"")+'"></div><div class="field"><label>Yearly goal</label><input name="y" type="number" inputmode="decimal" min="0" step="any" value="'+esc(C.goals.y?C.goals.y.amt:"")+'"></div></div>'+
-    '<div class="field"><label>Currency for goals</label>'+curSel("cur",(C.goals.m||C.goals.y||{}).cur||C.cur)+'</div><button class="btn primary" type="submit">Save goals</button></form><p class="note">Progress counts gifts in the goal\'s currency.</p></details></div>';
-  h+='<div class="card"><h2>Record Sadaqah</h2><form class="xform" data-form="ch-add"><div class="xgrid2"><div class="field"><label>Amount</label><input name="amt" type="number" inputmode="decimal" min="0.01" step="any" required></div><div class="field"><label>Currency</label>'+curSel("cur",C.cur)+'</div>'+
-    '<div class="field"><label>Category</label><select name="cat">'+CH_CAT.map(c=>'<option>'+c+'</option>').join("")+'</select></div><div class="field"><label>Date</label><input name="d" type="date" value="'+tk+'" max="'+tk+'" required></div></div>'+
-    '<div class="field"><label>Recipient or organisation (optional)</label><input name="to" maxlength="80"></div><div class="field"><label>Personal note (optional)</label><input name="note" maxlength="140"></div><button class="btn primary" type="submit">Save</button></form></div>';
-  /* this year by category */
-  const byc={};C.recs.filter(r=>r.d.startsWith(yk)).forEach(r=>{const k=r.cat+"|"+r.cur;byc[k]=(byc[k]||0)+(+r.amt||0)});
-  if(Object.keys(byc).length)h+='<div class="card"><h2>'+yk+' by category</h2><div class="tb-per">'+Object.keys(byc).sort((a,b)=>byc[b]-byc[a]).map(k=>{const[c,cu]=k.split("|");return'<div><span>'+esc(c)+'</span><b class="num">'+money(byc[k],cu)+'</b></div>'}).join("")+'</div></div>';
-  h+='<div class="card"><h2>Donation history</h2>'+(C.recs.length?'<div class="xlist">'+C.recs.slice().sort((a,b)=>b.d.localeCompare(a.d)||b.at-a.at).slice(0,state.chMore?1000:20).map(r=>'<div class="xrow"><div><b>'+money(r.amt,r.cur)+' · '+esc(r.cat)+'</b><small class="muted">'+esc(parseKey(r.d).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}))+(r.to?" · "+esc(r.to):"")+(r.note?" · "+esc(r.note):"")+'</small></div><button class="btn sm" data-act="x-ch-del" data-v="'+r.id+'">Delete</button></div>').join("")+'</div>'+
-    (C.recs.length>20&&!state.chMore?'<button class="btn sm" data-act="x-ch-more" style="margin-top:8px">Show all '+C.recs.length+'</button>':''):'<p class="note" style="margin:0">Your Sadaqah records appear here. They are private to you.</p>')+'</div>';
-  h+=fGroup("More",[{e:"⏰",t:"Charity reminders",d:"A gentle reminder to give",soon:1},{e:"⚖️",t:"Zakat Calculator",d:"Obligatory Zakat, kept separately",h:"#zakat"}]);
-  $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
 
 /* ---------- events for the new pages ---------- */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='x-']");if(!b)return;const a=b.dataset.act,v=b.dataset.v;
@@ -4404,8 +4603,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='x-']
   if(a==="x-zg-del"){zS().gold.splice(+v,1);xSave();renderZakat();return}
   if(a==="x-z-save"){const z=zS();const C=zCalc();if(!C.assets){toast("Enter your assets first");return}z.saved.push({id:xid(),at:Date.now(),hy:hParts(today0()).y,cur:z.cur,assets:C.assets,ded:C.ded,net:C.net,nis:C.nis,basis:z.basis,rate:C.rate,zak:C.zak});xSave();renderZakat();toast("Calculation saved");return}
   if(a==="x-z-sdel"||a==="x-z-pdel"||a==="x-ch-del"){if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Delete"}},3000);return}
-    if(a==="x-ch-del"){const C=chS();C.recs=C.recs.filter(r=>r.id!==v);xSave();renderCharity()}else{const z=zS();const k=a==="x-z-sdel"?"saved":"pay";z[k]=z[k].filter(r=>r.id!==v);xSave();renderZakat()}toast("Deleted");return}
-  if(a==="x-ch-more"){state.chMore=true;renderCharity();return}});
+    if(a==="x-ch-del"){const C=chS();C.recs=C.recs.filter(r=>r.id!==v);xSave();render()}else{const z=zS();const k=a==="x-z-sdel"?"saved":"pay";z[k]=z[k].filter(r=>r.id!==v);xSave();renderZakat()}toast("Deleted");return}});
 document.addEventListener("keydown",e=>{if(state.tab==="tasbih"&&state.arg!=="mine"&&(e.code==="Space"||e.key===" ")&&!e.target.closest("input,select,textarea,button,a")){e.preventDefault();tbTap()}});
 document.addEventListener("change",e=>{const el=e.target;if(!el.closest||!el.closest("#view"))return;const x=el.dataset.x;
   if(x==="tb-cur"){const T=tbS();T.cur=el.value;T.n=0;T.run=null;tbUndo=[];xSave();renderTasbih()}
@@ -4420,12 +4618,10 @@ document.addEventListener("submit",e=>{const f=e.target.closest("form[data-form]
   else if(k==="tb-col"){const n=g("n");const it=[0,1,2,3].map(i=>[g("d"+i),Math.max(1,Math.min(100000,parseInt(g("c"+i))||33))]).filter(x=>x[0]);if(!n||!it.length){toast("Give it a name and at least one dhikr");return}
     tbS().cols.push({id:"k"+xid(),n,it});xSave();renderTbMine();toast("Collection saved")}
   else if(k==="fs-add"){const d=g("d");if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;const h=hParts(parseKey(d));if(noFast(h)){toast("Fasting is not allowed on that day");return}fastS().days[d]=1;xSave();renderFasting();toast("Fast recorded")}
-  else if(k==="z-pay"){const amt=xn(g("amt"));const d=g("d");if(!amt||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;zS().pay.push({id:xid(),amt,cur:g("cur"),d,to:g("to"),note:g("note")});xSave();renderZakat();toast("Payment saved")}
-  else if(k==="ch-add"){const amt=xn(g("amt"));const d=g("d");if(!amt||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;const C=chS();C.cur=g("cur");C.recs.push({id:xid(),at:Date.now(),amt,cur:g("cur"),cat:g("cat"),d,to:g("to"),note:g("note")});xSave();renderCharity();toast("Sadaqah recorded. May Allah accept it.")}
-  else if(k==="ch-goal"){const C=chS();const cur=g("cur");const m=xn(g("m")),y=xn(g("y"));if(m)C.goals.m={amt:m,cur};else delete C.goals.m;if(y)C.goals.y={amt:y,cur};else delete C.goals.y;xSave();renderCharity();toast("Goals saved")}});
+  else if(k==="z-pay"){const amt=xn(g("amt"));const d=g("d");if(!amt||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;zS().pay.push({id:xid(),amt,cur:g("cur"),d,to:g("to"),note:g("note")});xSave();renderZakat();toast("Payment saved")}});
 
 const PAGES=["add","home","ai","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","today","summary","profile","settings","account","qada","community","friend","chat","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","admin","avatar","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"];const DEPTH={library:1,books:2,hadith:2,tafsir:2,mylib:2,libsearch:2,libadmin:2,qtopic:3,book:3,lread:4,find:1,qibla:2,mosques:2,mosque:3,hajj:2,prophets:2,quiz:2,arabic:2,home:0,ai:0,today:1,alquran:1,dhikr:1,tasbih:2,calendar:1,fasting:1,zakat:1,charity:1,summary:0,learn:1,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2,quran:2,salah:2,knowledge:2,read:3,lesson:3,practice:4,compare:4,madhhab:3,admin:2,avatar:2};
-function route(){if(mauto.on)mautoStop();document.documentElement.classList.remove("mus-lock");if(state.tab==="read"&&qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}state.qNav=(state.qNav||0)+1;state.qCont=null;state.qAy=null;state.mp=null;let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";if(h==="alquran"){history.replaceState(null,"","#quran");h="quran"}
+function route(){if(mauto.on)mautoStop();document.documentElement.classList.remove("mus-lock");if(state.tab==="read"&&qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}state.qNav=(state.qNav||0)+1;state.qCont=null;state.qAy=null;state.mp=null;let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";if(h==="alquran"){history.replaceState(null,"","#quran");h="quran"}if(h==="charity"){history.replaceState(null,"","#relief");h="relief"}
   if(h==="add"){state.addQ=arg?"@"+arg:"";state.found=null;lsSet("alibada.addq",state.addQ);history.replaceState(null,"","#community");h="community"}
   if(h==="community"&&FB_ON&&auth){const q=lsGet("alibada.addq","");if(q){state.addQ=q;lsSet("alibada.addq","");setTimeout(()=>{const i=$("#f-fr-q");if(i){i.value=q;findFriend()}},300)}}
   if(h!=="community"){state.found=null;state.addQ=""}const prev=state.tab;const nt=PAGES.includes(h)?h:"home";
@@ -6809,6 +7005,793 @@ LXR.coach=()=>renderCoach();PAGES.push("coach");DEPTH.coach=1;
 window.__coach=()=>({st:CO.st,err:CO.err,R:CO.R&&{live:CO.R.live,ended:CO.R.ended,ok:Object.keys(CO.R.ok).length,chk:Object.values(CO.R.chk),
   findings:CO.words[CO.R.s]?coFindings(CO.R):null,counts:CO.words[CO.R.s]?coCounts(CO.R):null,cmp:CO.R.cmp||null},CU,base:CO_BASE,info:CO.eng&&CO.eng.model,
   parts:CO.parts,PQ:CO.PQ,prefs:coPrefs()});
+
+/* ================= 2026-12-20: Al Ihsan Relief (replaces the Charity Manager) =================
+   A humanitarian initiative organised by the Al Ibada team. Nothing here is invented: projects, figures, receipts
+   and updates come only from what the Relief managers record (Firestore relief_*). Donations stay closed (preview)
+   until relief_cfg/main.mode is "live"; the security rules allow "live" only after every activation check is
+   recorded and a payment server address is set. Card details never touch the app: payment runs on the provider's
+   own checkout and a donation counts only after the payment server has confirmed it (signed webhook / API check).
+   The old personal Sadaqah notes (settings.charity) are kept untouched and shown read-only at #relief/notes. */
+const RL_CATS=[
+  {k:"food",t:"Food & Essential Supplies",d:"Supporting families with food and basic necessities.",
+    x:"Projects in this area may provide food parcels, cooked meals or basic household items to families who need them."},
+  {k:"emergency",t:"Emergency Relief",d:"Helping people affected by emergencies and disasters.",
+    x:"Projects in this area may respond to floods, fires and other emergencies with shelter items, food, water and urgent supplies."},
+  {k:"medical",t:"Medical Assistance",d:"Supporting eligible people with essential medical needs.",
+    x:"Projects in this area may help eligible people with essential medicines, treatment costs or medical equipment."},
+  {k:"family",t:"Family Support",d:"Assisting families experiencing financial hardship.",
+    x:"Projects in this area may help families through hardship, for example with rent, utilities or other basic needs."},
+  {k:"water",t:"Clean Water Support",d:"Helping communities access safe drinking water.",
+    x:"Projects in this area may help communities with safe drinking water, such as wells, water filters or water supplies."},
+  {k:"education",t:"Education Support",d:"Supporting educational needs where appropriate.",
+    x:"Projects in this area may support students with school fees, books, uniforms or learning materials where appropriate."},
+  {k:"community",t:"Community Assistance",d:"Other verified humanitarian activities.",
+    x:"Other humanitarian activities that the team has verified and that do not fit the areas above."}];
+const RL_CAT=Object.fromEntries(RL_CATS.map(c=>[c.k,c]));
+const RL_ST={planned:["Planned","Being prepared. Not open for contributions yet."],verifying:["Being verified","The team is checking the needs and details."],
+  active:["Active","Relief work is under way."],paused:["Paused","Work on this project is paused."],completed:["Completed","Finished. See the reports and evidence."],cancelled:["Cancelled","This project did not go ahead."]};
+const RL_DST={created:["Not paid","bad"],pending:["Pending","wait"],succeeded:["Received","ok"],failed:["Failed","bad"],part_refunded:["Partly refunded","wait"],refunded:["Refunded","muted"],cancelled:["Cancelled","bad"]};
+const RL_PAID=["succeeded","part_refunded","refunded"];
+const RL_SUG={INR:[100,500,1000,2500,5000],PKR:[500,1000,2500,5000,10000],AED:[20,50,100,250,500],SAR:[20,50,100,250,500],QAR:[20,50,100,250,500],KWD:[5,10,25,50,100],
+  BDT:[200,500,1000,2500,5000],MYR:[10,25,50,100,250],IDR:[25000,50000,100000,250000,500000],TRY:[50,100,250,500,1000]};
+const RL_PROV={razorpay:"Razorpay"};
+const RL_DEF={mode:"preview",act:{},provider:"",api:"",curs:[],sug:{},min:{},max:{},fee:null,general:true,
+  operator:"Al Ihsan Relief is organised and run by the Al Ibada team, the people who build and look after the Al Ibada Islamic app. The team decides which relief projects to support, checks each one before it is published, and keeps a record of every contribution and every expense.",
+  legal:"The legal registrations and permissions needed to collect donations are still being confirmed. Until they are verified, donations stay closed and no money can be given through the app.",
+  use:"",contact:"",privacy:""};
+const RL_LS="alibada.relief",RL_GLS="alibada.reliefg";
+let RL=Object.assign({at:0,cfg:null,projects:{},reports:[],docs:[],sup:[],err:"",all:null},lsGet(RL_LS,{}),{busy:null});
+let rlRole=lsGet("alibada.rrole",null),rlRoleAt=0,rlTry=0;
+const rlArgs=()=>decodeURIComponent(location.hash.replace(/^#/,"")).split("/").slice(1);
+const rlCfg=()=>{const c=Object.assign({},RL_DEF,RL.cfg||{});c.act=c.act||{};return c};
+const rlLive=()=>{const c=rlCfg();return FB_ON&&c.mode==="live"&&!!c.api&&!!RL_PROV[c.provider]&&["legal","permits","provider","server"].every(k=>c.act[k]&&c.act[k].ok)};
+/* test payments: only Relief managers, only while the payment server uses Razorpay test keys; never counted */
+const rlTestPay=()=>FB_ON&&!rlLive()&&!!rlCfg().api&&typeof rlMgr==="function"&&rlMgr()&&!!(RL.srv&&RL.srv.keys==="test");
+function rlSrvCheck(force){const C=rlCfg();if(!C.api||!FB_ON)return Promise.resolve(null);if(RL.srvP&&!force)return RL.srvP;
+  return RL.srvP=(async()=>{try{RL.srv=Object.assign(await rlApi("/health"),{at:Date.now(),api:C.api})}catch(e){RL.srv={err:e.code?"HTTP "+e.code:e.message==="NO_SERVER"?"No address":"Could not connect",at:Date.now(),api:C.api}}return RL.srv})()}
+const rlMgr=()=>!!(FB_ON&&auth&&rlRole&&rlRole.active&&rlRole.uid===auth.uid);
+const rlCanAdmin=()=>rlMgr()||(typeof slAdmin==="function"&&slAdmin());
+const rlCurs=()=>{const c=rlCfg().curs;return Array.isArray(c)&&c.length?c:[defCur()]};
+const rlDig=cur=>{try{return new Intl.NumberFormat("en",{style:"currency",currency:cur}).resolvedOptions().maximumFractionDigits}catch{return 2}};
+const rlMinor=(v,cur)=>Math.round((+v||0)*Math.pow(10,rlDig(cur)));
+const rlMajor=(m,cur)=>(+m||0)/Math.pow(10,rlDig(cur));
+const rlMoney=(m,cur)=>money(rlMajor(m,cur),cur);
+const rlDate=s=>{if(!s)return"";const d=/^\d{4}-\d{2}-\d{2}$/.test(s)?parseKey(s):new Date(s);return isNaN(d)?"":d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
+const rlDT=s=>{const d=new Date(s);return isNaN(d)?"":d.toLocaleString(undefined,{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})};
+const rlPrj=id=>(RL.all&&RL.all[id])||RL.projects[id]||null;
+const rlPubPrj=()=>Object.entries(RL.projects).map(([id,p])=>Object.assign({id},p)).filter(p=>p.pub);
+const rlAccepting=p=>!!(p&&p.pub&&p.status==="active"&&p.accepting);
+
+/* ---------- icons and illustrations (drawn here; real project photos are uploaded by the managers) ---------- */
+const RL_IC={
+  relief:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c-2.1-1.7-3.5-2.9-3.5-4.6A2.15 2.15 0 0 1 12 4.9a2.15 2.15 0 0 1 3.5 1.5c0 1.7-1.4 2.9-3.5 4.6z"/><path d="M2.6 12.2l3.2 5.2a3.4 3.4 0 0 0 2.9 1.6H11v-3.4a2.6 2.6 0 0 0-.9-2l-2.4-2.1"/><path d="M5 10.6l1.6 3.3"/><path d="M21.4 12.2l-3.2 5.2a3.4 3.4 0 0 1-2.9 1.6H13v-3.4a2.6 2.6 0 0 1 .9-2l2.4-2.1"/><path d="M19 10.6l-1.6 3.3"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.3c.5-.2 1-.3 1.5-.3 2.8 0 4.5 2.2 4.5 5"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'};
+function rlStar(x,y,r){let p="";for(let i=0;i<16;i++){const a=Math.PI*i/8,rr=i%2?r*.72:r;p+=(i?"L":"M")+(x+rr*Math.sin(a)).toFixed(1)+" "+(y-rr*Math.cos(a)).toFixed(1)}return p+"Z"}
+const RL_DEFS='<svg class="rf-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="rf-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--rf-art1)"/><stop offset="1" style="stop-color:var(--rf-art2)"/></linearGradient>'+
+  '<linearGradient id="rf-em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rf-em2)"/><stop offset="1" style="stop-color:var(--rf-em)"/></linearGradient>'+
+  '<linearGradient id="rf-gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rf-gold2)"/><stop offset="1" style="stop-color:var(--rf-gold)"/></linearGradient></defs></svg>';
+function rlArtFrame(inner){return'<svg class="rf-art" viewBox="0 0 320 180" aria-hidden="true" focusable="false"><rect width="320" height="180" fill="url(#rf-bg)"/>'+
+  '<g class="rf-a-st"><path d="'+rlStar(34,34,15)+'"/><path d="'+rlStar(288,40,11)+'"/><path d="'+rlStar(282,146,16)+'"/><path d="'+rlStar(44,150,9)+'"/></g>'+
+  '<path class="rf-a-arch" d="M96 180V96a64 64 0 0 1 128 0v84z"/><path class="rf-a-arl" d="M104 180V97a56 56 0 0 1 112 0v83"/>'+inner+'<path class="rf-a-gr" d="M60 158h200"/></svg>'}
+const RL_ART={
+  food:rlArtFrame('<path class="rf-a-g" d="M124 112c4-17 20-27 36-27s32 10 36 27z"/><g class="rf-a-iv"><circle cx="146" cy="100" r="2.2"/><circle cx="160" cy="95" r="2.2"/><circle cx="174" cy="101" r="2.2"/><circle cx="153" cy="106" r="2"/><circle cx="168" cy="107" r="2"/></g>'+
+    '<path class="rf-a-e" d="M114 112h92c0 24-20 40-46 40s-46-16-46-40z"/><rect class="rf-a-e2" x="110" y="108" width="100" height="8" rx="4"/><path class="rf-a-l" d="M136 128c8 8 40 8 48 0"/>'+
+    '<g class="rf-a-w"><path d="M226 150V86"/><path d="M226 98c-7-3-10-9-10-15 6 2 10 7 10 15zM226 98c7-3 10-9 10-15-6 2-10 7-10 15zM226 114c-7-3-10-9-10-15 6 2 10 7 10 15zM226 114c7-3 10-9 10-15-6 2-10 7-10 15z"/></g>'),
+  emergency:rlArtFrame('<path class="rf-a-e" d="M108 152l52-80 52 80z"/><path class="rf-a-e2" d="M160 72l-14 80h28z"/><path class="rf-a-iv" d="M151 152l9-26 9 26z"/><path class="rf-a-l2" d="M160 72v-8"/>'+
+    '<path class="rf-a-cl" d="M64 82a12 12 0 0 1 4-23 16 16 0 0 1 30-2 11 11 0 0 1 4 21z"/><g class="rf-a-dr"><path d="M74 92l-3 7M86 92l-3 7M98 92l-3 7"/></g>'+
+    '<path class="rf-a-g" d="M246 96c-8-6-13-10.5-13-16.5a7.6 7.6 0 0 1 13-5.4 7.6 7.6 0 0 1 13 5.4c0 6-5 10.5-13 16.5z"/>'),
+  medical:rlArtFrame('<path class="rf-a-l2" d="M146 92v-9a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v9"/><rect class="rf-a-e" x="116" y="90" width="88" height="62" rx="10"/><rect class="rf-a-e2" x="116" y="90" width="88" height="14" rx="7"/>'+
+    '<path class="rf-a-g" d="M153 110h14v10h10v14h-10v10h-14v-10h-10v-14h10z"/><path class="rf-a-pl" d="M40 128h34l8-16 10 30 9-22 6 8h26M204 128h22l7-12 9 20 7-8h31"/>'),
+  family:rlArtFrame('<path class="rf-a-rf" d="M108 104l52-40 52 40"/><circle class="rf-a-e" cx="134" cy="104" r="10"/><path class="rf-a-e" d="M118 152v-18a16 16 0 0 1 32 0v18z"/>'+
+    '<circle class="rf-a-e2" cx="186" cy="104" r="10"/><path class="rf-a-e2" d="M170 152v-18a16 16 0 0 1 32 0v18z"/><circle class="rf-a-g" cx="160" cy="122" r="7.5"/><path class="rf-a-g" d="M148 152v-10a12 12 0 0 1 24 0v10z"/>'),
+  water:rlArtFrame('<path class="rf-a-e2" d="M160 58c20 26 32 42 32 60a32 32 0 0 1-64 0c0-18 12-34 32-60z"/><path class="rf-a-hl" d="M144 118a16 16 0 0 0 10 16"/>'+
+    '<path class="rf-a-wv" d="M78 146c10-6 20-6 30 0s20 6 30 0M182 146c10-6 20-6 30 0s20 6 30 0"/><path class="rf-a-g" d="M238 84h18a6 6 0 0 1 6 6v8h-8v-6h-16z"/><path class="rf-a-l2" d="M244 84v-8h8v8"/><path class="rf-a-dr2" d="M258 106c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z"/>'),
+  education:rlArtFrame('<path class="rf-a-e" d="M160 104c-16-10-34-13-52-11v54c18-2 36 1 52 11z"/><path class="rf-a-e2" d="M160 104c16-10 34-13 52-11v54c-18-2-36 1-52 11z"/>'+
+    '<g class="rf-a-pg"><path d="M120 108c10-1 20 1 30 5M120 120c10-1 20 1 30 5M120 132c10-1 20 1 30 5M200 108c-10-1-20 1-30 5M200 120c-10-1-20 1-30 5M200 132c-10-1-20 1-30 5"/></g>'+
+    '<path class="rf-a-g" d="'+rlStar(160,72,13)+'"/>'),
+  community:rlArtFrame('<circle class="rf-a-e" cx="122" cy="104" r="11"/><path class="rf-a-e" d="M104 152v-16a18 18 0 0 1 36 0v16z"/><circle class="rf-a-e2" cx="198" cy="104" r="11"/><path class="rf-a-e2" d="M180 152v-16a18 18 0 0 1 36 0v16z"/>'+
+    '<circle class="rf-a-e" cx="160" cy="110" r="10"/><path class="rf-a-e" d="M143 152v-12a17 17 0 0 1 34 0v12z"/><path class="rf-a-hd" d="M136 132c8 6 16 6 24 2M184 132c-8 6-16 6-24 2"/>'+
+    '<path class="rf-a-g" d="M160 86c-8-6-13-10.5-13-16.5a7.6 7.6 0 0 1 13-5.4 7.6 7.6 0 0 1 13 5.4c0 6-5 10.5-13 16.5z"/>')};
+const RL_HERO='<svg class="rf-hero-pt" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'+
+  (()=>{let g="";for(let y=-10;y<=230;y+=44)for(let x=(y/44)%2?22:0;x<=420;x+=44)g+='<path d="'+rlStar(x,y,13)+'"/>';return g})()+'</svg>';
+
+/* ---------- public data (Firestore, readable without an account) ---------- */
+async function rlQuery(coll,where){const body={structuredQuery:{from:[{collectionId:coll}]}};if(where)body.structuredQuery.where=where;
+  if(auth){const j=await fsx(":runQuery",{method:"POST",body});return(j||[]).filter(x=>x.document).map(x=>docOf(x.document))}
+  const r=await fetch(FSROOT()+":runQuery?key="+encodeURIComponent(FB.apiKey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>[]);if(!r.ok){const e=new Error((j.error&&(j.error.status||j.error.message))||("HTTP "+r.status));e.code=r.status;throw e}
+  return(j||[]).filter(x=>x.document).map(x=>docOf(x.document))}
+async function rlGetPub(path){try{return docOf(await fsPub("/"+path)).data}catch(e){if(e.code===404)return null;throw e}}
+function rlSaveLocal(){lsSet(RL_LS,{at:RL.at,cfg:RL.cfg,projects:RL.projects,reports:RL.reports,docs:RL.docs,sup:RL.sup})}
+async function rlLoad(force){if(!FB_ON)return;if(RL.busy)return RL.busy;if(!force&&(Date.now()-RL.at<3*60e3||Date.now()-rlTry<15e3))return;rlTry=Date.now();
+  RL.busy=(async()=>{const was=JSON.stringify([RL.cfg,RL.projects,RL.reports,RL.docs,RL.sup]);
+    try{const[cfg,prj,rep,docs,sup]=await Promise.all([rlGetPub("relief_cfg/main"),rlQuery("relief_projects",flt("pub","EQUAL",true)),rlQuery("relief_reports"),
+        rlQuery("relief_docs",flt("pub","EQUAL",true)),rlQuery("relief_supporters",flt("show","EQUAL",true)).catch(()=>[])]);
+      const P={};prj.forEach(d=>{P[d.id]=d.data});
+      RL.cfg=cfg;RL.projects=P;RL.reports=rep.map(d=>Object.assign({id:d.id},d.data)).sort((a,b)=>String(b.to||"").localeCompare(String(a.to||""))||String(b.at||"").localeCompare(String(a.at||"")));
+      RL.docs=docs.map(d=>Object.assign({id:d.id},d.data));RL.sup=sup.map(d=>Object.assign({id:d.id},d.data)).sort((a,b)=>String(b.d||"").localeCompare(String(a.d||""))).slice(0,60);
+      RL.at=Date.now();RL.err="";rlSaveLocal()}
+    catch(e){RL.err=String(e.message||e);if(!RL.at)RL.at=0}
+    if(rlMgr()){try{const all=await fsList("relief_projects");RL.all={};all.forEach(d=>{RL.all[d.id]=d.data})}catch{}}
+    RL.busy=null;RL.tried=1;const now=JSON.stringify([RL.cfg,RL.projects,RL.reports,RL.docs,RL.sup]);
+    if((now!==was||RL.all)&&["relief","reliefadmin","home"].includes(state.tab))rlRerender()})();return RL.busy}
+async function rlLoadRole(force){if(!FB_ON||!auth){rlRole=null;return null}if(!force&&Date.now()-rlRoleAt<10*60e3)return rlRole;rlRoleAt=Date.now();
+  try{const r=await fsGet("relief_roles/"+auth.uid);rlRole=r?Object.assign({},r,{uid:auth.uid}):null}catch(e){if(e.code===403||e.code===404)rlRole=null}
+  lsSet("alibada.rrole",rlRole);return rlRole}
+function rlSignedOut(){rlRole=null;lsSet("alibada.rrole",null);RL.all=null;RL.mine=null}
+function rlRerender(){if(state.tab==="home"){renderDash();return}if(typeof libRerender==="function")libRerender();else render()}
+function rlDashMeta(){return"Al Ihsan Relief"+(rlLive()?"":" · Preview")}
+
+/* ---------- shared pieces ---------- */
+const rlEmpty=(ic,t,d,extra)=>'<div class="rf-empty"><span class="rf-empty-ic" aria-hidden="true">'+ic+'</span><b>'+t+'</b>'+(d?'<p>'+d+'</p>':'')+(extra||'')+'</div>';
+const rlStChip=s=>{const x=RL_ST[s]||["Unknown",""];return'<span class="rf-st rf-st-'+esc(s||"none")+'">'+x[0]+'</span>'};
+const rlDChip=s=>{const x=RL_DST[s]||[s||"Unknown","muted"];return'<span class="rf-ds rf-ds-'+x[1]+'">'+x[0]+'</span>'};
+function rlLoading(){return'<div class="rload sm"><span class="spin"></span>Loading…</div>'}
+function rlNoteErr(){return RL.err&&RL.tried?'<p class="note rf-warn" role="status">We couldn\'t load the latest information. '+(RL.at?'Showing what was saved on this device.':'Please check your connection and try again.')+'</p>':''}
+function rlPreviewBar(){if(rlLive())return"";return'<div class="rf-pv" role="note"><span aria-hidden="true">'+RL_IC.lock+'</span><div><b>Preview: donations are not open yet</b><span>Al Ihsan Relief will accept contributions only after the required permissions and payment approvals are confirmed. No money can be given or taken in the app until then.</span></div></div>'}
+function rlHero(){return'<section class="rf-hero">'+RL_HERO+'<div class="rf-hero-in"><div class="rf-ar" lang="ar" dir="rtl">الإحسان</div><div class="rf-name">AL IHSAN RELIEF</div><div class="rf-cat">Humanitarian Initiative</div>'+
+  '<div class="rf-tag">Compassion in Action.</div>'+(rlLive()?'':'<span class="rf-mode">Preview</span>')+'</div></section>'}
+function rlPrjStatus(cat){const L=rlPubPrj().filter(p=>p.cat===cat);if(!L.length)return{txt:"No projects yet",cls:"none",n:0};
+  const by=k=>L.filter(p=>p.status===k).length;const parts=[];["active","verifying","planned","paused","completed"].forEach(k=>{const n=by(k);if(n)parts.push(n+" "+RL_ST[k][0].toLowerCase())});
+  return{txt:parts.join(" · ")||L.length+" projects",cls:by("active")?"active":by("completed")?"completed":"planned",n:L.length,acc:L.filter(rlAccepting)}}
+function rlLocHTML(p){return p&&p.loc&&p.locOk?'<span class="rf-loc">'+RL_IC.pin+esc(p.loc)+'<span class="rf-vf" title="Location verified by the team">Verified</span></span>':''}
+function rlImgHTML(p,cls){return p&&p.thumb?'<img class="'+(cls||"rf-ph")+'" src="'+esc(p.thumb)+'" alt="'+esc(p.alt||p.title||"")+'" loading="lazy">':RL_ART[p&&p.cat]||RL_ART.community}
+function rlActCard(c){const s=rlPrjStatus(c.k);const locs=[...new Set(rlPubPrj().filter(p=>p.cat===c.k&&p.loc&&p.locOk&&p.status!=="cancelled").map(p=>p.loc))].slice(0,2);
+  const give=rlLive()&&s.acc&&s.acc.length;
+  return'<article class="rf-act"><a class="rf-act-art" href="#relief/a/'+c.k+'" tabindex="-1" aria-hidden="true">'+RL_ART[c.k]+'</a><div class="rf-act-b"><h3>'+esc(c.t)+'</h3><p>'+esc(c.d)+'</p>'+
+    '<div class="rf-act-m"><span class="rf-dot rf-dot-'+s.cls+'"></span><span>'+esc(s.txt)+'</span></div>'+(locs.length?'<div class="rf-act-m">'+RL_IC.pin+'<span>'+locs.map(esc).join(" · ")+'</span></div>':'')+
+    '<div class="rf-act-btns"><a class="btn sm" href="#relief/a/'+c.k+'" aria-label="View details: '+esc(c.t)+'">View details</a>'+(give?'<a class="btn sm rf-give" href="#relief/give/'+(s.acc.length===1?esc(s.acc[0].id):"")+'">Donate</a>':'')+'</div></div></article>'}
+
+/* ---------- transparency figures (from published reports only) ---------- */
+function rlRepCurs(r){const k=Object.keys((r&&r.totals&&r.totals.all)||{});const pref=rlCurs();return k.sort((a,b)=>{const x=pref.indexOf(a),y=pref.indexOf(b);return(x<0?99:x)-(y<0?99:y)||a.localeCompare(b)})}
+function rlFig(t,cur){const x=(t||{})[cur]||{};const rec=(x.rec||0)-(x.ref||0)-(x.fee||0);return{gross:x.rec||0,ref:x.ref||0,fee:x.fee||0,rec,alloc:x.alloc||0,spent:x.spent||0,
+  rem:rec-(x.spent||0),unalloc:rec-(x.alloc||0),allocLeft:(x.alloc||0)-(x.spent||0)}}
+function rlTiles(r,cur,scope){const F=rlFig(r.totals&&r.totals[scope],cur);
+  const tile=(k,lbl,v,sub)=>'<div class="rf-tile rf-t-'+k+'"><small>'+lbl+'</small><b class="num">'+rlMoney(v,cur)+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div>';
+  return'<div class="rf-tiles">'+tile("rec","Received",F.rec,(F.fee||F.ref?'After '+[F.fee?rlMoney(F.fee,cur)+' payment fees':'',F.ref?rlMoney(F.ref,cur)+' refunded':''].filter(Boolean).join(" and "):'Money successfully received'))+
+    tile("alloc","Allocated",F.alloc,"Assigned to projects")+tile("spent","Spent",F.spent,"Actually used")+tile("rem","Remaining",F.rem,(F.allocLeft>0?rlMoney(F.allocLeft,cur)+' allocated, not yet spent · ':'')+rlMoney(Math.max(0,F.unalloc),cur)+' not yet allocated')+'</div>'}
+const RL_DEFN='<dl class="rf-defs-l"><div><dt>Received</dt><dd>Money successfully received, after payment fees and refunds.</dd></div><div><dt>Allocated</dt><dd>Money assigned to a particular project.</dd></div>'+
+  '<div><dt>Spent</dt><dd>Money actually used, with receipts kept.</dd></div><div><dt>Remaining</dt><dd>Money received that has not been spent yet, including money allocated but not yet spent.</dd></div></dl>';
+const RL_NOREP='Financial reports will be published when verified information becomes available.';
+
+/* ---------- pages ---------- */
+function renderRelief(){const a=rlArgs();const sub=a[0]||"";if(FB_ON)rlLoad();if(FB_ON&&auth&&!rlRoleAt)rlLoadRole().then(()=>{if(rlMgr()&&state.tab==="relief")rlRerender()});
+  document.body.classList.toggle("wide",!sub);document.body.classList.toggle("mid",!!sub);
+  const V=$("#view");let h;
+  if(sub==="a")h=rlActPage(a[1]);else if(sub==="p")h=rlPrjPage(a[1]);else if(sub==="give")h=rlGivePage(a[1]||"");else if(sub==="done")h=rlDonePage(a[1]);
+  else if(sub==="reports")h=rlReportsPage(a[1]);else if(sub==="mine")h=rlMinePage();else if(sub==="notes")h=rlNotesPage();else if(sub==="privacy")h=rlPrivacyPage();else h=rlHome();
+  V.innerHTML=RL_DEFS+'<div class="fpage rf">'+h+'</div>'}
+
+function rlHome(){const C=rlCfg();const live=rlLive();const signed=FB_ON&&!!auth;const R=RL.reports.filter(r=>!r.withdrawn)[0];
+  let h=topbar("#home","<b>Al Ihsan Relief</b>")+rlHero();
+  h+='<section class="rf-intro card"><p class="rf-lead">Al Ihsan Relief is a humanitarian initiative organised by the Al Ibada team. Through voluntary contributions, we aim to support people and families facing hardship by organising relief activities and providing essential assistance. Every contribution is handled with responsibility, transparency and care.</p>'+
+    rlPreviewBar()+'</section>';
+  h+=rlNoteErr();
+  h+='<div class="rf-two"><section class="card rf-who"><h2>'+RL_IC.people+'Who runs Al Ihsan Relief</h2><p>'+esc(C.operator)+'</p><p class="rf-legal"><b>Legal status.</b> '+esc(C.legal)+'</p>'+(C.contact?'<p class="note">Questions: '+esc(C.contact)+'</p>':'')+'</section>'+
+    '<section class="card rf-how"><h2>'+RL_IC.shield+'How contributions are used</h2><ol class="rf-steps">'+
+    '<li><b>You give voluntarily.</b> Any amount, one time only. Giving is never required to use Al Ibada.</li>'+
+    '<li><b>Payment is confirmed securely.</b> You pay on an approved payment provider\'s page. Al Ibada never sees or stores your card or bank details.</li>'+
+    '<li><b>Funds are allocated.</b> Your contribution goes to the project you choose, or to general relief where the need is greatest.</li>'+
+    '<li><b>Spending is recorded.</b> Every expense is recorded with receipts and kept in an audit log that cannot be quietly changed.</li>'+
+    '<li><b>Reports are published.</b> Verified figures, receipts and project updates appear in the Transparency section.</li></ol>'+(C.use?'<p class="note">'+esc(C.use)+'</p>':'')+'</section></div>';
+  h+='<section class="rf-sec"><div class="rf-sh"><h2>Humanitarian activities</h2><p>The areas Al Ihsan Relief works in. A project appears only after the team has verified it.</p></div><div class="rf-acts">'+RL_CATS.map(rlActCard).join("")+'</div></section>';
+  /* transparency */
+  h+='<section class="rf-sec"><div class="rf-sh"><h2>Transparency</h2><p>Where the money comes from and where it goes, from verified records only.</p></div><div class="card rf-tr">';
+  if(R){const cs=rlRepCurs(R),cur=cs[0];h+='<div class="rf-tr-h"><b>'+esc(R.title||"Financial report")+'</b><span class="note">'+esc(rlDate(R.from))+' to '+esc(rlDate(R.to))+' · totals since the start'+(cur&&cs.length>1?' · in '+esc(cur)+' (also reported: '+cs.slice(1).map(esc).join(", ")+')':'')+'</span></div>'+(cur?rlTiles(R,cur,"all"):'<p class="note">'+RL_NOREP+'</p>')}
+  else h+=rlEmpty(RL_IC.chart,"No reports yet",RL_NOREP)+'<div class="rf-tiles rf-tiles-0">'+["Received","Allocated","Spent","Remaining"].map(t=>'<div class="rf-tile"><small>'+t+'</small><b>—</b></div>').join("")+'</div>';
+  h+=RL_DEFN+'<a class="btn rf-wide" href="#relief/reports">Open transparency reports</a></div></section>';
+  /* give */
+  h+='<section class="rf-sec"><div class="card rf-givebox"><div><h2>Make a voluntary contribution</h2>'+(live?'<p>Choose an amount and a project. You will see every fee before you confirm, and you can give anonymously.</p>':
+    '<p>Donations are not open yet. You can look at how giving will work: nothing is charged and nothing is saved.</p>')+'</div>'+
+    '<a class="btn primary rf-givebtn" href="#relief/give">'+(live?"Donate":"Preview the donation form")+'</a></div>'+
+    '<div class="rf-links"><a class="ftile" href="#relief/mine"><span class="ft-e" aria-hidden="true">🧾</span><span class="ft-b"><b>My donations</b><small>'+(signed?"History and receipts":"Log in to see your history and receipts")+'</small></span></a>'+
+    '<a class="ftile" href="#relief/privacy"><span class="ft-e" aria-hidden="true">🔒</span><span class="ft-b"><b>Privacy</b><small>How donor information is used</small></span></a>'+
+    (chS().recs.length?'<a class="ftile" href="#relief/notes"><span class="ft-e" aria-hidden="true">📒</span><span class="ft-b"><b>My earlier Sadaqah notes</b><small>'+chS().recs.length+' private notes from the old Charity Manager</small></span></a>':'')+
+    (rlCanAdmin()?'<a class="ftile" href="#reliefadmin"><span class="ft-e" aria-hidden="true">🛠️</span><span class="ft-b"><b>Relief admin</b><small>Projects, finances and reports</small></span></a>':'')+'</div></section>';
+  if(RL.sup.length)h+='<section class="rf-sec"><div class="rf-sh"><h2>With thanks to our supporters</h2><p>Names are shown only when the donor chose to. Amounts are never shown.</p></div><div class="card"><ul class="rf-sup">'+
+    RL.sup.slice(0,24).map(s=>'<li><b>'+(s.anon||!s.name?'<span class="muted">Anonymous supporter</span>':esc(s.name))+'</b><small>'+esc(s.ptitle||"General relief")+' · '+esc(rlDate(s.d))+'</small></li>').join("")+'</ul></div></section>';
+  h+='<p class="rf-foot">Donations to Al Ihsan Relief are voluntary. Al Ihsan Relief is not a Zakat calculator, investment service or commercial fundraising platform.</p>';
+  return h}
+
+function rlActPage(k){const c=RL_CAT[k];if(!c)return topbar("#relief","<b>Al Ihsan Relief</b>")+rlEmpty("🔍","Activity not found","",'<a class="btn" href="#relief">Back to Al Ihsan Relief</a>');
+  const L=rlPubPrj().filter(p=>p.cat===k).sort((a,b)=>["active","verifying","planned","paused","completed","cancelled"].indexOf(a.status)-["active","verifying","planned","paused","completed","cancelled"].indexOf(b.status));
+  let h=topbar("#relief","<b>"+esc(c.t)+"</b>")+'<div class="rf-dhead">'+RL_ART[k]+'</div><div class="card"><h2>'+esc(c.t)+'</h2><p class="rf-lead">'+esc(c.d)+'</p><p>'+esc(c.x)+'</p>'+
+    '<p class="note">Every project is checked by the Al Ihsan Relief team before it is published here. Locations are shown only when the team has verified them.</p></div>';
+  h+=rlNoteErr();
+  h+='<section class="rf-sec"><div class="rf-sh"><h2>Projects</h2></div>'+(L.length?'<div class="rf-plist">'+L.map(rlPrjRow).join("")+'</div>':
+    (RL.busy&&!RL.at?rlLoading():rlEmpty("🌱","No projects published yet","Projects in this area will appear here after the team has verified them. Nothing is listed until then.")))+'</section>';
+  return h}
+function rlPrjRow(p){return'<a class="card rf-prow" href="#relief/p/'+encodeURIComponent(p.id)+'"><span class="rf-pimg">'+rlImgHTML(p)+'</span><span class="rf-pb"><b>'+esc(p.title)+'</b><span>'+esc(p.sum||"")+'</span>'+
+  '<span class="rf-pm">'+rlStChip(p.status)+(rlAccepting(p)&&rlLive()?'<span class="rf-st rf-st-open">Accepting contributions</span>':'')+'</span>'+rlLocHTML(p)+'</span></a>'}
+function rlPrjPage(id){const p=RL.projects[id]&&RL.projects[id].pub?Object.assign({id},RL.projects[id]):rlMgr()&&RL.all&&RL.all[id]?Object.assign({id},RL.all[id]):null;
+  if(!p)return topbar("#relief","<b>Project</b>")+(RL.busy&&!RL.at?rlLoading():rlEmpty("🔍","Project not found","It may not be published yet.",'<a class="btn" href="#relief">Back to Al Ihsan Relief</a>'));
+  const c=RL_CAT[p.cat]||RL_CAT.community;const st=RL_ST[p.status]||["",""];
+  let h=topbar("#relief/a/"+(p.cat||"community"),"<b>"+esc(c.t)+"</b>");
+  h+='<div class="rf-dhead">'+(p.img?'<img class="rf-big" id="rf-pimg" src="'+esc(p.thumb||"")+'" alt="'+esc(p.alt||p.title)+'">':rlImgHTML(p,"rf-big"))+'</div>';
+  if(p.img)rlLoadImg(id);
+  h+='<div class="card"><div class="rf-pm">'+rlStChip(p.status)+(!p.pub?'<span class="rf-st">Not published</span>':'')+'</div><h2 class="rf-ptitle">'+esc(p.title)+'</h2><p class="note">'+esc(st[1])+'</p>'+rlLocHTML(p)+
+    (p.sum?'<p class="rf-lead">'+esc(p.sum)+'</p>':'')+(p.body?'<div class="rf-body">'+esc(p.body).split(/\n{2,}/).map(x=>'<p>'+x.replace(/\n/g,"<br>")+'</p>').join("")+'</div>':'')+
+    '<dl class="rf-kv">'+(p.start?'<div><dt>Started</dt><dd>'+esc(rlDate(p.start))+'</dd></div>':'')+(p.end?'<div><dt>'+(p.status==="completed"?"Completed":"Planned end")+'</dt><dd>'+esc(rlDate(p.end))+'</dd></div>':'')+
+    (p.budget&&p.budget.amt?'<div><dt>Estimated budget</dt><dd class="num">'+rlMoney(p.budget.amt,p.budget.cur)+'</dd></div>':'')+'</dl>';
+  h+=rlAccepting(p)&&rlLive()?'<a class="btn primary rf-wide" href="#relief/give/'+encodeURIComponent(id)+'">Donate to this project</a>':'<p class="note rf-closed">'+(rlLive()?"This project is not accepting contributions at the moment.":"Contributions are not open yet.")+'</p>';
+  h+='</div>';
+  /* finance for this project, from the latest report */
+  const R=RL.reports.filter(r=>!r.withdrawn)[0];const rows=R&&(R.projects||[]).filter(x=>x.id===id);
+  h+='<section class="rf-sec"><div class="rf-sh"><h2>Money for this project</h2></div><div class="card">'+(rows&&rows.length?'<table class="rf-tab"><thead><tr><th>Currency</th><th>Given for it</th><th>Allocated</th><th>Spent</th></tr></thead><tbody>'+
+    rows.map(x=>'<tr><td>'+esc(x.cur)+'</td><td class="num">'+rlMoney(x.given||0,x.cur)+'</td><td class="num">'+rlMoney(x.alloc||0,x.cur)+'</td><td class="num">'+rlMoney(x.spent||0,x.cur)+'</td></tr>').join("")+'</tbody></table><p class="note">From the report "'+esc(R.title||"")+'", up to '+esc(rlDate(R.to))+'.</p>':
+    '<p class="note">'+RL_NOREP+'</p>')+'</div></section>';
+  h+='<section class="rf-sec"><div class="rf-sh"><h2>Updates</h2></div><div id="rf-upd">'+rlUpdHTML(id)+'</div></section>';
+  const docs=RL.docs.filter(d=>d.project===id);
+  h+='<section class="rf-sec"><div class="rf-sh"><h2>Receipts and evidence</h2></div>'+(docs.length?'<div class="card">'+docs.map(rlDocRow).join("")+'</div>':'<div class="card"><p class="note">No documents have been published for this project yet.</p></div>')+'</section>';
+  return h}
+const rlImgMem=new Map();
+async function rlLoadImg(id){if(rlImgMem.has(id)){const el=$("#rf-pimg");if(el)el.src=rlImgMem.get(id);return}
+  try{const d=await rlGetPub("relief_projects/"+id+"/media/img");if(d&&d.img){rlImgMem.set(id,d.img);const el=$("#rf-pimg");if(el)el.src=d.img}}catch{}}
+const rlUpd={};
+function rlUpdHTML(id){const U=rlUpd[id];if(!U){rlLoadUpd(id);return rlLoading()}
+  if(!U.length)return'<div class="card"><p class="note">No updates yet. The team posts an update when there is verified progress to share.</p></div>';
+  return'<ol class="rf-tl">'+U.map(u=>'<li class="card"><small class="note">'+esc(rlDate(u.d||u.at))+'</small><b>'+esc(u.t||"")+'</b>'+(u.body?'<p>'+esc(u.body).replace(/\n/g,"<br>")+'</p>':'')+'</li>').join("")+'</ol>'}
+async function rlLoadUpd(id){if(!FB_ON){rlUpd[id]=[];return}try{const L=await rlQuery2("relief_projects/"+id,"updates",flt("pub","EQUAL",true));rlUpd[id]=L.map(d=>Object.assign({id:d.id},d.data)).sort((a,b)=>String(b.d||b.at||"").localeCompare(String(a.d||a.at||"")))}
+  catch{rlUpd[id]=[]}const el=$("#rf-upd");if(el)el.innerHTML=rlUpdHTML(id)}
+async function rlQuery2(parent,coll,where){const body={structuredQuery:{from:[{collectionId:coll}],where}};
+  if(auth){const j=await fsx("/"+parent+":runQuery",{method:"POST",body});return(j||[]).filter(x=>x.document).map(x=>docOf(x.document))}
+  const r=await fetch(FSROOT()+"/"+parent+":runQuery?key="+encodeURIComponent(FB.apiKey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>[]);if(!r.ok)throw new Error("HTTP "+r.status);return(j||[]).filter(x=>x.document).map(x=>docOf(x.document))}
+const RL_DK={receipt:"Receipt",invoice:"Invoice",photo:"Photo",report:"Report",letter:"Letter",other:"Document"};
+function rlDocRow(d){const p=d.project?rlPrj(d.project):null;
+  return'<div class="rf-doc"><span class="rf-doc-ic" aria-hidden="true">'+RL_IC.doc+'</span><span class="rf-doc-b"><b>'+esc(d.title||"Document")+'</b><small>'+esc(RL_DK[d.kind]||"Document")+(d.d?' · '+esc(rlDate(d.d)):'')+(p?' · '+esc(p.title):'')+'</small></span>'+
+    (d.url?'<a class="btn sm" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">Open</a>':d.file?'<button class="btn sm" data-act="rf-doc" data-v="'+esc(d.id)+'">Open</button>':'')+'</div>'}
+
+/* ---------- donation form (preview until donations are approved) ---------- */
+function rlG(pid){const G=state.rlG;const curs=rlCurs();if(G&&G.pid0===pid)return G;
+  state.rlG={pid0:pid,project:pid&&rlAccepting(RL.projects[pid])?pid:pid&&!rlLive()&&RL.projects[pid]?pid:"",cur:curs.includes(defCur())?defCur():curs[0],amt:"",anon:true,name:auth?myName():"",msg:"",step:"form",idem:rlUuid(),busy:false,err:""};return state.rlG}
+const rlUuid=()=>{try{return crypto.randomUUID()}catch{return xid()+xid()+xid()}};
+function rlSug(cur){const s=rlCfg().sug;return Array.isArray(s&&s[cur])&&s[cur].length?s[cur]:RL_SUG[cur]||[5,10,25,50,100]}
+function rlFee(minor,cur){const F=rlCfg().fee;if(!F||!(+F.pct>=0))return null;const fix=rlMinor((F.fix||{})[cur]||0,cur);const base=minor*(+F.pct||0)/100+fix;return Math.round(base*(1+(+F.tax||0)/100))}
+function rlGivePage(pid){const G=rlG(pid);const live=rlLive();const C=rlCfg();
+  if(!live&&C.api&&rlMgr()&&!RL.srvP)rlSrvCheck().then(()=>{if(state.tab==="relief"&&rlArgs()[0]==="give")render()});
+  const opts=live?rlPubPrj().filter(rlAccepting):rlPubPrj().filter(p=>!["completed","cancelled"].includes(p.status));
+  let h=topbar(pid?"#relief/p/"+encodeURIComponent(pid):"#relief","<b>"+(live?"Donate":"Donation preview")+"</b>");
+  h+=rlPreviewBar();
+  if(G.step==="review")return h+rlReviewHTML(G);
+  const minor=rlMinor(G.amt,G.cur);
+  h+='<form class="card rf-form" data-form="rf-give" novalidate><h2>Your contribution</h2>'+
+    '<div class="field"><label for="rf-prj">What would you like to support?</label><select id="rf-prj" name="project"><option value="">General relief: where the need is greatest</option>'+
+    opts.map(p=>'<option value="'+esc(p.id)+'"'+(G.project===p.id?" selected":"")+'>'+esc(p.title)+'</option>').join("")+'</select>'+
+    (!opts.length?'<small class="note">No projects are '+(live?'accepting contributions':'published')+' yet.</small>':'')+'</div>'+
+    '<fieldset class="rf-fs"><legend>Amount</legend><div class="field rf-curf"><label for="rf-cur">Currency</label><select id="rf-cur" name="cur">'+rlCurs().map(c=>'<option'+(c===G.cur?" selected":"")+'>'+esc(c)+'</option>').join("")+'</select></div>'+
+    '<div class="rf-amts" role="group" aria-label="Suggested amounts">'+rlSug(G.cur).map(v=>'<button type="button" class="rf-amt'+(+G.amt===+v?" on":"")+'" data-act="rf-amt" data-v="'+v+'" aria-pressed="'+(+G.amt===+v)+'">'+esc(money(v,G.cur).replace(/\.00$/,""))+'</button>').join("")+'</div>'+
+    '<div class="field"><label for="rf-amt">Or type your own amount</label><input id="rf-amt" name="amt" type="number" inputmode="decimal" min="0" step="any" value="'+esc(G.amt)+'" placeholder="Any amount"></div>'+
+    '<p class="note rf-once">This is a one-time contribution. There are no subscriptions or repeat payments.</p></fieldset>'+
+    '<fieldset class="rf-fs"><legend>On the supporters list</legend><label class="rf-radio"><input type="radio" name="anon" value="1"'+(G.anon?" checked":"")+'><span><b>Stay anonymous</b><small>Shown as "Anonymous supporter".</small></span></label>'+
+    '<label class="rf-radio"><input type="radio" name="anon" value="0"'+(!G.anon?" checked":"")+'><span><b>Show my name</b><small>Only the name you type below. Amounts are never shown.</small></span></label>'+
+    '<div class="field" id="rf-namef"'+(G.anon?" hidden":"")+'><label for="rf-name">Name to show</label><input id="rf-name" name="name" maxlength="60" autocomplete="name" value="'+esc(G.name)+'"></div></fieldset>'+
+    '<div class="field"><label for="rf-msg">Message to the team (optional)</label><textarea id="rf-msg" name="msg" rows="3" maxlength="300" placeholder="Only the Al Ihsan Relief team sees this.">'+esc(G.msg)+'</textarea></div>'+
+    (G.err?'<p class="note rf-warn" role="alert">'+esc(G.err)+'</p>':'')+
+    '<button class="btn primary rf-wide" type="submit">Review</button><p class="note">'+(live?'You will see every fee before you confirm.':'Nothing is charged in the preview.')+'</p></form>';
+  return h}
+function rlReviewHTML(G){const live=rlLive();const tp=rlTestPay();const C=rlCfg();const minor=rlMinor(G.amt,G.cur);const fee=rlFee(minor,G.cur);const p=G.project?RL.projects[G.project]:null;
+  let h='<div class="card rf-review"><h2>Review your contribution</h2><dl class="rf-kv rf-kv-r">'+
+    '<div><dt>Amount</dt><dd class="num rf-big-amt">'+rlMoney(minor,G.cur)+'</dd></div>'+
+    '<div><dt>Supporting</dt><dd>'+(p?esc(p.title):'General relief: where the need is greatest')+'</dd></div>'+
+    '<div><dt>Payment fee</dt><dd>'+(fee!=null?'About <b class="num">'+rlMoney(fee,G.cur)+'</b>, charged by the payment provider and taken from your contribution, not added to it.':'Will be shown here before you confirm, once donations open.')+'</dd></div>'+
+    (fee!=null?'<div><dt>Reaches Al Ihsan Relief</dt><dd class="num">About '+rlMoney(Math.max(0,minor-fee),G.cur)+'</dd></div>':'')+
+    '<div><dt>You pay</dt><dd class="num">'+rlMoney(minor,G.cur)+' · one time only</dd></div>'+
+    '<div><dt>Supporters list</dt><dd>'+(G.anon||!G.name?'Anonymous supporter':esc(G.name))+'</dd></div>'+
+    (G.msg?'<div><dt>Message to the team</dt><dd>'+esc(G.msg)+'</dd></div>':'')+'</dl>'+
+    (C.fee&&C.fee.note?'<p class="note">'+esc(C.fee.note)+'</p>':'')+
+    '<div class="rf-where"><b>Where your money goes</b><p>'+(p?'Your contribution is recorded for "'+esc(p.title)+'". ':'Your contribution goes to general relief and the team allocates it to the verified project with the greatest need. ')+
+    'The team records every allocation and expense with receipts and publishes verified reports in the Transparency section.</p></div>'+
+    '<div class="rf-where"><b>Payment</b><p>You pay on '+(RL_PROV[C.provider]?esc(RL_PROV[C.provider])+'\'s':'the payment provider\'s')+' secure page. Al Ibada never sees or stores your card or bank details. Your donation counts only after the payment provider confirms it.</p></div>';
+  if(tp)h+='<div class="rf-pv rf-pv-sm rf-pv-test" role="note"><span aria-hidden="true">'+RL_IC.lock+'</span><div><b>Test payment (Relief managers only)</b><span>The payment server uses Razorpay test keys. Use Razorpay\'s test cards or UPI. No real money moves, and test payments are never counted in totals or reports.</span></div></div>';
+  else if(!live)h+='<div class="rf-pv rf-pv-sm" role="note"><span aria-hidden="true">'+RL_IC.lock+'</span><div><b>This is a preview</b><span>Donations are not open yet, so there is nothing to pay. No money will be taken and nothing has been saved.</span></div></div>';
+  if(G.err)h+='<p class="note rf-warn" role="alert">'+esc(G.err)+'</p>';
+  h+='<div class="rf-row2"><button class="btn" data-act="rf-edit"'+(G.busy?" disabled":"")+'>Back and edit</button><button class="btn primary" data-act="rf-pay"'+(!(live||tp)||G.busy?" disabled":"")+' aria-disabled="'+(!(live||tp))+'">'+(G.busy?'<span class="spin"></span> Opening secure payment…':live?'Confirm and pay '+rlMoney(minor,G.cur):tp?'Make a test payment of '+rlMoney(minor,G.cur):'Payment not available in preview')+'</button></div>';
+  return h+'<p class="note">You can close this page at any time. Nothing is taken until you confirm on the payment page.</p></div>'}
+function rlGiveRead(f){const G=state.rlG;if(!G||!f)return;const fd=new FormData(f);G.project=String(fd.get("project")||"");G.cur=String(fd.get("cur")||G.cur);G.amt=String(fd.get("amt")||"").trim();
+  G.anon=String(fd.get("anon"))!=="0";G.name=String(fd.get("name")||"").replace(/[\u0000-\u001f]/g,"").trim().slice(0,60);G.msg=String(fd.get("msg")||"").replace(/[\u0000-\u0008\u000b-\u001f]/g,"").trim().slice(0,300)}
+function rlGiveCheck(){const G=state.rlG;const C=rlCfg();const v=+G.amt;if(!(v>0)||!isFinite(v))return"Enter an amount, or choose one of the suggested amounts.";
+  const minor=rlMinor(v,G.cur);const min=rlMinor((C.min||{})[G.cur]||0,G.cur),max=rlMinor((C.max||{})[G.cur]||0,G.cur);
+  if(minor<1)return"That amount is too small.";if(min&&minor<min)return"The smallest contribution is "+rlMoney(min,G.cur)+".";if(max&&minor>max)return"The largest single contribution is "+rlMoney(max,G.cur)+". Please contact the team for larger gifts.";
+  if(!G.anon&&!G.name)return"Type the name to show, or choose to stay anonymous.";return""}
+
+/* ---------- live payment (runs only when donations are approved and the payment server is set) ---------- */
+async function rlApi(path,o){o=o||{};const C=rlCfg();if(!C.api)throw new Error("NO_SERVER");const H={"Content-Type":"application/json"};
+  if(auth){try{H.Authorization="Bearer "+await idToken()}catch{}}
+  const r=await fetch(C.api.replace(/\/+$/,"")+path,{method:o.method||"GET",headers:H,body:o.body?JSON.stringify(o.body):undefined});
+  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||("HTTP "+r.status));e.code=r.status;e.msg=j.message||"";throw e}return j}
+const rlScripts={};
+function rlScript(src){if(rlScripts[src])return rlScripts[src];return rlScripts[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.async=true;s.onload=ok;s.onerror=()=>{delete rlScripts[src];no(new Error("SCRIPT"))};document.head.appendChild(s)})}
+function rlRemember(ref,k){const L=lsGet(RL_GLS,[]).filter(x=>x.ref!==ref);L.unshift({ref,k,at:Date.now()});lsSet(RL_GLS,L.slice(0,50))}
+async function rlPay(){const G=state.rlG;if(!G||G.busy||!(rlLive()||rlTestPay()))return;const C=rlCfg();G.err="";G.busy=true;render();
+  try{const r=await rlApi("/checkout",{method:"POST",body:{amt:rlMinor(G.amt,G.cur),cur:G.cur,project:G.project||"",anon:G.anon,name:G.anon?"":G.name,msg:G.msg,idem:G.idem}});
+    rlRemember(r.ref,r.k);
+    if(r.state&&r.state!=="open"){location.hash="#relief/done/"+encodeURIComponent(r.ref);return}
+    if(r.provider!=="razorpay")throw new Error("PROVIDER");
+    await rlScript("https://checkout.razorpay.com/v1/checkout.js");
+    const rz=new window.Razorpay({key:r.key,order_id:r.order,amount:r.amount,currency:r.currency,name:"Al Ihsan Relief"+(r.test?" (test)":""),description:r.desc||"Voluntary contribution",notes:{ref:r.ref},theme:{color:"#0d5c45"},
+      handler:async x=>{try{await rlApi("/verify",{method:"POST",body:{ref:r.ref,k:r.k,pay:x.razorpay_payment_id,order:x.razorpay_order_id,sig:x.razorpay_signature}})}catch{}
+        state.rlG=null;location.hash="#relief/done/"+encodeURIComponent(r.ref)},
+      modal:{ondismiss:()=>{G.busy=false;render();toast("Payment window closed. If you completed a payment, it will appear in My donations.")}}});
+    rz.open()}
+  catch(e){G.busy=false;G.err=e.msg||(e.code===409?"This contribution was already started. Check My donations before trying again.":e.message==="SCRIPT"?"The secure payment page could not be opened. Check your connection and try again.":"Donations could not be started right now. Nothing was charged. Please try again later.");render()}}
+
+/* ---------- after payment: status comes from the payment server, never from the browser ---------- */
+const rlDone={};
+function rlDonePage(ref){ref=String(ref||"");const D=rlDone[ref];let h=topbar("#relief","<b>Your contribution</b>");
+  if(!D||D.st==="wait"){if(!D||!D.t)rlPoll(ref);
+    return h+'<div class="card rf-done">'+rlLoading()+'<h2>Confirming your payment</h2><p>We are waiting for the payment provider to confirm your payment. This usually takes a few seconds.</p><p class="note">Reference: <b class="num">'+esc(ref)+'</b></p></div>'}
+  const d=D.d||{};const s=d.status;
+  if(s==="succeeded"||s==="part_refunded")return h+'<div class="card rf-done ok"><span class="rf-done-ic" aria-hidden="true">'+RL_IC.relief+'</span><h2>'+(d.test?'Test payment confirmed':'Thank you')+'</h2><p>'+(d.test?'The test payment of <b class="num">'+rlMoney(d.amt,d.cur)+'</b> was confirmed by the payment server. No real money moved and it is not counted.':'Your contribution of <b class="num">'+rlMoney(d.amt,d.cur)+'</b> has been received. May Allah accept it from you.')+'</p>'+
+    '<p class="note">Reference: <b class="num">'+esc(ref)+'</b>'+(d.receipt?' · Receipt '+esc(d.receipt):'')+'</p><div class="rf-row2"><button class="btn" data-act="rf-rcpt" data-v="'+esc(ref)+'">'+RL_IC.dl+' Download receipt</button><a class="btn primary" href="#relief">Back to Al Ihsan Relief</a></div></div>';
+  if(s==="failed"||s==="cancelled")return h+'<div class="card rf-done bad"><h2>The payment did not go through</h2><p>No donation was recorded. If money left your account, it will be returned by your bank or the payment provider.</p><p class="note">Reference: '+esc(ref)+'</p><a class="btn primary" href="#relief/give">Try again</a></div>';
+  return h+'<div class="card rf-done"><h2>Still waiting for confirmation</h2><p>Your payment has not been confirmed yet. This can take a few minutes. It will appear in My donations as soon as the payment provider confirms it. Please do not pay again.</p><p class="note">Reference: '+esc(ref)+'</p><a class="btn" href="#relief/mine">My donations</a></div>'}
+async function rlPoll(ref){const D=rlDone[ref]=rlDone[ref]||{st:"wait",t:0,n:0};if(D.t)return;D.t=1;const k=(lsGet(RL_GLS,[]).find(x=>x.ref===ref)||{}).k||"";
+  for(;D.n<40;D.n++){try{const d=await rlApi("/status?ref="+encodeURIComponent(ref)+"&k="+encodeURIComponent(k));D.d=d;if(!["created","pending"].includes(d.status)){D.st="done";if(RL_PAID.includes(d.status)&&!d.test)rlLoad(true).catch(()=>{});break}}catch(e){if(e.code===404||e.code===403){D.st="done";D.d={status:"unknown"};break}}
+    await new Promise(r=>setTimeout(r,D.n<10?2000:5000));if(state.tab!=="relief")break}
+  if(D.st==="wait")D.st="late";D.t=0;if(state.tab==="relief"&&rlArgs()[0]==="done")render()}
+
+/* ---------- my donations and receipts ---------- */
+async function rlLoadMine(){if(!FB_ON)return;const M=RL.mine=RL.mine||{busy:false,list:null,dev:null,err:""};if(M.busy)return;M.busy=true;
+  try{if(auth){const L=await fsQuery(null,"relief_donations",flt("uid","EQUAL",auth.uid));M.list=L.map(d=>Object.assign({ref:d.id},d.data))}else M.list=[]}catch(e){M.err=e.code===403?"":String(e.message||e);M.list=M.list||[]}
+  const G=lsGet(RL_GLS,[]).filter(x=>!(M.list||[]).some(d=>d.ref===x.ref));
+  if(G.length&&rlCfg().api){M.dev=[];for(const g of G.slice(0,20)){try{M.dev.push(Object.assign({ref:g.ref},await rlApi("/status?ref="+encodeURIComponent(g.ref)+"&k="+encodeURIComponent(g.k))))}catch{}}}
+  M.busy=false;M.at=Date.now();if(state.tab==="relief"&&rlArgs()[0]==="mine")render()}
+function rlMinePage(){let h=topbar("#relief","<b>My donations</b>");
+  if(!FB_ON)return h+rlEmpty("🧾","Available on the website and in the app","Open Al Ibada on the website to see your donations.");
+  const M=RL.mine;if(!M||(!M.at&&!M.busy)||(M.at&&Date.now()-M.at>60e3&&!M.busy))rlLoadMine();
+  if(!auth)h+='<div class="card"><p>Log in to see the donations you made with your account, with receipts.</p><a class="btn primary" href="#account">Log in</a></div>';
+  if(!M||(M.busy&&!M.at))return h+rlLoading();
+  const L=(M.list||[]).concat(M.dev||[]).sort((a,b)=>String(b.created||"").localeCompare(String(a.created||"")));
+  if(!L.length)return h+(auth?rlEmpty("🧾","No donations yet",rlLive()?"Your contributions and receipts will appear here.":"Donations are not open yet. When they open, your contributions and receipts will appear here."):"");
+  h+='<p class="note">Only payments confirmed by the payment provider count as donations. Pending and failed payments are shown separately and are never counted.</p>';
+  h+=L.map(d=>'<div class="card rf-don"><div class="rf-don-h"><b class="num">'+rlMoney(d.amt,d.cur)+'</b>'+rlDChip(d.status)+(d.test?'<span class="rf-ds rf-ds-muted">Test</span>':'')+'</div><dl class="rf-kv rf-kv-s">'+
+    '<div><dt>Date</dt><dd>'+esc(rlDT(d.paidAt||d.created))+'</dd></div><div><dt>Reference</dt><dd class="num">'+esc(d.ref)+'</dd></div>'+
+    '<div><dt>Supporting</dt><dd>'+esc(d.ptitle||"General relief")+'</dd></div>'+(d.refunded?'<div><dt>Refunded</dt><dd class="num">'+rlMoney(d.refunded,d.cur)+'</dd></div>':'')+'</dl>'+
+    (["succeeded","part_refunded"].includes(d.status)?'<button class="btn sm" data-act="rf-rcpt" data-v="'+esc(d.ref)+'">'+RL_IC.dl+' Receipt</button>':d.status==="pending"?'<p class="note">Waiting for the payment provider to confirm. This is not counted yet.</p>':'')+'</div>').join("");
+  return h}
+function rlFindDon(ref){const M=RL.mine||{};return((M.list||[]).concat(M.dev||[])).find(d=>d.ref===ref)||(rlDone[ref]&&rlDone[ref].d&&Object.assign({ref},rlDone[ref].d))||null}
+function rlReceipt(ref){const d=rlFindDon(ref);if(!d||!["succeeded","part_refunded"].includes(d.status)){toast("A receipt is available only for confirmed donations");return}const C=rlCfg();
+  const row=(k,v)=>'<tr><th>'+k+'</th><td>'+v+'</td></tr>';
+  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Receipt '+esc(d.receipt||d.ref)+'</title><style>body{font:15px/1.5 system-ui,sans-serif;color:#13241d;max-width:640px;margin:24px auto;padding:0 18px}'+
+    'h1{font-size:22px;margin:0;color:#0d5c45;letter-spacing:.06em}.ar{font-size:26px;color:#b98a2c;margin:0}.sub{color:#5b6b64;margin:2px 0 18px}table{width:100%;border-collapse:collapse;margin:10px 0 18px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #e3e8e5;vertical-align:top}th{width:42%;color:#5b6b64;font-weight:600}'+
+    '.amt{font-size:20px;font-weight:700}.box{border:1px solid #d9c38f;background:#fbf7ee;border-radius:10px;padding:10px 14px;font-size:13.5px}@media print{button{display:none}}</style></head><body>'+
+    '<p class="ar" lang="ar" dir="rtl">الإحسان</p><h1>AL IHSAN RELIEF</h1>'+(d.test?'<p class="box"><b>TEST PAYMENT. No real money moved. This is not a donation receipt.</b></p>':'')+'<p class="sub">Humanitarian initiative organised by the Al Ibada team · Donation confirmation</p>'+
+    '<table>'+row("Receipt number",esc(d.receipt||"Not issued yet"))+row("Donation reference",esc(d.ref))+row("Date paid",esc(rlDT(d.paidAt||d.created)))+
+    row("Amount",'<span class="amt">'+rlMoney(d.amt,d.cur)+'</span>')+(d.refunded?row("Refunded",rlMoney(d.refunded,d.cur)):'')+row("Currency",esc(d.cur))+
+    row("Status",d.status==="part_refunded"?"Received, partly refunded":"Received")+row("Supporting",esc(d.ptitle||"General relief"))+row("Donor",d.name?esc(d.name):"Not shown")+
+    row("Payment provider",esc(RL_PROV[d.provider]||d.provider||""))+(d.pay?row("Payment ID",esc(d.pay)):'')+'</table>'+
+    '<div class="box">This confirms a voluntary contribution to Al Ihsan Relief, confirmed by the payment provider. It is not a tax exemption certificate. '+esc(C.legal||"")+'</div>'+
+    '<p><button onclick="print()">Print or save as PDF</button></p></body></html>';
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="al-ihsan-relief-"+(d.receipt||d.ref)+".html";document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("Receipt downloaded")}
+
+/* ---------- transparency reports ---------- */
+function rlReportsPage(id){let h=topbar("#relief","<b>Transparency</b>");h+=rlNoteErr();
+  const L=RL.reports;const R=(id&&L.find(r=>r.id===id))||L.find(r=>!r.withdrawn)||L[0];
+  h+='<div class="card rf-tr"><h2>'+RL_IC.chart+'Financial reports</h2><p class="note">Figures come only from verified records: donations confirmed by the payment provider, and allocations and expenses recorded with receipts by the team. Each report covers a reporting period and is never changed after it is published. A correction is published as a new report.</p>'+RL_DEFN+'</div>';
+  if(!R)return h+(RL.busy&&!RL.at?rlLoading():'<div class="card">'+rlEmpty(RL_IC.chart,"No reports yet",RL_NOREP)+'</div>')+rlPrjLists();
+  const curs=rlRepCurs(R);const cur=curs.includes(state.rlCur)?state.rlCur:curs[0];const scope=state.rlScope==="period"?"period":"all";
+  h+='<section class="card rf-rep"><div class="rf-tr-h"><b>'+esc(R.title||"Financial report")+'</b>'+(R.withdrawn?'<span class="rf-st rf-st-cancelled">Withdrawn</span>':'')+'</div>'+
+    '<p class="note">Reporting period: <b>'+esc(rlDate(R.from))+' to '+esc(rlDate(R.to))+'</b> · Published '+esc(rlDate(R.at))+(R.supersedes?' · Replaces an earlier report':'')+'</p>'+
+    (R.withdrawn?'<p class="note rf-warn">This report was withdrawn: '+esc(R.wnote||"")+'</p>':'')+
+    '<div class="rf-bar">'+(curs.length>1?'<div class="lseg sm" role="group" aria-label="Currency">'+curs.map(c=>'<button class="'+(c===cur?"on":"")+'" data-act="rf-cur" data-v="'+esc(c)+'">'+esc(c)+'</button>').join("")+'</div>':'')+
+    '<div class="lseg sm" role="group" aria-label="Figures for"><button class="'+(scope==="all"?"on":"")+'" data-act="rf-scope" data-v="all">Since the start</button><button class="'+(scope==="period"?"on":"")+'" data-act="rf-scope" data-v="period">This period</button></div></div>'+
+    (cur?rlTiles(R,cur,scope):'<p class="note">This report has no money recorded.</p>');
+  if(R.counts)h+='<p class="note">'+(R.counts.don||0)+' confirmed donations in this period.</p>';
+  const P=(R.projects||[]).filter(x=>x.cur===cur);
+  if(P.length)h+='<h3 class="rf-h3">By project</h3><div class="rf-tabw"><table class="rf-tab"><thead><tr><th>Project</th><th>Status</th><th>Given for it</th><th>Allocated</th><th>Spent</th></tr></thead><tbody>'+
+    P.map(x=>'<tr><td>'+(x.id&&RL.projects[x.id]?'<a href="#relief/p/'+encodeURIComponent(x.id)+'">'+esc(x.title)+'</a>':esc(x.title||"General relief"))+'</td><td>'+(x.status?esc((RL_ST[x.status]||[x.status])[0]):"")+'</td><td class="num">'+rlMoney(x.given||0,cur)+'</td><td class="num">'+rlMoney(x.alloc||0,cur)+'</td><td class="num">'+rlMoney(x.spent||0,cur)+'</td></tr>').join("")+'</tbody></table></div>';
+  const lines=(R.lines||[]).filter(x=>x.cur===cur);
+  if(lines.length)h+='<h3 class="rf-h3">Expenses in this period</h3><div class="rf-tabw"><table class="rf-tab"><thead><tr><th>Date</th><th>Project</th><th>What it paid for</th><th>Amount</th></tr></thead><tbody>'+
+    lines.map(x=>'<tr><td>'+esc(rlDate(x.d))+'</td><td>'+esc(x.ptitle||"")+'</td><td>'+esc(x.note||"")+(x.rev?' <span class="rf-st">Reversed</span>':'')+'</td><td class="num">'+rlMoney(x.amt,cur)+'</td></tr>').join("")+'</tbody></table></div>';
+  if(R.notes)h+='<h3 class="rf-h3">Notes</h3><p>'+esc(R.notes).replace(/\n/g,"<br>")+'</p>';
+  const docs=RL.docs.filter(d=>(R.docs||[]).includes(d.id));
+  if(docs.length)h+='<h3 class="rf-h3">Receipts and evidence</h3>'+docs.map(rlDocRow).join("");
+  h+='</section>';
+  if(L.length>1)h+='<section class="rf-sec"><div class="rf-sh"><h2>All reports</h2></div><div class="card">'+L.map(r=>'<a class="rf-repl'+(r.id===R.id?" on":"")+'" href="#relief/reports/'+encodeURIComponent(r.id)+'"><b>'+esc(r.title||"Financial report")+'</b><small>'+esc(rlDate(r.from))+' to '+esc(rlDate(r.to))+(r.withdrawn?' · Withdrawn':'')+'</small></a>').join("")+'</div></section>';
+  const all=RL.docs.filter(d=>!(R.docs||[]).includes(d.id));
+  if(all.length)h+='<section class="rf-sec"><div class="rf-sh"><h2>Other receipts and evidence</h2></div><div class="card">'+all.map(rlDocRow).join("")+'</div></section>';
+  return h+rlPrjLists()}
+function rlPrjLists(){const P=rlPubPrj();const on=P.filter(p=>["active","verifying","planned","paused"].includes(p.status)),done=P.filter(p=>p.status==="completed");
+  return'<div class="rf-two"><section class="card"><h2>Ongoing projects</h2>'+(on.length?on.map(p=>'<a class="rf-repl" href="#relief/p/'+encodeURIComponent(p.id)+'"><b>'+esc(p.title)+'</b><small>'+esc((RL_ST[p.status]||[""])[0])+(p.loc&&p.locOk?' · '+esc(p.loc):'')+'</small></a>').join(""):'<p class="note">No ongoing projects have been published yet.</p>')+'</section>'+
+    '<section class="card"><h2>Completed activities</h2>'+(done.length?done.map(p=>'<a class="rf-repl" href="#relief/p/'+encodeURIComponent(p.id)+'"><b>'+esc(p.title)+'</b><small>'+(p.end?'Completed '+esc(rlDate(p.end)):'Completed')+(p.loc&&p.locOk?' · '+esc(p.loc):'')+'</small></a>').join(""):'<p class="note">No activities have been completed yet.</p>')+'</section></div>'}
+
+/* ---------- privacy ---------- */
+function rlPrivacyPage(){const C=rlCfg();return topbar("#relief","<b>Privacy</b>")+'<div class="card rf-priv"><h2>'+RL_IC.lock+'How donor information is used</h2>'+
+  '<h3 class="rf-h3">What we collect</h3><ul><li>The amount, currency and the project you chose.</li><li>The name you choose to show, if you do not stay anonymous.</li><li>Your optional message to the team.</li><li>Your Al Ibada account ID if you are logged in, so your donations appear in My donations.</li><li>The payment reference and status sent by the payment provider.</li></ul>'+
+  '<h3 class="rf-h3">What we never collect</h3><p>Your card number, bank login or UPI PIN. You enter these only on the payment provider\'s own secure page, and they are never sent to Al Ibada or stored in our database.</p>'+
+  '<h3 class="rf-h3">Who can see it</h3><p>Only the small Al Ihsan Relief team, for accounting, receipts, refunds and payment problems. The public supporters list shows only the name you chose (or "Anonymous supporter"), the project and the date. Amounts, messages and contact details are never shown publicly.</p>'+
+  '<h3 class="rf-h3">Staying anonymous</h3><p>Choosing to stay anonymous hides your name from the public. The team still keeps the payment record, because every donation must be accounted for.</p>'+
+  '<h3 class="rf-h3">How long records are kept</h3><p>Donation records are part of the financial accounts and audit log, so they are kept for as long as accounting and legal rules require. They are never quietly deleted or changed.</p>'+
+  '<h3 class="rf-h3">The payment provider</h3><p>Payments are processed by an approved payment provider under its own privacy policy. It may ask for your email or phone number to send you its own payment confirmation.</p>'+
+  (C.privacy?'<h3 class="rf-h3">More from the team</h3><p>'+esc(C.privacy).replace(/\n/g,"<br>")+'</p>':'')+
+  (C.contact?'<h3 class="rf-h3">Questions</h3><p>'+esc(C.contact)+'</p>':'')+'</div>'}
+
+/* ---------- earlier personal Sadaqah notes (old Charity Manager data, kept as it was) ---------- */
+function rlNotesPage(){const C=chS();let h=topbar("#relief","<b>My earlier Sadaqah notes</b>");
+  h+='<div class="card"><p>These are the private notes you kept in the old Charity Manager. They stay private to you and are not part of Al Ihsan Relief or its reports.</p>'+
+    (C.recs.length?'<button class="btn sm" data-act="rf-notes-csv">'+RL_IC.dl+' Download as CSV</button>':'')+'</div>';
+  if(!C.recs.length)return h+rlEmpty("📒","No notes","You have no earlier Sadaqah notes.");
+  return h+'<div class="card"><div class="xlist">'+C.recs.slice().sort((a,b)=>String(b.d).localeCompare(String(a.d))||b.at-a.at).map(r=>'<div class="xrow"><div><b>'+money(r.amt,r.cur)+' · '+esc(r.cat||"")+'</b><small class="muted">'+esc(rlDate(r.d))+(r.to?" · "+esc(r.to):"")+(r.note?" · "+esc(r.note):"")+'</small></div><button class="btn sm" data-act="x-ch-del" data-v="'+esc(r.id)+'">Delete</button></div>').join("")+'</div></div>'}
+function rlNotesCsv(){const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';const rows=[["Date","Amount","Currency","Category","Recipient","Note"]].concat(chS().recs.map(r=>[r.d,r.amt,r.cur,r.cat,r.to,r.note]));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"}));a.download="sadaqah-notes.csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^='rf-']");if(!b||!["relief","reliefadmin"].includes(state.tab))return;const a=b.dataset.act,v=b.dataset.v;
+  if(a==="rf-amt"){const G=state.rlG;if(!G)return;rlGiveRead(b.closest("form"));G.amt=v;G.err="";render();const i=$("#rf-amt");if(i)i.blur();return}
+  if(a==="rf-edit"){const G=state.rlG;if(G){G.step="form";G.err="";G.idem="";render()}return}
+  if(a==="rf-pay"){rlPay();return}
+  if(a==="rf-rcpt"){rlReceipt(v);return}
+  if(a==="rf-cur"){state.rlCur=v;render();return}
+  if(a==="rf-scope"){state.rlScope=v;render();return}
+  if(a==="rf-notes-csv"){rlNotesCsv();return}
+  if(a==="rf-doc"){b.disabled=true;try{const f=await rlGetPub("relief_docs/"+v+"/file/data");if(!f||!f.data)throw 0;const w=window.open();if(w){if(/^data:image\//.test(f.data))w.document.write('<title>Document</title><img src="'+f.data.replace(/"/g,"")+'" style="max-width:100%">');else{const r=await fetch(f.data);w.location=URL.createObjectURL(await r.blob())}}}
+    catch{toast("The document could not be opened")}b.disabled=false;return}});
+document.addEventListener("change",e=>{const t=e.target;if(state.tab!=="relief"||!t.closest||!t.closest("form[data-form=rf-give]"))return;
+  if(t.name==="anon"){const f=$("#rf-namef");if(f)f.hidden=t.value!=="0";rlGiveRead(t.form)}
+  else if(t.name==="cur"){rlGiveRead(t.form);state.rlG.amt="";render()}else rlGiveRead(t.form)});
+document.addEventListener("input",e=>{const t=e.target;if(state.tab!=="relief"||!t.closest||!t.closest("form[data-form=rf-give]"))return;rlGiveRead(t.form);
+  if(t.name==="amt")document.querySelectorAll(".rf-amt").forEach(x=>{const on=+x.dataset.v===+t.value;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)})});
+document.addEventListener("submit",e=>{const f=e.target.closest("form[data-form=rf-give]");if(!f)return;e.preventDefault();rlGiveRead(f);const G=state.rlG;G.err=rlGiveCheck();
+  if(!G.err){G.step="review";G.idem=G.idem||rlUuid()}render();window.scrollTo(0,0)});
+
+/* ---------- Al Ihsan Relief admin (managers in relief_roles). Every change is one Firestore commit that also adds an
+   audit entry (the rules refuse the change without it). Money records are append-only: a mistake is corrected with a
+   reversal entry, a report is withdrawn with a reason, a document or update is hidden, never deleted. ---------- */
+let RA={at:0,busy:false,don:[],tdon:[],led:[],docs:[],aud:[],iss:[],roles:[],msg:"",err:""};
+const RA_TABS=[["overview","Overview"],["projects","Projects"],["donations","Donations"],["finance","Finance"],["docs","Documents"],["reports","Reports"],["audit","Audit log"],["team","Team"]];
+const rlaArgs=()=>decodeURIComponent(location.hash.replace(/^#/,"")).split("/").slice(1);
+const rlaId=p=>(p||"")+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const rlaName=p=>"projects/"+FB.projectId+"/databases/(default)/documents/"+p;
+function rlaW(path,obj,o){o=o||{};const w={update:{name:rlaName(path),fields:encF(obj)}};if(o.mask)w.updateMask={fieldPaths:o.mask};
+  if(o.isNew)w.currentDocument={exists:false};else if(o.exists)w.currentDocument={exists:true};if(o.now)w.updateTransforms=o.now.map(f=>({fieldPath:f,setToServerValue:"REQUEST_TIME"}));return w}
+/* one commit: the audit entry + the change itself (mk receives the audit id) */
+async function rlaDo(act,ref,sum,before,after,mk){const aid=rlaId("a");
+  const A={act,ref:String(ref),sum:String(sum||"").slice(0,300),by:auth.uid,byName:String(myName()).slice(0,80),
+    before:before==null?"":JSON.stringify(before).slice(0,20000),after:after==null?"":JSON.stringify(after).slice(0,20000)};
+  await fsx(":commit",{method:"POST",body:{writes:[rlaW("relief_audit/"+aid,A,{isNew:true,now:["at"]})].concat(mk(aid))}});return aid}
+const rlaErr=e=>{const m=String(e&&e.message||e);return/PERMISSION|403/.test(m)?"Not allowed. Check that the latest Firestore rules are published and that your Relief role is active.":/FAILED_PRECONDITION|ABORTED|409/.test(m)?"Someone else changed this record. Reload and try again.":"Could not save: "+m};
+async function rlaLoad(){if(RA.busy)return;RA.busy=true;RA.err="";rlaRe();
+  try{const q=(c,o)=>fsQuery(null,c,null,o,o?500:null).catch(e=>{if(e.code===403)return[];throw e});
+    const[don,led,docs,aud,iss,roles]=await Promise.all([fsList("relief_donations"),fsList("relief_ledger"),fsList("relief_docs"),q("relief_audit",["at","DESCENDING"]),fsList("relief_issues").catch(()=>[]),fsList("relief_roles").catch(()=>[])]);
+    const w=L=>L.map(d=>Object.assign({id:d.id},d.data));
+    const all=w(don).map(d=>Object.assign(d,{ref:d.ref||d.id}));RA.don=all.filter(d=>!d.test);RA.tdon=all.filter(d=>d.test);RA.led=w(led);RA.docs=w(docs);RA.aud=w(aud);RA.iss=w(iss);RA.roles=w(roles);RA.at=Date.now()}
+  catch(e){RA.err=rlaErr(e)}RA.busy=false;await rlLoad(true);rlaRe()}
+function rlaRe(){if(state.tab==="reliefadmin"){if(typeof libRerender==="function")libRerender();else render()}}
+async function rlaRefresh(msg){RA.msg=msg||"";RA.at=0;rlTry=0;await rlaLoad();if(msg)toast(msg)}
+const rlaPrjs=()=>Object.entries(RL.all||RL.projects||{}).map(([id,p])=>Object.assign({id},p)).sort((a,b)=>String(b.updated||"").localeCompare(String(a.updated||"")));
+const rlaDK=s=>{if(!s)return"";const d=new Date(s);return isNaN(d)?String(s).slice(0,10):keyOf(d)};
+const rlaOptP=(sel,none)=>'<option value="">'+(none||"General relief (no project)")+'</option>'+rlaPrjs().map(p=>'<option value="'+esc(p.id)+'"'+(p.id===sel?" selected":"")+'>'+esc(p.title)+'</option>').join("");
+const rlaCurSel=(name,v)=>'<select name="'+name+'">'+[...new Set(rlCurs().concat(v?[v]:[]))].map(c=>'<option'+(c===v?" selected":"")+'>'+esc(c)+'</option>').join("")+'</select>';
+const rlaSure=(b,label)=>{if(b.dataset.sure)return true;b.dataset.sure="1";const t=b.textContent;b.textContent=label||"Tap again to confirm";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t}},3500);return false};
+
+function renderReliefAdmin(){const a=rlaArgs();const T=a[0]||"overview";const V=$("#view");document.body.classList.add("wide");document.body.classList.remove("mid");
+  const head=topbar("#relief","<b>Relief admin</b>");
+  if(!FB_ON){V.innerHTML='<div class="fpage rf">'+head+rlEmpty("🛠️","Relief admin works on the website and in the app","Open Al Ibada on the website to manage Al Ihsan Relief.")+'</div>';return}
+  if(!auth){V.innerHTML='<div class="fpage rf">'+head+rlEmpty("🔐","Log in first","Log in with your Relief manager account.",'<a class="btn primary" href="#account">Log in</a>')+'</div>';return}
+  if(!RA.roleTried){RA.roleTried=1;Promise.all([rlLoadRole(true),typeof slLoadRole==="function"?slLoadRole().catch(()=>{}):0]).then(()=>{if(state.tab==="reliefadmin")render()})}
+  if(!rlMgr()){const la=typeof slAdmin==="function"&&slAdmin();
+    V.innerHTML='<div class="fpage rf">'+head+(la&&T==="team"?rlaTeamHTML():rlEmpty("🛠️","No Relief admin access","Only Relief managers can manage Al Ihsan Relief."+(la?" As a content admin you can add managers, including yourself.":" The project owner can add managers."),la?'<a class="btn primary" href="#reliefadmin/team">Open Team</a>':''))+'</div>';return}
+  if(!RA.busy&&(!RA.at||(RA.sec!==T&&Date.now()-RA.at>10e3)))rlaLoad();RA.sec=T;
+  let h=head+'<nav class="rf-atabs" aria-label="Relief admin sections">'+RA_TABS.map(([k,t])=>'<a class="chip'+(k===T?" on":"")+'" href="#reliefadmin/'+k+'"'+(k===T?' aria-current="page"':'')+'>'+t+'</a>').join("")+'<button class="btn sm rf-rfr" data-act="rfa-reload"'+(RA.busy?" disabled":"")+'>Refresh</button></nav>';
+  if(RA.err)h+='<p class="note rf-warn" role="alert">'+esc(RA.err)+'</p>';if(RA.busy)h+=rlLoading();
+  h+=T==="projects"?(a[1]?rlaPrjEd(a[1]):rlaPrjList()):T==="donations"?rlaDonHTML():T==="finance"?rlaFinHTML():T==="docs"?rlaDocsHTML():T==="reports"?rlaRepHTML():T==="audit"?rlaAudHTML():T==="team"?rlaTeamHTML():rlaOverHTML();
+  V.innerHTML=RL_DEFS+'<div class="fpage rf rfa">'+h+'</div>'}
+
+/* ---------- overview: activation checks + settings ---------- */
+const RA_ACT=[["legal","Legal structure and registrations verified","For example the trust or society registration, or written advice that none is needed. Record the document or reference."],
+  ["permits","Fundraising permissions verified","Permission to collect public donations where you operate, and for foreign currencies any special registration (in India, FCRA)."],
+  ["provider","Payment provider approved for donations","The provider has approved the account for collecting donations, with the settlement bank account in the initiative's name."],
+  ["server","Payment server deployed and tested","The payment server is deployed with its secrets, webhooks are verified, and a test-mode payment, failure and refund all worked."]];
+function rlaOverHTML(){const C=rlCfg();const live=C.mode==="live";const allOk=RA_ACT.every(([k])=>C.act[k]&&C.act[k].ok);
+  let h='<section class="card"><h2>Donations are '+(live?'<span class="rf-st rf-st-active">Live</span>':'<span class="rf-st">Preview (closed)</span>')+'</h2>'+
+    '<p class="note">'+(live?"People can donate. Payments are confirmed only by the payment server.":"Nobody can donate. The page, projects and reports are visible, and the donation form works as a preview without any payment.")+'</p>'+
+    '<h3 class="rf-h3">Activation checks</h3><p class="note">Donations can open only when every check is recorded, a payment provider is chosen and the payment server address is set. The security rules refuse "live" otherwise.</p>'+
+    RA_ACT.map(([k,t,d])=>{const x=C.act[k]||{};return'<form class="rf-chk" data-form="rfa-act" data-k="'+k+'"><label class="rf-cb"><input type="checkbox" name="ok"'+(x.ok?" checked":"")+'><span><b>'+t+'</b><small>'+d+'</small></span></label>'+
+      '<div class="xinl"><div class="field" style="flex:1;margin:0"><label>Evidence or reference</label><input name="note" maxlength="300" value="'+esc(x.note||"")+'" required></div><button class="btn sm" type="submit">Record</button></div>'+
+      (x.at?'<small class="note">'+(x.ok?"Confirmed":"Unticked")+' by '+esc(x.byName||"")+', '+esc(rlDT(x.at))+'</small>':'')+'</form>'}).join("")+
+    '<div class="btnrow" style="margin-top:12px">'+(live?'<button class="btn" data-act="rfa-mode" data-v="preview">Close donations (back to preview)</button>':
+      '<button class="btn primary" data-act="rfa-mode" data-v="live"'+(allOk&&C.api&&RL_PROV[C.provider]?"":" disabled")+'>Open donations</button>')+'</div>'+
+    (!live&&!(allOk&&C.api&&RL_PROV[C.provider])?'<p class="note">Still needed: '+[...RA_ACT.filter(([k])=>!(C.act[k]&&C.act[k].ok)).map(x=>x[1].toLowerCase()),!RL_PROV[C.provider]?"payment provider":"",!C.api?"payment server address":""].filter(Boolean).join("; ")+'.</p>':'')+'</section>';
+  h+=rlaSrvHTML(C,live);
+  const sugT=c=>(C.sug&&C.sug[c]||[]).join(", ");
+  h+='<form class="card xform" data-form="rfa-cfg"><h2>Settings</h2>'+
+    '<div class="field"><label>Who runs Al Ihsan Relief (shown publicly)</label><textarea name="operator" rows="3" maxlength="1200">'+esc(C.operator)+'</textarea></div>'+
+    '<div class="field"><label>Legal status (shown publicly; say only what is confirmed)</label><textarea name="legal" rows="3" maxlength="1200">'+esc(C.legal)+'</textarea></div>'+
+    '<div class="field"><label>Extra note on how contributions are used (optional)</label><textarea name="use" rows="2" maxlength="1200">'+esc(C.use)+'</textarea></div>'+
+    '<div class="field"><label>Contact for questions and refunds (optional)</label><input name="contact" maxlength="200" value="'+esc(C.contact)+'"></div>'+
+    '<div class="field"><label>Extra privacy information (optional)</label><textarea name="privacy" rows="2" maxlength="2000">'+esc(C.privacy)+'</textarea></div>'+
+    '<div class="xgrid2"><div class="field"><label>Payment provider</label><select name="provider"><option value="">Not chosen</option>'+Object.keys(RL_PROV).map(k=>'<option value="'+k+'"'+(C.provider===k?" selected":"")+'>'+RL_PROV[k]+'</option>').join("")+'</select></div>'+
+    '<div class="field"><label>Payment server address</label><input name="api" type="url" placeholder="https://…" value="'+esc(C.api)+'"></div></div>'+
+    '<div class="field"><label>Currencies accepted (codes, comma separated)</label><input name="curs" value="'+esc((C.curs||[]).join(", "))+'" placeholder="INR"></div>'+
+    '<div class="field"><label>Suggested amounts, one currency per line (for example: INR 100, 500, 1000)</label><textarea name="sug" rows="3">'+esc(Object.keys(C.sug||{}).map(c=>c+" "+sugT(c)).join("\n"))+'</textarea></div>'+
+    '<div class="xgrid2"><div class="field"><label>Smallest amount per currency (e.g. INR 10)</label><input name="min" value="'+esc(Object.keys(C.min||{}).map(c=>c+" "+C.min[c]).join(", "))+'"></div>'+
+    '<div class="field"><label>Largest amount per currency (e.g. INR 500000)</label><input name="max" value="'+esc(Object.keys(C.max||{}).map(c=>c+" "+C.max[c]).join(", "))+'"></div></div>'+
+    '<h3 class="rf-h3">Payment fees shown to donors before they confirm</h3><div class="xgrid2"><div class="field"><label>Fee, % of the amount</label><input name="fpct" type="number" step="any" min="0" max="20" value="'+esc(C.fee&&C.fee.pct!=null?C.fee.pct:"")+'"></div>'+
+    '<div class="field"><label>Tax on the fee, %</label><input name="ftax" type="number" step="any" min="0" max="50" value="'+esc(C.fee&&C.fee.tax!=null?C.fee.tax:"")+'"></div></div>'+
+    '<div class="field"><label>Fixed fee per payment, per currency (e.g. GBP 0.20)</label><input name="ffix" value="'+esc(Object.keys((C.fee&&C.fee.fix)||{}).map(c=>c+" "+C.fee.fix[c]).join(", "))+'"></div>'+
+    '<div class="field"><label>Fee note (e.g. the provider\'s published rates and date checked)</label><input name="fnote" maxlength="300" value="'+esc(C.fee&&C.fee.note||"")+'"></div>'+
+    '<label class="rf-cb"><input type="checkbox" name="general"'+(C.general!==false?" checked":"")+'><span><b>Allow gifts to general relief</b><small>Donors can give without choosing a project.</small></span></label>'+
+    '<button class="btn primary" type="submit">Save settings</button><p class="note">Saving keeps donations '+(live?"live":"closed")+'. Every change is kept in the audit log.</p></form>';
+  return h}
+function rlaParseMap(s,list){const o={};String(s||"").split(/[\n,;]+/).forEach(x=>{const m=x.trim().match(/^([A-Za-z]{3})\s*[:=]?\s*([\d.]+)$/);if(m)o[m[1].toUpperCase()]=+m[2]});return o}
+function rlaParseSug(s){const o={};String(s||"").split(/\n+/).forEach(line=>{const m=line.trim().match(/^([A-Za-z]{3})\s*[:=]?\s*(.+)$/);if(!m)return;const v=m[2].split(/[,\s]+/).map(Number).filter(n=>n>0&&isFinite(n)).slice(0,6);if(v.length)o[m[1].toUpperCase()]=v});return o}
+async function rlaSaveCfg(next,act,sum){const prev=RL.cfg;const C=Object.assign({},RL_DEF,prev||{},next);C.rev=((prev&&prev.rev)||0)+1;delete C.aud;
+  const body=JSON.parse(JSON.stringify(C));
+  await rlaDo(act,"cfg",sum,prev,body,aid=>[rlaW("relief_cfg/main",Object.assign(body,{aud:aid}),prev?{exists:true}:{isNew:true})]);
+  RL.cfg=Object.assign(body,{aud:undefined});rlSaveLocal()}
+
+/* ---------- projects ---------- */
+function rlaPrjList(){const L=rlaPrjs();let h='<div class="rf-abar"><a class="btn primary" href="#reliefadmin/projects/new">+ Add project</a></div>'+
+  '<p class="note">Only add real projects the team has verified. A project is public only when "Published" is ticked. Projects are never deleted: unpublish or cancel them instead.</p>';
+  if(!L.length)return h+rlEmpty("🌱","No projects yet","Add the first verified project.");
+  return h+L.map(p=>'<a class="card rf-prow" href="#reliefadmin/projects/'+encodeURIComponent(p.id)+'"><span class="rf-pimg">'+rlImgHTML(p)+'</span><span class="rf-pb"><b>'+esc(p.title)+'</b><span>'+esc((RL_CAT[p.cat]||{}).t||"")+'</span><span class="rf-pm">'+rlStChip(p.status)+
+    (p.pub?'<span class="rf-st rf-st-active">Published</span>':'<span class="rf-st">Not published</span>')+(p.accepting?'<span class="rf-st rf-st-open">Accepting</span>':'')+'</span></span></a>').join("")}
+function rlaNewPrj(){return{title:"",cat:"food",sum:"",body:"",status:"planned",loc:"",locOk:false,start:"",end:"",budget:null,accepting:false,pub:false,alt:"",img:false,thumb:""}}
+function rlaPrjEd(id){const isNew=id==="new";const S=state.rlaP&&state.rlaP.key===id?state.rlaP:(state.rlaP={key:id,d:Object.assign(rlaNewPrj(),isNew?{}:JSON.parse(JSON.stringify((RL.all||{})[id]||RL.projects[id]||{}))),img:null,busy:false});
+  const d=S.d;if(!isNew&&!(RL.all||{})[id]&&!RL.projects[id])return rlLoading();
+  let h='<form class="card xform rf-aform" data-form="rfa-prj"><h2>'+(isNew?"Add project":"Edit project")+'</h2>'+
+    '<div class="field"><label>Title</label><input name="title" maxlength="140" required value="'+esc(d.title)+'"></div>'+
+    '<div class="xgrid2"><div class="field"><label>Activity area</label><select name="cat">'+RL_CATS.map(c=>'<option value="'+c.k+'"'+(d.cat===c.k?" selected":"")+'>'+esc(c.t)+'</option>').join("")+'</select></div>'+
+    '<div class="field"><label>Status</label><select name="status">'+Object.keys(RL_ST).map(k=>'<option value="'+k+'"'+(d.status===k?" selected":"")+'>'+RL_ST[k][0]+'</option>').join("")+'</select></div></div>'+
+    '<div class="field"><label>Short description (one or two sentences)</label><textarea name="sum" rows="2" maxlength="300">'+esc(d.sum)+'</textarea></div>'+
+    '<div class="field"><label>Details (what, who, why, how the money is used)</label><textarea name="body" rows="7" maxlength="6000">'+esc(d.body)+'</textarea></div>'+
+    '<div class="xgrid2"><div class="field"><label>Location (town, district, country)</label><input name="loc" maxlength="120" value="'+esc(d.loc)+'"></div>'+
+    '<div class="field"><label>Estimated budget (optional)</label><div class="xinl"><input name="bamt" type="number" step="any" min="0" value="'+esc(d.budget&&d.budget.amt?rlMajor(d.budget.amt,d.budget.cur):"")+'">'+rlaCurSel("bcur",d.budget&&d.budget.cur||rlCurs()[0])+'</div></div></div>'+
+    '<label class="rf-cb"><input type="checkbox" name="locOk"'+(d.locOk?" checked":"")+'><span><b>The location is verified</b><small>Only verified locations are shown publicly. Never give a family\'s exact address.</small></span></label>'+
+    '<div class="xgrid2"><div class="field"><label>Start date</label><input name="start" type="date" value="'+esc(d.start)+'"></div><div class="field"><label>End date (planned or actual)</label><input name="end" type="date" value="'+esc(d.end)+'"></div></div>'+
+    '<div class="field"><label>Photo or illustration (optional; real photo of this project only)</label><input type="file" id="rfa-img" accept="image/*">'+(S.img?'<img class="rf-aimg" src="'+esc(S.img.thumb)+'" alt="">':d.thumb?'<img class="rf-aimg" src="'+esc(d.thumb)+'" alt="">':'')+
+    '<small class="note">Do not upload photos that identify people in need without their consent. Without a photo, the area\'s illustration is shown.</small></div>'+
+    '<div class="field"><label>Photo description for screen readers</label><input name="alt" maxlength="200" value="'+esc(d.alt||"")+'"></div>'+
+    '<label class="rf-cb"><input type="checkbox" name="pub"'+(d.pub?" checked":"")+'><span><b>Published</b><small>Visible to everyone in the app.</small></span></label>'+
+    '<label class="rf-cb"><input type="checkbox" name="accepting"'+(d.accepting?" checked":"")+'><span><b>Accepting contributions</b><small>Only for an active, published project. Donors see a Donate button only while donations are open.</small></span></label>'+
+    (S.msg?'<p class="note rf-warn" role="alert">'+esc(S.msg)+'</p>':'')+
+    '<div class="rf-row2"><a class="btn" href="#reliefadmin/projects">Cancel</a><button class="btn primary" type="submit"'+(S.busy?" disabled":"")+'>'+(S.busy?"Saving…":"Save project")+'</button></div></form>';
+  if(!isNew)h+=rlaUpdHTML(id);
+  return h}
+function rlaUpdHTML(id){const U=state.rlaU&&state.rlaU.id===id?state.rlaU:null;if(!U){state.rlaU={id,list:null};fsList("relief_projects/"+id+"/updates").then(L=>{state.rlaU={id,list:L.map(d=>Object.assign({id:d.id},d.data))};rlaRe()}).catch(()=>{state.rlaU={id,list:[]};rlaRe()})}
+  const L=(U&&U.list)||null;
+  return'<section class="card"><h2>Project updates</h2><p class="note">Post only verified progress: what was done, when, and what it cost. Updates can be hidden but not deleted.</p>'+
+    (L==null?rlLoading():L.length?L.sort((a,b)=>String(b.d||"").localeCompare(String(a.d||""))).map(u=>'<div class="rf-doc"><span class="rf-doc-b"><b>'+esc(u.t)+'</b><small>'+esc(rlDate(u.d))+' · '+(u.pub?"Published":"Hidden")+'</small></span><button class="btn sm" data-act="rfa-upd-vis" data-v="'+esc(u.id)+'">'+(u.pub?"Hide":"Publish")+'</button></div>').join(""):'<p class="note">No updates yet.</p>')+
+    '<form class="xform" data-form="rfa-upd"><div class="xgrid2"><div class="field"><label>Update title</label><input name="t" maxlength="140" required></div><div class="field"><label>Date</label><input name="d" type="date" value="'+keyOf(today0())+'" required></div></div>'+
+    '<div class="field"><label>What happened</label><textarea name="body" rows="4" maxlength="4000" required></textarea></div><label class="rf-cb"><input type="checkbox" name="pub" checked><span><b>Publish now</b></span></label><button class="btn primary" type="submit">Post update</button></form></section>'}
+async function rlaImg(file,max,q,limit){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();
+  const out=(m,qq)=>{const s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight));const cv=document.createElement("canvas");cv.width=Math.round(img.naturalWidth*s);cv.height=Math.round(img.naturalHeight*s);
+    const c=cv.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,cv.width,cv.height);c.drawImage(img,0,0,cv.width,cv.height);return cv.toDataURL("image/jpeg",qq)};
+  let m=max,qq=q,d=out(m,qq);while(d.length>limit&&(qq>.45||m>400)){if(qq>.45)qq-=.1;else m=Math.round(m*.8);d=out(m,qq)}return d}finally{URL.revokeObjectURL(url)}}
+async function rlaSavePrj(f){const S=state.rlaP;if(!S||S.busy)return;const fd=new FormData(f);const g=n=>String(fd.get(n)||"").trim();const isNew=S.key==="new";
+  const prev=isNew?null:(RL.all||{})[S.key]||RL.projects[S.key];const id=isNew?rlaId("p"):S.key;
+  const d=Object.assign({},rlaNewPrj(),prev||{},{title:g("title"),cat:g("cat"),status:g("status"),sum:g("sum"),body:g("body"),loc:g("loc"),locOk:fd.get("locOk")==="on",start:g("start"),end:g("end"),
+    alt:g("alt"),pub:fd.get("pub")==="on",accepting:fd.get("accepting")==="on"});
+  const bamt=+g("bamt");d.budget=bamt>0?{amt:rlMinor(bamt,g("bcur")),cur:g("bcur")}:null;
+  S.msg=!d.title?"Give the project a title.":d.accepting&&!(d.status==="active"&&d.pub)?"Only an active, published project can accept contributions.":d.locOk&&!d.loc?"Type the location before marking it verified.":"";
+  S.d=d;if(S.msg){rlaRe();return}
+  if(S.img){d.img=true;d.thumb=S.img.thumb}d.rev=((prev&&prev.rev)||0)+1;d.updated=new Date().toISOString();if(isNew)d.created=d.updated;delete d.aud;
+  S.busy=true;rlaRe();
+  try{const body=JSON.parse(JSON.stringify(d));const chg=prev?Object.keys(body).filter(k=>JSON.stringify(body[k])!==JSON.stringify(prev[k])&&!["rev","updated","thumb"].includes(k)):["new"];
+    await rlaDo(isNew?"project.create":"project.update",id,(isNew?"Added ":"Changed ")+'"'+d.title+'"'+(prev?": "+chg.join(", "):""),prev?Object.assign({},prev,{thumb:prev.thumb?"(image)":""}):null,Object.assign({},body,{thumb:body.thumb?"(image)":""}),
+      aid=>[rlaW("relief_projects/"+id,Object.assign(body,{aud:aid}),isNew?{isNew:true}:{exists:true})].concat(S.img?[rlaW("relief_projects/"+id+"/media/img",{img:S.img.big,aud:aid})]:[]));
+    if(S.img)rlImgMem.set(id,S.img.big);
+    state.rlaP=null;(RL.all=RL.all||{})[id]=body;if(body.pub)RL.projects[id]=body;else delete RL.projects[id];rlSaveLocal();toast(isNew?"Project added":"Project saved");location.hash="#reliefadmin/projects"}
+  catch(e){S.busy=false;S.msg=rlaErr(e);rlaRe()}}
+
+function rlaSrvHTML(C,live){const S=RL.srv&&RL.srv.api===C.api?RL.srv:null;
+  let h='<section class="card"><h2>Payment server</h2><p class="note">The payment server creates the secure Razorpay payment, checks every payment and webhook, and is the only thing that can record a donation. See server/README.md in the website repository to set it up.</p>';
+  if(!C.api)return h+'<p class="note">No address yet. After deploying the server, paste its address in Settings below.</p></section>';
+  if(!RL.srvP||(RL.srv&&RL.srv.api!==C.api))rlSrvCheck(!!RL.srvP).then(rlaRe);
+  h+='<p class="num" style="word-break:break-all">'+esc(C.api)+'</p>';
+  if(S&&S.err)h+='<p class="note rf-warn" role="alert">Could not reach the payment server ('+esc(S.err)+'). Check the address, that the server is deployed, and that this website is in its allowed origins.</p>';
+  else if(S)h+='<dl class="rf-kv rf-kv-s"><div><dt>Razorpay keys</dt><dd>'+(S.keys==="test"?"Test keys (no real money)":S.keys==="live"?"Live keys":"Missing")+'</dd></div><div><dt>Webhook secret</dt><dd>'+(S.webhook?"Set":"Missing")+'</dd></div><div><dt>Accepting real donations</dt><dd>'+(S.open?"Yes":"No")+'</dd></div><div><dt>Checked</dt><dd>'+esc(rlDT(new Date(S.at).toISOString()))+'</dd></div></dl>'+
+    (S.keys==="test"?'<p class="note">Test mode: Relief managers can make test payments from the donation form (Donate, then Review) to check a payment, a failed payment and a refund. Test payments are marked, are never counted and never appear on the supporters list.</p>':'')+
+    (live&&S.keys!=="live"?'<p class="note rf-warn" role="alert">Donations are open, but the server is not using live keys, so nobody can actually donate. Switch the server to live keys or close donations.</p>':'');
+  return h+'<div class="btnrow"><button class="btn sm" data-act="rfa-health">'+(S?"Check again":"Check connection")+'</button></div></section>'}
+
+/* ---------- donations, refunds and payment issues ---------- */
+function rlaDonTotals(){const T={};RA.don.forEach(d=>{const o=T[d.cur]=T[d.cur]||{rec:0,fee:0,ref:0,n:0,pend:0,fail:0};if(RL_PAID.includes(d.status)){o.rec+=d.amt||0;o.fee+=d.fee||0;o.ref+=d.refunded||0;o.n++}else if(["created","pending"].includes(d.status))o.pend++;else o.fail++});return T}
+function rlaDonHTML(){const T=rlaDonTotals();const F=state.rlaDF||"paid";const live=rlLive();
+  let h='<section class="card"><h2>Verified donations</h2><p class="note">Donations are written only by the payment server after the payment provider confirms them. Nobody can add or edit them here.</p>'+
+    (Object.keys(T).length?'<div class="rf-tabw"><table class="rf-tab"><thead><tr><th>Currency</th><th>Confirmed</th><th>Received</th><th>Fees</th><th>Refunded</th><th>Pending</th><th>Failed</th></tr></thead><tbody>'+
+    Object.keys(T).sort().map(c=>{const o=T[c];return'<tr><td>'+esc(c)+'</td><td>'+o.n+'</td><td class="num">'+rlMoney(o.rec,c)+'</td><td class="num">'+rlMoney(o.fee,c)+'</td><td class="num">'+rlMoney(o.ref,c)+'</td><td>'+o.pend+'</td><td>'+o.fail+'</td></tr>'}).join("")+'</tbody></table></div>':'<p class="note">'+(live?"No donations yet.":"No donations. Donations are closed (preview).")+'</p>')+'</section>';
+  const open=RA.iss.filter(i=>!i.resolved);
+  h+='<section class="card"><h2>Payment issues'+(open.length?' <span class="rf-st rf-st-paused">'+open.length+' open</span>':'')+'</h2><p class="note">The payment server records problems here, such as a second payment for the same donation or an amount that does not match.</p>'+
+    (RA.iss.length?RA.iss.sort((a,b)=>String(b.at||"").localeCompare(String(a.at||""))).map(i=>'<div class="rf-iss"><div><b>'+esc(i.type||"Issue")+'</b> · <span class="num">'+esc(i.ref||"")+'</span><small>'+esc(i.text||"")+' · '+esc(rlDT(i.at))+'</small>'+(i.resolved?'<small>Resolved by '+esc(i.rbyName||"")+': '+esc(i.rnote||"")+'</small>':'')+'</div>'+
+      (i.resolved?'':'<form class="xinl" data-form="rfa-iss" data-v="'+esc(i.id)+'"><input name="rnote" placeholder="What was done" maxlength="300" required><button class="btn sm" type="submit">Resolve</button></form>')+'</div>').join(""):'<p class="note">No payment issues.</p>')+'</section>';
+  const flt2={paid:d=>RL_PAID.includes(d.status),pending:d=>["created","pending"].includes(d.status),failed:d=>["failed","cancelled"].includes(d.status),all:()=>true};
+  const L=RA.don.filter(flt2[F]||flt2.paid).sort((a,b)=>String(b.paidAt||b.created||"").localeCompare(String(a.paidAt||a.created||"")));
+  h+='<section class="card"><div class="rf-abar"><h2 style="margin:0;flex:1">Donation records</h2><select id="rfa-df" aria-label="Show">'+[["paid","Confirmed"],["pending","Pending"],["failed","Failed"],["all","All"]].map(([k,t])=>'<option value="'+k+'"'+(F===k?" selected":"")+'>'+t+'</option>').join("")+'</select></div>'+
+    (L.length?L.slice(0,300).map(rlaDRow).join(""):
+      '<p class="note">Nothing to show.</p>')+'</section>';
+  if(RA.tdon.length)h+='<section class="card"><h2>Test payments</h2><p class="note">Made by Relief managers while the payment server used Razorpay test keys. No real money moved. They are never counted in totals, finance or reports.</p>'+
+    RA.tdon.sort((a,b)=>String(b.created||"").localeCompare(String(a.created||""))).slice(0,100).map(rlaDRow).join("")+'</section>';
+  return h}
+const rlaRfLeft=d=>(d.amt||0)-(d.refunded||0)-(d.rfq||[]).filter(q=>q.st==="requested"||q.st==="pending").reduce((a,q)=>a+(q.amt||0),0);
+const RA_RQ={requested:"Requested",pending:"Waiting for Razorpay",processed:"Refunded",failed:"Failed",error:"Not accepted"};
+function rlaDRow(d){const srv=!!rlCfg().api;const left=rlaRfLeft(d);
+  return'<details class="rf-drow"><summary><span class="num">'+esc(rlDT(d.paidAt||d.created))+'</span><b class="num">'+rlMoney(d.amt,d.cur)+'</b>'+rlDChip(d.status)+(d.test?'<span class="rf-ds rf-ds-muted">Test</span>':'')+'<span>'+esc(d.ptitle||"General relief")+'</span></summary>'+
+    '<dl class="rf-kv rf-kv-s"><div><dt>Reference</dt><dd class="num">'+esc(d.ref)+'</dd></div><div><dt>Receipt</dt><dd>'+esc(d.receipt||"—")+'</dd></div><div><dt>Donor name</dt><dd>'+esc(d.name||"—")+(d.anon?" (anonymous publicly)":"")+'</dd></div>'+
+    '<div><dt>Account</dt><dd>'+(d.uid?"Logged-in user":"Guest")+'</dd></div><div><dt>Provider IDs</dt><dd class="num">'+esc([d.order,d.pay].filter(Boolean).join(" · ")||"—")+'</dd></div><div><dt>Fee</dt><dd class="num">'+rlMoney(d.fee||0,d.cur)+'</dd></div>'+
+    (d.refunded?'<div><dt>Refunded</dt><dd class="num">'+rlMoney(d.refunded,d.cur)+'</dd></div>':'')+(d.msg?'<div><dt>Message</dt><dd>'+esc(d.msg)+'</dd></div>':'')+(d.error&&!RL_PAID.includes(d.status)?'<div><dt>Provider note</dt><dd>'+esc(d.error)+'</dd></div>':'')+'</dl>'+
+    ((d.rfq||[]).length?'<ul class="rf-rfq">'+d.rfq.map(q=>'<li><b class="num">'+rlMoney(q.amt,d.cur)+'</b> '+esc(RA_RQ[q.st]||q.st)+' · '+esc(q.why||"")+' · '+esc(q.byName||"")+', '+esc(rlDT(q.at))+(q.err?' · '+esc(q.err):'')+'</li>').join("")+'</ul>':'')+
+    (["succeeded","part_refunded"].includes(d.status)&&left>0?'<form class="xinl" data-form="rfa-refund" data-v="'+esc(d.ref)+'"><input name="amt" type="number" step="any" min="0" placeholder="Amount ('+esc(d.cur)+'), up to '+esc(rlMoney(left,d.cur))+'" aria-label="Refund amount"><input name="why" placeholder="Reason" maxlength="200" required aria-label="Refund reason"><button class="btn sm" type="submit"'+(srv?"":" disabled")+'>Refund</button></form>'+(srv?'<small class="note">The refund goes back to the donor through Razorpay. It counts once Razorpay confirms it.</small>':'<small class="note">Refunds go through the payment server. Set its address in Overview first.</small>'):'')+'</details>'}
+document.addEventListener("change",e=>{if(e.target.id==="rfa-df"){state.rlaDF=e.target.value;rlaRe()}});
+
+/* ---------- finance: allocations and expenses (append-only ledger) ---------- */
+function rlaLedSum(){const rv=new Set(RA.led.filter(x=>x.type==="reversal").map(x=>x.of));const B={},P={};
+  const b=c=>B[c]=B[c]||{rec:0,alloc:0,spent:0};const p=(id,c)=>{const k=(id||"")+"|"+c;return P[k]=P[k]||{id:id||"",cur:c,given:0,alloc:0,spent:0}};
+  RA.don.forEach(d=>{if(!RL_PAID.includes(d.status))return;b(d.cur).rec+=(d.amt||0)-(d.fee||0)-(d.refunded||0);p(d.project,d.cur).given+=(d.amt||0)-(d.refunded||0)});
+  RA.led.forEach(x=>{const s=x.type==="reversal"?-1:1;const k=(x.type==="reversal"?x.rtype:x.type)==="alloc"?"alloc":"spent";b(x.cur)[k]+=s*x.amt;p(x.project,x.cur)[k]+=s*x.amt});
+  return{B,P,rv}}
+function rlaFinHTML(){const{B,P,rv}=rlaLedSum();const curs=[...new Set(Object.keys(B).concat(rlCurs()))].sort();
+  let h='<section class="card"><h2>Balances</h2><div class="rf-tabw"><table class="rf-tab"><thead><tr><th>Currency</th><th>Received (net)</th><th>Allocated</th><th>Spent</th><th>Remaining</th><th>Not yet allocated</th></tr></thead><tbody>'+
+    curs.map(c=>{const o=B[c]||{rec:0,alloc:0,spent:0};return'<tr><td>'+esc(c)+'</td><td class="num">'+rlMoney(o.rec,c)+'</td><td class="num">'+rlMoney(o.alloc,c)+'</td><td class="num">'+rlMoney(o.spent,c)+'</td><td class="num">'+rlMoney(o.rec-o.spent,c)+'</td><td class="num">'+rlMoney(o.rec-o.alloc,c)+'</td></tr>'}).join("")+'</tbody></table></div>'+
+    '<p class="note">Received counts only donations confirmed by the payment server, after fees and refunds. You can allocate only money that has been received, and spend only money allocated to that project.</p></section>';
+  const PL=Object.values(P).filter(x=>x.given||x.alloc||x.spent);
+  if(PL.length)h+='<section class="card"><h2>By project</h2><div class="rf-tabw"><table class="rf-tab"><thead><tr><th>Project</th><th>Currency</th><th>Given for it</th><th>Allocated</th><th>Spent</th><th>Left to spend</th></tr></thead><tbody>'+
+    PL.map(x=>'<tr><td>'+esc(x.id?(rlPrj(x.id)||{}).title||x.id:"General relief")+'</td><td>'+esc(x.cur)+'</td><td class="num">'+rlMoney(x.given,x.cur)+'</td><td class="num">'+rlMoney(x.alloc,x.cur)+'</td><td class="num">'+rlMoney(x.spent,x.cur)+'</td><td class="num">'+rlMoney(x.alloc-x.spent,x.cur)+'</td></tr>').join("")+'</tbody></table></div></section>';
+  const today=keyOf(today0());
+  h+='<div class="rf-two"><form class="card xform" data-form="rfa-led" data-t="alloc"><h2>Allocate funds to a project</h2><div class="field"><label>Project</label><select name="project" required>'+rlaOptP("","Choose a project")+'</select></div>'+
+    '<div class="xgrid2"><div class="field"><label>Amount</label><input name="amt" type="number" step="any" min="0" required></div><div class="field"><label>Currency</label>'+rlaCurSel("cur",rlCurs()[0])+'</div></div>'+
+    '<div class="field"><label>Date</label><input name="d" type="date" value="'+today+'" max="'+today+'" required></div><div class="field"><label>Note</label><input name="note" maxlength="300"></div><button class="btn primary" type="submit">Record allocation</button></form>'+
+    '<form class="card xform" data-form="rfa-led" data-t="expense"><h2>Record an expense</h2><div class="field"><label>Project</label><select name="project" required>'+rlaOptP("","Choose a project")+'</select></div>'+
+    '<div class="xgrid2"><div class="field"><label>Amount</label><input name="amt" type="number" step="any" min="0" required></div><div class="field"><label>Currency</label>'+rlaCurSel("cur",rlCurs()[0])+'</div></div>'+
+    '<div class="field"><label>Date paid</label><input name="d" type="date" value="'+today+'" max="'+today+'" required></div>'+
+    '<div class="field"><label>What it paid for (can appear in reports)</label><input name="note" maxlength="300" required></div><div class="field"><label>Paid to (private)</label><input name="payee" maxlength="120"></div>'+
+    '<div class="field"><label>Receipts (upload them under Documents first)</label><select name="docs" multiple size="4">'+RA.docs.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.title)+' · '+esc(rlDate(d.d))+'</option>').join("")+'</select></div><button class="btn primary" type="submit">Record expense</button></form></div>';
+  const L=RA.led.slice().sort((a,b)=>String(b.at||"").localeCompare(String(a.at||"")));
+  h+='<section class="card"><h2>Ledger</h2><p class="note">Entries cannot be edited or deleted. To correct one, reverse it with a reason, then record the right entry.</p>'+(L.length?L.map(x=>{const kind=x.type==="reversal"?"Reversal of "+(x.rtype==="alloc"?"allocation":"expense"):x.type==="alloc"?"Allocation":"Expense";
+    return'<div class="rf-led'+(x.type==="reversal"?" rv":"")+(rv.has(x.id)?" gone":"")+'"><div><b>'+kind+' · <span class="num">'+rlMoney(x.amt,x.cur)+'</span></b><small>'+esc(rlDate(x.d))+' · '+esc(x.ptitle||(rlPrj(x.project)||{}).title||"General relief")+(x.note?' · '+esc(x.note):'')+(x.reason?' · Reason: '+esc(x.reason):'')+' · by '+esc(x.byName||"")+'</small></div>'+
+      (x.type!=="reversal"&&!rv.has(x.id)?'<form class="xinl" data-form="rfa-rev" data-v="'+esc(x.id)+'"><input name="reason" placeholder="Reason" maxlength="200" required aria-label="Reason for reversal"><button class="btn sm" type="submit">Reverse</button></form>':rv.has(x.id)?'<span class="rf-st">Reversed</span>':'')+'</div>'}).join(""):'<p class="note">No entries yet.</p>')+'</section>';
+  return h}
+async function rlaLed(f){const t=f.dataset.t;const fd=new FormData(f);const g=n=>String(fd.get(n)||"").trim();const cur=g("cur");const amt=rlMinor(+g("amt"),cur);const project=g("project");const d=g("d");
+  if(!(amt>0))return toast("Enter an amount");if(!project)return toast("Choose a project");if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return toast("Choose a date");
+  const{B,P}=rlaLedSum();const bal=B[cur]||{rec:0,alloc:0,spent:0};const pp=P[project+"|"+cur]||{alloc:0,spent:0};
+  if(t==="alloc"&&amt>bal.rec-bal.alloc)return toast("Only "+rlMoney(Math.max(0,bal.rec-bal.alloc),cur)+" is received and not yet allocated");
+  if(t==="expense"&&amt>pp.alloc-pp.spent)return toast("Only "+rlMoney(Math.max(0,pp.alloc-pp.spent),cur)+" is allocated to this project and not yet spent. Allocate funds first.");
+  const id=rlaId("l");const p=rlPrj(project)||{};const e={type:t,project,ptitle:p.title||"",amt,cur,d,note:g("note"),by:auth.uid,byName:String(myName()).slice(0,80)};
+  if(t==="expense"){e.payee=g("payee");e.docs=fd.getAll("docs").map(String)}
+  try{await rlaDo("ledger."+t,id,(t==="alloc"?"Allocated ":"Expense ")+rlMoney(amt,cur)+" · "+(p.title||""),null,e,aid=>[rlaW("relief_ledger/"+id,Object.assign({},e,{aud:aid}),{isNew:true,now:["at"]})]);
+    f.reset();await rlaRefresh(t==="alloc"?"Allocation recorded":"Expense recorded")}catch(err){toast(rlaErr(err))}}
+async function rlaRev(f){const id=f.dataset.v;const x=RA.led.find(e=>e.id===id);const reason=String(new FormData(f).get("reason")||"").trim();if(!x||!reason)return;
+  const e={type:"reversal",of:id,rtype:x.type,project:x.project,ptitle:x.ptitle||"",amt:x.amt,cur:x.cur,d:keyOf(today0()),reason,note:x.note||"",by:auth.uid,byName:String(myName()).slice(0,80)};
+  try{await rlaDo("ledger.reversal","rv_"+id,"Reversed "+(x.type==="alloc"?"allocation":"expense")+" "+rlMoney(x.amt,x.cur)+": "+reason,x,e,aid=>[rlaW("relief_ledger/rv_"+id,Object.assign({},e,{aud:aid}),{isNew:true,now:["at"]})]);
+    await rlaRefresh("Entry reversed")}catch(err){toast(rlaErr(err))}}
+
+/* ---------- documents: receipts and evidence ---------- */
+function rlaDocsHTML(){const today=keyOf(today0());
+  let h='<form class="card xform" data-form="rfa-doc"><h2>Add a receipt or evidence</h2><p class="note">Hide personal details first: names, faces, phone numbers, ID or account numbers of the people helped. Uploaded files cannot be changed afterwards.</p>'+
+    '<div class="field"><label>Title</label><input name="title" maxlength="140" required></div>'+
+    '<div class="xgrid2"><div class="field"><label>Type</label><select name="kind">'+Object.keys(RL_DK).map(k=>'<option value="'+k+'">'+RL_DK[k]+'</option>').join("")+'</select></div><div class="field"><label>Date</label><input name="d" type="date" value="'+today+'" required></div></div>'+
+    '<div class="field"><label>Project</label><select name="project">'+rlaOptP("","Not for one project")+'</select></div>'+
+    '<div class="field"><label>File (photo, or PDF up to about 700 KB)</label><input name="file" type="file" accept="image/*,application/pdf"></div><div class="field"><label>Or a link (https)</label><input name="url" type="url" placeholder="https://…"></div>'+
+    '<label class="rf-cb"><input type="checkbox" name="pub"><span><b>Publish</b><small>Visible to everyone in Transparency and on the project page.</small></span></label><button class="btn primary" type="submit">Add document</button></form>';
+  const L=RA.docs.slice().sort((a,b)=>String(b.at||"").localeCompare(String(a.at||"")));
+  h+='<section class="card"><h2>Documents</h2>'+(L.length?L.map(d=>'<div class="rf-doc"><span class="rf-doc-ic" aria-hidden="true">'+RL_IC.doc+'</span><span class="rf-doc-b"><b>'+esc(d.title)+'</b><small>'+esc(RL_DK[d.kind]||"")+' · '+esc(rlDate(d.d))+' · '+esc(d.project?(rlPrj(d.project)||{}).title||"":"General")+' · '+(d.pub?"Published":"Private")+'</small></span>'+
+    '<button class="btn sm" data-act="rfa-doc-vis" data-v="'+esc(d.id)+'">'+(d.pub?"Unpublish":"Publish")+'</button></div>').join(""):'<p class="note">No documents yet.</p>')+'</section>';
+  return h}
+async function rlaDoc(f){const fd=new FormData(f);const g=n=>String(fd.get(n)||"").trim();const file=fd.get("file");const url=g("url");
+  if(!g("title"))return toast("Give the document a title");if(!(file&&file.size)&&!url)return toast("Choose a file or paste a link");if(url&&!/^https:\/\/\S+$/.test(url))return toast("The link must start with https://");
+  let data="",mime="";
+  if(file&&file.size){mime=file.type||"";if(/^image\//.test(mime)){data=await rlaImg(file,1600,.82,900000);mime="image/jpeg"}
+    else if(mime==="application/pdf"){if(file.size>700*1024)return toast("This PDF is too large. Compress it or use a link.");data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)})}
+    else return toast("Choose a photo or a PDF")}
+  const id=rlaId("d");const doc={title:g("title"),kind:g("kind"),d:g("d"),project:g("project"),pub:fd.get("pub")==="on",file:!!data,mime,url:data?"":url,by:auth.uid,byName:String(myName()).slice(0,80)};
+  try{await rlaDo("doc.add",id,"Added "+(RL_DK[doc.kind]||"document")+' "'+doc.title+'"'+(doc.pub?" (published)":""),null,doc,aid=>[rlaW("relief_docs/"+id,Object.assign({},doc,{aud:aid}),{isNew:true,now:["at"]})].concat(data?[rlaW("relief_docs/"+id+"/file/data",{data,mime},{isNew:true})]:[]));
+    f.reset();await rlaRefresh("Document added")}catch(err){toast(rlaErr(err))}}
+
+/* ---------- reports: computed from verified records, published once, never edited ---------- */
+function rlaCompute(from,to,withLines){const T={period:{},all:{}};const z=()=>({rec:0,fee:0,ref:0,alloc:0,spent:0});const add=(sc,c,k,v)=>{(T[sc][c]=T[sc][c]||z())[k]+=v};
+  const inP=d=>d>=from&&d<=to;const P={};const pp=(id,c)=>{const k=(id||"")+"|"+c;return P[k]=P[k]||{id:id||"",cur:c,given:0,alloc:0,spent:0}};let n=0;
+  RA.don.forEach(d=>{if(!RL_PAID.includes(d.status))return;const pd=rlaDK(d.paidAt);if(!pd||pd>to)return;add("all",d.cur,"rec",d.amt||0);add("all",d.cur,"fee",d.fee||0);if(inP(pd)){n++;add("period",d.cur,"rec",d.amt||0);add("period",d.cur,"fee",d.fee||0)}
+    let gv=d.amt||0;(d.refunds||[]).forEach(r=>{const rd=rlaDK(r.at);if(rd&&rd<=to){add("all",d.cur,"ref",r.amt||0);gv-=r.amt||0;if(inP(rd))add("period",d.cur,"ref",r.amt||0)}});pp(d.project,d.cur).given+=gv});
+  const rvOf=new Map(RA.led.filter(x=>x.type==="reversal"&&x.d<=to).map(x=>[x.of,x]));
+  RA.led.forEach(x=>{if(!(x.d<=to))return;const s=x.type==="reversal"?-1:1;const k=(x.type==="reversal"?x.rtype:x.type)==="alloc"?"alloc":"spent";add("all",x.cur,k,s*x.amt);if(inP(x.d))add("period",x.cur,k,s*x.amt);pp(x.project,x.cur)[k]+=s*x.amt});
+  const projects=Object.values(P).filter(x=>x.given||x.alloc||x.spent).map(x=>{const p=rlPrj(x.id)||{};return Object.assign(x,{title:x.id?p.title||"":"General relief",status:x.id?p.status||"":""})});
+  const lines=withLines?RA.led.filter(x=>x.type==="expense"&&inP(x.d)).sort((a,b)=>a.d.localeCompare(b.d)).map(x=>({d:x.d,project:x.project,ptitle:x.ptitle||(rlPrj(x.project)||{}).title||"",note:x.note||"",amt:x.amt,cur:x.cur,docs:(x.docs||[]).filter(id=>(RA.docs.find(d=>d.id===id)||{}).pub),rev:rvOf.has(x.id)})):[];
+  return{totals:T,projects,lines,counts:{don:n}}}
+function rlaRepHTML(){const D=state.rlaR=state.rlaR||{from:"",to:keyOf(today0()),title:"",notes:"",lines:true,docs:[],calc:null};
+  if(!D.from){const firstD=[...RA.don.map(d=>rlaDK(d.paidAt)).filter(Boolean),...RA.led.map(x=>x.d)].sort()[0];D.from=firstD||keyOf(today0())}
+  let h='<form class="card xform" data-form="rfa-rep"><h2>New report</h2><p class="note">The figures are calculated from confirmed donations and the ledger. Check them, then publish. A published report cannot be changed; to correct it, publish a new one that replaces it.</p>'+
+    '<div class="xgrid2"><div class="field"><label>From</label><input name="from" type="date" value="'+esc(D.from)+'" required></div><div class="field"><label>To</label><input name="to" type="date" value="'+esc(D.to)+'" max="'+keyOf(today0())+'" required></div></div>'+
+    '<div class="field"><label>Title</label><input name="title" maxlength="140" value="'+esc(D.title)+'" placeholder="Financial report"></div><div class="field"><label>Notes (optional)</label><textarea name="notes" rows="3" maxlength="3000">'+esc(D.notes)+'</textarea></div>'+
+    '<label class="rf-cb"><input type="checkbox" name="lines"'+(D.lines?" checked":"")+'><span><b>List each expense</b><small>Date, project, what it paid for and the amount. Payee names stay private.</small></span></label>'+
+    '<div class="field"><label>Attach published documents</label><select name="docs" multiple size="4">'+RA.docs.filter(d=>d.pub).map(d=>'<option value="'+esc(d.id)+'"'+(D.docs.includes(d.id)?" selected":"")+'>'+esc(d.title)+'</option>').join("")+'</select></div>'+
+    '<div class="field"><label>Replaces an earlier report (optional)</label><select name="sup"><option value="">No</option>'+RL.reports.filter(r=>!r.withdrawn).map(r=>'<option value="'+esc(r.id)+'"'+(D.sup===r.id?" selected":"")+'>'+esc(r.title)+' ('+esc(r.from)+' to '+esc(r.to)+')</option>').join("")+'</select></div>'+
+    '<div class="rf-row2"><button class="btn" type="submit" name="go" value="calc">Calculate</button><button class="btn primary" type="button" data-act="rfa-rep-pub"'+(D.calc?"":" disabled")+'>Publish report</button></div></form>';
+  if(D.calc){const R=Object.assign({title:D.title||"Financial report",from:D.from,to:D.to},D.calc);const curs=rlRepCurs(R);
+    h+='<section class="card"><h2>Preview</h2>'+(curs.length?curs.map(c=>'<h3 class="rf-h3">'+esc(c)+' · since the start</h3>'+rlTiles(R,c,"all")+'<h3 class="rf-h3">'+esc(c)+' · this period</h3>'+rlTiles(R,c,"period")).join(""):'<p class="note">No money recorded up to this date.</p>')+
+      '<p class="note">'+R.counts.don+' confirmed donations in the period · '+R.projects.length+' project rows · '+R.lines.length+' expense lines</p></section>'}
+  h+='<section class="card"><h2>Published reports</h2>'+(RL.reports.length?RL.reports.map(r=>'<div class="rf-doc"><span class="rf-doc-b"><b>'+esc(r.title)+'</b><small>'+esc(rlDate(r.from))+' to '+esc(rlDate(r.to))+' · published '+esc(rlDate(r.at))+(r.withdrawn?' · Withdrawn: '+esc(r.wnote||""):'')+'</small></span>'+
+    (r.withdrawn?'':'<form class="xinl" data-form="rfa-wd" data-v="'+esc(r.id)+'"><input name="why" placeholder="Reason" maxlength="300" required aria-label="Reason for withdrawing"><button class="btn sm" type="submit">Withdraw</button></form>')+'</div>').join(""):'<p class="note">No reports yet.</p>')+'</section>';
+  return h}
+async function rlaPubRep(b){const D=state.rlaR;if(!D||!D.calc)return;if(!rlaSure(b,"Tap again to publish"))return;b.disabled=true;
+  const id=rlaId("r");const R=Object.assign({title:D.title||"Financial report",from:D.from,to:D.to,notes:D.notes||"",docs:D.docs,withdrawn:false,by:auth.uid},JSON.parse(JSON.stringify(D.calc)));if(D.sup)R.supersedes=D.sup;
+  try{await rlaDo("report.publish",id,'Published "'+R.title+'" ('+R.from+" to "+R.to+")",null,R,aid=>[rlaW("relief_reports/"+id,Object.assign({},R,{aud:aid}),{isNew:true,now:["at"]})]);state.rlaR=null;await rlaRefresh("Report published")}
+  catch(err){b.disabled=false;toast(rlaErr(err))}}
+
+/* ---------- audit log ---------- */
+function rlaAudHTML(){const q=(state.rlaQ||"").toLowerCase();const L=RA.aud.filter(a=>!q||JSON.stringify(a).toLowerCase().includes(q));
+  return'<section class="card"><h2>Audit log</h2><p class="note">Every change made in Relief admin and by the payment server. Entries cannot be edited or deleted.</p><input id="rfa-q" type="search" placeholder="Search" value="'+esc(state.rlaQ||"")+'" aria-label="Search the audit log">'+
+    (L.length?L.slice(0,300).map(a=>'<details class="rf-drow"><summary><span class="num">'+esc(rlDT(a.at))+'</span><b>'+esc(a.act)+'</b><span>'+esc(a.sum||a.ref)+'</span><small>'+esc(a.byName||a.by||"")+'</small></summary>'+
+      (a.before?'<p class="note">Before</p><pre class="rf-pre">'+esc(rlaPretty(a.before))+'</pre>':'')+(a.after?'<p class="note">After</p><pre class="rf-pre">'+esc(rlaPretty(a.after))+'</pre>':'')+'</details>').join(""):'<p class="note">No entries.</p>')+'</section>'}
+const rlaPretty=s=>{try{return JSON.stringify(JSON.parse(s),null,1)}catch{return s}};
+document.addEventListener("input",e=>{if(e.target.id==="rfa-q"){state.rlaQ=e.target.value;clearTimeout(rlaPretty.t);rlaPretty.t=setTimeout(rlaRe,250)}});
+
+/* ---------- team (granted by the project's content admins) ---------- */
+function rlaTeamHTML(){const la=typeof slAdmin==="function"&&slAdmin();if(la&&!RA.rolesAt&&!RA.rolesBusy){RA.rolesBusy=1;fsList("relief_roles").then(L=>{RA.roles=L.map(d=>Object.assign({id:d.id},d.data));RA.rolesAt=Date.now();RA.rolesBusy=0;rlaRe()}).catch(()=>{RA.rolesBusy=0;RA.rolesAt=Date.now()})}
+  return'<section class="card"><h2>Relief managers</h2><p class="note">Managers can edit projects, record allocations and expenses, publish documents and reports, and see donation records. Only content admins can add or remove managers.</p>'+
+    (RA.roles.length?RA.roles.map(r=>'<div class="rf-doc"><span class="rf-doc-b"><b>'+esc(r.name||r.email||r.id)+'</b><small>'+esc(r.email||"")+' · '+(r.active?"Active":"Removed")+'</small></span>'+(la?'<button class="btn sm" data-act="rfa-role" data-v="'+esc(r.id)+'">'+(r.active?"Remove":"Restore")+'</button>':'')+'</div>').join(""):'<p class="note">No managers yet.</p>')+
+    (la?'<form class="xinl" data-form="rfa-add" style="margin-top:10px"><div class="field" style="flex:1;margin:0"><label>Add a manager by account email</label><input name="email" type="email" required placeholder="name@example.com"></div><button class="btn primary" type="submit">Add</button></form>':'')+'</section>'}
+async function rlaAddRole(f){const email=String(new FormData(f).get("email")||"").trim().toLowerCase();if(!email)return;
+  try{const r=await fsGet("emails/"+email);if(!r||!r.uid)return toast("No Al Ibada account uses that email");const prev=RA.roles.find(x=>x.id===r.uid);
+    const d={role:"manager",active:true,name:r.name||"",email,by:auth.uid};
+    await rlaDo("role.add",r.uid,"Made "+(r.name||email)+" a Relief manager",prev||null,d,aid=>[rlaW("relief_roles/"+r.uid,Object.assign({},d,{aud:aid}))]);
+    RA.rolesAt=0;if(r.uid===auth.uid){await rlLoadRole(true)}f.reset();toast("Manager added");RA.at=0;rlaRe()}catch(e){toast(rlaErr(e))}}
+
+/* ---------- admin events ---------- */
+document.addEventListener("submit",async e=>{const f=e.target.closest("form[data-form^='rfa-']");if(!f)return;e.preventDefault();if(!auth)return;const k=f.dataset.form;const fd=new FormData(f);const g=n=>String(fd.get(n)||"").trim();
+  const btn=f.querySelector("button[type=submit]");if(btn&&btn.disabled)return;if(btn)btn.disabled=true;
+  try{
+  if(k==="rfa-prj")await rlaSavePrj(f);
+  else if(k==="rfa-cfg"){const C=rlCfg();const curs=g("curs").split(/[\s,;]+/).map(s=>s.toUpperCase()).filter(s=>/^[A-Z]{3}$/.test(s));
+    const api=g("api");if(api&&!/^https:\/\/\S+$/.test(api)){toast("The server address must start with https://");return}
+    const fee=g("fpct")!==""?{pct:+g("fpct"),tax:+g("ftax")||0,fix:rlaParseMap(g("ffix")),note:g("fnote")}:null;
+    await rlaSaveCfg({operator:g("operator")||RL_DEF.operator,legal:g("legal")||RL_DEF.legal,use:g("use"),contact:g("contact"),privacy:g("privacy"),provider:g("provider"),api,curs,sug:rlaParseSug(g("sug")),min:rlaParseMap(g("min")),max:rlaParseMap(g("max")),fee,general:fd.get("general")==="on",mode:C.mode==="live"&&api&&g("provider")?"live":"preview",act:C.act},"settings.update","Settings saved");
+    await rlaRefresh("Settings saved")}
+  else if(k==="rfa-act"){const C=rlCfg();const key=f.dataset.k;const ok=fd.get("ok")==="on";const note=g("note");if(ok&&!note){toast("Record the evidence or reference first");return}
+    const act=Object.assign({},C.act,{[key]:{ok,note,by:auth.uid,byName:String(myName()).slice(0,80),at:new Date().toISOString()}});
+    await rlaSaveCfg({act,mode:ok?C.mode:"preview"},"activation."+key,(ok?"Confirmed: ":"Unticked: ")+(RA_ACT.find(x=>x[0]===key)||[])[1]+(note?" ("+note+")":""));await rlaRefresh("Recorded")}
+  else if(k==="rfa-upd"){const id=state.rlaP&&state.rlaP.key;if(!id||id==="new")return;const uid=rlaId("u");const u={t:g("t"),d:g("d"),body:g("body"),pub:fd.get("pub")==="on",by:auth.uid,byName:String(myName()).slice(0,80)};
+    await rlaDo("project.updatePost",id+"/"+uid,'Update on "'+((rlPrj(id)||{}).title||"")+'": '+u.t,null,u,aid=>[rlaW("relief_projects/"+id+"/updates/"+uid,Object.assign({},u,{aud:aid}),{isNew:true,now:["at"]})]);
+    delete rlUpd[id];state.rlaU=null;f.reset();toast("Update posted");rlaRe()}
+  else if(k==="rfa-led")await rlaLed(f);
+  else if(k==="rfa-rev")await rlaRev(f);
+  else if(k==="rfa-doc")await rlaDoc(f);
+  else if(k==="rfa-rep"){const D=state.rlaR;D.from=g("from");D.to=g("to");D.title=g("title")||"Financial report";D.notes=g("notes");D.lines=fd.get("lines")==="on";D.docs=fd.getAll("docs").map(String);D.sup=g("sup");
+    if(!(D.from&&D.to)||D.from>D.to){toast("Choose a period: the start must be before the end");return}D.calc=rlaCompute(D.from,D.to,D.lines);rlaRe()}
+  else if(k==="rfa-wd"){const id=f.dataset.v;const why=g("why");const r=RL.reports.find(x=>x.id===id);if(!r||!why)return;
+    await rlaDo("report.withdraw",id,'Withdrew "'+r.title+'": '+why,{withdrawn:false},{withdrawn:true,wnote:why},aid=>[rlaW("relief_reports/"+id,{withdrawn:true,wnote:why,aud:aid},{mask:["withdrawn","wnote","wat","aud"],exists:true,now:["wat"]})]);await rlaRefresh("Report withdrawn")}
+  else if(k==="rfa-iss"){const id=f.dataset.v;const note=g("rnote");
+    await rlaDo("issue.resolve",id,"Resolved payment issue: "+note,null,{resolved:true,rnote:note},aid=>[rlaW("relief_issues/"+id,{resolved:true,rnote:note,rby:auth.uid,rbyName:String(myName()).slice(0,80),aud:aid},{mask:["resolved","rnote","rby","rbyName","rat","aud"],exists:true,now:["rat"]})]);await rlaRefresh("Issue resolved")}
+  else if(k==="rfa-refund"){const ref=f.dataset.v;const d=RA.don.concat(RA.tdon).find(x=>x.ref===ref);if(!d||!rlCfg().api)return;const left=rlaRfLeft(d);const amt=g("amt")?rlMinor(+g("amt"),d.cur):left;
+    if(!(amt>0)||amt>left){toast("Refund amount is more than what is left");return}
+    await rlApi("/refund",{method:"POST",body:{ref,amt,why:g("why")}});await rlaRefresh("Refund requested. It will show as refunded when the payment provider confirms it.")}
+  else if(k==="rfa-add")await rlaAddRole(f);
+  }catch(err){toast(err&&err.msg?err.msg:rlaErr(err))}finally{if(btn&&btn.isConnected)btn.disabled=false}});
+document.addEventListener("change",async e=>{if(e.target.id!=="rfa-img")return;const S=state.rlaP;const file=e.target.files&&e.target.files[0];if(!S||!file)return;
+  try{const fm=e.target.closest("form");if(fm){const fd=new FormData(fm);["title","sum","body","loc","alt","start","end"].forEach(k=>{S.d[k]=String(fd.get(k)||"")});["cat","status"].forEach(k=>{S.d[k]=String(fd.get(k)||S.d[k])});["locOk","pub","accepting"].forEach(k=>{S.d[k]=fd.get(k)==="on"})}
+    S.img={big:await rlaImg(file,1400,.84,900000),thumb:await rlaImg(file,520,.78,70000)};rlaRe()}catch{toast("That image could not be read")}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^='rfa-']");if(!b||state.tab!=="reliefadmin")return;const a=b.dataset.act,v=b.dataset.v;
+  if(a==="rfa-rep-pub"){rlaPubRep(b);return}
+  if(a==="rfa-reload"){RA.at=0;rlTry=0;rlaLoad();return}
+  if(a==="rfa-health"){b.disabled=true;await rlSrvCheck(true);rlaRe();return}
+  if(a==="rfa-mode"){if(!rlaSure(b,v==="live"?"Tap again to open donations":"Tap again to close donations"))return;b.disabled=true;
+    try{await rlaSaveCfg({mode:v},"donations."+(v==="live"?"open":"close"),v==="live"?"Opened donations":"Closed donations (preview)");await rlaRefresh(v==="live"?"Donations are open":"Donations are closed")}catch(err){b.disabled=false;toast(rlaErr(err))}return}
+  if(a==="rfa-doc-vis"){const d=RA.docs.find(x=>x.id===v);if(!d)return;b.disabled=true;
+    try{await rlaDo("doc."+(d.pub?"unpublish":"publish"),v,(d.pub?"Unpublished ":"Published ")+'"'+d.title+'"',{pub:d.pub},{pub:!d.pub},aid=>[rlaW("relief_docs/"+v,{pub:!d.pub,aud:aid},{mask:["pub","aud"],exists:true})]);await rlaRefresh(d.pub?"Unpublished":"Published")}catch(err){b.disabled=false;toast(rlaErr(err))}return}
+  if(a==="rfa-upd-vis"){const id=state.rlaP&&state.rlaP.key;const U=state.rlaU&&state.rlaU.list||[];const u=U.find(x=>x.id===v);if(!id||!u)return;b.disabled=true;
+    try{await rlaDo("project.update"+(u.pub?"Hide":"Show"),id+"/"+v,(u.pub?"Hid":"Published")+' update "'+u.t+'"',{pub:u.pub},{pub:!u.pub},aid=>[rlaW("relief_projects/"+id+"/updates/"+v,{pub:!u.pub,aud:aid},{mask:["pub","aud"],exists:true})]);
+      u.pub=!u.pub;delete rlUpd[id];rlaRe()}catch(err){b.disabled=false;toast(rlaErr(err))}return}
+  if(a==="rfa-role"){const r=RA.roles.find(x=>x.id===v);if(!r)return;if(!rlaSure(b))return;b.disabled=true;
+    try{const d=Object.assign({},r,{active:!r.active,by:auth.uid});delete d.id;delete d.aud;await rlaDo("role."+(r.active?"remove":"restore"),v,(r.active?"Removed ":"Restored ")+(r.name||r.email||v),{active:r.active},{active:!r.active},aid=>[rlaW("relief_roles/"+v,Object.assign({},d,{aud:aid}),{exists:true})]);
+      RA.rolesAt=0;if(v===auth.uid)await rlLoadRole(true);toast("Saved");rlaRe()}catch(err){b.disabled=false;toast(rlaErr(err))}return}});
+
+/* ---------- Al Ihsan Relief: routes and app hooks ---------- */
+XI.relief=RL_IC.relief;
+LXR.relief=()=>renderRelief();LXR.reliefadmin=()=>renderReliefAdmin();PAGES.push("relief","reliefadmin");DEPTH.relief=1;DEPTH.reliefadmin=2;
+window.addEventListener("online",()=>{if(state.tab==="relief"||state.tab==="reliefadmin"){RL.busy=null;rlTry=0;rlLoad(true)}});
+if(FB_ON&&auth)setTimeout(()=>rlLoadRole().catch(()=>{}),4000);
+if(FB_ON)setTimeout(()=>rlLoad().catch(()=>{}),2500);
+/* test hook (app globals aren't reachable from the test runner) */
+window.__relief=()=>({cfg:rlCfg(),live:rlLive(),mgr:rlMgr(),projects:Object.keys(RL.projects),all:RL.all?Object.keys(RL.all):null,reports:RL.reports.length,docs:RL.docs.length,sup:RL.sup.length,err:RL.err,
+  G:state.rlG,RA:{at:RA.at,err:RA.err,don:RA.don.length,led:RA.led.length,docs:RA.docs.length,aud:RA.aud.length},fee:(a,c)=>rlFee(a,c),compute:(f,t,l)=>rlaCompute(f,t,l)});
 
 route();checkAlarms();applyWake();if(NATIVE)nativeInit();initDb().then(()=>{if(!coll)ensureAwardStart()});
 })();
