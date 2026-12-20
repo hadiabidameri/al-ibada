@@ -1525,6 +1525,60 @@ mark.rd-hl{color:inherit;border-radius:2px;padding:0;cursor:pointer}
 .lib-filt .lib-sbox{flex:2 1 260px;margin:0;padding:0 8px 0 12px}
 .lib-filt .lib-sbox input{padding:9px 0;font-size:14px}
 .rd .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+
+/* ---------- Recitation Coach (2026-12-20) ---------- */
+.coach .card{margin-bottom:12px}
+.co-intro p{margin:0 0 10px;line-height:1.55}
+.co-key{display:flex;flex-wrap:wrap;gap:8px 14px;margin:4px 0 10px;font-size:13px}
+.co-key span{display:inline-flex;align-items:center;gap:6px}
+.co-key i,.co-tally i,.co-hn i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
+i.g{background:#1f9d57}i.r{background:#d64045}i.y{background:#e0a100}i.n{background:#9aa3ae}
+.co-pick{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.co-pick label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+.co-pick select,.co-pick input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
+.co-set.off{opacity:.6}
+.co-mnote{margin:6px 2px 8px}
+.co-pron small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px;line-height:1.4}
+.co-pron span{font-weight:600}
+.co-ctl{position:sticky;top:8px;z-index:5;display:flex;gap:10px;align-items:center;margin:0 0 12px}
+.co-go{flex:1;padding:14px;font-size:16px;border-radius:14px}
+.co-go.stop{flex:0 0 auto;min-width:96px;background:#d64045;border-color:#d64045;color:#fff}
+.co-bar{flex:1;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);min-height:28px;font-size:14px}
+.co-rec{width:10px;height:10px;border-radius:50%;background:#d64045;animation:coPulse 1.2s infinite}
+@keyframes coPulse{50%{opacity:.25}}
+.co-lvl{flex:1;height:6px;border-radius:3px;background:var(--chip);overflow:hidden;min-width:30px}
+.co-lvl i{display:block;height:100%;background:#1f9d57;transition:width .15s}
+.co-tally{white-space:nowrap;font-variant-numeric:tabular-nums}
+.co-pass{font-family:var(--f-quran);font-size:26px;line-height:2.25;text-align:right;word-spacing:2px}
+.cw{border-radius:6px;padding:0 2px;transition:background .25s,color .25s}
+.cw.ok{background:rgba(31,157,87,.16);color:#137a42}
+.cw.bad{background:rgba(214,64,69,.16);color:#c0262c;text-decoration:underline wavy #d64045;text-underline-offset:8px}
+.cw.pron{background:rgba(224,161,0,.2);color:#8a6100}
+.cw.unc{background:rgba(154,163,174,.25);color:var(--muted)}
+.cw.cur{box-shadow:inset 0 -3px 0 #1f9d57}
+.cw.hid{color:transparent;background:var(--chip);text-shadow:none;user-select:none}
+.cw.flash{outline:2px solid var(--gold);outline-offset:2px}
+html[data-theme="dark"] .cw.ok{color:#6fdc9d}html[data-theme="dark"] .cw.bad{color:#ff8a8e}html[data-theme="dark"] .cw.pron{color:#f3c64d}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .cw.ok{color:#6fdc9d}html:not([data-theme="light"]) .cw.bad{color:#ff8a8e}html:not([data-theme="light"]) .cw.pron{color:#f3c64d}}
+.co-an{color:var(--gold);font-size:.8em;white-space:nowrap}
+.co-dl b{display:block;margin-bottom:4px}.co-dl .btn{margin-top:8px}
+.co-err{border-color:#d64045;color:#c0262c;font-size:14px}
+.co-res h2,.co-hist h2{margin:0 0 10px;font-size:17px}
+.co-stats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-bottom:10px;text-align:center}
+.co-stats b{display:block;font-size:22px}.co-stats b small{font-size:13px;color:var(--muted)}.co-stats span{font-size:12px;color:var(--muted)}
+.co-stats b.r{color:#d64045}.co-stats b.y{color:#c58e00}
+.co-good{margin:4px 0 8px;font-weight:600;color:#1f9d57}
+.co-mis{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.co-mi{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}
+.co-mi.bad{border-left:4px solid #d64045}.co-mi.pron{border-left:4px solid #e0a100}
+.co-mi .co-w{font-family:var(--f-quran);font-size:20px}
+.co-ref{color:var(--muted);font-size:12px}
+.co-act{display:flex;gap:8px;flex-wrap:wrap}
+.co-hr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.co-hr>div{flex:1;min-width:0}.co-hr b{display:block;font-size:14px}.co-hr small{color:var(--muted);font-size:12px}
+.co-hn{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.co-hr .lico.sm{width:30px;height:30px;font-size:14px}
+.co-cred{text-align:center;margin:4px 8px 24px}
 </style>
 
 <div class="app">
@@ -1686,7 +1740,7 @@ function yearSlice(y){const o={};for(const k in state.logs)if(k.startsWith(y+"-"
 function markDirty(id){logRev++;saveLocal();if(auth)statsSoon();dirty.add(id);clearTimeout(flushT);flushT=setTimeout(flush,600)}
 async function flush(){if(!coll||writing)return;
   while(dirty.size){const id=dirty.values().next().value;dirty.delete(id);writing=id;
-    const t0=Date.now();const body=id==="library"?await libFlushBody():id==="settings"?JSON.parse(JSON.stringify(state.settings)):id==="learn"?JSON.parse(JSON.stringify(state.learn)):{days:yearSlice(id.slice(1))};
+    const t0=Date.now();const body=id==="coach"?await coFlushBody():id==="library"?await libFlushBody():id==="settings"?JSON.parse(JSON.stringify(state.settings)):id==="learn"?JSON.parse(JSON.stringify(state.learn)):{days:yearSlice(id.slice(1))};
     try{await coll.doc(id).set(body);setSync("ok");if(id==="learn"&&+lsGet("alibada.learnDirty",0)<=t0)lsSet("alibada.learnDirty",0)}catch(e){setSync("err");dirty.add(id);writing=null;setTimeout(flush,8000);return}}
   writing=null}
 function setSync(s){state.sync=s;const el=$("#sync");if(el)el.outerHTML=syncHTML()}
@@ -1696,6 +1750,7 @@ function applyRemote(id,data,merge){let changed=false;
   else if(id==="learn"){const dl=!!(merge||+lsGet("alibada.learnDirty",0)||dirty.has("learn")||writing==="learn");if(applyLearnRemote(data,dl)){changed=true;if(["learn","quran","alquran","home"].includes(state.tab))setTimeout(render,0)}
     if(dl&&!merge){if(JSON.stringify(normLearn(data))!==JSON.stringify(state.learn)){dirty.add("learn");clearTimeout(flushT);flushT=setTimeout(flush,600)}else lsSet("alibada.learnDirty",0)}}
   else if(id==="library"){libApplyRemote(data)}
+  else if(id==="coach"){coApplyRemote(data)}
   else if(/^y\d{4}$/.test(id)){const y=id.slice(1);const days=data.days||{};
     if(!merge)for(const k of Object.keys(state.logs))if(k.startsWith(y+"-")&&!(k in days)){delete state.logs[k];changed=true}
     for(const k in days){const v=merge?Object.assign({},days[k],state.logs[k]||{}):Object.assign({},days[k]);if(JSON.stringify(state.logs[k])!==JSON.stringify(v)){state.logs[k]=v;changed=true}}}
@@ -1728,15 +1783,15 @@ let lastPull=0;
 async function cloudSync(force){if(!FB_ON||!auth)return;if(!force&&Date.now()-lastPull<30000)return;lastPull=Date.now();
   if(!coll)setSync("wait");
   try{const remote=await fsGetAll();try{const pr=await fsReq("");const f=pr.fields||{};if(f.handle&&f.handle.stringValue)auth.handle=f.handle.stringValue;if(f.phone&&f.phone.stringValue)auth.phone=f.phone.stringValue;if(f.av&&"stringValue"in f.av){auth.av=f.av.stringValue;lsSet("alibada.av",auth.av)}else if(lsGet("alibada.av","")&&lsGet("alibada.cloudUid","")!==auth.uid){auth.av=lsGet("alibada.av","");fsSet("users/"+auth.uid,{av:auth.av},["av"]).catch(()=>{})}lsSet(AUTH_LS,auth)}catch{}const merge=lsGet("alibada.cloudUid","")!==auth.uid;let changed=false;
-    for(const id in remote){if(!merge&&id!=="learn"&&id!=="library"&&(dirty.has(id)||writing===id))continue;if(applyRemote(id,remote[id],merge))changed=true}
-    if(merge){new Set(Object.keys(state.logs).map(k=>k.slice(0,4))).forEach(y=>dirty.add("y"+y));dirty.add("settings");dirty.add("learn");if(libHasData())dirty.add("library");lsSet("alibada.cloudUid",auth.uid);fsProfile().catch(()=>{})}
+    for(const id in remote){if(!merge&&id!=="learn"&&id!=="library"&&id!=="coach"&&(dirty.has(id)||writing===id))continue;if(applyRemote(id,remote[id],merge))changed=true}
+    if(merge){new Set(Object.keys(state.logs).map(k=>k.slice(0,4))).forEach(y=>dirty.add("y"+y));dirty.add("settings");dirty.add("learn");if(libHasData())dirty.add("library");if(coHas())dirty.add("coach");lsSet("alibada.cloudUid",auth.uid);fsProfile().catch(()=>{})}
     coll=fbColl;setSync("ok");loadAcctCreated();if(changed){saveLocal();render()}if(dirty.size)flush();ensureAwardStart();
     if(merge)publishEmail();publishStats();loadCommunity(true)}
   catch(e){if(auth)setSync("err")}}
 async function signOut(silent){if(auth)lsSet("alibada.av","");if(coll===fbColl&&dirty.size){try{clearTimeout(flushT);await flush()}catch{}}
   auth=null;lsSet(AUTH_LS,null);comm={friends:[],incoming:[],outgoing:[],chats:[],stats:{}};lsSet(COMM_LS,comm);chatMsgs={};clearInterval(chatPoll);lsSet("alibada.cloudUid","");coll=null;dirty.clear();
   state.logs={};const keep=state.settings;state.settings=Object.assign(defaults(),{city:keep.city,lat:keep.lat,lng:keep.lng,tz:keep.tz,method:keep.method,asr:keep.asr,h24:keep.h24,weekStart:keep.weekStart,alarmsOn:keep.alarmsOn,alarms:keep.alarms,palette:keep.palette,glass:keep.glass,alarmBefore:keep.alarmBefore,setupSeen:true});
-  state.settings.qada=normQada(null);libSignedOut();{const kp=state.learn.p;const km=(state.learn.salah||{}).mh||"";state.learn=defLearn();state.learn.p=kp;state.learn.salah.mh=km;slRole=null;lsSet("alibada.lrole",null);state.slRoleAt=0;state.adLoaded=0;SV={at:0,list:{}};qBits=null;lsSet("alibada.learn",state.learn);if(typeof qStop==="function")qStop()}saveLocal();setSync("local");render();if(["community","friend","chat","account"].includes(state.tab))location.hash="#profile";if(!silent)toast("Logged out. Your record is safe in your account.")}
+  state.settings.qada=normQada(null);libSignedOut();coSignedOut();{const kp=state.learn.p;const km=(state.learn.salah||{}).mh||"";state.learn=defLearn();state.learn.p=kp;state.learn.salah.mh=km;slRole=null;lsSet("alibada.lrole",null);state.slRoleAt=0;state.adLoaded=0;SV={at:0,list:{}};qBits=null;lsSet("alibada.learn",state.learn);if(typeof qStop==="function")qStop()}saveLocal();setSync("local");render();if(["community","friend","chat","account"].includes(state.tab))location.hash="#profile";if(!silent)toast("Logged out. Your record is safe in your account.")}
 async function doAuth(kind){if(authBusy)return;const v=id=>((document.getElementById(id)||{}).value||"").trim();
   const email=v("f-au-email"),pass=(document.getElementById("f-au-pass")||{}).value||"",name=v("f-au-name");
   const err=m=>{const e=$("#au-err");if(e){e.textContent=m;e.hidden=!m}};err("");
@@ -2712,7 +2767,7 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
   $("#view").innerHTML=h}
 
 function render(){logRev++;setTimeout(maybeCelebrateWeek,600);applyLook();
-  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar"].includes(T)?"profile":["today","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"].includes(T)?"home":T==="admin"?"profile":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
+  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar"].includes(T)?"profile":["today","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin","coach"].includes(T)?"home":T==="admin"?"profile":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
   document.body.classList.toggle("no-band",!["today","summary"].includes(T));document.body.classList.toggle("wide",T==="home"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["alquran","dhikr","calendar","fasting","zakat","charity","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin"].includes(T));renderBand();
   if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin"].includes(T))slStop();if(T!=="qibla")compStop();if(T!=="lread")rdClose();if(T!=="tafsir"&&T!=="qtopic"&&typeof tfIO!=="undefined"&&tfIO){tfIO.disconnect();tfIO=null}if(T!=="arabic")try{arA.pause()}catch{}
   if(T==="summary")renderSummary();else if(T==="settings")renderPrefs();else if(T==="qada")renderQada(state.qAnim);else if(T==="profile")renderProfile();else if(T==="account")renderAccount();
@@ -4639,7 +4694,7 @@ function renderLearnHub(){const read=totalRead();const pq=Math.floor(read*1000/Q
   if(FB_ON)slLoad();const X=LX();const qa=Object.values(X.qa);const qc=qa.filter(x=>x.ok).length;const pr=lxLessons("prophets");const prd=pr.filter(l=>SLs().done[l.id]).length;const ard=AR_L.filter(l=>X.ar[l.id]&&X.ar[l.id].on).length;
   let h=fpHead("#home","Learn Islam","Explore Islamic knowledge and educational resources. Religious lessons appear only after a qualified scholar has reviewed them.","learn");
   h+=fGroup("Worship",[{e:"🕌",t:"Salah Academy",d:"Learn to pray step by step, by Madhhab",h:"#salah"},{e:"🕊️",t:"Janazah Guide",d:"Funeral prayer and burial, in the Salah Academy",h:"#salah/sec13"},
-    {e:"🕋",t:"Hajj & Umrah Guide",d:"Step by step, with duas and checklists",h:"#hajj"},{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#quran"}]);
+    {e:"🕋",t:"Hajj & Umrah Guide",d:"Step by step, with duas and checklists",h:"#hajj"},{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#quran"},{e:"🎙️",t:"Recitation Coach",d:"Recite aloud and check every word, on your phone",h:"#coach"}]);
   h+=fGroup("Knowledge",[{e:"❓",t:"Islamic Knowledge Quiz",d:"Six categories, three levels, daily challenge",h:"#quiz"},{e:"📚",t:"Stories of the Prophets",d:"From the Quran, with lessons",h:"#prophets"},
     {e:"ﺍ",t:"Arabic Learning",d:"Alphabet to Quranic words and grammar",h:"#arabic"},{e:"💡",t:"Islamic knowledge",d:"Teachings, good habits, 99 Names",h:"#knowledge"}]);
   h+=fGroup("Coming soon",[{e:"🤲",t:"Dua memorisation",d:"Learn duas with audio and repetition",soon:1},{e:"📜",t:"Hadith learning",d:"Short hadith with references",soon:1}],"Sections marked coming soon are being prepared from verified sources only.");
@@ -6336,6 +6391,175 @@ window.addEventListener("online",()=>{if(FB_ON&&auth)cloudSync(true);if(LIB_PAGE
 /* test hook (app globals aren't reachable from the test runner) */
 window.__lib=()=>({LU:JSON.parse(JSON.stringify(LU)),eds:Object.keys(LIB.eds),all:LIB.all?Object.keys(LIB.all):null,err:LIB.err,cats:libCats().map(c=>c.id),langs:Object.keys(LIB.langs||{}),hd:!!HD_IDX,tp:!!TP_IDX,tf:tfSources().length,rd:RD?{id:RD.id,ch:RD.ch,page:RD.page,pages:RD.pages,mode:RD.mode,pdf:!!RD.pdf}:null,admin:slAdmin(),dl:libDL(),cfg:LIB.cfg});
 
+
+/* ================= 2026-12-20: Recitation Coach (Tilawa, on the device) =================
+   The engine (@tilawa/core 2.5.1, MIT) and its model, reference and ONNX runtime are self-hosted under
+   vendor/tilawa/ on the website. Audio is processed on this device only and is never stored or sent.
+   Colours (Hadi's rules): green = word heard, red = confirmed missed/changed/extra word or skipped part,
+   grey = not sure, yellow = pronunciation hint (experimental, opt-in). */
+const CO_ABS="https://hadiabidameri.github.io/al-ibada/vendor/tilawa/";
+const CO_BASE=(/^https?:$/.test(location.protocol)&&/\/app\/(index\.html)?$/.test(location.pathname))?new URL("../vendor/tilawa/",location.href).href:CO_ABS;
+const CO_MB=27;
+const CO_MEM=["wrong_word","omitted_word","added_word","skipped_passage"];
+const CO_CLS={wrong_word:"Different word",omitted_word:"Missed word",added_word:"Extra word here",skipped_passage:"Skipped from here",
+  short_vowel:"Short vowel",long_vowel:"Long vowel",vowel_length:"Vowel length",consonant_h_ha:"Letter sound (ه / ح)",consonant_ain_hamza:"Letter sound (ع / ء)",
+  consonant_sad_sin:"Letter sound (ص / س)",consonant_dad_dal:"Letter sound (ض / د)",consonant_ta_ta:"Letter sound (ط / ت)",consonant_qaf_kaf:"Letter sound (ق / ك)",
+  consonant_dhal_zay:"Letter sound (ذ / ز)",consonant_tha_sin:"Letter sound (ث / س)",consonant_zha_dhal:"Letter sound (ظ / ذ)",consonant_kha_ha:"Letter sound (خ / ح)",
+  consonant_shin_sin:"Letter sound (ش / س)",missing_shadda:"Shadda",madd_natural:"Madd held too short",tafkheem:"Heavy / light letter",ghunna:"Ghunna",qalqalah:"Qalqalah"};
+const CO_LS="alibada.coach",COU_LS="alibada.coachu";
+const CO={mod:null,eng:null,st:"none",p:0,stage:"",err:"",words:{},R:null,mic:null,tick:null,cached:null,busy:false};
+let CU=coNormU(lsGet(COU_LS,null));
+function coPrefs(){const p=Object.assign({s:1,a1:1,a2:7,mode:"read",pron:false},lsGet(CO_LS,{}));const n=sInfo(Math.min(114,Math.max(1,+p.s||1))).count;
+  p.s=Math.min(114,Math.max(1,+p.s||1));p.a1=Math.min(n,Math.max(1,+p.a1||1));p.a2=Math.min(n,Math.max(p.a1,+p.a2||p.a1));return p}
+function coSetPrefs(o){lsSet(CO_LS,Object.assign(coPrefs(),o))}
+
+/* ---------- history (users/{uid}/docs/coach, merged by id so two devices never overwrite each other) ---------- */
+function coNormU(u){u=u&&typeof u==="object"?u:{};return{v:1,s:u.s&&typeof u.s==="object"?u.s:{},del:u.del&&typeof u.del==="object"?u.del:{}}}
+function coMerge(A,B){A=coNormU(A);B=coNormU(B);const o={v:1,s:{},del:Object.assign({},B.del)};
+  for(const k in A.del)o.del[k]=Math.max(A.del[k],o.del[k]||0);
+  for(const src of[B.s,A.s])for(const id in src)if(!o.del[id])o.s[id]=src[id];
+  const ids=Object.keys(o.s).sort((x,y)=>(o.s[y].t||0)-(o.s[x].t||0));ids.slice(300).forEach(id=>delete o.s[id]);
+  const dk=Object.keys(o.del).sort((x,y)=>o.del[y]-o.del[x]);dk.slice(500).forEach(k=>delete o.del[k]);return o}
+const coHas=()=>Object.keys(CU.s).length>0||Object.keys(CU.del).length>0;
+function coSave(){lsSet(COU_LS,CU);if(FB_ON&&auth&&coll){dirty.add("coach");clearTimeout(flushT);flushT=setTimeout(flush,600)}}
+async function coFlushBody(){try{const j=await fsReq("/docs/coach");const M=coMerge(CU,JSON.parse(j.fields.json.stringValue));if(JSON.stringify(M)!==JSON.stringify(CU)){CU=M;lsSet(COU_LS,CU)}}catch{}return JSON.parse(JSON.stringify(CU))}
+function coApplyRemote(data){const M=coMerge(CU,data);const mj=JSON.stringify(M);let ch=false;
+  if(mj!==JSON.stringify(CU)){CU=M;lsSet(COU_LS,CU);ch=true;if(state.tab==="coach"&&!(CO.R&&CO.R.live))setTimeout(renderCoach,0)}
+  if(mj!==JSON.stringify(coNormU(data))&&FB_ON&&auth){dirty.add("coach");clearTimeout(flushT);flushT=setTimeout(flush,900)}return ch}
+function coSignedOut(){CU=coNormU(null);lsSet(COU_LS,CU)}
+
+/* ---------- engine ---------- */
+async function coIsCached(){if(CO.cached!=null)return CO.cached;try{const c=await caches.open("tilawa-models");const ks=await c.keys();CO.cached=ks.some(r=>/tilawa-v3-lite/.test(r.url))}catch{CO.cached=false}return CO.cached}
+async function coLoad(){if(CO.st==="ready"||CO.st==="loading")return;CO.st="loading";CO.p=0;CO.stage="code";CO.err="";coPaint();
+  try{if(!CO.mod)CO.mod=await import(CO_BASE+"tilawa-web.mjs");
+    CO.eng=await CO.mod.createTilawa({assetBase:CO_BASE+"v3/",tier:"lite",wasmPaths:CO_BASE+"v3/runtime/ort/1.30.0/",telemetry:false,
+      onProgress:p=>{CO.stage=p.stage;CO.p=p.stage==="model"?p.fraction:p.stage==="reference"?p.fraction:1;coPaintLoad()}});
+    CO.st="ready";CO.cached=true}
+  catch(e){CO.st="error";CO.err=String(e&&e.message||e);console.warn("coach load",e)}
+  if(state.tab==="coach")renderCoach()}
+async function coWords(s){if(CO.words[s])return CO.words[s];const r=await fetch(CO_BASE+"words/"+s+".json");if(!r.ok)throw new Error("HTTP "+r.status);CO.words[s]=await r.json();return CO.words[s]}
+
+/* ---------- a take ---------- */
+function coStart(){const P=coPrefs();if(CO.st!=="ready"||CO.busy||(CO.R&&CO.R.live))return;
+  let prep=null;try{prep=CO.mod.prepareMicrophone()}catch{}  /* inside the tap, for iOS Safari */
+  const R=CO.R={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),s:P.s,a1:P.a1,a2:P.a2,mode:P.mode,pron:!!P.pron,live:true,t0:Date.now(),
+    ok:{},chk:{},cur:null,lvl:-90,ended:false,err:""};
+  let sess;try{sess=CO.eng.startMemorization({surah:R.s,fromAyah:R.a1,toAyah:R.a2},Object.assign({confirm:{after:"delay",ms:2500}},R.pron?{pronunciation:true}:{}))}
+  catch(e){if(prep)try{prep.release()}catch{};R.live=false;R.err=String(e.message||e);renderCoach();return}
+  R.sess=sess;sess.subscribe(coEvent);CO.busy=true;renderCoach();
+  CO.eng.listen(sess,{prepared:prep||undefined,onLevel:db=>{R.lvl=db}}).then(m=>{CO.mic=m;CO.busy=false;if(!R.live){m.stop().catch(()=>{})}coPaintBar()})
+    .catch(e=>{CO.busy=false;R.live=false;R.err=coMicMsg(e);try{sess.dispose()}catch{}CO.R=null;CO.lastErr=R.err;renderCoach()});
+  clearInterval(CO.tick);CO.tick=setInterval(coPaintBar,200)}
+function coMicMsg(e){const r=e&&e.reason;return r==="denied"?"Microphone permission was refused. Allow the microphone for this app in your browser or phone settings, then try again.":
+  r==="insecure-context"?"The microphone only works on a secure (https) page.":r==="unavailable"?"No microphone was found on this device.":"Couldn't start the microphone ("+esc(String(e&&e.message||e))+")."}
+async function coStop(silent){const R=CO.R;if(!R||!R.live)return;R.live=false;clearInterval(CO.tick);
+  const m=CO.mic;CO.mic=null;try{if(m)await m.stop();else await R.sess.end()}catch(e){console.warn(e)}
+  R.ended=true;R.d=Math.round((Date.now()-R.t0)/1000);coRecord(R);try{R.sess.dispose()}catch{}
+  if(!silent&&state.tab==="coach")renderCoach()}
+function coEvent(e){const R=CO.R;if(!R||!e)return;
+  if(e.type==="position"){(e.withdrawn||[]).forEach(w=>{if(w.surah===R.s){delete R.ok[w.ayah+":"+w.word];coPaintWord(w.ayah,w.word)}});
+    const o=e.observed&&e.observed[0];if(e.state==="locked"&&o&&o.word&&o.word.surah===R.s&&o.word.ayah>=R.a1&&o.word.ayah<=R.a2){const k=o.word.ayah+":"+o.word.word;
+      const prev=R.cur;R.cur=k;if(!R.ok[k]){R.ok[k]=1}coPaintWord(o.word.ayah,o.word.word);if(prev&&prev!==k){const[a,w]=prev.split(":");coPaintWord(+a,+w)}coFollow(o.word.ayah,o.word.word)}}
+  else if(e.type==="checker"&&e.location&&e.location.surah===R.s){R.chk[e.id]={st:e.state,c:e.errorClass,a:e.location.ayah,w:e.location.word,ex:e.expected||"",ob:e.observed||""};coPaintWord(e.location.ayah,e.location.word);coPaintBar()}}
+/* what one word shows: red > yellow > grey > green */
+function coWordState(R,a,w){let st=R.ok[a+":"+w]?"ok":"",lab="";
+  for(const id in R.chk){const c=R.chk[id];if(c.a!==a||c.w!==w||c.st==="resolved")continue;const mem=CO_MEM.includes(c.c);
+    if(c.st==="confirmed"&&mem){st="bad";lab=CO_CLS[c.c]||c.c;break}
+    if(c.st==="confirmed"&&!mem){if(st!=="bad"){st="pron";lab=CO_CLS[c.c]||c.c}}
+    else if(st!=="bad"&&st!=="pron"){st="unc";lab="Not sure"}}
+  return{st,lab}}
+function coCounts(R){const W=CO.words[R.s]||[];let n=0,ok=0,bad=0,pron=0,unc=0;
+  for(let a=R.a1;a<=R.a2;a++){const L=(W[a-1]||[]).length;for(let w=1;w<=L;w++){n++;const s=coWordState(R,a,w).st;if(s==="ok")ok++;else if(s==="bad")bad++;else if(s==="pron")pron++;else if(s==="unc")unc++}}
+  return{n,ok,bad,pron,unc}}
+function coMistakes(R){const out=[],seen={};for(const id in R.chk){const c=R.chk[id];if(c.st!=="confirmed")continue;const k=c.a+":"+c.w+":"+c.c;if(seen[k])continue;seen[k]=1;out.push(c)}
+  return out.sort((x,y)=>x.a-y.a||x.w-y.w)}
+function coRecord(R){const C=coCounts(R);if(!C.ok&&!C.bad&&!C.pron)return;  /* nothing was heard: not saved */
+  const mis=coMistakes(R);CU.s[R.id]={t:R.t0,s:R.s,a1:R.a1,a2:R.a2,m:R.mode,p:R.pron?1:0,d:R.d,n:C.n,h:C.ok,r:mis.filter(c=>CO_MEM.includes(c.c)).slice(0,40).map(c=>[c.a,c.w,c.c]),y:C.pron,u:C.unc};coSave()}
+
+/* ---------- drawing ---------- */
+function coWordHTML(R,a,w,txt,mem){const ws=R?coWordState(R,a,w):{st:"",lab:""};const hide=mem&&!(R&&R.ended)&&!ws.st;
+  return'<span class="cw'+(ws.st?" "+ws.st:"")+(R&&R.cur===a+":"+w?" cur":"")+(hide?" hid":"")+'" id="cw-'+a+'-'+w+'"'+(ws.lab?' title="'+esc(ws.lab)+'"':'')+'>'+esc(txt)+'</span>'}
+function coPaintWord(a,w){const R=CO.R;const el=document.getElementById("cw-"+a+"-"+w);const W=CO.words[R.s];if(!el||!W)return;
+  const t=(W[a-1]||[])[w-1];if(t==null)return;el.outerHTML=coWordHTML(R,a,w,t,R.mode==="mem")}
+function coFollow(a,w){const el=document.getElementById("cw-"+a+"-"+w);if(!el)return;const r=el.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-150)el.scrollIntoView({block:"center",behavior:"smooth"})}
+function coPaintBar(){const R=CO.R;const el=$("#co-bar");if(!el||!R)return;
+  if(R.live){const s=Math.round((Date.now()-R.t0)/1000);const C=coCounts(R);const lv=Math.max(0,Math.min(100,Math.round((R.lvl+60)*100/60)));
+    el.innerHTML='<span class="co-rec"></span><b>'+(CO.busy?"Starting the microphone…":"Listening")+'</b><span class="num">'+Math.floor(s/60)+':'+pad(s%60)+'</span>'+
+      '<span class="co-lvl"><i style="width:'+lv+'%"></i></span><span class="co-tally"><i class="g"></i>'+C.ok+(C.bad?' <i class="r"></i>'+C.bad:'')+(C.pron?' <i class="y"></i>'+C.pron:'')+'</span>'}}
+function coPaintLoad(){const el=$("#co-load");if(!el)return;const p=Math.round(CO.p*100);
+  el.innerHTML='<div class="co-lt">'+(CO.stage==="model"?"Downloading the coach… "+p+"%":CO.stage==="reference"?"Downloading the Quran reference… "+p+"%":CO.stage==="warmup"?"Getting ready…":"Loading…")+'</div>'+pbar(CO.stage==="model"||CO.stage==="reference"?p:100,"sm")}
+function coPaint(){if(state.tab==="coach")renderCoach()}
+function coPassHTML(R,P){const W=CO.words[P.s];if(!W)return'<p class="note">Loading the text…</p>';let h="";
+  for(let a=P.a1;a<=P.a2;a++){const L=W[a-1]||[];h+='<span class="co-ay">'+L.map((t,i)=>coWordHTML(R,a,i+1,t,P.mode==="mem")).join(" ")+' <span class="co-an">﴿'+arNum(a)+'﴾</span></span> '}
+  return h}
+function coSurahOpts(sel){let o="";for(let s=1;s<=114;s++){const I=sInfo(s);o+='<option value="'+s+'"'+(s===sel?" selected":"")+'>'+s+'. '+esc(I.en)+'</option>'}return o}
+const coDate=t=>{const d=new Date(t);return d.toLocaleDateString(undefined,{day:"numeric",month:"short"})+", "+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})};
+const coRef=(s,a1,a2)=>esc(sInfo(s).en)+' '+s+':'+a1+(a2>a1?'-'+a2:'');
+
+function renderCoach(){const P=coPrefs();const R=CO.R&&(CO.R.live||CO.R.ended)&&CO.R.s===P.s&&CO.R.a1===P.a1&&CO.R.a2===P.a2?CO.R:null;
+  if(!CO.words[P.s]){coWords(P.s).then(()=>{if(state.tab==="coach")renderCoach()}).catch(()=>{const el=$("#co-pass");if(el)el.innerHTML='<p class="note">Couldn\'t load the text. Check your connection and try again.</p>'})}
+  if(CO.st==="none")coIsCached().then(c=>{if(c&&CO.st==="none"&&state.tab==="coach")coLoad()});
+  const live=!!(R&&R.live);
+  let h=topbar("#learn","Recitation Coach");
+  if(!lsGet("alibada.coachIntro",0))h+='<div class="card co-intro"><p>Recite aloud and the coach follows you word by word, on your phone. Your voice is never recorded, saved or sent anywhere.</p>'+
+    '<div class="co-key"><span><i class="g"></i>Heard</span><span><i class="r"></i>Missed, changed or extra word</span><span><i class="n"></i>Not sure</span><span><i class="y"></i>Pronunciation hint</span></div>'+
+    '<p class="note">Red only appears when the coach is sure. It checks which words you said, not your Tajweed, and does not replace a teacher.</p><button class="btn sm" data-act="co-intro">Got it</button></div>';
+  /* passage picker */
+  h+='<div class="card co-set'+(live?" off":"")+'"><div class="co-pick"><label><span>Surah</span><select id="co-s"'+(live?" disabled":"")+'>'+coSurahOpts(P.s)+'</select></label>'+
+    '<label><span>From ayah</span><input id="co-a1" type="number" inputmode="numeric" min="1" max="'+sInfo(P.s).count+'" value="'+P.a1+'"'+(live?" disabled":"")+'></label>'+
+    '<label><span>To ayah</span><input id="co-a2" type="number" inputmode="numeric" min="1" max="'+sInfo(P.s).count+'" value="'+P.a2+'"'+(live?" disabled":"")+'></label></div>'+
+    '<div class="lseg sm co-mode">'+[["read","Read along"],["mem","From memory"]].map(([v,t])=>'<button class="'+(P.mode===v?"on":"")+'" data-act="co-mode" data-v="'+v+'"'+(live?" disabled":"")+'>'+t+'</button>').join("")+'</div>'+
+    '<p class="note co-mnote">'+(P.mode==="mem"?"The words stay hidden and appear as you recite them.":"The words are shown, and each one turns green as you say it.")+'</p>'+
+    '<label class="toggle co-pron"><span>Pronunciation hints<small>Experimental: yellow hints may be wrong. Ask a teacher before changing how you recite.</small></span><input type="checkbox" data-act="co-pron"'+(P.pron?" checked":"")+(live?" disabled":"")+'></label></div>';
+  /* engine + start */
+  if(CO.st==="ready"){h+=live?'<div class="co-ctl"><div id="co-bar" class="co-bar"></div><button class="btn primary co-go stop" data-act="co-stop">Stop</button></div>':
+      '<div class="co-ctl"><button class="btn primary co-go" data-act="co-start">🎙️ Start reciting</button></div>'}
+  else if(CO.st==="loading")h+='<div class="card" id="co-load"></div>';
+  else h+='<div class="card co-dl"><b>'+(CO.st==="error"?"Couldn't get the coach ready":"Get the coach")+'</b><p class="note">'+(CO.st==="error"?"Check your connection and try again. ("+esc(CO.err.slice(0,140))+")":"A one-time download of about "+CO_MB+" MB. After that it works without internet.")+'</p><button class="btn primary" data-act="co-load">'+(CO.st==="error"?"Try again":"Download ("+CO_MB+" MB)")+'</button></div>';
+  if(CO.lastErr)h+='<div class="card co-err">'+CO.lastErr+'</div>';
+  /* the passage */
+  h+='<div class="card co-pass'+(P.mode==="mem"?" mem":"")+'" id="co-pass" dir="rtl" lang="ar">'+coPassHTML(R,P)+'</div>';
+  /* result of the last take */
+  if(R&&R.ended)h+=coResultHTML(R);
+  h+=coHistHTML();
+  h+='<p class="note co-cred">Recitation checking by <a href="https://tilawa.dev" target="_blank" rel="noopener">Tilawa</a> (MIT licence), running on this device. Quran text: Tanzil Uthmani (Hafs).</p>';
+  $("#view").innerHTML='<div class="learn coach">'+h+'</div>';
+  if(CO.st==="loading")coPaintLoad();if(live){coPaintBar();clearInterval(CO.tick);CO.tick=setInterval(coPaintBar,200)}}
+function coResultHTML(R){const C=coCounts(R);const mis=coMistakes(R);const pct=C.n?Math.round(C.ok*100/C.n):0;
+  let h='<div class="card co-res"><h2>This take</h2><div class="co-stats"><div><b class="num">'+C.ok+'<small>/'+C.n+'</small></b><span>words heard</span></div><div><b class="num r">'+C.bad+'</b><span>mistakes</span></div>'+(R.pron?'<div><b class="num y">'+C.pron+'</b><span>hints</span></div>':'')+'<div><b class="num">'+Math.floor((R.d||0)/60)+':'+pad((R.d||0)%60)+'</b><span>time</span></div></div>';
+  if(!C.ok&&!C.bad)h+='<p class="note">The coach didn\'t hear this passage. Hold the phone closer, recite a little louder, and check that you chose the right surah and ayahs.</p>';
+  else if(!mis.length)h+='<p class="co-good">No mistakes found'+(C.ok<C.n?' in the part the coach heard ('+pct+'% of the words)':'')+'. Well done!</p>';
+  else h+='<div class="co-mis">'+mis.map(c=>{const t=((CO.words[R.s]||[])[c.a-1]||[])[c.w-1]||"";const mem=CO_MEM.includes(c.c);
+    return'<button class="co-mi '+(mem?"bad":"pron")+'" data-act="co-go" data-a="'+c.a+'" data-w="'+c.w+'"><span class="co-ref num">'+R.s+':'+c.a+'</span><span class="co-w" lang="ar">'+esc(t)+'</span><span>'+esc(CO_CLS[c.c]||c.c)+'</span></button>'}).join("")+'</div>';
+  if(C.unc)h+='<p class="note">'+C.unc+' word'+(C.unc>1?"s were":" was")+' unclear (grey). Try those again.</p>';
+  h+='<div class="co-act"><button class="btn" data-act="co-again">Try again</button>'+(R.a2<sInfo(R.s).count?'<button class="btn" data-act="co-next">Next ayahs</button>':'')+'</div></div>';return h}
+function coHistHTML(){const L=Object.entries(CU.s).sort((a,b)=>b[1].t-a[1].t).slice(0,8);if(!L.length)return"";
+  return'<div class="card co-hist"><h2>Your practice</h2>'+L.map(([id,x])=>'<div class="co-hr"><div><b>'+coRef(x.s,x.a1,x.a2)+'</b><small>'+coDate(x.t)+' · '+(x.m==="mem"?"From memory":"Read along")+'</small></div>'+
+    '<span class="co-hn"><i class="g"></i>'+x.h+'/'+x.n+(x.r&&x.r.length?' <i class="r"></i>'+x.r.length:'')+'</span><button class="lico sm" data-act="co-redo" data-id="'+id+'" aria-label="Practise again">↻</button><button class="lico sm" data-act="co-del" data-id="'+id+'" aria-label="Delete">✕</button></div>').join("")+
+    '<p class="note">Only you can see this. It is saved to your account, without any audio.</p></div>'}
+
+/* ---------- input ---------- */
+function coPick(o){if(CO.R&&CO.R.live)return;CO.lastErr="";if(CO.R&&CO.R.ended)CO.R=null;coSetPrefs(o);renderCoach()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='co-']");if(!b||state.tab!=="coach")return;const a=b.dataset.act;
+  if(a==="co-intro"){lsSet("alibada.coachIntro",1);renderCoach()}
+  else if(a==="co-load")coLoad();
+  else if(a==="co-start"){CO.lastErr="";coStart()}
+  else if(a==="co-stop")coStop();
+  else if(a==="co-mode")coPick({mode:b.dataset.v});
+  else if(a==="co-pron")coPick({pron:b.checked});
+  else if(a==="co-again"){CO.R=null;renderCoach();window.scrollTo(0,0)}
+  else if(a==="co-next"){const P=coPrefs();const n=sInfo(P.s).count;const len=P.a2-P.a1+1;CO.R=null;coSetPrefs({a1:P.a2+1,a2:Math.min(n,P.a2+len)});renderCoach();window.scrollTo(0,0)}
+  else if(a==="co-go"){const el=document.getElementById("cw-"+b.dataset.a+"-"+b.dataset.w);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}}
+  else if(a==="co-redo"){const x=CU.s[b.dataset.id];if(x){CO.R=null;coSetPrefs({s:x.s,a1:x.a1,a2:x.a2,mode:x.m||"read"});renderCoach();window.scrollTo(0,0)}}
+  else if(a==="co-del"){delete CU.s[b.dataset.id];CU.del[b.dataset.id]=Date.now();coSave();renderCoach()}});
+document.addEventListener("change",e=>{const t=e.target;if(state.tab!=="coach"||!t.id||!t.id.startsWith("co-"))return;const P=coPrefs();
+  if(t.id==="co-s"){const s=+t.value;coPick({s,a1:1,a2:Math.min(sInfo(s).count,s===1?7:10)})}
+  else if(t.id==="co-a1"){const a1=+t.value||1;coPick({a1,a2:Math.max(a1,P.a2)})}
+  else if(t.id==="co-a2"){const a2=+t.value||P.a1;coPick({a2,a1:Math.min(P.a1,a2)})}});
+window.addEventListener("hashchange",()=>{if(!/^#coach/.test(location.hash)&&CO.R&&CO.R.live)coStop(true)});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&CO.R&&CO.R.live)coStop(true)});
+LXR.coach=()=>renderCoach();PAGES.push("coach");DEPTH.coach=2;
+window.__coach=()=>({st:CO.st,err:CO.err,R:CO.R&&{live:CO.R.live,ended:CO.R.ended,ok:Object.keys(CO.R.ok).length,chk:Object.values(CO.R.chk),counts:CO.words[CO.R.s]?coCounts(CO.R):null},CU,base:CO_BASE,info:CO.eng&&CO.eng.model});
 
 route();checkAlarms();applyWake();if(NATIVE)nativeInit();initDb().then(()=>{if(!coll)ensureAwardStart()});
 })();
