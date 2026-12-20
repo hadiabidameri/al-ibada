@@ -1579,6 +1579,10 @@ html[data-theme="dark"] .cw.ok{color:#6fdc9d}html[data-theme="dark"] .cw.bad{col
 .co-hn{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
 .co-hr .lico.sm{width:30px;height:30px;font-size:14px}
 .co-cred{text-align:center;margin:4px 8px 24px}
+.ai-feat{display:flex;align-items:center;gap:12px;margin-top:14px;text-decoration:none;color:var(--ink)}
+.ai-fi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--chip);flex:none}
+.ai-fb{flex:1;min-width:0}.ai-fb b{display:block;font-size:16px;margin-bottom:2px}.ai-fb small{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+.ai-fgo{font-size:26px;color:var(--muted)}
 </style>
 
 <div class="app">
@@ -2767,7 +2771,7 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
   $("#view").innerHTML=h}
 
 function render(){logRev++;setTimeout(maybeCelebrateWeek,600);applyLook();
-  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar"].includes(T)?"profile":["today","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin","coach"].includes(T)?"home":T==="admin"?"profile":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
+  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar"].includes(T)?"profile":["today","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
   document.body.classList.toggle("no-band",!["today","summary"].includes(T));document.body.classList.toggle("wide",T==="home"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["alquran","dhikr","calendar","fasting","zakat","charity","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin"].includes(T));renderBand();
   if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin"].includes(T))slStop();if(T!=="qibla")compStop();if(T!=="lread")rdClose();if(T!=="tafsir"&&T!=="qtopic"&&typeof tfIO!=="undefined"&&tfIO){tfIO.disconnect();tfIO=null}if(T!=="arabic")try{arA.pause()}catch{}
   if(T==="summary")renderSummary();else if(T==="settings")renderPrefs();else if(T==="qada")renderQada(state.qAnim);else if(T==="profile")renderProfile();else if(T==="account")renderAccount();
@@ -4107,7 +4111,8 @@ function renderLearnIslam(){const read=totalRead();const pq=Math.floor(read*1000
 
 /* ---------- AI Islamic (placeholder only) ---------- */
 function renderAI(){$("#view").innerHTML='<div class="aip"><div class="ai-hero"><div class="ai-orb">'+XI.ai+'</div><h1>AI Islamic</h1><p>Your intelligent Islamic companion.</p></div>'+
-  '<div class="card ai-note"><b>Being prepared</b><p>This space is reserved for AI-powered Islamic features. They will appear here once they are designed and checked, with clear sources for anything religious.</p></div></div>'}
+  '<a class="card ai-feat" href="#coach"><span class="ai-fi">🎙️</span><span class="ai-fb"><b>Recitation Coach</b><small>Recite the Quran aloud and the coach checks every word, on your phone. Your voice is never recorded or sent.</small></span><span class="ai-fgo">›</span></a>'+
+  '<div class="card ai-note"><b>More coming</b><p>More AI-powered Islamic features will appear here once they are designed and checked, with clear sources for anything religious.</p></div></div>'}
 
 /* ---------- Dhikr & Dua ---------- */
 const TB_PRE=[{id:"sub",t:"SubhanAllah",ar:"سُبْحَانَ اللَّهِ",m:"Glory be to Allah"},{id:"ham",t:"Alhamdulillah",ar:"الْحَمْدُ لِلَّهِ",m:"All praise is for Allah"},
@@ -4694,7 +4699,7 @@ function renderLearnHub(){const read=totalRead();const pq=Math.floor(read*1000/Q
   if(FB_ON)slLoad();const X=LX();const qa=Object.values(X.qa);const qc=qa.filter(x=>x.ok).length;const pr=lxLessons("prophets");const prd=pr.filter(l=>SLs().done[l.id]).length;const ard=AR_L.filter(l=>X.ar[l.id]&&X.ar[l.id].on).length;
   let h=fpHead("#home","Learn Islam","Explore Islamic knowledge and educational resources. Religious lessons appear only after a qualified scholar has reviewed them.","learn");
   h+=fGroup("Worship",[{e:"🕌",t:"Salah Academy",d:"Learn to pray step by step, by Madhhab",h:"#salah"},{e:"🕊️",t:"Janazah Guide",d:"Funeral prayer and burial, in the Salah Academy",h:"#salah/sec13"},
-    {e:"🕋",t:"Hajj & Umrah Guide",d:"Step by step, with duas and checklists",h:"#hajj"},{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#quran"},{e:"🎙️",t:"Recitation Coach",d:"Recite aloud and check every word, on your phone",h:"#coach"}]);
+    {e:"🕋",t:"Hajj & Umrah Guide",d:"Step by step, with duas and checklists",h:"#hajj"},{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#quran"}]);
   h+=fGroup("Knowledge",[{e:"❓",t:"Islamic Knowledge Quiz",d:"Six categories, three levels, daily challenge",h:"#quiz"},{e:"📚",t:"Stories of the Prophets",d:"From the Quran, with lessons",h:"#prophets"},
     {e:"ﺍ",t:"Arabic Learning",d:"Alphabet to Quranic words and grammar",h:"#arabic"},{e:"💡",t:"Islamic knowledge",d:"Teachings, good habits, 99 Names",h:"#knowledge"}]);
   h+=fGroup("Coming soon",[{e:"🤲",t:"Dua memorisation",d:"Learn duas with audio and repetition",soon:1},{e:"📜",t:"Hadith learning",d:"Short hadith with references",soon:1}],"Sections marked coming soon are being prepared from verified sources only.");
@@ -6500,7 +6505,7 @@ function renderCoach(){const P=coPrefs();const R=CO.R&&(CO.R.live||CO.R.ended)&&
   if(!CO.words[P.s]){coWords(P.s).then(()=>{if(state.tab==="coach")renderCoach()}).catch(()=>{const el=$("#co-pass");if(el)el.innerHTML='<p class="note">Couldn\'t load the text. Check your connection and try again.</p>'})}
   if(CO.st==="none")coIsCached().then(c=>{if(c&&CO.st==="none"&&state.tab==="coach")coLoad()});
   const live=!!(R&&R.live);
-  let h=topbar("#learn","Recitation Coach");
+  let h=topbar("#ai","Recitation Coach");
   if(!lsGet("alibada.coachIntro",0))h+='<div class="card co-intro"><p>Recite aloud and the coach follows you word by word, on your phone. Your voice is never recorded, saved or sent anywhere.</p>'+
     '<div class="co-key"><span><i class="g"></i>Heard</span><span><i class="r"></i>Missed, changed or extra word</span><span><i class="n"></i>Not sure</span><span><i class="y"></i>Pronunciation hint</span></div>'+
     '<p class="note">Red only appears when the coach is sure. It checks which words you said, not your Tajweed, and does not replace a teacher.</p><button class="btn sm" data-act="co-intro">Got it</button></div>';
@@ -6558,7 +6563,7 @@ document.addEventListener("change",e=>{const t=e.target;if(state.tab!=="coach"||
   else if(t.id==="co-a2"){const a2=+t.value||P.a1;coPick({a2,a1:Math.min(P.a1,a2)})}});
 window.addEventListener("hashchange",()=>{if(!/^#coach/.test(location.hash)&&CO.R&&CO.R.live)coStop(true)});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&CO.R&&CO.R.live)coStop(true)});
-LXR.coach=()=>renderCoach();PAGES.push("coach");DEPTH.coach=2;
+LXR.coach=()=>renderCoach();PAGES.push("coach");DEPTH.coach=1;
 window.__coach=()=>({st:CO.st,err:CO.err,R:CO.R&&{live:CO.R.live,ended:CO.R.ended,ok:Object.keys(CO.R.ok).length,chk:Object.values(CO.R.chk),counts:CO.words[CO.R.s]?coCounts(CO.R):null},CU,base:CO_BASE,info:CO.eng&&CO.eng.model});
 
 route();checkAlarms();applyWake();if(NATIVE)nativeInit();initDb().then(()=>{if(!coll)ensureAwardStart()});
