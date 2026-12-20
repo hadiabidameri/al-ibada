@@ -1526,13 +1526,13 @@ mark.rd-hl{color:inherit;border-radius:2px;padding:0;cursor:pointer}
 .lib-filt .lib-sbox input{padding:9px 0;font-size:14px}
 .rd .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 
-/* ---------- Recitation Coach (2026-12-20) ---------- */
+/* ---------- Recitation Coach (2026-12-20; colours and panels upgraded 2026-12-21) ---------- */
 .coach .card{margin-bottom:12px}
 .co-intro p{margin:0 0 10px;line-height:1.55}
 .co-key{display:flex;flex-wrap:wrap;gap:8px 14px;margin:4px 0 10px;font-size:13px}
 .co-key span{display:inline-flex;align-items:center;gap:6px}
 .co-key i,.co-tally i,.co-hn i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
-i.g{background:#1f9d57}i.r{background:#d64045}i.y{background:#e0a100}i.n{background:#9aa3ae}
+i.g{background:#1f9d57}i.r{background:#d64045}i.o{background:#e8710a}i.b{background:#1c6fd1}i.p{background:#8e44ad}i.y{background:#e0a100}i.n{background:#9aa3ae}
 .co-pick{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:12px}
 .co-pick label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}
 .co-pick select,.co-pick input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
@@ -1553,24 +1553,27 @@ i.g{background:#1f9d57}i.r{background:#d64045}i.y{background:#e0a100}i.n{backgro
 .cw{border-radius:6px;padding:0 2px;transition:background .25s,color .25s}
 .cw.ok{background:rgba(31,157,87,.16);color:#137a42}
 .cw.bad{background:rgba(214,64,69,.16);color:#c0262c;text-decoration:underline wavy #d64045;text-underline-offset:8px}
-.cw.pron{background:rgba(224,161,0,.2);color:#8a6100}
+.cw.taj{background:rgba(232,113,10,.18);color:#b35400}
+.cw.pron{background:rgba(28,111,209,.15);color:#15589f}
+.cw[data-act]{cursor:pointer}
 .cw.unc{background:rgba(154,163,174,.25);color:var(--muted)}
 .cw.cur{box-shadow:inset 0 -3px 0 #1f9d57}
 .cw.hid{color:transparent;background:var(--chip);text-shadow:none;user-select:none}
 .cw.flash{outline:2px solid var(--gold);outline-offset:2px}
-html[data-theme="dark"] .cw.ok{color:#6fdc9d}html[data-theme="dark"] .cw.bad{color:#ff8a8e}html[data-theme="dark"] .cw.pron{color:#f3c64d}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .cw.ok{color:#6fdc9d}html:not([data-theme="light"]) .cw.bad{color:#ff8a8e}html:not([data-theme="light"]) .cw.pron{color:#f3c64d}}
+html[data-theme="dark"] .cw.ok{color:#6fdc9d}html[data-theme="dark"] .cw.bad{color:#ff8a8e}html[data-theme="dark"] .cw.pron{color:#8cbcff}html[data-theme="dark"] .cw.taj{color:#ffad66}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .cw.ok{color:#6fdc9d}html:not([data-theme="light"]) .cw.bad{color:#ff8a8e}html:not([data-theme="light"]) .cw.pron{color:#8cbcff}html:not([data-theme="light"]) .cw.taj{color:#ffad66}}
 .co-an{color:var(--gold);font-size:.8em;white-space:nowrap}
 .co-dl b{display:block;margin-bottom:4px}.co-dl .btn{margin-top:8px}
 .co-err{border-color:#d64045;color:#c0262c;font-size:14px}
 .co-res h2,.co-hist h2{margin:0 0 10px;font-size:17px}
 .co-stats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-bottom:10px;text-align:center}
 .co-stats b{display:block;font-size:22px}.co-stats b small{font-size:13px;color:var(--muted)}.co-stats span{font-size:12px;color:var(--muted)}
-.co-stats b.r{color:#d64045}.co-stats b.y{color:#c58e00}
+.co-stats b.r{color:#d64045}.co-stats b.y{color:#c58e00}.co-stats b.o{color:#e8710a}
 .co-good{margin:4px 0 8px;font-weight:600;color:#1f9d57}
 .co-mis{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
 .co-mi{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}
-.co-mi.bad{border-left:4px solid #d64045}.co-mi.pron{border-left:4px solid #e0a100}
+.co-mi.bad{border-inline-start:4px solid #d64045}.co-mi.pron{border-inline-start:4px solid #1c6fd1}.co-mi.taj{border-inline-start:4px solid #e8710a}.co-mi.unc{border-inline-start:4px solid #9aa3ae}
+.co-mi{text-align:start;cursor:pointer}
 .co-mi .co-w{font-family:var(--f-quran);font-size:20px}
 .co-ref{color:var(--muted);font-size:12px}
 .co-act{display:flex;gap:8px;flex-wrap:wrap}
@@ -1579,6 +1582,44 @@ html[data-theme="dark"] .cw.ok{color:#6fdc9d}html[data-theme="dark"] .cw.bad{col
 .co-hn{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
 .co-hr .lico.sm{width:30px;height:30px;font-size:14px}
 .co-cred{text-align:center;margin:4px 8px 24px}
+.co-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
+.co-riw{font-size:12px;font-weight:600;color:#1f9d57;background:rgba(31,157,87,.1);border-radius:999px;padding:4px 10px}
+.co-lang button{font-size:12px}
+.co-now{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.co-now b{font-size:16px}
+.co-star{font-size:18px!important;color:var(--muted)}.co-star.on{color:var(--gold)}
+.co-parts{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}
+.co-parts span{text-align:center;font-weight:600;font-size:14px}.co-parts small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.co-choose{margin:8px 0 10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.co-choose summary{cursor:pointer;font-weight:600;font-size:14px;padding:2px 0}
+.co-choose[open] summary{margin-bottom:10px}
+.co-ptabs{margin-bottom:10px}
+.co-juz{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.co-jb{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px;font:inherit;text-align:center;cursor:pointer}
+.co-jb b{display:block;font-size:15px}.co-jb small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.co-jb.on{border-color:var(--gold)}
+.co-list{display:flex;flex-direction:column;gap:6px}
+.co-li{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;text-align:start;cursor:pointer}
+.co-pq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border-color:var(--gold)}.co-pq b{flex:1}.co-pq small{flex-basis:100%;order:2;color:var(--muted)}
+.co-listen b{display:block;margin-bottom:2px}.co-listen .note{margin:0}
+.co-disc{margin:-4px 0 8px}
+.co-sec{border-top:1px solid var(--line);padding:10px 0 4px}
+.co-sec h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:15px}
+.co-sec h3 i{width:12px;height:12px;border-radius:50%;flex:none;background:#9aa3ae}
+.co-sec.g h3 i{background:#1f9d57}.co-sec.r h3 i{background:#d64045}.co-sec.o h3 i{background:#e8710a}.co-sec.b h3 i{background:#1c6fd1}.co-sec.p h3 i{background:#8e44ad}
+.co-sec p{margin:4px 0}
+.co-rules{margin:6px 0 4px;padding-inline-start:18px;font-size:13px;line-height:1.5}.co-rules li.n{color:var(--muted)}
+.co-cmp{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:4px 0}.co-cmp .g{color:#1f9d57}.co-cmp .o{color:#e8710a}
+.co-fx{font-size:13px;color:#1f9d57}.co-fx span{font-family:var(--f-quran);font-size:17px}
+.co-priv summary{cursor:pointer;font-weight:600}.co-priv p{font-size:13px;line-height:1.55;margin:8px 0 0}
+.co-shbg{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
+.co-sh{position:relative;width:100%;max-width:560px;max-height:85vh;overflow:auto;background:var(--bg,#f3f5f8);color:var(--ink,#111);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.25);box-sizing:border-box}
+.co-shx{position:absolute;top:10px;inset-inline-end:10px}
+.co-shw{font-family:var(--f-quran);font-size:40px;text-align:center;line-height:1.6;margin-top:6px}
+.co-shr{text-align:center;margin:0 0 10px}
+.co-shf{border-inline-start:4px solid #9aa3ae;padding:6px 10px;margin:10px 0;border-radius:6px;background:var(--chip)}
+.co-shf.bad{border-color:#d64045}.co-shf.taj{border-color:#e8710a}.co-shf.pron{border-color:#1c6fd1}
+.co-shf b{display:block}.co-shf small{color:var(--muted)}.co-shf p{margin:6px 0 0;font-size:14px;line-height:1.5}
+.co-draft{font-size:11px!important;font-weight:700;color:#e8710a;letter-spacing:.02em}
+.co-rtl .co-pick label,.co-rtl .co-hr{direction:rtl}
 .ai-feat{display:flex;align-items:center;gap:12px;margin-top:14px;text-decoration:none;color:var(--ink)}
 .ai-fi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--chip);flex:none}
 .ai-fb{flex:1;min-width:0}.ai-fb b{display:block;font-size:16px;margin-bottom:2px}.ai-fb small{display:block;color:var(--muted);font-size:13px;line-height:1.45}
@@ -6397,26 +6438,95 @@ window.addEventListener("online",()=>{if(FB_ON&&auth)cloudSync(true);if(LIB_PAGE
 window.__lib=()=>({LU:JSON.parse(JSON.stringify(LU)),eds:Object.keys(LIB.eds),all:LIB.all?Object.keys(LIB.all):null,err:LIB.err,cats:libCats().map(c=>c.id),langs:Object.keys(LIB.langs||{}),hd:!!HD_IDX,tp:!!TP_IDX,tf:tfSources().length,rd:RD?{id:RD.id,ch:RD.ch,page:RD.page,pages:RD.pages,mode:RD.mode,pdf:!!RD.pdf}:null,admin:slAdmin(),dl:libDL(),cfg:LIB.cfg});
 
 
-/* ================= 2026-12-20: Recitation Coach (Tilawa, on the device) =================
-   The engine (@tilawa/core 2.5.1, MIT) and its model, reference and ONNX runtime are self-hosted under
-   vendor/tilawa/ on the website. Audio is processed on this device only and is never stored or sent.
-   Colours (Hadi's rules): green = word heard, red = confirmed missed/changed/extra word or skipped part,
-   grey = not sure, yellow = pronunciation hint (experimental, opt-in). */
+/* ================= Recitation Coach (Tilawa, on the device) =================
+   2026-12-20: first version. 2026-12-21: upgraded to match the Android coach (Phase 1 and 2): four result sections,
+   tap-a-word panel, practice modes, compare with the last attempt, any surah / ayah range / juz in parts, bookmarks,
+   recently practised, and English / Malayalam / Arabic coach screens. Riwayah: Hafs 'an 'Asim only.
+   The engine (@tilawa/core 2.5.1, MIT) and its model, reference and ONNX runtime are self-hosted under vendor/tilawa/
+   on the website. Audio is processed on this device only and is never stored or sent. TajweedFormer is Android only.
+   Colours (Hadi's brief): green = correct, red = confirmed missing / changed / extra word or skipped part,
+   orange = possible tajweed, blue = pronunciation, purple = melody, grey = unable to verify. Red only when confirmed.
+   Explanation texts are DRAFTS until a teacher reviews them: only the content team sees them (Hadi, 2026-12-20). */
 const CO_ABS="https://hadiabidameri.github.io/al-ibada/vendor/tilawa/";
 const CO_BASE=(/^https?:$/.test(location.protocol)&&/\/app\/(index\.html)?$/.test(location.pathname))?new URL("../vendor/tilawa/",location.href).href:CO_ABS;
-const CO_MB=27;
+const CO_MB=27,CO_PART=120;
 const CO_MEM=["wrong_word","omitted_word","added_word","skipped_passage"];
-const CO_CLS={wrong_word:"Different word",omitted_word:"Missed word",added_word:"Extra word here",skipped_passage:"Skipped from here",
-  short_vowel:"Short vowel",long_vowel:"Long vowel",vowel_length:"Vowel length",consonant_h_ha:"Letter sound (ه / ح)",consonant_ain_hamza:"Letter sound (ع / ء)",
-  consonant_sad_sin:"Letter sound (ص / س)",consonant_dad_dal:"Letter sound (ض / د)",consonant_ta_ta:"Letter sound (ط / ت)",consonant_qaf_kaf:"Letter sound (ق / ك)",
-  consonant_dhal_zay:"Letter sound (ذ / ز)",consonant_tha_sin:"Letter sound (ث / س)",consonant_zha_dhal:"Letter sound (ظ / ذ)",consonant_kha_ha:"Letter sound (خ / ح)",
-  consonant_shin_sin:"Letter sound (ش / س)",missing_shadda:"Shadda",madd_natural:"Madd held too short",tafkheem:"Heavy / light letter",ghunna:"Ghunna",qalqalah:"Qalqalah"};
-const CO_LS="alibada.coach",COU_LS="alibada.coachu";
-const CO={mod:null,eng:null,st:"none",p:0,stage:"",err:"",words:{},R:null,mic:null,tick:null,cached:null,busy:false};
+const CO_TAJ=["madd_natural","missing_shadda","ghunna","qalqalah","tafkheem"];
+const CO_PAIR={consonant_h_ha:"ه / ح",consonant_ain_hamza:"ع / ء",consonant_sad_sin:"ص / س",consonant_dad_dal:"ض / د",consonant_ta_ta:"ط / ت",consonant_qaf_kaf:"ق / ك",
+  consonant_dhal_zay:"ذ / ز",consonant_tha_sin:"ث / س",consonant_zha_dhal:"ظ / ذ",consonant_kha_ha:"خ / ح",consonant_shin_sin:"ش / س"};
+/* Interface text, shared with the Android coach (generated from its I18n.kt by gen_i18n.py). */
+const CO_I={"S":{"app":["Recitation Coach","പാരായണ പരിശീലകൻ","مدرب التلاوة"],"riwayah":["Riwayah: Hafs 'an 'Asim","റിവായത്ത്: ഹഫ്സ് അൻ ആസിം","الرواية: حفص عن عاصم"],"disclaimer":["AI-assisted practice feedback, not a teacher's ruling.","AI സഹായത്തോടെയുള്ള പരിശീലന നിർദ്ദേശം; ഒരു അധ്യാപകന്റെ വിധിയല്ല.","ملاحظات تدريب بمساعدة الذكاء الاصطناعي، وليست حكم معلّم."],"draft":["DRAFT: not yet reviewed by a teacher","കരട്: അധ്യാപകൻ ഇതുവരെ പരിശോധിച്ചിട്ടില്ല","مسودة: لم يراجعها معلّم بعد"],"passage":["Passage","ഭാഗം","المقطع"],"listen":["Listen","കേൾക്കുക","استمع"],"recite":["Recite","പാരായണം ചെയ്യുക","اقرأ"],"results":["Results","ഫലം","النتائج"],"history":["History","ചരിത്രം","السجل"],"settings":["Settings","ക്രമീകരണങ്ങൾ","الإعدادات"],"start":["Start","തുടങ്ങുക","ابدأ"],"pause":["Pause","നിർത്തിവയ്ക്കുക","إيقاف مؤقت"],"resume":["Resume","തുടരുക","استئناف"],"finish":["Finish","പൂർത്തിയാക്കുക","إنهاء"],"analysing":["Analysing on this phone…","ഈ ഫോണിൽ വിശകലനം ചെയ്യുന്നു…","جارٍ التحليل على هذا الهاتف…"],"listening":["Listening","കേൾക്കുന്നു","يستمع"],"paused":["Paused","നിർത്തിവച്ചു","متوقف مؤقتًا"],"play":["Play","പ്ലേ","تشغيل"],"stop":["Stop","നിർത്തുക","إيقاف"],"repeat_ayah":["Repeat this ayah","ഈ ആയത്ത് വീണ്ടും","كرّر هذه الآية"],"slow":["Slow","പതുക്കെ","بطيء"],"normal":["Normal","സാധാരണ","عادي"],"no_reference":["Reference recitation not added yet. A qualified Qari's recording is being arranged.","റഫറൻസ് പാരായണം ഇതുവരെ ചേർത്തിട്ടില്ല. യോഗ്യനായ ഒരു ഖാരിയുടെ റെക്കോർഡിംഗ് ഒരുക്കുന്നു.","لم تُضَف التلاوة المرجعية بعد. يجري ترتيب تسجيل قارئ مؤهَّل."],"no_slow":["The slow recording has not been added yet.","പതുക്കെയുള്ള റെക്കോർഡിംഗ് ഇതുവരെ ചേർത്തിട്ടില്ല.","لم يُضَف التسجيل البطيء بعد."],"sec_words":["Word accuracy","വാക്കുകളുടെ കൃത്യത","دقة الكلمات"],"sec_words_sub":["Confirmed word errors","സ്ഥിരീകരിച്ച വാക്ക് പിശകുകൾ","أخطاء كلمات مؤكَّدة"],"sec_pron":["Pronunciation","ഉച്ചാരണം","النطق"],"sec_pron_sub":["Concerns the model detected","മോഡൽ കണ്ടെത്തിയ ആശങ്കകൾ","ملاحظات رصدها النموذج"],"sec_tajweed":["Tajweed","തജ്‌വീദ്","التجويد"],"sec_tajweed_sub":["Possible issues: check with a teacher","സാധ്യതയുള്ള പ്രശ്നങ്ങൾ: ഒരു അധ്യാപകനോട് ചോദിക്കുക","مسائل محتملة: راجِع معلّمًا"],"sec_melody":["Melody (ഈണം)","ഈണം","اللحن"],"sec_melody_sub":["Guidance compared with the reference","റഫറൻസുമായി താരതമ്യം ചെയ്ത നിർദ്ദേശം","توجيه مقارنةً بالمرجع"],"none_found":["Nothing found here.","ഇവിടെ ഒന്നും കണ്ടെത്തിയില്ല.","لم يُعثَر على شيء هنا."],"not_supported":["Not supported yet","ഇതുവരെ ലഭ്യമല്ല","غير مدعوم بعد"],"being_tested":["Measured, being tested before it is shown","അളക്കുന്നു; കാണിക്കുന്നതിന് മുമ്പ് പരിശോധിക്കുന്നു","يُقاس، ويُختبَر قبل عرضه"],"melody_needs_ref":["Melody needs the reference recitation, which has not been added yet.","ഈണം പരിശോധിക്കാൻ റഫറൻസ് പാരായണം വേണം; അത് ഇതുവരെ ചേർത്തിട്ടില്ല.","يحتاج اللحن إلى التلاوة المرجعية، ولم تُضَف بعد."],"tf_off":["TajweedFormer is not started, so pronunciation and tajweed were not checked. Start it in Settings.","TajweedFormer തുടങ്ങിയിട്ടില്ല; ഉച്ചാരണവും തജ്‌വീദും പരിശോധിച്ചില്ല. ക്രമീകരണങ്ങളിൽ തുടങ്ങുക.","لم يبدأ TajweedFormer، لذلك لم يُفحَص النطق والتجويد. شغّله من الإعدادات."],"words_heard":["words heard","കേട്ട വാക്കുകൾ","كلمات سُمِعت"],"correct_portions":["Correct portions","ശരിയായ ഭാഗങ്ങൾ","المقاطع الصحيحة"],"next_practice":["What to practise next","അടുത്തതായി പരിശീലിക്കേണ്ടത്","ما تتدرّب عليه بعد ذلك"],"practise_mistakes":["Practise mistakes only","പിശകുകൾ മാത്രം പരിശീലിക്കുക","تدرّب على الأخطاء فقط"],"practise_whole":["Practise the whole passage again","മുഴുവൻ ഭാഗവും വീണ്ടും","تدرّب على المقطع كاملًا"],"practise_focus":["Focused practice","ഒരു കാര്യത്തിൽ ശ്രദ്ധിച്ച് പരിശീലനം","تدريب مركَّز"],"practise_word":["Practise this word","ഈ വാക്ക് പരിശീലിക്കുക","تدرّب على هذه الكلمة"],"compare_last":["Compared with your last attempt","കഴിഞ്ഞ ശ്രമവുമായി താരതമ്യം","مقارنةً بمحاولتك السابقة"],"fixed":["Fixed","ശരിയാക്കി","صُحِّح"],"remaining":["Still there","ഇപ്പോഴും ഉണ്ട്","ما زال موجودًا"],"new":["New","പുതിയത്","جديد"],"unable_verify":["Unable to verify. Replay your recording; no correction is given.","ഉറപ്പിക്കാനായില്ല. നിങ്ങളുടെ റെക്കോർഡിംഗ് വീണ്ടും കേൾക്കുക; തിരുത്തൽ നൽകുന്നില്ല.","تعذّر التحقق. أعِد الاستماع إلى تسجيلك؛ لا يُقدَّم تصحيح."],"replay_mine":["Replay my recording","എന്റെ റെക്കോർഡിംഗ് കേൾക്കുക","أعِد تسجيلي"],"ref_word":["Reference for this word","ഈ വാക്കിന്റെ റഫറൻസ്","المرجع لهذه الكلمة"],"keep_rec":["Keep this recording","ഈ റെക്കോർഡിംഗ് സൂക്ഷിക്കുക","احتفِظ بهذا التسجيل"],"kept":["Kept on this phone","ഈ ഫോണിൽ സൂക്ഷിച്ചു","محفوظ على هذا الهاتف"],"deleted_note":["Your recording is deleted when you leave this screen, unless you keep it.","നിങ്ങൾ സൂക്ഷിച്ചില്ലെങ്കിൽ ഈ സ്ക്രീൻ വിടുമ്പോൾ റെക്കോർഡിംഗ് മായ്ക്കും.","يُحذَف تسجيلك عند مغادرة هذه الشاشة ما لم تحتفظ به."],"level":["Melody level","ഈണം നില","مستوى اللحن"],"beginner":["Beginner","തുടക്കക്കാരൻ","مبتدئ"],"intermediate":["Intermediate","ഇടത്തരം","متوسط"],"advanced":["Advanced","വിദഗ്ധൻ","متقدّم"],"language":["Language","ഭാഷ","اللغة"],"privacy":["Privacy","സ്വകാര്യത","الخصوصية"],"privacy_text":["Everything is analysed on this phone. Your voice is never sent anywhere, and a recording is deleted after analysis unless you choose to keep it. Tilawa sends nothing (its usage counts are switched off). TajweedFormer by Quran Lab always sends anonymous daily usage counts and durations, with no audio; this cannot be switched off. Internet is needed once to download the two models (about 25 MB and 56 MB), and now and then for TajweedFormer to renew its licence. Everything else works offline.","എല്ലാം ഈ ഫോണിൽ തന്നെ വിശകലനം ചെയ്യുന്നു. നിങ്ങളുടെ ശബ്ദം എങ്ങോട്ടും അയയ്ക്കുന്നില്ല; നിങ്ങൾ സൂക്ഷിക്കാൻ തിരഞ്ഞെടുത്തില്ലെങ്കിൽ വിശകലനത്തിന് ശേഷം റെക്കോർഡിംഗ് മായ്ക്കും. Tilawa ഒന്നും അയയ്ക്കുന്നില്ല. Quran Lab-ന്റെ TajweedFormer ശബ്ദമില്ലാതെ ദിവസേനയുള്ള ഉപയോഗ എണ്ണവും സമയവും അജ്ഞാതമായി എപ്പോഴും അയയ്ക്കുന്നു; ഇത് ഓഫ് ചെയ്യാനാവില്ല. രണ്ട് മോഡലുകൾ (ഏകദേശം 25 MB, 56 MB) ഡൗൺലോഡ് ചെയ്യാൻ ഒരിക്കൽ ഇന്റർനെറ്റ് വേണം; TajweedFormer ലൈസൻസ് പുതുക്കാൻ ഇടയ്ക്കിടെയും. ബാക്കിയെല്ലാം ഓഫ്‌ലൈനായി പ്രവർത്തിക്കും.","يُحلَّل كل شيء على هذا الهاتف. لا يُرسَل صوتك إلى أي مكان، ويُحذَف التسجيل بعد التحليل ما لم تختر الاحتفاظ به. لا يرسل Tilawa شيئًا. يرسل TajweedFormer من Quran Lab دائمًا أعدادًا ومُددًا يومية مجهولة للاستخدام، دون أي صوت، ولا يمكن إيقاف ذلك. يلزم الإنترنت مرة واحدة لتنزيل النموذجين (نحو 25 و56 ميغابايت)، ومن حين لآخر لتجديد ترخيص TajweedFormer. وكل ما عدا ذلك يعمل دون اتصال."],"free_note":["Free for everyone: no ads, no subscriptions, nothing unlocked by donating.","എല്ലാവർക്കും സൗജന്യം: പരസ്യങ്ങളില്ല, സബ്സ്ക്രിപ്ഷനില്ല, സംഭാവനയിലൂടെ ഒന്നും തുറക്കുന്നില്ല.","مجاني للجميع: لا إعلانات، ولا اشتراكات، ولا شيء يُفتَح بالتبرع."],"offline_table":["Works offline: word check, pronunciation, tajweed notes, melody, history. Needs internet: first model download; TajweedFormer licence renewal now and then.","ഓഫ്‌ലൈനിൽ: വാക്ക് പരിശോധന, ഉച്ചാരണം, തജ്‌വീദ് കുറിപ്പുകൾ, ഈണം, ചരിത്രം. ഇന്റർനെറ്റ് വേണ്ടത്: ആദ്യ മോഡൽ ഡൗൺലോഡ്; ഇടയ്ക്കിടെ TajweedFormer ലൈസൻസ് പുതുക്കൽ.","يعمل دون اتصال: فحص الكلمات، النطق، ملاحظات التجويد، اللحن، السجل. يحتاج إلى الإنترنت: أول تنزيل للنموذج، وتجديد ترخيص TajweedFormer من حين لآخر."],"tf_key":["TajweedFormer key","TajweedFormer കീ","مفتاح TajweedFormer"],"tf_start":["Start TajweedFormer","TajweedFormer തുടങ്ങുക","شغّل TajweedFormer"],"lab_tools":["Lab tools (Stage 0 tests)","ലാബ് ടൂളുകൾ","أدوات المختبر"],"mic_refused":["Microphone permission was refused.","മൈക്രോഫോൺ അനുമതി നിരസിച്ചു.","رُفِض إذن الميكروفون."],"no_history":["No attempts yet.","ഇതുവരെ ശ്രമങ്ങളില്ല.","لا توجد محاولات بعد."],"teacher_note":["The coach helps you practise. It does not replace a qualified Quran teacher.","ഈ പരിശീലകൻ പരിശീലനത്തിന് സഹായിക്കുന്നു. യോഗ്യനായ ഒരു ഖുർആൻ അധ്യാപകന് പകരമല്ല.","يساعدك المدرب على التدريب، ولا يغني عن معلّم قرآن مؤهَّل."],"close":["Close","അടയ്ക്കുക","إغلاق"],"how_to_say":["How to say it","എങ്ങനെ പറയാം","كيف تنطقها"],"what_wrong":["What likely went wrong","എന്ത് തെറ്റിയിരിക്കാം","ما الذي حدث على الأرجح"],"cert_confirmed":["Confirmed","സ്ഥിരീകരിച്ചു","مؤكَّد"],"cert_possible":["Possible: check with a teacher","സാധ്യത: ഒരു അധ്യാപകനോട് ചോദിക്കുക","محتمل: راجِع معلّمًا"],"cert_unverified":["Unable to verify","ഉറപ്പിക്കാനായില്ല","تعذّر التحقق"],"tab_practice":["Practice","പരിശീലനം","التدريب"],"loading":["Loading the recitation model…","പാരായണ മോഡൽ ലോഡ് ചെയ്യുന്നു…","جارٍ تحميل نموذج التلاوة…"],"ready":["Ready. Works offline from now on.","തയ്യാർ. ഇനി ഓഫ്‌ലൈനായും പ്രവർത്തിക്കും.","جاهز. يعمل دون اتصال من الآن."],"load_failed":["Could not load the recitation model. Connect to the internet once and reopen.","പാരായണ മോഡൽ ലോഡ് ചെയ്യാനായില്ല. ഒരിക്കൽ ഇന്റർനെറ്റുമായി ബന്ധിപ്പിച്ച് വീണ്ടും തുറക്കുക.","تعذّر تحميل نموذج التلاوة. اتصل بالإنترنت مرة واحدة وأعِد الفتح."],"practising":["Practising","പരിശീലിക്കുന്നത്","تتدرّب على"],"whole_passage":["Back to the whole passage","മുഴുവൻ ഭാഗത്തേക്ക് മടങ്ങുക","العودة إلى المقطع كاملًا"],"next_range":["Next part to practise","അടുത്ത ഭാഗം പരിശീലിക്കുക","الجزء التالي للتدريب"],"new_attempt":["New attempt","പുതിയ ശ്രമം","محاولة جديدة"],"ayah":["Ayah","ആയത്ത്","الآية"],"all_correct":["all words correct","എല്ലാ വാക്കുകളും ശരി","كل الكلمات صحيحة"],"no_correct":["No complete ayah was correct yet. Keep going.","ഇതുവരെ ഒരു ആയത്തും പൂർണമായി ശരിയായില്ല. തുടരുക.","لم تكتمل آية صحيحة بعد. واصِل."],"words_correct":["words correct","വാക്കുകൾ ശരി","كلمات صحيحة"],"rules_tilawa":["Checked (experimental, by Tilawa): Madd tabi'i, Shaddah, Ghunnah, Qalqalah, Tafkheem","പരിശോധിക്കുന്നു (പരീക്ഷണം, Tilawa): മദ്ദ് ത്വബീഈ, ശദ്ദ, ഗുന്ന, ഖൽഖല, തഫ്ഖീം","يُفحَص (تجريبي، Tilawa): المدّ الطبيعي، الشدّة، الغنّة، القلقلة، التفخيم"],"rules_tf":["Madd lengths (Muttasil, Munfasil, Lazim): measured by TajweedFormer, being tested before they are shown","മദ്ദ് നീളങ്ങൾ (മുത്തസിൽ, മുൻഫസിൽ, ലാസിം): TajweedFormer അളക്കുന്നു; കാണിക്കുന്നതിന് മുമ്പ് പരിശോധിക്കുന്നു","أطوال المدود (المتصل، المنفصل، اللازم): يقيسها TajweedFormer، وتُختبَر قبل عرضها"],"rules_none":["Not supported yet: Idgham, Ikhfa, Iqlab, Izhar, Waqf and Ibtida","ഇതുവരെ ലഭ്യമല്ല: ഇദ്ഗാം, ഇഖ്ഫാ, ഇഖ്‌ലാബ്, ഇള്ഹാർ, വഖ്ഫ്, ഇബ്തിദാ","غير مدعوم بعد: الإدغام، الإخفاء، الإقلاب، الإظهار، الوقف والابتداء"],"pron_note":["Letter and vowel notes are experimental and never shown in red.","അക്ഷര, സ്വര കുറിപ്പുകൾ പരീക്ഷണാത്മകമാണ്; ഒരിക്കലും ചുവപ്പിൽ കാണിക്കില്ല.","ملاحظات الحروف والحركات تجريبية ولا تظهر باللون الأحمر أبدًا."],"unsure_list":["Unable to verify (no correction given)","ഉറപ്പിക്കാനായില്ല (തിരുത്തൽ നൽകുന്നില്ല)","تعذّر التحقق (بلا تصحيح)"],"legend":["Colours","നിറങ്ങൾ","الألوان"],"lg_correct":["correct","ശരി","صحيح"],"lg_word":["missing, skipped or wrong","വിട്ടുപോയത്, മാറിയത്","ناقص أو متخطّى أو خاطئ"],"lg_tajweed":["possible tajweed","തജ്‌വീദ് സാധ്യത","تجويد محتمل"],"lg_pron":["pronunciation","ഉച്ചാരണം","النطق"],"lg_melody":["melody","ഈണം","اللحن"],"lg_unsure":["unsure","ഉറപ്പില്ല","غير متأكد"],"lab_details":["Lab details","ലാബ് വിവരങ്ങൾ","تفاصيل المختبر"],"tf_running":["TajweedFormer is ready on this phone.","TajweedFormer ഈ ഫോണിൽ തയ്യാർ.","TajweedFormer جاهز على هذا الهاتف."],"tf_loading":["Starting TajweedFormer…","TajweedFormer തുടങ്ങുന്നു…","جارٍ تشغيل TajweedFormer…"],"tf_failed":["TajweedFormer could not start","TajweedFormer തുടങ്ങാനായില്ല","تعذّر تشغيل TajweedFormer"],"level_note":["Beginner allows the most freedom; Advanced follows the reference closely.","തുടക്കക്കാരന് കൂടുതൽ സ്വാതന്ത്ര്യം; വിദഗ്ധൻ റഫറൻസിനെ അടുത്ത് പിന്തുടരുന്നു.","المبتدئ يسمح بأكبر قدر من الحرية؛ والمتقدّم يتبع المرجع عن قرب."],"listen_hint":["Tap a word to hear it alone.","ഒരു വാക്ക് മാത്രം കേൾക്കാൻ അതിൽ തൊടുക.","اضغط على كلمة لتسمعها وحدها."],"recite_hint":["Tap Start and recite. Pauses are fine; silence is never a mistake.","തുടങ്ങുക അമർത്തി പാരായണം ചെയ്യുക. ഇടവേളകൾ പ്രശ്നമല്ല; നിശ്ശബ്ദത ഒരിക്കലും പിശകല്ല.","اضغط ابدأ واقرأ. التوقف لا بأس به؛ الصمت ليس خطأً أبدًا."],"mode_whole":["Whole passage","മുഴുവൻ ഭാഗം","المقطع كاملًا"],"mode_mistakes":["Mistakes only","പിശകുകൾ മാത്രം","الأخطاء فقط"],"mode_word":["One word","ഒരു വാക്ക്","كلمة واحدة"],"mode_focus":["Focused","ശ്രദ്ധിച്ചുള്ളത്","مركَّز"],"choose":["Choose what to practise","പരിശീലിക്കേണ്ടത് തിരഞ്ഞെടുക്കുക","اختر ما تتدرّب عليه"],"surah":["Surah","സൂറത്ത്","السورة"],"juz":["Juz","ജുസ്‌അ്","الجزء"],"bookmarks":["Bookmarks","ബുക്ക്‌മാർക്കുകൾ","المحفوظات"],"recent":["Recently practised","അടുത്തിടെ പരിശീലിച്ചവ","تدرّبت عليها مؤخرًا"],"quick":["Quick picks","പെട്ടെന്നുള്ളവ","اختيارات سريعة"],"from_ayah":["From ayah","ആയത്ത് മുതൽ","من الآية"],"to_ayah":["To ayah","ആയത്ത് വരെ","إلى الآية"],"whole_surah":["Whole surah","മുഴുവൻ സൂറത്ത്","السورة كاملة"],"practise_this":["Practise this","ഇത് പരിശീലിക്കുക","تدرّب على هذا"],"single_ayah":["Single ayah","ഒരു ആയത്ത്","آية واحدة"],"segment":["Part","ഭാഗം","الجزء"],"of":["of","/","من"],"prev":["Previous part","മുമ്പത്തെ ഭാഗം","الجزء السابق"],"next":["Next part","അടുത്ത ഭാഗം","الجزء التالي"],"bookmark":["Bookmark","ബുക്ക്‌മാർക്ക്","احفظ"],"bookmarked":["Bookmarked","ബുക്ക്‌മാർക്ക് ചെയ്തു","محفوظ"],"search":["Search surah name or number","സൂറത്തിന്റെ പേര് അല്ലെങ്കിൽ നമ്പർ","ابحث باسم السورة أو رقمها"],"no_bookmarks":["Nothing bookmarked yet.","ഇതുവരെ ഒന്നും ബുക്ക്‌മാർക്ക് ചെയ്തിട്ടില്ല.","لا توجد محفوظات بعد."],"no_recent":["Nothing practised yet.","ഇതുവരെ ഒന്നും പരിശീലിച്ചിട്ടില്ല.","لم تتدرّب على شيء بعد."],"segments_note":["Long passages are split into parts of about one to two minutes. Recite and check one part at a time.","നീണ്ട ഭാഗങ്ങൾ ഏകദേശം ഒന്നോ രണ്ടോ മിനിറ്റുള്ള ഭാഗങ്ങളായി തിരിക്കുന്നു. ഓരോ ഭാഗവും പാരായണം ചെയ്ത് പരിശോധിക്കുക.","تُقسَّم المقاطع الطويلة إلى أجزاء من دقيقة إلى دقيقتين تقريبًا. اقرأ وافحص جزءًا واحدًا في كل مرة."],"ayahs":["ayahs","ആയത്തുകൾ","آيات"],"change":["Change","മാറ്റുക","تغيير"],"articulation_pending":["Mouth and tongue guidance will be added after a teacher writes and reviews it.","വായയുടെയും നാവിന്റെയും നിർദ്ദേശം ഒരു അധ്യാപകൻ എഴുതി പരിശോധിച്ച ശേഷം ചേർക്കും.","ستُضاف إرشادات الفم واللسان بعد أن يكتبها معلّم ويراجعها."]},"N":{"omitted_word":["Missed word","വിട്ടുപോയ വാക്ക്","كلمة ناقصة"],"wrong_word":["Changed word","മാറിയ വാക്ക്","كلمة مُبدَلة"],"added_word":["Extra word here","ഇവിടെ അധിക വാക്ക്","كلمة زائدة هنا"],"repeated_word":["Repeated word","ആവർത്തിച്ച വാക്ക്","كلمة مكرَّرة"],"wrong_order":["Words in the wrong order","വാക്കുകളുടെ ക്രമം തെറ്റി","كلمات بترتيب خاطئ"],"skipped_passage":["Skipped from here","ഇവിടെ നിന്ന് വിട്ടുപോയി","تخطٍّ من هنا"],"letter_swap":["Letter needs attention","അക്ഷരം ശ്രദ്ധിക്കുക","حرف يحتاج انتباهًا"],"vowel_swap":["Vowel (haraka) needs attention","ഹറകത്ത് ശ്രദ്ധിക്കുക","حركة تحتاج انتباهًا"],"vowel_length":["Vowel length","സ്വരത്തിന്റെ നീളം","طول الحركة"],"madd_short":["Madd possibly too short","മദ്ദ് കുറഞ്ഞിരിക്കാം","المدّ ربما أقصر من اللازم"],"madd_long":["Madd possibly too long","മദ്ദ് കൂടിയിരിക്കാം","المدّ ربما أطول من اللازم"],"madd_natural":["Madd possibly too short","മദ്ദ് കുറഞ്ഞിരിക്കാം","المدّ ربما أقصر من اللازم"],"missing_shadda":["Shadda possibly missing","ശദ്ദ വിട്ടുപോയിരിക്കാം","الشدّة ربما ناقصة"],"ghunna":["Ghunnah","ഗുന്ന","الغنّة"],"qalqalah":["Qalqalah","ഖൽഖല","القلقلة"],"tafkheem":["Heavy or light letter (tafkheem / tarqeeq)","തഫ്ഖീം / തർഖീഖ്","التفخيم والترقيق"],"short_vowel":["Short vowel","ചെറിയ സ്വരം","حركة قصيرة"],"long_vowel":["Long vowel","നീണ്ട സ്വരം","حرف مدّ"],"melody_shape":["Tune drifted","ഈണം മാറി","انحرف اللحن"],"melody_timing":["Timing drifted","സമയം മാറി","انحرف التوقيت"],"melody_shape_timing":["Tune and timing drifted","ഈണവും സമയവും മാറി","انحرف اللحن والتوقيت"],"melody_unverified":["Melody: unable to verify","ഈണം: ഉറപ്പിക്കാനായില്ല","اللحن: تعذّر التحقق"]}};
+/* Web-only text: no TajweedFormer, no recording. Malayalam and Arabic are draft translations, like the app's. */
+Object.assign(CO_I.S,{
+  privacy_web:["Everything is checked on this device. Your voice is never recorded, saved or sent anywhere, and Tilawa sends no usage data. Internet is needed once to download the coach (about 27 MB); after that it works offline.",
+    "എല്ലാം ഈ ഉപകരണത്തിൽ തന്നെ പരിശോധിക്കുന്നു. നിങ്ങളുടെ ശബ്ദം ഒരിക്കലും റെക്കോർഡ് ചെയ്യുകയോ സൂക്ഷിക്കുകയോ അയയ്ക്കുകയോ ഇല്ല; Tilawa ഉപയോഗ വിവരങ്ങൾ അയയ്ക്കുന്നില്ല. പരിശീലകനെ (ഏകദേശം 27 MB) ഡൗൺലോഡ് ചെയ്യാൻ ഒരിക്കൽ ഇന്റർനെറ്റ് വേണം; അതിനുശേഷം ഓഫ്‌ലൈനായി പ്രവർത്തിക്കും.",
+    "يُفحَص كل شيء على هذا الجهاز. لا يُسجَّل صوتك ولا يُحفَظ ولا يُرسَل إلى أي مكان، ولا يرسل Tilawa أي بيانات استخدام. يلزم الإنترنت مرة واحدة لتنزيل المدرب (نحو 27 ميغابايت)، ثم يعمل دون اتصال."],
+  rules_tf_web:["Madd lengths (Muttasil, Munfasil, Lazim): measured by TajweedFormer in the Android app only, being tested before they are shown",
+    "മദ്ദ് നീളങ്ങൾ (മുത്തസിൽ, മുൻഫസിൽ, ലാസിം): Android ആപ്പിൽ മാത്രം TajweedFormer അളക്കുന്നു; കാണിക്കുന്നതിന് മുമ്പ് പരിശോധിക്കുന്നു",
+    "أطوال المدود (المتصل، المنفصل، اللازم): يقيسها TajweedFormer في تطبيق Android فقط، وتُختبَر قبل عرضها"],
+  tf_web:["Letter-by-letter checks by TajweedFormer are in the Android app only. Here, pronunciation and tajweed notes come from Tilawa's experimental checks.",
+    "TajweedFormer-ന്റെ അക്ഷരം തോറുമുള്ള പരിശോധന Android ആപ്പിൽ മാത്രം. ഇവിടെ ഉച്ചാരണ, തജ്‌വീദ് കുറിപ്പുകൾ Tilawa-യുടെ പരീക്ഷണ പരിശോധനകളിൽ നിന്നാണ്.",
+    "فحص TajweedFormer حرفًا بحرف موجود في تطبيق Android فقط. هنا تأتي ملاحظات النطق والتجويد من فحوص Tilawa التجريبية."],
+  pron_off:["Pronunciation and tajweed checks were off for this take. They are experimental; you can turn them on above.","ഈ ശ്രമത്തിൽ ഉച്ചാരണ, തജ്‌വീദ് പരിശോധനകൾ ഓഫായിരുന്നു. അവ പരീക്ഷണാത്മകമാണ്; മുകളിൽ ഓണാക്കാം.","كانت فحوص النطق والتجويد متوقفة في هذه المحاولة. إنها تجريبية، ويمكنك تشغيلها في الأعلى."],
+  checks:["Pronunciation and tajweed checks","ഉച്ചാരണ, തജ്‌വീദ് പരിശോധനകൾ","فحوص النطق والتجويد"],
+  checks_sub:["Experimental: never shown in red. Ask a teacher before changing how you recite.","പരീക്ഷണാത്മകം: ഒരിക്കലും ചുവപ്പിൽ കാണിക്കില്ല. പാരായണ രീതി മാറ്റുന്നതിന് മുമ്പ് ഒരു അധ്യാപകനോട് ചോദിക്കുക.","تجريبية: لا تظهر بالأحمر أبدًا. اسأل معلّمًا قبل أن تغيّر طريقة تلاوتك."],
+  read_along:["Read along","നോക്കി ഓതുക","قراءة مع النص"],from_memory:["From memory","മനഃപാഠമായി","من الحفظ"],
+  read_note:["The words are shown, and each one changes colour as you say it.","വാക്കുകൾ കാണിക്കുന്നു; നിങ്ങൾ പറയുമ്പോൾ ഓരോന്നിന്റെയും നിറം മാറും.","تظهر الكلمات، ويتغيّر لون كل كلمة عند نطقها."],
+  mem_note:["The words stay hidden and appear as you recite them.","വാക്കുകൾ മറഞ്ഞിരിക്കും; നിങ്ങൾ ഓതുമ്പോൾ തെളിയും.","تبقى الكلمات مخفية وتظهر أثناء تلاوتك."],
+  start_reciting:["Start reciting","പാരായണം തുടങ്ങുക","ابدأ التلاوة"],starting_mic:["Starting the microphone…","മൈക്രോഫോൺ തുടങ്ങുന്നു…","جارٍ تشغيل الميكروفون…"],
+  get_coach:["Get the coach","പരിശീലകനെ നേടുക","احصل على المدرب"],get_failed:["Couldn't get the coach ready","പരിശീലകനെ തയ്യാറാക്കാനായില്ല","تعذّر تجهيز المدرب"],
+  dl_note:["A one-time download of about 27 MB. After that it works without internet.","ഏകദേശം 27 MB ഒറ്റത്തവണ ഡൗൺലോഡ്. അതിനുശേഷം ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കും.","تنزيل لمرة واحدة بحجم نحو 27 ميغابايت، ثم يعمل دون إنترنت."],
+  download:["Download (27 MB)","ഡൗൺലോഡ് (27 MB)","تنزيل (27 ميغابايت)"],try_again:["Try again","വീണ്ടും ശ്രമിക്കുക","حاول مرة أخرى"],
+  check_conn:["Check your connection and try again.","കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.","تحقّق من اتصالك وحاول مرة أخرى."],
+  dl_model:["Downloading the coach…","പരിശീലകനെ ഡൗൺലോഡ് ചെയ്യുന്നു…","جارٍ تنزيل المدرب…"],dl_ref:["Downloading the Quran reference…","ഖുർആൻ റഫറൻസ് ഡൗൺലോഡ് ചെയ്യുന്നു…","جارٍ تنزيل مرجع القرآن…"],
+  getting_ready:["Getting ready…","തയ്യാറാകുന്നു…","جارٍ التجهيز…"],loading_text:["Loading the text…","വാചകം ലോഡ് ചെയ്യുന്നു…","جارٍ تحميل النص…"],
+  text_failed:["Couldn't load the text. Check your connection and try again.","വാചകം ലോഡ് ചെയ്യാനായില്ല. കണക്ഷൻ പരിശോധിക്കുക.","تعذّر تحميل النص. تحقّق من اتصالك."],
+  this_take:["This take","ഈ ശ്രമം","هذه المحاولة"],mistakes_n:["word mistakes","വാക്ക് പിശകുകൾ","أخطاء كلمات"],notes_n:["possible notes","സാധ്യതയുള്ള കുറിപ്പുകൾ","ملاحظات محتملة"],
+  time:["time","സമയം","الوقت"],
+  didnt_hear:["The coach didn't hear this passage. Hold the phone closer, recite a little louder, and check that you chose the right surah and ayahs.",
+    "പരിശീലകൻ ഈ ഭാഗം കേട്ടില്ല. ഫോൺ അടുത്ത് പിടിച്ച് അൽപ്പം ഉറക്കെ ഓതുക; ശരിയായ സൂറത്തും ആയത്തുകളുമാണോ എന്ന് നോക്കുക.",
+    "لم يسمع المدرب هذا المقطع. قرّب الهاتف، واقرأ بصوت أعلى قليلًا، وتأكّد من اختيار السورة والآيات الصحيحة."],
+  well_done:["No word mistakes found. Well done!","വാക്ക് പിശകുകളൊന്നുമില്ല. നന്നായി!","لم يُعثَر على أخطاء في الكلمات. أحسنت!"],
+  part_heard:["in the part the coach heard","പരിശീലകൻ കേട്ട ഭാഗത്ത്","في الجزء الذي سمعه المدرب"],
+  your_practice:["Your practice","നിങ്ങളുടെ പരിശീലനം","تدريبك"],
+  hist_note:["Only you can see this. It is saved to your account, without any audio.","ഇത് നിങ്ങൾക്ക് മാത്രം കാണാം. ശബ്ദമില്ലാതെ നിങ്ങളുടെ അക്കൗണ്ടിൽ സൂക്ഷിക്കുന്നു.","لا يراه غيرك. يُحفَظ في حسابك دون أي صوت."],
+  practise_again:["Practise again","വീണ്ടും പരിശീലിക്കുക","تدرّب مرة أخرى"],delete:["Delete","മായ്ക്കുക","حذف"],
+  drafts_hidden:["An explanation will appear here after a teacher reviews it.","ഒരു അധ്യാപകൻ പരിശോധിച്ച ശേഷം വിശദീകരണം ഇവിടെ കാണാം.","سيظهر الشرح هنا بعد أن يراجعه معلّم."],
+  staff_draft:["Content team preview","ഉള്ളടക്ക ടീം പ്രിവ്യൂ","معاينة فريق المحتوى"],
+  heard_ok:["Heard correctly","ശരിയായി കേട്ടു","سُمِعت صحيحة"],not_heard:["Not heard yet","ഇതുവരെ കേട്ടില്ല","لم تُسمَع بعد"],
+  word_n:["word","വാക്ക്","الكلمة"],intro:["Recite aloud and the coach follows you word by word, on your device. Your voice is never recorded, saved or sent anywhere.","ഉറക്കെ ഓതുക; പരിശീലകൻ ഓരോ വാക്കും നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ പിന്തുടരും. നിങ്ങളുടെ ശബ്ദം ഒരിക്കലും റെക്കോർഡ് ചെയ്യുകയോ അയയ്ക്കുകയോ ഇല്ല.","اقرأ بصوت مسموع وسيتابعك المدرب كلمة كلمة على جهازك. لا يُسجَّل صوتك ولا يُرسَل أبدًا."],
+  got_it:["Got it","ശരി","حسنًا"],
+  red_note:["Red only appears when the coach is sure. It does not replace a teacher.","പരിശീലകന് ഉറപ്പുള്ളപ്പോൾ മാത്രമേ ചുവപ്പ് വരൂ. ഇത് ഒരു അധ്യാപകന് പകരമല്ല.","لا يظهر الأحمر إلا عندما يكون المدرب متأكدًا. ولا يغني عن معلّم."],
+  credit:["Recitation checking by Tilawa (MIT licence), running on this device. Quran text: Tanzil Uthmani (Hafs).","പാരായണ പരിശോധന: Tilawa (MIT ലൈസൻസ്), ഈ ഉപകരണത്തിൽ. ഖുർആൻ വാചകം: Tanzil Uthmani (ഹഫ്സ്).","فحص التلاوة: Tilawa (رخصة MIT) على هذا الجهاز. نص القرآن: Tanzil العثماني (حفص)."],
+  practise_btn:["Practise","പരിശീലിക്കുക","تدرّب"],
+  heard_live:["Listening","കേൾക്കുന്നു","يستمع"]});
+
+const CO_LS="alibada.coach",COU_LS="alibada.coachu",COB_LS="alibada.coachb",COR_LS="alibada.coachr";
+const CO={mod:null,eng:null,st:"none",p:0,stage:"",err:"",words:{},R:null,mic:null,tick:null,cached:null,busy:false,parts:null,PQ:null,pickTab:"s",sheet:null};
 let CU=coNormU(lsGet(COU_LS,null));
-function coPrefs(){const p=Object.assign({s:1,a1:1,a2:7,mode:"read",pron:false},lsGet(CO_LS,{}));const n=sInfo(Math.min(114,Math.max(1,+p.s||1))).count;
-  p.s=Math.min(114,Math.max(1,+p.s||1));p.a1=Math.min(n,Math.max(1,+p.a1||1));p.a2=Math.min(n,Math.max(p.a1,+p.a2||p.a1));return p}
+function coPrefs(){const raw=lsGet(CO_LS,{});
+  /* Pronunciation and tajweed checks stay opt-in on the website until they pass the teacher-labelled test gate:
+     on a clean professional recitation Tilawa's experimental tafkheem check still flagged a word (2026-12-21 test). */
+  const p=Object.assign({s:1,a1:1,a2:7,mode:"read",pron:false,lang:"en",ck:"",pi:0},raw);
+  const n=sInfo(Math.min(114,Math.max(1,+p.s||1))).count;
+  p.s=Math.min(114,Math.max(1,+p.s||1));p.a1=Math.min(n,Math.max(1,+p.a1||1));p.a2=Math.min(n,Math.max(p.a1,+p.a2||p.a1));
+  if(!["en","ml","ar"].includes(p.lang))p.lang="en";if(!p.ck)p.ck="r:"+p.s+":"+p.a1+"-"+p.a2;return p}
 function coSetPrefs(o){lsSet(CO_LS,Object.assign(coPrefs(),o))}
+const coLi=()=>["en","ml","ar"].indexOf(coPrefs().lang);
+const coT=k=>{const t=CO_I.S[k];return t?(t[coLi()]||t[0]):k};
+function coName(c){const t=CO_I.N[c];if(t)return t[coLi()]||t[0];
+  if(CO_PAIR[c])return["Similar letters","സമാന അക്ഷരങ്ങൾ","حروف متشابهة"][coLi()]+" ("+CO_PAIR[c]+")";
+  return c.replace(/_/g," ")}
+/* DRAFT explanations (same as the Android coach): what was measured, and a pointer to the reference. No rulings. */
+function coWhat(c,ev){const L=coLi(),P=(en,ml,ar)=>[en,ml,ar][L];
+  if(c==="omitted_word")return P("This word was not heard.","ഈ വാക്ക് കേട്ടില്ല.","لم تُسمَع هذه الكلمة.");
+  if(c==="wrong_word")return P("A different word was heard here.","ഇവിടെ മറ്റൊരു വാക്ക് കേട്ടു.","سُمِعت كلمة أخرى هنا.");
+  if(c==="added_word")return P("Extra words were heard before this word.","ഈ വാക്കിന് മുമ്പ് അധിക വാക്കുകൾ കേട്ടു.","سُمِعت كلمات زائدة قبل هذه الكلمة.");
+  if(c==="skipped_passage")return P("Recitation jumped ahead from this word.","ഈ വാക്കിൽ നിന്ന് മുന്നോട്ട് ചാടി.","انتقلت التلاوة إلى الأمام من هذه الكلمة.");
+  if(ev&&ev.ex&&ev.ob)return P("Expected sound: "+ev.ex+". Heard: "+ev.ob+".","പ്രതീക്ഷിച്ച ശബ്ദം: "+ev.ex+". കേട്ടത്: "+ev.ob+".","الصوت المتوقَّع: "+ev.ex+". المسموع: "+ev.ob+".");
+  return P("The engine noticed something at this word.","ഈ വാക്കിൽ എഞ്ചിൻ എന്തോ ശ്രദ്ധിച്ചു.","لاحظ المحرّك شيئًا في هذه الكلمة.")}
+function coHow(){return["Play the reference for this word (normal, then slow) and repeat it until it matches.","ഈ വാക്കിന്റെ റഫറൻസ് (സാധാരണ, പിന്നെ പതുക്കെ) കേട്ട് ഒത്തുവരുന്നതുവരെ ആവർത്തിക്കുക.","استمع إلى مرجع هذه الكلمة (عاديًا ثم بطيئًا) وكرّرها حتى تطابقه."][coLi()]}
+const coRtl=()=>coPrefs().lang==="ar";
 
 /* ---------- history (users/{uid}/docs/coach, merged by id so two devices never overwrite each other) ---------- */
 function coNormU(u){u=u&&typeof u==="object"?u:{};return{v:1,s:u.s&&typeof u.s==="object"?u.s:{},del:u.del&&typeof u.del==="object"?u.del:{}}}
@@ -6444,127 +6554,261 @@ async function coLoad(){if(CO.st==="ready"||CO.st==="loading")return;CO.st="load
   if(state.tab==="coach")renderCoach()}
 async function coWords(s){if(CO.words[s])return CO.words[s];const r=await fetch(CO_BASE+"words/"+s+".json");if(!r.ok)throw new Error("HTTP "+r.status);CO.words[s]=await r.json();return CO.words[s]}
 
+/* ---------- choices and parts ----------
+   A choice is "r:<surah>:<a1>-<a2>" or "j:<juz>". It is split at ayah ends into parts of at most CO_PART words
+   (about one to two minutes), each inside one surah, and recited and checked one part at a time. */
+function coParseCk(k){let m=/^j:(\d+)$/.exec(k||"");if(m){const j=+m[1];return j>=1&&j<=30?{j}:null}
+  m=/^r:(\d+):(\d+)-(\d+)$/.exec(k||"");if(!m)return null;const s=+m[1];if(s<1||s>114)return null;const n=sInfo(s).count;
+  const a1=Math.min(n,Math.max(1,+m[2])),a2=Math.min(n,Math.max(a1,+m[3]));return{s,a1,a2}}
+function coCkLabel(k){const c=coParseCk(k);if(!c)return k;if(c.j)return coT("juz")+" "+c.j;const I=sInfo(c.s);
+  return esc(I.en)+" "+c.s+(c.a1===1&&c.a2===I.count?"":":"+c.a1+(c.a2>c.a1?"-"+c.a2:""))}
+function coRanges(c){if(c.j){const J=jInfo(c.j),out=[];for(let s=J.s1;s<=J.s2;s++)out.push([s,s===J.s1?J.a1:1,s===J.s2?J.a2:sInfo(s).count]);return out}return[[c.s,c.a1,c.a2]]}
+function coSplit(s,a1,a2,W){const out=[];let st=a1,n=0;
+  for(let a=a1;a<=a2;a++){const L=(W[a-1]||[]).length;if(a>st&&n+L>CO_PART){out.push([s,st,a-1]);st=a;n=0}n+=L}
+  out.push([s,st,a2]);return out}
+async function coPartsOf(k){const c=coParseCk(k);if(!c)return null;const R=coRanges(c);await Promise.all(R.map(r=>coWords(r[0])));
+  return R.flatMap(([s,a1,a2])=>coSplit(s,a1,a2,CO.words[s]))}
+/* Opens a choice at its first part (or part [pi]); remembers it in the recent list. */
+async function coChoose(k,pi,remember){if(CO.R&&CO.R.live)return;const parts=await coPartsOf(k).catch(()=>null);if(!parts||!parts.length)return;
+  const i=Math.min(parts.length-1,Math.max(0,pi||0));CO.parts={k,list:parts};CO.PQ=null;CO.R=null;CO.lastErr="";
+  coSetPrefs({ck:k,pi:i,s:parts[i][0],a1:parts[i][1],a2:parts[i][2]});
+  if(remember!==false){const r=[k].concat(lsGet(COR_LS,[]).filter(x=>x!==k)).slice(0,12);lsSet(COR_LS,r)}
+  if(state.tab==="coach")renderCoach()}
+function coGoPart(i){const P=coPrefs();if(!CO.parts||CO.parts.k!==P.ck||CO.R&&CO.R.live)return;const L=CO.parts.list;if(i<0||i>=L.length)return;
+  CO.PQ=null;CO.R=null;coSetPrefs({pi:i,s:L[i][0],a1:L[i][1],a2:L[i][2]});renderCoach();window.scrollTo(0,0)}
+function coToggleBm(){const k=coPrefs().ck;const b=lsGet(COB_LS,[]);lsSet(COB_LS,b.includes(k)?b.filter(x=>x!==k):[k].concat(b));renderCoach()}
+
 /* ---------- a take ---------- */
 function coStart(){const P=coPrefs();if(CO.st!=="ready"||CO.busy||(CO.R&&CO.R.live))return;
   let prep=null;try{prep=CO.mod.prepareMicrophone()}catch{}  /* inside the tap, for iOS Safari */
   const R=CO.R={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),s:P.s,a1:P.a1,a2:P.a2,mode:P.mode,pron:!!P.pron,live:true,t0:Date.now(),
-    ok:{},chk:{},cur:null,lvl:-90,ended:false,err:""};
+    ok:{},chk:{},cur:null,lvl:-90,ended:false,err:"",pm:CO.PQ?CO.PQ.m:"whole"};
   let sess;try{sess=CO.eng.startMemorization({surah:R.s,fromAyah:R.a1,toAyah:R.a2},Object.assign({confirm:{after:"delay",ms:2500}},R.pron?{pronunciation:true}:{}))}
   catch(e){if(prep)try{prep.release()}catch{};R.live=false;R.err=String(e.message||e);renderCoach();return}
   R.sess=sess;sess.subscribe(coEvent);CO.busy=true;renderCoach();
   CO.eng.listen(sess,{prepared:prep||undefined,onLevel:db=>{R.lvl=db}}).then(m=>{CO.mic=m;CO.busy=false;if(!R.live){m.stop().catch(()=>{})}coPaintBar()})
     .catch(e=>{CO.busy=false;R.live=false;R.err=coMicMsg(e);try{sess.dispose()}catch{}CO.R=null;CO.lastErr=R.err;renderCoach()});
   clearInterval(CO.tick);CO.tick=setInterval(coPaintBar,200)}
-function coMicMsg(e){const r=e&&e.reason;return r==="denied"?"Microphone permission was refused. Allow the microphone for this app in your browser or phone settings, then try again.":
+function coMicMsg(e){const r=e&&e.reason;return r==="denied"?coT("mic_refused")+" Allow the microphone for this app in your browser or phone settings, then try again.":
   r==="insecure-context"?"The microphone only works on a secure (https) page.":r==="unavailable"?"No microphone was found on this device.":"Couldn't start the microphone ("+esc(String(e&&e.message||e))+")."}
 async function coStop(silent){const R=CO.R;if(!R||!R.live)return;R.live=false;clearInterval(CO.tick);
   const m=CO.mic;CO.mic=null;try{if(m)await m.stop();else await R.sess.end()}catch(e){console.warn(e)}
-  R.ended=true;R.d=Math.round((Date.now()-R.t0)/1000);coRecord(R);try{R.sess.dispose()}catch{}
+  R.ended=true;R.d=Math.round((Date.now()-R.t0)/1000);R.cmp=coCompare(R);coRecord(R);try{R.sess.dispose()}catch{}
   if(!silent&&state.tab==="coach")renderCoach()}
+const coIn=(R,a)=>a>=R.a1&&a<=R.a2;
 function coEvent(e){const R=CO.R;if(!R||!e)return;
   if(e.type==="position"){(e.withdrawn||[]).forEach(w=>{if(w.surah===R.s){delete R.ok[w.ayah+":"+w.word];coPaintWord(w.ayah,w.word)}});
-    const o=e.observed&&e.observed[0];if(e.state==="locked"&&o&&o.word&&o.word.surah===R.s&&o.word.ayah>=R.a1&&o.word.ayah<=R.a2){const k=o.word.ayah+":"+o.word.word;
+    const o=e.observed&&e.observed[0];if(e.state==="locked"&&o&&o.word&&o.word.surah===R.s&&coIn(R,o.word.ayah)){const k=o.word.ayah+":"+o.word.word;
       const prev=R.cur;R.cur=k;if(!R.ok[k]){R.ok[k]=1}coPaintWord(o.word.ayah,o.word.word);if(prev&&prev!==k){const[a,w]=prev.split(":");coPaintWord(+a,+w)}coFollow(o.word.ayah,o.word.word)}}
-  else if(e.type==="checker"&&e.location&&e.location.surah===R.s){R.chk[e.id]={st:e.state,c:e.errorClass,a:e.location.ayah,w:e.location.word,ex:e.expected||"",ob:e.observed||""};coPaintWord(e.location.ayah,e.location.word);coPaintBar()}}
-/* what one word shows: red > yellow > grey > green */
-function coWordState(R,a,w){let st=R.ok[a+":"+w]?"ok":"",lab="";
-  for(const id in R.chk){const c=R.chk[id];if(c.a!==a||c.w!==w||c.st==="resolved")continue;const mem=CO_MEM.includes(c.c);
-    if(c.st==="confirmed"&&mem){st="bad";lab=CO_CLS[c.c]||c.c;break}
-    if(c.st==="confirmed"&&!mem){if(st!=="bad"){st="pron";lab=CO_CLS[c.c]||c.c}}
-    else if(st!=="bad"&&st!=="pron"){st="unc";lab="Not sure"}}
-  return{st,lab}}
-function coCounts(R){const W=CO.words[R.s]||[];let n=0,ok=0,bad=0,pron=0,unc=0;
-  for(let a=R.a1;a<=R.a2;a++){const L=(W[a-1]||[]).length;for(let w=1;w<=L;w++){n++;const s=coWordState(R,a,w).st;if(s==="ok")ok++;else if(s==="bad")bad++;else if(s==="pron")pron++;else if(s==="unc")unc++}}
-  return{n,ok,bad,pron,unc}}
-function coMistakes(R){const out=[],seen={};for(const id in R.chk){const c=R.chk[id];if(c.st!=="confirmed")continue;const k=c.a+":"+c.w+":"+c.c;if(seen[k])continue;seen[k]=1;out.push(c)}
+  /* a note Tilawa places outside the passage (when it briefly loses its place) is left out */
+  else if(e.type==="checker"&&e.location&&e.location.surah===R.s&&coIn(R,e.location.ayah)){
+    R.chk[e.id]={st:e.state,c:e.errorClass,a:e.location.ayah,w:e.location.word,ex:e.expected||"",ob:e.observed||"",cf:e.confidence||0,due:!!e.due};coPaintWord(e.location.ayah,e.location.word);coPaintBar()}}
+/* Every finding of a take: word errors are confirmed (red); pronunciation and tajweed notes are only ever "possible";
+   anything not confirmed is "unable to verify" (grey, no correction). */
+function coFindings(R){const out=[],seen={};
+  for(const id in R.chk){const c=R.chk[id];if(c.st==="resolved")continue;const mem=CO_MEM.includes(c.c);
+    const cat=mem?"word":CO_TAJ.includes(c.c)?"taj":"pron";const conf=c.st==="confirmed"||c.due;
+    const f={a:c.a,w:c.w,code:c.c,cat,cert:!conf?"unv":mem?"conf":"poss",ex:c.ex,ob:c.ob,cf:c.cf};
+    const k=f.a+":"+f.w+":"+f.code+":"+f.cert;if(seen[k])continue;seen[k]=1;out.push(f)}
   return out.sort((x,y)=>x.a-y.a||x.w-y.w)}
-function coRecord(R){const C=coCounts(R);if(!C.ok&&!C.bad&&!C.pron)return;  /* nothing was heard: not saved */
-  const mis=coMistakes(R);CU.s[R.id]={t:R.t0,s:R.s,a1:R.a1,a2:R.a2,m:R.mode,p:R.pron?1:0,d:R.d,n:C.n,h:C.ok,r:mis.filter(c=>CO_MEM.includes(c.c)).slice(0,40).map(c=>[c.a,c.w,c.c]),y:C.pron,u:C.unc};coSave()}
+const CO_RANK={word:5,taj:4,pron:3,mel:2};
+/* What one word shows: word error > tajweed > pronunciation > melody > unsure > correct. */
+function coWordState(R,a,w,F){F=F||coFindings(R);let st=R.ok[a+":"+w]?"ok":"",best=0;
+  for(const f of F){if(f.a!==a||f.w!==w)continue;
+    if(f.cert==="unv"){if(!best)st="unc";continue}
+    const r=f.cat==="word"?(f.cert==="conf"?5:0):CO_RANK[f.cat]||0;if(r>best){best=r;st=f.cat==="word"?"bad":f.cat}}
+  return{st}}
+function coWordsOf(R){const W=CO.words[R.s]||[],out=[];for(let a=R.a1;a<=R.a2;a++){const L=(W[a-1]||[]).length;for(let w=1;w<=L;w++)out.push([a,w])}return out}
+function coCounts(R,F){F=F||coFindings(R);const c={n:0,ok:0,bad:0,taj:0,pron:0,unc:0};
+  for(const[a,w]of coWordsOf(R)){c.n++;const s=coWordState(R,a,w,F).st;if(s==="ok")c.ok++;else if(s==="bad")c.bad++;else if(s==="taj")c.taj++;else if(s==="pron")c.pron++;else if(s==="unc")c.unc++}
+  return c}
+/* Compared with the last saved take that covered this range: fixed, still there, new. A note on a word this take
+   didn't reach is neither fixed nor still there. Pronunciation notes are only compared when both takes had them on. */
+function coCompare(R){const F=coFindings(R).filter(f=>f.cert!=="unv");
+  const prev=Object.entries(CU.s).filter(([id,x])=>id!==R.id&&x.s===R.s&&x.a1<=R.a1&&x.a2>=R.a2).sort((a,b)=>b[1].t-a[1].t)[0];if(!prev)return null;
+  const x=prev[1],both=!!x.p&&R.pron,use=c=>CO_MEM.includes(c)||both;
+  const before={};(x.r||[]).forEach(([a,w,c])=>{if(coIn(R,a)&&use(c))before[a+":"+w+":"+c]=[a,w,c]});
+  const now={};F.forEach(f=>{if(use(f.code))now[f.a+":"+f.w+":"+f.code]=[f.a,f.w,f.code]});
+  const fixed=Object.keys(before).filter(k=>!now[k]&&R.ok[before[k][0]+":"+before[k][1]]).map(k=>before[k]);
+  return{t:x.t,fixed,still:Object.keys(now).filter(k=>before[k]).map(k=>now[k]),nw:Object.keys(now).filter(k=>!before[k]).map(k=>now[k])}}
+function coRecord(R){const F=coFindings(R),C=coCounts(R,F);if(!C.ok&&!C.bad&&!C.pron&&!C.taj)return;  /* nothing was heard: not saved */
+  CU.s[R.id]={t:R.t0,s:R.s,a1:R.a1,a2:R.a2,m:R.mode,pm:R.pm,p:R.pron?1:0,d:R.d,n:C.n,h:C.ok,
+    r:F.filter(f=>f.cert!=="unv").slice(0,60).map(f=>[f.a,f.w,f.code]),y:C.pron+C.taj,u:C.unc};coSave()}
+/* Practice sets from a take: the ayahs holding counted findings (all, or one kind), merged into ranges. */
+function coAyahRanges(list){const A=[...new Set(list)].sort((x,y)=>x-y),out=[];for(const a of A){const l=out[out.length-1];if(l&&a===l[1]+1)l[1]=a;else out.push([a,a])}return out}
+function coPractise(m,ranges){const P=coPrefs();if(!ranges.length)return;const back=CO.PQ?CO.PQ.back:{s:P.s,a1:P.a1,a2:P.a2};
+  CO.PQ={m,q:ranges.slice(1),back,s:P.s};CO.R=null;coSetPrefs({a1:ranges[0][0],a2:ranges[0][1]});renderCoach();window.scrollTo(0,0)}
+function coBack(){if(!CO.PQ)return;const b=CO.PQ.back;CO.PQ=null;CO.R=null;coSetPrefs({s:b.s,a1:b.a1,a2:b.a2});renderCoach()}
+function coModeName(m){return m==="mistakes"?coT("mode_mistakes"):m==="word"?coT("mode_word"):/^focus:/.test(m||"")?coT("mode_focus")+": "+coName(m.slice(6)):coT("mode_whole")}
 
 /* ---------- drawing ---------- */
-function coWordHTML(R,a,w,txt,mem){const ws=R?coWordState(R,a,w):{st:"",lab:""};const hide=mem&&!(R&&R.ended)&&!ws.st;
-  return'<span class="cw'+(ws.st?" "+ws.st:"")+(R&&R.cur===a+":"+w?" cur":"")+(hide?" hid":"")+'" id="cw-'+a+'-'+w+'"'+(ws.lab?' title="'+esc(ws.lab)+'"':'')+'>'+esc(txt)+'</span>'}
+function coWordHTML(R,a,w,txt,mem,F){const ws=R?coWordState(R,a,w,F):{st:""};const hide=mem&&!(R&&R.ended)&&!ws.st;
+  return'<span class="cw'+(ws.st?" "+ws.st:"")+(R&&R.cur===a+":"+w?" cur":"")+(hide?" hid":"")+'" id="cw-'+a+'-'+w+'" data-act="co-w" data-a="'+a+'" data-w="'+w+'">'+esc(txt)+'</span>'}
 function coPaintWord(a,w){const R=CO.R;const el=document.getElementById("cw-"+a+"-"+w);const W=CO.words[R.s];if(!el||!W)return;
   const t=(W[a-1]||[])[w-1];if(t==null)return;el.outerHTML=coWordHTML(R,a,w,t,R.mode==="mem")}
 function coFollow(a,w){const el=document.getElementById("cw-"+a+"-"+w);if(!el)return;const r=el.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-150)el.scrollIntoView({block:"center",behavior:"smooth"})}
 function coPaintBar(){const R=CO.R;const el=$("#co-bar");if(!el||!R)return;
   if(R.live){const s=Math.round((Date.now()-R.t0)/1000);const C=coCounts(R);const lv=Math.max(0,Math.min(100,Math.round((R.lvl+60)*100/60)));
-    el.innerHTML='<span class="co-rec"></span><b>'+(CO.busy?"Starting the microphone…":"Listening")+'</b><span class="num">'+Math.floor(s/60)+':'+pad(s%60)+'</span>'+
-      '<span class="co-lvl"><i style="width:'+lv+'%"></i></span><span class="co-tally"><i class="g"></i>'+C.ok+(C.bad?' <i class="r"></i>'+C.bad:'')+(C.pron?' <i class="y"></i>'+C.pron:'')+'</span>'}}
+    el.innerHTML='<span class="co-rec"></span><b>'+(CO.busy?coT("starting_mic"):coT("heard_live"))+'</b><span class="num">'+Math.floor(s/60)+':'+pad(s%60)+'</span>'+
+      '<span class="co-lvl"><i style="width:'+lv+'%"></i></span><span class="co-tally"><i class="g"></i>'+C.ok+(C.bad?' <i class="r"></i>'+C.bad:'')+(C.taj?' <i class="o"></i>'+C.taj:'')+(C.pron?' <i class="b"></i>'+C.pron:'')+'</span>'}}
 function coPaintLoad(){const el=$("#co-load");if(!el)return;const p=Math.round(CO.p*100);
-  el.innerHTML='<div class="co-lt">'+(CO.stage==="model"?"Downloading the coach… "+p+"%":CO.stage==="reference"?"Downloading the Quran reference… "+p+"%":CO.stage==="warmup"?"Getting ready…":"Loading…")+'</div>'+pbar(CO.stage==="model"||CO.stage==="reference"?p:100,"sm")}
+  el.innerHTML='<div class="co-lt">'+(CO.stage==="model"?coT("dl_model")+" "+p+"%":CO.stage==="reference"?coT("dl_ref")+" "+p+"%":CO.stage==="warmup"?coT("getting_ready"):coT("loading"))+'</div>'+pbar(CO.stage==="model"||CO.stage==="reference"?p:100,"sm")}
 function coPaint(){if(state.tab==="coach")renderCoach()}
-function coPassHTML(R,P){const W=CO.words[P.s];if(!W)return'<p class="note">Loading the text…</p>';let h="";
-  for(let a=P.a1;a<=P.a2;a++){const L=W[a-1]||[];h+='<span class="co-ay">'+L.map((t,i)=>coWordHTML(R,a,i+1,t,P.mode==="mem")).join(" ")+' <span class="co-an">﴿'+arNum(a)+'﴾</span></span> '}
+function coPassHTML(R,P){const W=CO.words[P.s];if(!W)return'<p class="note">'+coT("loading_text")+'</p>';let h="";const F=R?coFindings(R):null;
+  for(let a=P.a1;a<=P.a2;a++){const L=W[a-1]||[];h+='<span class="co-ay">'+L.map((t,i)=>coWordHTML(R,a,i+1,t,P.mode==="mem",F)).join(" ")+' <span class="co-an">﴿'+arNum(a)+'﴾</span></span> '}
   return h}
 function coSurahOpts(sel){let o="";for(let s=1;s<=114;s++){const I=sInfo(s);o+='<option value="'+s+'"'+(s===sel?" selected":"")+'>'+s+'. '+esc(I.en)+'</option>'}return o}
 const coDate=t=>{const d=new Date(t);return d.toLocaleDateString(undefined,{day:"numeric",month:"short"})+", "+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})};
 const coRef=(s,a1,a2)=>esc(sInfo(s).en)+' '+s+':'+a1+(a2>a1?'-'+a2:'');
+const coWordTxt=(s,a,w)=>((CO.words[s]||[])[a-1]||[])[w-1]||"";
+
+function coPickHTML(P,live){const tab=CO.pickTab;let h='<div class="card co-set'+(live?" off":"")+'">';
+  const bm=lsGet(COB_LS,[]),on=bm.includes(P.ck);
+  h+='<div class="co-now"><b>'+coCkLabel(P.ck)+'</b><button class="lico sm co-star'+(on?" on":"")+'" data-act="co-bm" aria-label="'+coT(on?"bookmarked":"bookmark")+'" title="'+coT(on?"bookmarked":"bookmark")+'"'+(live?" disabled":"")+'>'+(on?"★":"☆")+'</button></div>';
+  const L=CO.parts&&CO.parts.k===P.ck?CO.parts.list:null;
+  if(L&&L.length>1)h+='<div class="co-parts"><button class="btn sm" data-act="co-part" data-i="'+(P.pi-1)+'"'+(P.pi<=0||live?" disabled":"")+'>'+coT("prev")+'</button><span>'+coT("segment")+' '+(P.pi+1)+' '+coT("of")+' '+L.length+'<small>'+coRef(L[P.pi][0],L[P.pi][1],L[P.pi][2])+'</small></span>'+
+    '<button class="btn sm" data-act="co-part" data-i="'+(P.pi+1)+'"'+(P.pi>=L.length-1||live?" disabled":"")+'>'+coT("next")+'</button></div><p class="note">'+coT("segments_note")+'</p>';
+  h+='<details class="co-choose"'+(CO.openPick?" open":"")+'><summary>'+coT("choose")+'</summary>';
+  h+='<div class="lseg sm co-ptabs">'+[["s","surah"],["j","juz"],["b","bookmarks"],["r","recent"]].map(([v,k])=>'<button class="'+(tab===v?"on":"")+'" data-act="co-ptab" data-v="'+v+'">'+coT(k)+'</button>').join("")+'</div>';
+  if(tab==="s"){const c=coParseCk(P.ck),s=c&&c.s?c.s:P.s,n=sInfo(s).count,a1=c&&c.s?c.a1:1,a2=c&&c.s?c.a2:n;
+    h+='<div class="co-pick"><label><span>'+coT("surah")+'</span><select id="co-s"'+(live?" disabled":"")+'>'+coSurahOpts(s)+'</select></label>'+
+      '<label><span>'+coT("from_ayah")+'</span><input id="co-a1" type="number" inputmode="numeric" min="1" max="'+n+'" value="'+a1+'"'+(live?" disabled":"")+'></label>'+
+      '<label><span>'+coT("to_ayah")+'</span><input id="co-a2" type="number" inputmode="numeric" min="1" max="'+n+'" value="'+a2+'"'+(live?" disabled":"")+'></label></div>'+
+      '<div class="co-act"><button class="btn primary sm" data-act="co-pgo"'+(live?" disabled":"")+'>'+coT("practise_btn")+'</button><button class="btn sm" data-act="co-pone"'+(live?" disabled":"")+'>'+coT("single_ayah")+'</button><button class="btn sm" data-act="co-pall"'+(live?" disabled":"")+'>'+coT("whole_surah")+'</button></div>'}
+  else if(tab==="j"){h+='<div class="co-juz">';for(let j=1;j<=30;j++){const J=jInfo(j);h+='<button class="co-jb'+(P.ck==="j:"+j?" on":"")+'" data-act="co-ck" data-k="j:'+j+'"'+(live?" disabled":"")+'><b>'+j+'</b><small>'+esc(sInfo(J.s1).en)+' '+J.s1+':'+J.a1+'</small></button>'}h+='</div>'}
+  else{const list=tab==="b"?bm:lsGet(COR_LS,[]);
+    h+=list.length?'<div class="co-list">'+list.filter(k=>coParseCk(k)).map(k=>'<button class="co-li" data-act="co-ck" data-k="'+esc(k)+'"'+(live?" disabled":"")+'>'+coCkLabel(k)+'</button>').join("")+'</div>':'<p class="note">'+coT(tab==="b"?"no_bookmarks":"no_recent")+'</p>'}
+  h+='</details>';
+  h+='<div class="lseg sm co-mode">'+[["read","read_along"],["mem","from_memory"]].map(([v,k])=>'<button class="'+(P.mode===v?"on":"")+'" data-act="co-mode" data-v="'+v+'"'+(live?" disabled":"")+'>'+coT(k)+'</button>').join("")+'</div>'+
+    '<p class="note co-mnote">'+coT(P.mode==="mem"?"mem_note":"read_note")+'</p>'+
+    '<label class="toggle co-pron"><span>'+coT("checks")+'<small>'+coT("checks_sub")+'</small></span><input type="checkbox" data-act="co-pron"'+(P.pron?" checked":"")+(live?" disabled":"")+'></label></div>';
+  return h}
 
 function renderCoach(){const P=coPrefs();const R=CO.R&&(CO.R.live||CO.R.ended)&&CO.R.s===P.s&&CO.R.a1===P.a1&&CO.R.a2===P.a2?CO.R:null;
-  if(!CO.words[P.s]){coWords(P.s).then(()=>{if(state.tab==="coach")renderCoach()}).catch(()=>{const el=$("#co-pass");if(el)el.innerHTML='<p class="note">Couldn\'t load the text. Check your connection and try again.</p>'})}
+  if(!CO.words[P.s]){coWords(P.s).then(()=>{if(state.tab==="coach")renderCoach()}).catch(()=>{const el=$("#co-pass");if(el)el.innerHTML='<p class="note">'+coT("text_failed")+'</p>'})}
+  if(!CO.parts||CO.parts.k!==P.ck)coPartsOf(P.ck).then(L=>{if(!L||!L.length)return;CO.parts={k:P.ck,list:L};
+    /* an older saved range longer than one part opens at the part it starts in */
+    const i=Math.min(L.length-1,Math.max(0,P.pi|0)),x=L[i];if(!CO.PQ&&!(CO.R&&CO.R.live)&&(x[0]!==P.s||x[1]!==P.a1||x[2]!==P.a2))coSetPrefs({pi:i,s:x[0],a1:x[1],a2:x[2]});
+    if(state.tab==="coach"&&!(CO.R&&CO.R.live))renderCoach()}).catch(()=>{});
   if(CO.st==="none")coIsCached().then(c=>{if(c&&CO.st==="none"&&state.tab==="coach")coLoad()});
+  if(FB_ON&&auth&&!state.slRoleAt){state.slRoleAt=1;slLoadRole().then(()=>{if(state.tab==="coach"&&!(CO.R&&CO.R.live))renderCoach()}).catch(()=>{})}
   const live=!!(R&&R.live);
-  let h=topbar("#ai","Recitation Coach");
-  if(!lsGet("alibada.coachIntro",0))h+='<div class="card co-intro"><p>Recite aloud and the coach follows you word by word, on your phone. Your voice is never recorded, saved or sent anywhere.</p>'+
-    '<div class="co-key"><span><i class="g"></i>Heard</span><span><i class="r"></i>Missed, changed or extra word</span><span><i class="n"></i>Not sure</span><span><i class="y"></i>Pronunciation hint</span></div>'+
-    '<p class="note">Red only appears when the coach is sure. It checks which words you said, not your Tajweed, and does not replace a teacher.</p><button class="btn sm" data-act="co-intro">Got it</button></div>';
-  /* passage picker */
-  h+='<div class="card co-set'+(live?" off":"")+'"><div class="co-pick"><label><span>Surah</span><select id="co-s"'+(live?" disabled":"")+'>'+coSurahOpts(P.s)+'</select></label>'+
-    '<label><span>From ayah</span><input id="co-a1" type="number" inputmode="numeric" min="1" max="'+sInfo(P.s).count+'" value="'+P.a1+'"'+(live?" disabled":"")+'></label>'+
-    '<label><span>To ayah</span><input id="co-a2" type="number" inputmode="numeric" min="1" max="'+sInfo(P.s).count+'" value="'+P.a2+'"'+(live?" disabled":"")+'></label></div>'+
-    '<div class="lseg sm co-mode">'+[["read","Read along"],["mem","From memory"]].map(([v,t])=>'<button class="'+(P.mode===v?"on":"")+'" data-act="co-mode" data-v="'+v+'"'+(live?" disabled":"")+'>'+t+'</button>').join("")+'</div>'+
-    '<p class="note co-mnote">'+(P.mode==="mem"?"The words stay hidden and appear as you recite them.":"The words are shown, and each one turns green as you say it.")+'</p>'+
-    '<label class="toggle co-pron"><span>Pronunciation hints<small>Experimental: yellow hints may be wrong. Ask a teacher before changing how you recite.</small></span><input type="checkbox" data-act="co-pron"'+(P.pron?" checked":"")+(live?" disabled":"")+'></label></div>';
+  let h=topbar("#ai",coT("app"));
+  h+='<div class="co-top"><span class="co-riw">'+coT("riwayah")+'</span><div class="lseg sm co-lang">'+[["en","English"],["ml","മലയാളം"],["ar","العربية"]].map(([v,t])=>'<button class="'+(P.lang===v?"on":"")+'" data-act="co-lang" data-v="'+v+'"'+(live?" disabled":"")+'>'+t+'</button>').join("")+'</div></div>';
+  if(!lsGet("alibada.coachIntro",0))h+='<div class="card co-intro"><p>'+coT("intro")+'</p>'+coKeyHTML()+'<p class="note">'+coT("red_note")+'</p><button class="btn sm" data-act="co-intro">'+coT("got_it")+'</button></div>';
+  if(CO.PQ)h+='<div class="card co-pq"><b>'+coT("practising")+': '+coRef(P.s,P.a1,P.a2)+'</b><small>'+coModeName(CO.PQ.m)+'</small><button class="btn sm" data-act="co-back"'+(live?" disabled":"")+'>'+coT("whole_passage")+'</button></div>';
+  else h+=coPickHTML(P,live);
+  /* Listen: needs the Qari's reference recording, which has not been added yet */
+  h+='<div class="card co-listen"><b>'+coT("listen")+'</b><p class="note">'+coT("no_reference")+'</p></div>';
   /* engine + start */
-  if(CO.st==="ready"){h+=live?'<div class="co-ctl"><div id="co-bar" class="co-bar"></div><button class="btn primary co-go stop" data-act="co-stop">Stop</button></div>':
-      '<div class="co-ctl"><button class="btn primary co-go" data-act="co-start">🎙️ Start reciting</button></div>'}
+  if(CO.st==="ready"){h+=live?'<div class="co-ctl"><div id="co-bar" class="co-bar"></div><button class="btn primary co-go stop" data-act="co-stop">'+coT("finish")+'</button></div>':
+      '<div class="co-ctl"><button class="btn primary co-go" data-act="co-start">🎙️ '+coT("start_reciting")+'</button></div>'}
   else if(CO.st==="loading")h+='<div class="card" id="co-load"></div>';
-  else h+='<div class="card co-dl"><b>'+(CO.st==="error"?"Couldn't get the coach ready":"Get the coach")+'</b><p class="note">'+(CO.st==="error"?"Check your connection and try again. ("+esc(CO.err.slice(0,140))+")":"A one-time download of about "+CO_MB+" MB. After that it works without internet.")+'</p><button class="btn primary" data-act="co-load">'+(CO.st==="error"?"Try again":"Download ("+CO_MB+" MB)")+'</button></div>';
+  else h+='<div class="card co-dl"><b>'+coT(CO.st==="error"?"get_failed":"get_coach")+'</b><p class="note">'+(CO.st==="error"?coT("check_conn")+" ("+esc(CO.err.slice(0,140))+")":coT("dl_note"))+'</p><button class="btn primary" data-act="co-load">'+coT(CO.st==="error"?"try_again":"download")+'</button></div>';
   if(CO.lastErr)h+='<div class="card co-err">'+CO.lastErr+'</div>';
   /* the passage */
   h+='<div class="card co-pass'+(P.mode==="mem"?" mem":"")+'" id="co-pass" dir="rtl" lang="ar">'+coPassHTML(R,P)+'</div>';
-  /* result of the last take */
   if(R&&R.ended)h+=coResultHTML(R);
   h+=coHistHTML();
-  h+='<p class="note co-cred">Recitation checking by <a href="https://tilawa.dev" target="_blank" rel="noopener">Tilawa</a> (MIT licence), running on this device. Quran text: Tanzil Uthmani (Hafs).</p>';
-  $("#view").innerHTML='<div class="learn coach">'+h+'</div>';
+  h+='<details class="card co-priv"><summary>'+coT("privacy")+'</summary><p>'+coT("privacy_web")+'</p><p>'+coT("free_note")+'</p><p>'+coT("teacher_note")+'</p></details>';
+  h+='<p class="note co-cred">'+coT("credit")+' <a href="https://tilawa.dev" target="_blank" rel="noopener">tilawa.dev</a></p>';
+  $("#view").innerHTML='<div class="learn coach'+(coRtl()?" co-rtl":"")+'"'+(coRtl()?' dir="rtl"':'')+'>'+h+'</div>';
   if(CO.st==="loading")coPaintLoad();if(live){coPaintBar();clearInterval(CO.tick);CO.tick=setInterval(coPaintBar,200)}}
-function coResultHTML(R){const C=coCounts(R);const mis=coMistakes(R);const pct=C.n?Math.round(C.ok*100/C.n):0;
-  let h='<div class="card co-res"><h2>This take</h2><div class="co-stats"><div><b class="num">'+C.ok+'<small>/'+C.n+'</small></b><span>words heard</span></div><div><b class="num r">'+C.bad+'</b><span>mistakes</span></div>'+(R.pron?'<div><b class="num y">'+C.pron+'</b><span>hints</span></div>':'')+'<div><b class="num">'+Math.floor((R.d||0)/60)+':'+pad((R.d||0)%60)+'</b><span>time</span></div></div>';
-  if(!C.ok&&!C.bad)h+='<p class="note">The coach didn\'t hear this passage. Hold the phone closer, recite a little louder, and check that you chose the right surah and ayahs.</p>';
-  else if(!mis.length)h+='<p class="co-good">No mistakes found'+(C.ok<C.n?' in the part the coach heard ('+pct+'% of the words)':'')+'. Well done!</p>';
-  else h+='<div class="co-mis">'+mis.map(c=>{const t=((CO.words[R.s]||[])[c.a-1]||[])[c.w-1]||"";const mem=CO_MEM.includes(c.c);
-    return'<button class="co-mi '+(mem?"bad":"pron")+'" data-act="co-go" data-a="'+c.a+'" data-w="'+c.w+'"><span class="co-ref num">'+R.s+':'+c.a+'</span><span class="co-w" lang="ar">'+esc(t)+'</span><span>'+esc(CO_CLS[c.c]||c.c)+'</span></button>'}).join("")+'</div>';
-  if(C.unc)h+='<p class="note">'+C.unc+' word'+(C.unc>1?"s were":" was")+' unclear (grey). Try those again.</p>';
-  h+='<div class="co-act"><button class="btn" data-act="co-again">Try again</button>'+(R.a2<sInfo(R.s).count?'<button class="btn" data-act="co-next">Next ayahs</button>':'')+'</div></div>';return h}
+function coKeyHTML(){return'<div class="co-key"><span><i class="g"></i>'+coT("lg_correct")+'</span><span><i class="r"></i>'+coT("lg_word")+'</span><span><i class="o"></i>'+coT("lg_tajweed")+'</span><span><i class="b"></i>'+coT("lg_pron")+'</span><span><i class="p"></i>'+coT("lg_melody")+'</span><span><i class="n"></i>'+coT("lg_unsure")+'</span></div>'}
+function coFList(R,list){if(!list.length)return'<p class="note">'+coT("none_found")+'</p>';
+  return'<div class="co-mis">'+list.map(f=>'<button class="co-mi '+(f.cat==="word"?"bad":f.cat)+'" data-act="co-w" data-a="'+f.a+'" data-w="'+f.w+'"><span class="co-ref num">'+R.s+':'+f.a+'</span><span class="co-w" lang="ar" dir="rtl">'+esc(coWordTxt(R.s,f.a,f.w))+'</span><span>'+esc(coName(f.code))+'</span></button>').join("")+'</div>'}
+function coSec(cls,title,sub,body){return'<div class="co-sec '+cls+'"><h3><i></i>'+title+'</h3>'+(sub?'<p class="note">'+sub+'</p>':'')+body+'</div>'}
+function coResultHTML(R){const F=coFindings(R),C=coCounts(R,F);const word=F.filter(f=>f.cat==="word"&&f.cert==="conf"),taj=F.filter(f=>f.cat==="taj"&&f.cert==="poss"),
+    pron=F.filter(f=>f.cat==="pron"&&f.cert==="poss"),unv=F.filter(f=>f.cert==="unv");
+  let h='<div class="card co-res"><h2>'+coT("this_take")+'</h2><p class="note co-disc">'+coT("disclaimer")+'</p>'+coKeyHTML()+
+    '<div class="co-stats"><div><b class="num">'+C.ok+'<small>/'+C.n+'</small></b><span>'+coT("words_correct")+'</span></div><div><b class="num r">'+word.length+'</b><span>'+coT("mistakes_n")+'</span></div>'+
+    (R.pron?'<div><b class="num o">'+(taj.length+pron.length)+'</b><span>'+coT("notes_n")+'</span></div>':'')+'<div><b class="num">'+Math.floor((R.d||0)/60)+':'+pad((R.d||0)%60)+'</b><span>'+coT("time")+'</span></div></div>';
+  if(!C.ok&&!C.bad){h+='<p class="note">'+coT("didnt_hear")+'</p></div>';return h}
+  /* correct portions first */
+  const good=[];for(let a=R.a1;a<=R.a2;a++){const L=((CO.words[R.s]||[])[a-1]||[]).length;let all=L>0;for(let w=1;w<=L&&all;w++)if(coWordState(R,a,w,F).st!=="ok")all=false;if(all)good.push(a)}
+  h+=coSec("g",coT("correct_portions"),"",'<p>'+C.ok+' '+coT("words_correct")+'. '+(good.length?coT("ayah")+' '+good.join(", ")+': '+coT("all_correct"):coT("no_correct"))+'</p>'+
+    (!word.length?'<p class="co-good">'+coT("well_done")+(C.ok<C.n?' ('+coT("part_heard")+')':'')+'</p>':''));
+  h+=coSec("r",coT("sec_words"),coT("sec_words_sub"),coFList(R,word));
+  h+=coSec("b",coT("sec_pron"),coT("sec_pron_sub"),R.pron?coFList(R,pron)+'<p class="note">'+coT("pron_note")+'</p><p class="note">'+coT("tf_web")+'</p>':'<p class="note">'+coT("pron_off")+'</p>');
+  h+=coSec("o",coT("sec_tajweed"),coT("sec_tajweed_sub"),(R.pron?coFList(R,taj):'<p class="note">'+coT("pron_off")+'</p>')+
+    '<ul class="co-rules"><li>'+coT("rules_tilawa")+'</li><li class="n">'+coT("rules_tf_web")+'</li><li class="n">'+coT("rules_none")+'</li></ul>');
+  h+=coSec("p",coT("sec_melody"),coT("sec_melody_sub"),'<p class="note">'+coT("melody_needs_ref")+'</p>');
+  if(unv.length)h+=coSec("n",coT("unsure_list"),"",'<div class="co-mis">'+[...new Map(unv.map(f=>[f.a+":"+f.w,f])).values()].map(f=>'<button class="co-mi unc" data-act="co-w" data-a="'+f.a+'" data-w="'+f.w+'"><span class="co-ref num">'+R.s+':'+f.a+'</span><span class="co-w" lang="ar" dir="rtl">'+esc(coWordTxt(R.s,f.a,f.w))+'</span><span>'+coT("unable_verify")+'</span></button>').join("")+'</div>');
+  const c=R.cmp;if(c)h+=coSec("n",coT("compare_last"),coDate(c.t),'<div class="co-cmp"><span class="g">'+coT("fixed")+' <b>'+c.fixed.length+'</b></span><span>'+coT("remaining")+' <b>'+c.still.length+'</b></span><span class="o">'+coT("new")+' <b>'+c.nw.length+'</b></span></div>'+
+    c.fixed.slice(0,8).map(([a,w,code])=>'<p class="co-fx">✓ <span lang="ar" dir="rtl">'+esc(coWordTxt(R.s,a,w))+'</span> · '+esc(coName(code))+'</p>').join(""));
+  /* what to practise next */
+  const counted=F.filter(f=>f.cert!=="unv");const kinds={};counted.forEach(f=>kinds[f.code]=(kinds[f.code]||0)+1);
+  let nx='';if(CO.PQ&&CO.PQ.q.length)nx+='<button class="btn primary sm" data-act="co-pq">'+coT("next_range")+': '+CO.PQ.q[0][0]+(CO.PQ.q[0][1]>CO.PQ.q[0][0]?'-'+CO.PQ.q[0][1]:'')+'</button>';
+  if(counted.length)nx+='<button class="btn sm" data-act="co-pm">'+coT("practise_mistakes")+'</button>';
+  nx+='<button class="btn sm" data-act="co-again">'+coT("practise_whole")+'</button>';
+  const L=CO.parts&&CO.parts.k===coPrefs().ck?CO.parts.list:null,P=coPrefs();
+  if(!CO.PQ&&L&&P.pi<L.length-1)nx+='<button class="btn sm" data-act="co-part" data-i="'+(P.pi+1)+'">'+coT("next")+'</button>';
+  let fc=Object.entries(kinds).sort((a,b)=>b[1]-a[1]);
+  h+=coSec("n",coT("next_practice"),"",'<div class="co-act">'+nx+'</div>'+(fc.length?'<p class="note">'+coT("practise_focus")+'</p><div class="co-act">'+fc.map(([k,n])=>'<button class="btn sm" data-act="co-pf" data-c="'+esc(k)+'">'+esc(coName(k))+' ('+n+')</button>').join("")+'</div>':''));
+  h+='</div>';return h}
 function coHistHTML(){const L=Object.entries(CU.s).sort((a,b)=>b[1].t-a[1].t).slice(0,8);if(!L.length)return"";
-  return'<div class="card co-hist"><h2>Your practice</h2>'+L.map(([id,x])=>'<div class="co-hr"><div><b>'+coRef(x.s,x.a1,x.a2)+'</b><small>'+coDate(x.t)+' · '+(x.m==="mem"?"From memory":"Read along")+'</small></div>'+
-    '<span class="co-hn"><i class="g"></i>'+x.h+'/'+x.n+(x.r&&x.r.length?' <i class="r"></i>'+x.r.length:'')+'</span><button class="lico sm" data-act="co-redo" data-id="'+id+'" aria-label="Practise again">↻</button><button class="lico sm" data-act="co-del" data-id="'+id+'" aria-label="Delete">✕</button></div>').join("")+
-    '<p class="note">Only you can see this. It is saved to your account, without any audio.</p></div>'}
+  return'<div class="card co-hist"><h2>'+coT("your_practice")+'</h2>'+L.map(([id,x])=>{const r=x.r||[],red=r.filter(e=>CO_MEM.includes(e[2])).length,oth=r.length-red;
+    return'<div class="co-hr"><div><b>'+coRef(x.s,x.a1,x.a2)+'</b><small>'+coDate(x.t)+' · '+coT(x.m==="mem"?"from_memory":"read_along")+(x.pm&&x.pm!=="whole"?' · '+esc(coModeName(x.pm)):'')+'</small></div>'+
+    '<span class="co-hn"><i class="g"></i>'+x.h+'/'+x.n+(red?' <i class="r"></i>'+red:'')+(oth?' <i class="o"></i>'+oth:'')+'</span><button class="lico sm" data-act="co-redo" data-id="'+id+'" aria-label="'+coT("practise_again")+'">↻</button><button class="lico sm" data-act="co-del" data-id="'+id+'" aria-label="'+coT("delete")+'">✕</button></div>'}).join("")+
+    '<p class="note">'+coT("hist_note")+'</p></div>'}
+
+/* ---------- tap-a-word panel (on the body, so the page animation can't move it) ---------- */
+function coSheet(a,w){const P=coPrefs();const R=CO.R&&CO.R.s===P.s&&CO.R.a1===P.a1&&CO.R.a2===P.a2?CO.R:null;const s=P.s;
+  const here=R?coFindings(R).filter(f=>f.a===a&&f.w===w):[];const staff=typeof slStaff==="function"&&slStaff();
+  const cert=f=>f.cert==="conf"?coT("cert_confirmed"):f.cert==="poss"?coT("cert_possible"):coT("cert_unverified");
+  let h='<div class="co-sh" role="dialog" aria-modal="true"'+(coRtl()?' dir="rtl"':'')+'><button class="lico sm co-shx" data-act="co-shx" aria-label="'+coT("close")+'">✕</button>'+
+    '<div class="co-shw" lang="ar" dir="rtl">'+esc(coWordTxt(s,a,w))+'</div><p class="note co-shr">'+esc(sInfo(s).en)+' '+s+':'+a+' · '+coT("word_n")+' '+w+'</p>';
+  if(!here.length)h+='<p class="'+(R&&R.ok[a+":"+w]?"co-good":"note")+'">'+(R?coT(R.ok[a+":"+w]?"heard_ok":"not_heard"):coT("recite_hint"))+'</p>';
+  here.forEach(f=>{h+='<div class="co-shf '+(f.cert==="unv"?"unc":f.cat==="word"?"bad":f.cat)+'"><b>'+esc(coName(f.code))+'</b><small>'+cert(f)+'</small>';
+    if(f.cert==="unv")h+='<p>'+coT("unable_verify")+'</p>';
+    else if(staff)h+='<p class="co-draft">'+coT("draft")+' · '+coT("staff_draft")+'</p><p><b>'+coT("what_wrong")+'</b><br>'+esc(coWhat(f.code,f))+'</p><p><b>'+coT("how_to_say")+'</b><br>'+esc(coHow(f.code))+'</p>'+(f.cat!=="word"?'<p class="note">'+coT("articulation_pending")+'</p>':'');
+    else h+='<p class="note">'+coT("drafts_hidden")+'</p>';
+    h+='</div>'});
+  h+='<p class="note"><b>'+coT("ref_word")+':</b> '+coT("no_reference")+'</p>';
+  h+='<div class="co-act"><button class="btn primary sm" data-act="co-pw" data-a="'+a+'">'+coT("practise_word")+'</button><button class="btn sm" data-act="co-shx">'+coT("close")+'</button></div>';
+  h+='<p class="note co-disc">'+coT("disclaimer")+'</p></div>';
+  coShut();const bg=document.createElement("div");bg.className="co-shbg";bg.innerHTML=h;bg.addEventListener("click",e=>{if(e.target===bg)coShut()});document.body.appendChild(bg);CO.sheet=bg}
+function coShut(){if(CO.sheet){CO.sheet.remove();CO.sheet=null}}
 
 /* ---------- input ---------- */
 function coPick(o){if(CO.R&&CO.R.live)return;CO.lastErr="";if(CO.R&&CO.R.ended)CO.R=null;coSetPrefs(o);renderCoach()}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='co-']");if(!b||state.tab!=="coach")return;const a=b.dataset.act;
+function coRangeCk(){const s=+($("#co-s")||{}).value||coPrefs().s,n=sInfo(s).count;let a1=+($("#co-a1")||{}).value||1,a2=+($("#co-a2")||{}).value||a1;
+  a1=Math.min(n,Math.max(1,a1));a2=Math.min(n,Math.max(a1,a2));return{s,a1,a2,n}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='co-']");if(!b||state.tab!=="coach")return;const a=b.dataset.act;const live=CO.R&&CO.R.live;
+  if(a==="co-shx"){coShut();return}
+  if(a==="co-w"){if(!live)coSheet(+b.dataset.a,+b.dataset.w);return}
   if(a==="co-intro"){lsSet("alibada.coachIntro",1);renderCoach()}
   else if(a==="co-load")coLoad();
   else if(a==="co-start"){CO.lastErr="";coStart()}
   else if(a==="co-stop")coStop();
+  else if(a==="co-lang")coPick({lang:b.dataset.v});
   else if(a==="co-mode")coPick({mode:b.dataset.v});
   else if(a==="co-pron")coPick({pron:b.checked});
+  else if(a==="co-bm")coToggleBm();
+  else if(a==="co-ptab"){CO.pickTab=b.dataset.v;CO.openPick=true;renderCoach()}
+  else if(a==="co-ck"){CO.openPick=false;coChoose(b.dataset.k,0)}
+  else if(a==="co-pgo"||a==="co-pone"||a==="co-pall"){const r=coRangeCk();CO.openPick=false;
+    coChoose(a==="co-pall"?"r:"+r.s+":1-"+r.n:a==="co-pone"?"r:"+r.s+":"+r.a1+"-"+r.a1:"r:"+r.s+":"+r.a1+"-"+r.a2,0)}
+  else if(a==="co-part")coGoPart(+b.dataset.i);
   else if(a==="co-again"){CO.R=null;renderCoach();window.scrollTo(0,0)}
-  else if(a==="co-next"){const P=coPrefs();const n=sInfo(P.s).count;const len=P.a2-P.a1+1;CO.R=null;coSetPrefs({a1:P.a2+1,a2:Math.min(n,P.a2+len)});renderCoach();window.scrollTo(0,0)}
-  else if(a==="co-go"){const el=document.getElementById("cw-"+b.dataset.a+"-"+b.dataset.w);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}}
-  else if(a==="co-redo"){const x=CU.s[b.dataset.id];if(x){CO.R=null;coSetPrefs({s:x.s,a1:x.a1,a2:x.a2,mode:x.m||"read"});renderCoach();window.scrollTo(0,0)}}
+  else if(a==="co-back")coBack();
+  else if(a==="co-pm"&&CO.R){const F=coFindings(CO.R).filter(f=>f.cert!=="unv");coPractise("mistakes",coAyahRanges(F.map(f=>f.a)))}
+  else if(a==="co-pf"&&CO.R){const F=coFindings(CO.R).filter(f=>f.cert!=="unv"&&f.code===b.dataset.c);coPractise("focus:"+b.dataset.c,coAyahRanges(F.map(f=>f.a)))}
+  else if(a==="co-pq"&&CO.PQ&&CO.PQ.q.length){const q=CO.PQ.q;CO.PQ.q=q.slice(1);CO.R=null;coSetPrefs({a1:q[0][0],a2:q[0][1]});renderCoach();window.scrollTo(0,0)}
+  else if(a==="co-pw"){const ay=+b.dataset.a;coShut();coPractise("word",[[ay,ay]])}
+  else if(a==="co-redo"){const x=CU.s[b.dataset.id];if(x){CO.R=null;coSetPrefs({mode:x.m||"read"});coChoose("r:"+x.s+":"+x.a1+"-"+x.a2,0);window.scrollTo(0,0)}}
   else if(a==="co-del"){delete CU.s[b.dataset.id];CU.del[b.dataset.id]=Date.now();coSave();renderCoach()}});
-document.addEventListener("change",e=>{const t=e.target;if(state.tab!=="coach"||!t.id||!t.id.startsWith("co-"))return;const P=coPrefs();
-  if(t.id==="co-s"){const s=+t.value;coPick({s,a1:1,a2:Math.min(sInfo(s).count,s===1?7:10)})}
-  else if(t.id==="co-a1"){const a1=+t.value||1;coPick({a1,a2:Math.max(a1,P.a2)})}
-  else if(t.id==="co-a2"){const a2=+t.value||P.a1;coPick({a2,a1:Math.min(P.a1,a2)})}});
-window.addEventListener("hashchange",()=>{if(!/^#coach/.test(location.hash)&&CO.R&&CO.R.live)coStop(true)});
+document.addEventListener("toggle",e=>{if(e.target&&e.target.classList&&e.target.classList.contains("co-choose"))CO.openPick=e.target.open},true);
+document.addEventListener("change",e=>{const t=e.target;if(state.tab!=="coach"||!t.id||!t.id.startsWith("co-"))return;
+  if(t.id==="co-s"){const s=+t.value,n=sInfo(s).count;const i1=$("#co-a1"),i2=$("#co-a2");if(i1){i1.value=1;i1.max=n}if(i2){i2.value=n;i2.max=n}}
+  else if(t.id==="co-a1"||t.id==="co-a2"){const r=coRangeCk();const i1=$("#co-a1"),i2=$("#co-a2");if(i1)i1.value=r.a1;if(i2)i2.value=r.a2}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&CO.sheet)coShut()});
+window.addEventListener("hashchange",()=>{coShut();if(!/^#coach/.test(location.hash)&&CO.R&&CO.R.live)coStop(true)});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&CO.R&&CO.R.live)coStop(true)});
 LXR.coach=()=>renderCoach();PAGES.push("coach");DEPTH.coach=1;
-window.__coach=()=>({st:CO.st,err:CO.err,R:CO.R&&{live:CO.R.live,ended:CO.R.ended,ok:Object.keys(CO.R.ok).length,chk:Object.values(CO.R.chk),counts:CO.words[CO.R.s]?coCounts(CO.R):null},CU,base:CO_BASE,info:CO.eng&&CO.eng.model});
+window.__coach=()=>({st:CO.st,err:CO.err,R:CO.R&&{live:CO.R.live,ended:CO.R.ended,ok:Object.keys(CO.R.ok).length,chk:Object.values(CO.R.chk),
+  findings:CO.words[CO.R.s]?coFindings(CO.R):null,counts:CO.words[CO.R.s]?coCounts(CO.R):null,cmp:CO.R.cmp||null},CU,base:CO_BASE,info:CO.eng&&CO.eng.model,
+  parts:CO.parts,PQ:CO.PQ,prefs:coPrefs()});
 
 route();checkAlarms();applyWake();if(NATIVE)nativeInit();initDb().then(()=>{if(!coll)ensureAwardStart()});
 })();
