@@ -2417,6 +2417,31 @@ html[data-lite] .rw-float.vis,html[data-lite] .mx.vis>.mx-sh::before,html[data-l
 .ex details,#ex-fast details{margin-top:10px}.ex summary,#ex-fast summary{cursor:pointer;font-weight:600;font-size:14px}.ex blockquote,#ex-fast blockquote{margin:10px 0 4px;padding:0 0 0 12px;border-left:3px solid var(--s-exc);font-size:14px;line-height:1.5}
 .ex-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.ex-row:last-child{border-bottom:0}.ex-row>div{display:flex;flex-direction:column;gap:2px;min-width:0}.ex-row small{color:var(--muted);font-size:13px;line-height:1.4}.ex-row .btn{flex:none}.ex-l{margin-top:8px}
 .ex-ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+/* ---------- store release: account deletion, community safety, about, get the app ---------- */
+.sf-sheet h2{margin:0 0 6px}.sf-sheet .note{margin:0 0 12px}.sf-sheet{max-height:92vh;overflow:auto}
+:root:not(#_) .sf-sheet.sf-sheet{background:var(--surf,var(--surface));-webkit-backdrop-filter:none;backdrop-filter:none}
+.sf-list{display:grid;gap:8px;margin:4px 0 0}.sf-list .btn{width:100%;text-align:left;min-height:48px}
+.sf-list label{display:flex;gap:12px;align-items:center;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.sf-list input[type=radio]{margin:0;width:20px;height:20px;flex:none;accent-color:var(--band)}
+.sf-sheet textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit}
+.sf-q{margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--s-late);background:var(--chip);border-radius:0 10px 10px 0;overflow-wrap:anywhere;font-size:14px}
+.sf-ul{margin:0 0 12px;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.btn.danger{color:var(--t-late);border-color:color-mix(in srgb,var(--s-late) 45%,var(--line))}
+.btn.danger.fill{background:#c4213f;color:#fff;border-color:#c4213f}
+.msg .mfoot{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.msg .mrep{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;min-width:36px;min-height:28px;margin:-2px -8px -2px 0;padding:0}
+.sf-more{border:0;background:none;color:var(--muted);font-size:22px;line-height:1;min-width:44px;min-height:44px;flex:none}
+.chathead .sf-more{margin-left:auto}.pbtns:has(.sf-more){grid-template-columns:1fr 1fr 44px}.pbtns .sf-more{border:1px solid var(--line);border-radius:12px}
+.ab-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.ab-row:last-child{border-bottom:0}.ab-row small{color:var(--muted);font-weight:500;text-align:right;min-width:0;overflow-wrap:anywhere}
+.ac-list{margin:0 0 12px;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.ga-chip{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:18px auto 4px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;min-height:44px}
+.ga-chip svg,.ga-b svg{width:18px;height:18px;flex:none}
+.ga-hero{text-align:center}.ga-hero~.card{margin-top:14px}.ga-hero img{width:84px;height:84px;border-radius:20px;margin:4px auto 10px;display:block}.ga-hero h2{margin:0 0 4px}
+.ga-b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;text-decoration:none;margin-top:12px}
+a.btn.primary.ga-b{color:var(--band-ink)}
+.ga-steps{margin:10px 0 0;padding-left:22px;display:grid;gap:8px;font-size:14px}
+.rp-row{border-top:1px solid var(--line);padding:12px 0}.rp-row:first-of-type{border-top:0}.rp-row p{margin:4px 0}
 </style>
 
 <div class="app">
@@ -2638,13 +2663,15 @@ async function doAuth(kind){if(authBusy)return;const v=id=>((document.getElement
   const err=m=>{const e=$("#au-err");if(e){e.textContent=m;e.hidden=!m}};err("");
   if(kind!=="reset"&&(!email||!pass)){err("Enter your email and password.");return}
   if(kind==="signup"&&!name){err("Enter your name.");return}
+  if(kind==="signup"&&!sfClean(name)){err(SF_NO);return}
   const pn=kind==="signup"?pnRead(true):null;if(pn&&pn.err){err(pn.err);return}
+  if(pn&&pn.dob&&pnAge(pn.dob,new Date())<13){err("Accounts are for people aged 13 and over. You can use Al Ibada without an account.");return}
   authBusy=true;const btn=$("#au-go");if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent="Please wait…"}
   try{if(kind==="reset"){if(!email){err("Enter your email first.");return}await fbPost("sendOobCode",{requestType:"PASSWORD_RESET",email});state.authMode="login";render();toast("Password reset email sent to "+email);return}
     let j=await fbPost(kind==="signup"?"signUp":"signInWithPassword",{email,password:pass,returnSecureToken:true});
     if(kind==="signup"){try{const u=await fbPost("update",{idToken:j.idToken,displayName:name,returnSecureToken:true});j=Object.assign(j,{displayName:name,idToken:u.idToken||j.idToken,refreshToken:u.refreshToken||j.refreshToken})}catch{}
       fbPost("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:j.idToken}).catch(()=>{})}
-    setAuth(j,name);if(pn)pnKeep(pn);state.pnD=null;await cloudSync(true);location.hash=lsGet("alibada.addq","")?"#community":"#profile";render();toast(kind==="signup"?"Welcome, "+(auth.name||"friend")+"! Your record now saves to your account.":"Logged in. Assalamu alaikum, "+(auth.name||auth.email)+"!")}
+    setAuth(j,name);if(pn){pnKeep(pn);setSetting({tos:TOS_V})}state.pnD=null;await cloudSync(true);location.hash=lsGet("alibada.addq","")?"#community":"#profile";render();toast(kind==="signup"?"Welcome, "+(auth.name||"friend")+"! Your record now saves to your account.":"Logged in. Assalamu alaikum, "+(auth.name||auth.email)+"!")}
   catch(e){err(authMsg(e))}
   finally{authBusy=false;const b=$("#au-go");if(b){b.disabled=false;if(b.dataset.t)b.textContent=b.dataset.t}}}
 function accountCard(){if(!FB_ON)return"";
@@ -2661,7 +2688,7 @@ function accountCard(){if(!FB_ON)return"";
     '<div class="field"><label for="f-au-email">Email</label><input id="f-au-email" type="email" autocomplete="email" inputmode="email"></div>'+
     (m!=="reset"?'<div class="field"><label for="f-au-pass">Password</label><input id="f-au-pass" type="password" minlength="6" autocomplete="'+(m==="signup"?"new-password":"current-password")+'"></div>':'')+(m==="signup"?pnFields(true):'')+
     '<p class="au-err" id="au-err" role="alert" hidden></p>'+
-    '<button class="btn primary" id="au-go" type="submit" style="width:100%;padding:12px">'+(m==="signup"?"Create account":m==="reset"?"Send reset link":"Log in")+'</button></form>'+
+    '<button class="btn primary" id="au-go" type="submit" style="width:100%;padding:12px">'+(m==="signup"?"Create account":m==="reset"?"Send reset link":"Log in")+'</button>'+(m==="signup"?legalLine():"")+'</form>'+
     (m==="login"?'<button class="pclear" style="margin-top:10px" data-act="au-mode" data-v="reset">Forgot password?</button>':m==="reset"?'<button class="pclear" style="margin-top:10px" data-act="au-mode" data-v="login">Back to log in</button>':'')+'</div>'}
 async function initDb(){
   if(FB_ON){if(auth)await cloudSync(true);return}
@@ -2761,18 +2788,43 @@ function setStatus(dateKey,pk,s){const jum=pAt(dateKey,pk).jum;
   if(Object.keys(day).length)state.logs[dateKey]=day;else delete state.logs[dateKey];
   markDirty("y"+dateKey.slice(0,4))}
 function setSetting(patch){Object.assign(state.settings,patch);timeCache.clear();markDirty("settings");scheduleNativeSoon()}
-/* ---------- Android app (Capacitor): real alarms that ring when the app is closed ---------- */
+/* ---------- Phone app (Capacitor, Android and iPhone): real alarms that ring when the app is closed ---------- */
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const Plug=n=>NATIVE&&window.Capacitor.Plugins?window.Capacitor.Plugins[n]:null;
+const PLAT=NATIVE?window.Capacitor.getPlatform():"web",IOS=PLAT==="ios";
+/* ---------- Phone features the web view lacks: sharing, saving files, location, the Back button, the system bars ---------- */
+function nativeShims(){const SH=Plug("Share"),FS=Plug("Filesystem"),GEO=Plug("Geolocation"),AP=Plug("App");
+  const def=(o,k,v)=>{try{Object.defineProperty(o,k,{configurable:true,value:v})}catch{}};
+  if(SH){def(navigator,"canShare",o=>!(o&&o.files));/* files go through a download link, see below */
+    def(navigator,"share",o=>SH.share({title:o.title||"",text:o.text||"",...(o.url?{url:o.url}:{})}).catch(e=>{throw/cancel/i.test(String(e&&e.message||e))?new DOMException("cancelled","AbortError"):e}))}
+  /* a download link in a web view does nothing: write the file, then open the phone's share sheet */
+  if(SH&&FS){const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.download&&/^(blob|data):/.test(this.href)){nativeSave(this.href,this.download);return}return click.call(this)}}
+  if(GEO)def(navigator,"geolocation",{getCurrentPosition(ok,no,o){o=o||{};GEO.getCurrentPosition({enableHighAccuracy:!!o.enableHighAccuracy,timeout:o.timeout||15000,maximumAge:o.maximumAge||0}).then(ok,e=>{const m=String(e&&e.message||e);no&&no({code:/denied|permission|authori[sz]/i.test(m)?1:/time/i.test(m)?3:2,message:m})})},watchPosition(){return 0},clearWatch(){}});
+  if(IOS){const v=document.querySelector("meta[name=viewport]");if(v)v.content+=",maximum-scale=1"}/* stops iOS zooming in when a field is tapped */
+  if(AP){AP.addListener("backButton",nativeBack);AP.getInfo().then(i=>{appVer=i.version+" ("+i.build+")";if(state.tab==="settings")render()}).catch(()=>{})}
+  try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>setTimeout(nativeBars,50))}catch{}}
+async function nativeSave(url,name){try{const b=await(await fetch(url)).blob();const w=await Plug("Filesystem").writeFile({path:name.replace(/[\\/:*?"<>|]+/g,"-"),data:await rwB64(b),directory:"CACHE"});await Plug("Share").share({title:name,files:[w.uri],dialogTitle:"Save or send the file"})}
+  catch(e){if(!/cancel/i.test(String(e&&e.message||e)))toast("Could not save the file")}}
+/* Android Back: close what is open on top first, then go back a page; on the dashboard, leave the app */
+function nativeBack(){const top=[...document.querySelectorAll(".scrim,.menu-scrim,[data-back]")].filter(x=>x.isConnected&&x.getClientRects().length).pop();
+  if(ringing){stopRing();return}
+  if(state.calOpen||CO.sheet||$(".rws,.rwc")){document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));return}
+  if(top){top.click();return}
+  if(state.tab==="home"){Plug("App").minimizeApp();return}
+  if((state.qNav||0)>1&&history.length>1)history.back();else location.hash="#home"}
+/* the strip behind the status bar is always dark, the bottom bar follows the theme */
+let barS="";
+function nativeBars(){if(!NATIVE)return;const B=Plug("SystemBars");if(!B)return;const c=(getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)||[255,255,255]).map(Number);const s=(c[0]*.3+c[1]*.59+c[2]*.11)<128?"DARK":"LIGHT";if(s===barS)return;barS=s;
+  B.setStyle({bar:"StatusBar",style:"DARK"}).catch(()=>{});if(!IOS)B.setStyle({bar:"NavigationBar",style:s}).catch(()=>{})}
 let nativeReady=false,schedT=null;
 async function nativeInit(){const LN=Plug("LocalNotifications");if(!LN)return;
-  try{let p=await LN.checkPermissions();if(p.display!=="granted")p=await LN.requestPermissions();
-    for(const k in SOUNDS)await LN.createChannel({id:chanOf(k),name:"Prayer alarms · "+SOUNDS[k].n,description:"Rings at each prayer time",importance:5,visibility:1,sound:k+".wav",vibration:true,lights:true,lightColor:"#E3B24A"});
+  try{let p=await LN.checkPermissions();if(p.display!=="granted")p=await LN.requestPermissions();state.notifOff=p.display!=="granted";
+    if(!IOS)for(const k in SOUNDS)await LN.createChannel({id:chanOf(k),name:"Prayer alarms · "+SOUNDS[k].n,description:"Rings at each prayer time",importance:5,visibility:1,sound:k+".wav",vibration:true,lights:true,lightColor:"#E3B24A"});
     await LN.registerActionTypes({types:[{id:"LOG",actions:[{id:"jamaah",title:"In Jamaah"},{id:"ontime",title:"On time"},{id:"late",title:"Late"}]},{id:"LOGJ",actions:[{id:"jamaah",title:"Prayed Jumu'ah"},{id:"ontime",title:"Prayed Dhuhr"},{id:"late",title:"Dhuhr, late"}]}]});
     LN.addListener("localNotificationActionPerformed",ev=>{const ex=(ev.notification&&ev.notification.extra)||{};const act=ev.actionId;if(ex.lib){location.hash="#library";return}if(!ex.k||!ex.p)return;
       if(SKEYS.includes(act)){setStatus(ex.k,ex.p,act);render();toast(pAt(ex.k,ex.p).n+": "+stName(ex.k,ex.p,act))}
       else if(ex.p!=="sunrise"){state.dayKey=ex.k;state.expanded=ex.p;if(location.hash!=="#today")location.hash="#today";else render()}});
-    try{const x=await LN.checkExactNotificationSetting();state.exactOff=!!(x&&x.exact_alarm&&x.exact_alarm!=="granted")}catch{}
+    if(!IOS)try{const x=await LN.checkExactNotificationSetting();state.exactOff=!!(x&&x.exact_alarm&&x.exact_alarm!=="granted")}catch{}
     nativeReady=true;await scheduleNative();if(state.tab==="settings")renderPrefs();
   }catch(e){console.log("Notification setup failed",e)}}
 const chanOf=k=>k==="chime"?"prayer_alarm":"prayer_"+k;const sndOf=()=>SOUNDS[state.settings.soundAlarm]?state.settings.soundAlarm:"chime";
@@ -2787,7 +2839,12 @@ async function scheduleNative(){const LN=Plug("LocalNotifications");if(!LN||!nat
           body:(sun?"Fajr time has ended. ":"")+fmtH(T[p.k])+" · "+S.city+(p.jum&&jmNote()?". "+jmNote():"")+(sun?"":". Tap a button to log it."),
           schedule:{at:new Date(at),allowWhileIdle:true},channelId:chanOf(sndOf()),sound:sndOf()+".wav",smallIcon:"ic_stat_alibada",iconColor:"#E3B24A",
           actionTypeId:sun?"":p.jum?"LOGJ":"LOG",extra:{k,p:p.k}})})}
-    list.push(...libNativeRem(now));if(list.length)await LN.schedule({notifications:list});
+    list.push(...libNativeRem(now));list.sort((a,b)=>a.schedule.at-b.schedule.at);
+    /* a phone keeps a limited number of waiting notifications (iPhone 64, Android 500): keep the next ones, then say when the alarms run out */
+    const max=IOS?60:400;const al=list.filter(n=>n.id<900);if(list.length>max)list.length=max;const last=list.filter(n=>n.id<900).pop();
+    if(last&&al.length)list.push({id:998,title:"Open Al Ibada to keep your alarms going",body:"This was the last prayer alarm saved on this phone. Open the app once and the next ones are set.",schedule:{at:new Date(+last.schedule.at+20*60000),allowWhileIdle:true},
+      channelId:chanOf("chime"),smallIcon:"ic_stat_alibada",iconColor:"#E3B24A",extra:{open:1}});
+    if(list.length)await LN.schedule({notifications:list});
   }catch(e){console.log("Scheduling failed",e)}}
 async function nativeTest(){const LN=Plug("LocalNotifications");if(!LN)return false;const np=nextPrayer();const p=np?np.p:PRAYERS[0];
   try{await LN.schedule({notifications:[{id:999,title:(p.jum?"Jumu'ah · Dhuhr time has begun":"Time for "+p.n)+" · "+p.ar,body:"This is a test alarm. Tap a button to try logging.",schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},
@@ -3087,10 +3144,10 @@ async function loadCommunity(force){if(!FB_ON||!auth||commBusy)return;if(!force&
     const friends=[];inc.concat(out).forEach(r=>{if(r.data.status!=="accepted")return;const other=r.data.from===me?r.data.to:r.data.from;
       if(!friends.some(f=>f.uid===other))friends.push({uid:other,name:r.data.from===me?r.data.toName:r.data.fromName,since:r.data.at,rid:r.id})});
     const stats={};await Promise.all(friends.map(async f=>{try{const s=await fsGet("stats/"+f.uid);if(s){stats[f.uid]=s;if(s.name)f.name=s.name}if(!(s&&s.hid))await lgFetch(f.uid,lgCur(),(s&&s.updated)||"-")}catch{}}));
-    comm={friends,stats,incoming:inc.filter(r=>r.data.status==="pending").map(r=>Object.assign({id:r.id},r.data)),outgoing:out.filter(r=>r.data.status==="pending").map(r=>Object.assign({id:r.id},r.data)),
-      chats:chats.map(c=>Object.assign({id:c.id},c.data)).sort((a,b)=>String(b.updated||"").localeCompare(String(a.updated||"")))};
+    await sfLoadBlocks();comm=sfFilter({friends,stats,incoming:inc.filter(r=>r.data.status==="pending").map(r=>Object.assign({id:r.id},r.data)),outgoing:out.filter(r=>r.data.status==="pending").map(r=>Object.assign({id:r.id},r.data)),
+      chats:chats.map(c=>Object.assign({id:c.id},c.data)).sort((a,b)=>String(b.updated||"").localeCompare(String(a.updated||"")))});
     commAt=Date.now();lsSet(COMM_LS,comm);lgPrune();rwSoon();
-    if(["community","profile","friend","league"].includes(state.tab)){const y=scrollY;render();scrollTo(0,y)}else updateDots()}
+    if(["community","profile","friend","league"].includes(state.tab)){const y=scrollY;render();scrollTo(0,y)}else{updateDots();/* a chat opened from a link: show the name once it is known */if(state.tab==="chat"&&comm.chats.some(c=>c.id===state.arg)&&!$(".chathead .sf-more")&&!($("#f-msg")||{}).value)renderChat()}}
   catch(e){if(state.tab==="community")toast(e.code===403?"Community needs the new database rules. Ask the app owner to publish them.":"Couldn't load your community")}
   finally{commBusy=false}}
 function unreadChats(){const rd=lsGet("alibada.read",{});return comm.chats.filter(c=>c.last&&c.last.by!==(auth&&auth.uid)&&String(c.last.at||"")>String(rd[c.id]||"")).length}
@@ -3121,11 +3178,11 @@ async function findFriend(){const inp=$("#f-fr-q");const q=((inp&&inp.value)||""
   if(!q){err("Enter a username, email or phone number.");return}const[col,key,kind]=lookupKind(q);if(col==="bad"){err(key);return}
   const btn=$("#fr-go");if(btn)btn.disabled=true;
   try{const e=await fsGet(col+"/"+key);if(!e||!e.uid){err("No Al Ibada account has that "+kind+" yet. Share your invite link with them.");return}
-    if(e.uid===auth.uid){err("That's you!");return}
+    if(e.uid===auth.uid){err("That's you!");return}if(sfIs(e.uid)){err("You blocked this person. You can unblock them on your Account page.");return}
     state.found={uid:e.uid,name:e.name||key,handle:e.handle||(kind==="username"?key:""),q};renderCommunity()}
   catch(x){err(x.code===403?"Finding friends needs the new database rules first.":"Couldn't search. Check your connection.")}
   finally{const b=$("#fr-go");if(b)b.disabled=false}}
-async function sendReq(uid,name){if(comm.friends.some(f=>f.uid===uid)){toast(name+" is already your friend");return}
+async function sendReq(uid,name){if(sfNeedTos(()=>sendReq(uid,name)))return;if(comm.friends.some(f=>f.uid===uid)){toast(name+" is already your friend");return}
   const inc=comm.incoming.find(r=>r.from===uid);if(inc){state.found=null;await acceptReq(inc.id);return}
   try{await fsSet("requests/"+auth.uid+"_"+uid,{from:auth.uid,to:uid,fromName:myName(),toName:name,status:"pending",at:new Date()},null,true);state.found=null;toast("Friend request sent to "+name);await loadCommunity(true);renderCommunity()}
   catch(x){toast(x.code===409?"You already sent "+name+" a request":"Couldn't send the request. Try again.")}}
@@ -3138,7 +3195,7 @@ async function setPhone(p){if(p===(auth.phone||""))return true;
   if(auth.phone)fsDel("phones/"+auth.phone).catch(()=>{});auth.phone=p||"";lsSet(AUTH_LS,auth);return true}
 async function saveProfile(){const v=id=>(($(id)||{}).value||"").trim();const n=v("#f-pname").slice(0,40),h=normHandle(v("#f-phandle")),ph=v("#f-pphone");
   const err=m=>{const e=$("#pe-err");if(e){e.textContent=m;e.hidden=!m}};err("");
-  if(!n){err("Enter your name.");return}if(!HANDLE_RE.test(h)){err("Usernames use 3 to 20 letters, numbers, dots or underscores.");return}
+  if(!n){err("Enter your name.");return}if(!sfClean(n)||!sfClean(h.replace(/[._]+/g," "))||!sfClean(h)){err(SF_NO);return}if(!HANDLE_RE.test(h)){err("Usernames use 3 to 20 letters, numbers, dots or underscores.");return}
   const p=ph?normPhone(ph):"";if(ph&&!p){err("Enter the phone number with its country code, like +971 50 123 4567.");return}
   const pn=pnRead();if(pn.err){err(pn.err);return}
   const b=$("#pe-go");if(b){b.disabled=true;b.textContent="Saving…"}
@@ -3156,7 +3213,7 @@ async function openDM(uid){const f=comm.friends.find(x=>x.uid===uid);const m=[au
   if(!comm.chats.some(c=>c.id===id)){try{await fsSet("chats/"+id,{type:"dm",members:m,names:{[auth.uid]:myName(),[uid]:(f&&f.name)||"Friend"},updated:new Date()},null,true)}catch(e){if(e.code!==409&&e.code!==400){toast("Couldn't start the chat");return}}
     comm.chats.unshift({id,type:"dm",members:m,names:{[auth.uid]:myName(),[uid]:(f&&f.name)||"Friend"}})}
   location.hash="#chat/"+id}
-async function createGroup(){const t=(($("#f-grp-title")||{}).value||"").trim();const sel=[...document.querySelectorAll("[data-grp]:checked")].map(x=>x.dataset.grp);
+async function createGroup(){const t=(($("#f-grp-title")||{}).value||"").trim();const sel=[...document.querySelectorAll("[data-grp]:checked")].map(x=>x.dataset.grp);if(sfNeedTos(createGroup))return;if(!sfClean(t)){toast(SF_NO);return}
   if(!t){toast("Give the group a name");return}if(!sel.length){toast("Pick at least one friend");return}
   const id="g"+rid();const names={[auth.uid]:myName()};sel.forEach(u=>{const f=comm.friends.find(x=>x.uid===u);names[u]=(f&&f.name)||"Friend"});
   try{await fsSet("chats/"+id,{type:"group",title:t.slice(0,60),members:[auth.uid].concat(sel),names,admin:auth.uid,updated:new Date(),last:{text:myName()+" created the group",by:auth.uid,name:myName(),at:new Date()}},null,true);
@@ -3164,9 +3221,9 @@ async function createGroup(){const t=(($("#f-grp-title")||{}).value||"").trim();
 async function loadMsgs(id){try{const r=await fsQuery("chats/"+id,"msgs",null,["at","DESCENDING"],80);chatMsgs[id]=r.map(m=>Object.assign({id:m.id},m.data)).reverse();
     const rd=lsGet("alibada.read",{});rd[id]=new Date().toISOString();lsSet("alibada.read",rd);if(state.tab==="chat"&&state.arg===id)renderMsgs(true);updateDots()}
   catch(e){if(state.tab==="chat"&&e.code===403)toast("You are not in this chat")}}
-async function sendMsg(){if(chatSending)return;const id=state.arg;const inp=$("#f-msg");const text=((inp&&inp.value)||"").trim().slice(0,2000);if(!text)return;chatSending=true;
+async function sendMsg(){if(chatSending)return;const id=state.arg;const inp=$("#f-msg");const text=((inp&&inp.value)||"").trim().slice(0,2000);if(!text||sfNeedTos(sendMsg))return;if(!sfClean(text)){toast(SF_NO);return}chatSending=true;
   const m={by:auth.uid,name:myName(),text,at:new Date()};(chatMsgs[id]=chatMsgs[id]||[]).push(Object.assign({id:"tmp",pending:true},m,{at:m.at.toISOString()}));inp.value="";renderMsgs(true);
-  try{await fsSet("chats/"+id+"/msgs/"+rid(),m,null,true);await fsSet("chats/"+id,{last:{text:text.slice(0,120),by:auth.uid,name:myName(),at:m.at},updated:m.at},["last","updated"]);await loadMsgs(id)}
+  try{const mid=rid();await fsSet("chats/"+id+"/msgs/"+mid,m,null,true);await fsSet("chats/"+id,{last:{mid,text:text.slice(0,120),by:auth.uid,name:myName(),at:m.at},updated:m.at},["last","updated"]);await loadMsgs(id)}
   catch{toast("Message not sent. Check your connection.");chatMsgs[id]=chatMsgs[id].filter(x=>x.id!=="tmp");inp.value=text;renderMsgs(true)}finally{chatSending=false}}
 
 /* ---------- avatars & page chrome ---------- */
@@ -3319,7 +3376,7 @@ function renderProfile(){const S=state.settings;const signed=FB_ON&&!!auth;const
       '<a class="bcell'+(bt.perfect?" on":"")+'" href="#medal/b-perfect"><span class="e">⭐</span><b>Perfect days</b><span class="num">× '+bt.perfect+'</span></a></div></div>';
     h+=awardCard()+trophyShelf()}
   else if(tab==="community"){
-    if(!signed)h+='<div class="card cta"><div class="cta-e">🤝</div><h2>Pray together with friends</h2><p class="note">Create a free account to add friends, see each other\'s progress and medals, and chat.</p>'+(FB_ON?'<a class="btn primary" href="#account">Log in or create account</a>':'<p class="note">Open the Al Ibada website or Android app to use the community.</p>')+'</div>';
+    if(!signed)h+='<div class="card cta"><div class="cta-e">🤝</div><h2>Pray together with friends</h2><p class="note">Create a free account to add friends, see each other\'s progress and medals, and chat.</p>'+(FB_ON?'<a class="btn primary" href="#account">Log in or create account</a>':'<p class="note">Open the Al Ibada website or phone app to use the community.</p>')+'</div>';
     else{const n=comm.incoming.length,u=unreadChats();
       h+='<a class="card commcard" href="#community"><div class="row between"><h3 style="margin:0">Community</h3><span class="qopen">Open ›</span></div>'+
         '<div class="avrow">'+(comm.friends.length?comm.friends.slice(0,6).map(f=>avatarHTML(f.name,f.uid,40,false)).join("")+(comm.friends.length>6?'<span class="more">+'+(comm.friends.length-6)+'</span>':''):'<span class="note">No friends yet. Add someone by their email.</span>')+'</div>'+
@@ -3333,18 +3390,18 @@ function renderProfile(){const S=state.settings;const signed=FB_ON&&!!auth;const
   h+='</div>';$("#view").innerHTML=h;updateDots();if(signed)loadCommunity()}
 /* ---------- Community page ---------- */
 function renderCommunity(){let h=pageHead("Community","profile");
-  if(!FB_ON||!auth){const inv=lsGet("alibada.addq","");$("#view").innerHTML=h+'<div class="card cta"><div class="cta-e">🤝</div><h2>'+(inv?esc(inv)+' invited you':'Log in to join')+'</h2><p class="note">'+(inv?'Create a free account or log in, and we\'ll take you straight to their friend request.':'Friends, leaderboards and chat need a free account.')+'</p>'+(FB_ON?'<a class="btn primary" href="#account">Log in or create account</a>':'<p class="note">Use the Al Ibada website or Android app for the community.</p>')+'</div>';return}
+  if(!FB_ON||!auth){const inv=lsGet("alibada.addq","");$("#view").innerHTML=h+'<div class="card cta"><div class="cta-e">🤝</div><h2>'+(inv?esc(inv)+' invited you':'Log in to join')+'</h2><p class="note">'+(inv?'Create a free account or log in, and we\'ll take you straight to their friend request.':'Friends, leaderboards and chat need a free account.')+'</p>'+(FB_ON?'<a class="btn primary" href="#account">Log in or create account</a>':'<p class="note">Use the Al Ibada website or phone app for the community.</p>')+'</div>';return}
   const F=state.found;
   h+='<div class="card"><h3>Add a friend</h3><form class="addfr" id="fr-form" novalidate><input id="f-fr-q" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Username, email or phone" aria-label="Friend\'s username, email or phone" value="'+esc(F?F.q:(state.addQ||""))+'"><button class="btn primary" id="fr-go" type="submit">Find</button></form>'+
     '<p class="au-err" id="fr-err" role="alert" hidden></p>'+
     (F?'<div class="found">'+avatarHTML(F.name,F.uid,48,true)+'<div class="frn"><b>'+esc(F.name)+'</b><span class="muted">'+(F.handle?"@"+esc(F.handle):"Al Ibada member")+'</span></div>'+
-      (comm.friends.some(f=>f.uid===F.uid)?'<span class="cp">Friends ✓</span>':comm.outgoing.some(r=>r.to===F.uid)?'<span class="cp">Request sent</span>':'<button class="btn primary sm" data-act="sendreq" data-u="'+esc(F.uid)+'" data-n="'+esc(F.name)+'">'+(comm.incoming.some(r=>r.from===F.uid)?"Accept":"Send request")+'</button>')+'</div>':'')+
+      (comm.friends.some(f=>f.uid===F.uid)?'<span class="cp">Friends ✓</span>':comm.outgoing.some(r=>r.to===F.uid)?'<span class="cp">Request sent</span>':'<button class="btn primary sm" data-act="sendreq" data-u="'+esc(F.uid)+'" data-n="'+esc(F.name)+'">'+(comm.incoming.some(r=>r.from===F.uid)?"Accept":"Send request")+'</button>')+'<button class="sf-more" data-act="sf-user" data-u="'+esc(F.uid)+'" data-n="'+esc(F.name||"")+'" aria-label="Report or block">⋯</button></div>':'')+
     '<p class="note" style="margin:8px 0 0">'+(auth.handle?'Your username is <b>@'+esc(auth.handle)+'</b>. ':'<a href="#profile" data-act="pedit-go" class="linkbtn">Choose a username</a> so friends can find you. ')+'<button class="linkbtn" data-act="share">Share my invite link</button></p></div>';
-  if(comm.incoming.length)h+='<div class="card"><h3>Friend requests</h3>'+comm.incoming.map(r=>'<div class="frrow">'+avatarHTML(r.fromName,r.from,44)+'<div class="frn"><b>'+esc(r.fromName||"Someone")+'</b><span class="muted">wants to be friends</span></div><button class="btn primary sm" data-act="accept" data-id="'+esc(r.id)+'">Accept</button><button class="btn sm" data-act="decline" data-id="'+esc(r.id)+'">Decline</button></div>').join("")+'</div>';
+  if(comm.incoming.length)h+='<div class="card"><h3>Friend requests</h3>'+comm.incoming.map(r=>'<div class="frrow">'+avatarHTML(r.fromName,r.from,44)+'<div class="frn"><b>'+esc(r.fromName||"Someone")+'</b><span class="muted">wants to be friends</span></div><button class="btn primary sm" data-act="accept" data-id="'+esc(r.id)+'">Accept</button><button class="btn sm" data-act="decline" data-id="'+esc(r.id)+'">Decline</button><button class="sf-more" data-act="sf-user" data-u="'+esc(r.from)+'" data-n="'+esc(r.fromName||"")+'" aria-label="Report or block">⋯</button></div>').join("")+'</div>';
   if(comm.outgoing.length)h+='<div class="card"><h3>Sent requests</h3>'+comm.outgoing.map(r=>'<div class="frrow">'+avatarHTML(r.toName,r.to,40)+'<div class="frn"><b>'+esc(r.toName)+'</b><span class="muted">waiting for them to accept</span></div><button class="btn sm" data-act="cancelreq" data-id="'+esc(r.id)+'">Cancel</button></div>').join("")+'</div>';
   h+=leaderboard();
   h+='<div class="card"><div class="row between" style="margin-bottom:6px"><h3 style="margin:0">Chats</h3>'+(comm.friends.length?'<button class="btn sm" data-act="newgroup">'+(state.newGroup?"Cancel":"+ New group")+'</button>':'')+'</div>';
-  if(state.newGroup)h+='<form class="grpform" id="grp-form"><input id="f-grp-title" maxlength="60" placeholder="Group name, e.g. Masjid friends" aria-label="Group name"><div class="grplist">'+comm.friends.map(f=>'<label class="grpitem">'+avatarHTML(f.name,f.uid,32)+'<span>'+esc(f.name)+'</span><input type="checkbox" data-grp="'+esc(f.uid)+'"></label>').join("")+'</div><button class="btn primary" type="submit" style="width:100%">Create group</button></form>';
+  if(state.newGroup)h+='<form class="grpform" id="grp-form"><input id="f-grp-title" maxlength="60" autocomplete="off" placeholder="Group name, e.g. Masjid friends" aria-label="Group name"><div class="grplist">'+comm.friends.map(f=>'<label class="grpitem">'+avatarHTML(f.name,f.uid,32)+'<span>'+esc(f.name)+'</span><input type="checkbox" data-grp="'+esc(f.uid)+'"></label>').join("")+'</div><button class="btn primary" type="submit" style="width:100%">Create group</button></form>';
   const rd=lsGet("alibada.read",{});
   h+=comm.chats.length?'<div class="chatlist">'+comm.chats.map(c=>{const other=c.type==="dm"?c.members.find(u=>u!==auth.uid):null;const title=c.type==="group"?c.title:((c.names||{})[other]||"Friend");
       const un=c.last&&c.last.by!==auth.uid&&String(c.last.at||"")>String(rd[c.id]||"");
@@ -3355,11 +3412,11 @@ function renderCommunity(){let h=pageHead("Community","profile");
 function renderFriend(){const uid=state.arg;const f=comm.friends.find(x=>x.uid===uid);let h=pageHead(esc((f&&f.name)||"Friend"),"community");
   if(!f){$("#view").innerHTML=h+'<div class="card"><p class="note" style="margin:0">This person is not in your friends list.</p></div>';return}
   const s=comm.stats[uid];
-  if(s&&s.hid){$("#view").innerHTML=h+'<div class="prof"><div class="prof-top">'+avatarHTML(f.name,uid,88,true)+'<div class="pbio"><b>'+esc(f.name)+'</b><span class="muted">'+esc(s.city||"")+'</span></div></div><div class="pbtns"><button class="btn primary" data-act="dm" data-u="'+esc(uid)+'">Message</button><button class="btn" data-act="unfriend" data-id="'+esc(f.rid)+'">Remove friend</button></div></div><div class="card"><p class="note" style="margin:0">'+esc(f.name)+' keeps prayer progress private.</p></div>';loadCommunity();return}
+  if(s&&s.hid){$("#view").innerHTML=h+'<div class="prof"><div class="prof-top">'+avatarHTML(f.name,uid,88,true)+'<div class="pbio"><b>'+esc(f.name)+'</b><span class="muted">'+esc(s.city||"")+'</span></div></div><div class="pbtns"><button class="btn primary" data-act="dm" data-u="'+esc(uid)+'">Message</button><button class="btn" data-act="unfriend" data-id="'+esc(f.rid)+'">Remove friend</button><button class="sf-more" data-act="sf-user" data-u="'+esc(uid)+'" data-n="'+esc(f.name||"")+'" aria-label="Report or block">⋯</button></div></div><div class="card"><p class="note" style="margin:0">'+esc(f.name)+' keeps prayer progress private.</p></div>';loadCommunity();return}
   const lw=lgFriend(f,lgCur());const fresh=!!(s&&s.updated&&RW.mon(RW.dayIn(Date.parse(s.updated),state.settings.tz))===lgCur());const wk=Object.assign({},fresh?s.week:{},{points:lw.pts,jamaah:lw.c.jamaah,ontime:lw.c.ontime,late:lw.c.late},fresh?{}:{missed:0});const md=(s&&s.medals)||{};
   h+='<div class="prof"><div class="prof-top">'+avatarHTML(f.name,uid,88,true)+'<div class="pstats"><div><b class="num">'+((s&&s.prayed)||0).toLocaleString()+'</b><span>prayers</span></div><div><b class="num">'+((s&&s.streak)||0)+'</b><span>day streak</span></div><div><b class="num">'+((md.gold||0)+(md.silver||0)+(md.bronze||0))+'</b><span>medals</span></div></div></div>'+
     '<div class="pbio"><b>'+esc(f.name)+'</b><span class="muted">'+esc((s&&s.city)||"")+(s&&s.updated?' · updated '+esc(ago(s.updated)):'')+'</span></div>'+
-    '<div class="pbtns"><button class="btn primary" data-act="dm" data-u="'+esc(uid)+'">Message</button><button class="btn" data-act="unfriend" data-id="'+esc(f.rid)+'">Remove friend</button></div></div>';
+    '<div class="pbtns"><button class="btn primary" data-act="dm" data-u="'+esc(uid)+'">Message</button><button class="btn" data-act="unfriend" data-id="'+esc(f.rid)+'">Remove friend</button><button class="sf-more" data-act="sf-user" data-u="'+esc(uid)+'" data-n="'+esc(f.name||"")+'" aria-label="Report or block">⋯</button></div></div>';
   if(!s){$("#view").innerHTML=h+'<div class="card"><p class="note" style="margin:0">'+esc(f.name)+' hasn\'t shared progress yet. It appears after they open the app.</p></div>';return}
   h+='<div class="card"><h3>This week <span class="muted num" style="font-weight:500">'+lgPeriod(lw)+'</span></h3><div class="row" style="gap:14px">'+medalSVG(wk.medal||"grow",64)+'<div><div class="headline"><b class="num">'+(wk.points||0)+'</b> <span class="muted">/ '+lw.max+' points</span></div><div class="note">'+(wk.medal&&wk.medal!=="grow"?"On track for "+MEDALS[wk.medal].n:"Growing")+(wk.perfect?" · ⭐ "+wk.perfect+" perfect day"+(wk.perfect>1?"s":""):"")+'</div></div></div>'+
     '<div class="tiles" style="margin-top:12px">'+STATUSES.map(st=>'<div class="tile s-'+st.k+'"><span class="n num">'+(wk[st.k]||0)+'</span><span class="l">'+st.n+'</span></div>').join("")+'</div>'+
@@ -3371,18 +3428,18 @@ function renderChat(){const id=state.arg;const c=comm.chats.find(x=>x.id===id);c
   const title=c?(c.type==="group"?c.title:((c.names||{})[other]||"Friend")):"Chat";
   const sub=c&&c.type==="group"?c.members.length+" members":other?'<a href="#friend/'+esc(other)+'">View profile</a>':"";
   $("#view").innerHTML='<div class="phead chathead"><a class="iconbtn" href="#community" aria-label="Back">‹</a>'+(c&&c.type==="group"?'<span class="av grp" style="--s:38px;--h:'+hue(id)+'"><span>👥</span></span>':avatarHTML(title,other,38))+
-    '<div style="min-width:0"><h2>'+esc(title)+'</h2><small class="muted">'+sub+'</small></div></div><div class="msgs" id="msgs"></div>'+
+    '<div style="min-width:0"><h2>'+esc(title)+'</h2><small class="muted">'+sub+'</small></div>'+(c?'<button class="sf-more" data-act="sf-chat" aria-label="Report'+(other?" or block":"")+'">⋯</button>':"")+'</div><div class="msgs" id="msgs"></div>'+
     '<form class="composer" id="msg-form"><input id="f-msg" maxlength="2000" autocomplete="off" placeholder="Message…" aria-label="Message"><button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>';
   renderMsgs(true);loadMsgs(id);clearInterval(chatPoll);chatPoll=setInterval(()=>{if(document.visibilityState==="visible"&&state.tab==="chat")loadMsgs(id)},4000)}
-function renderMsgs(scroll){const el=$("#msgs");if(!el)return;const id=state.arg;const list=chatMsgs[id];const c=comm.chats.find(x=>x.id===id);const grp=c&&c.type==="group";
+function renderMsgs(scroll){const el=$("#msgs");if(!el)return;const id=state.arg;const all=chatMsgs[id],list=all&&all.filter(m=>!sfIs(m.by));const c=comm.chats.find(x=>x.id===id);const grp=c&&c.type==="group";
   if(!list){el.innerHTML='<p class="note" style="text-align:center">Loading…</p>';return}
   if(!list.length){el.innerHTML='<div class="cta" style="padding:30px 10px"><div class="cta-e">👋</div><p class="note">Say Assalamu alaikum!</p></div>';return}
   let h='',lastDay='';list.forEach((m,i)=>{const d=new Date(m.at);const dk=d.toDateString();if(dk!==lastDay){lastDay=dk;h+='<div class="mday">'+esc(d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"}))+'</div>'}
     const mine=m.by===auth.uid;const showName=grp&&!mine&&(i===0||list[i-1].by!==m.by);
-    h+='<div class="msg'+(mine?" mine":"")+(m.pending?" pend":"")+'">'+(showName?'<b class="mn" style="color:hsl('+hue(m.by)+' 55% 45%)">'+esc(m.name)+'</b>':'')+'<span class="mt">'+esc(m.text)+'</span><small>'+esc(d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))+'</small></div>'});
+    h+='<div class="msg'+(mine?" mine":"")+(m.pending?" pend":"")+'">'+(showName?'<b class="mn" style="color:hsl('+hue(m.by)+' 55% 45%)">'+esc(m.name)+'</b>':'')+'<span class="mt">'+esc(m.text)+'</span><span class="mfoot"><small>'+esc(d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))+'</small>'+(mine?"":'<button class="mrep" data-act="sf-msg" data-id="'+esc(m.id)+'" aria-label="Report or block">⋯</button>')+'</span></div>'});
   const atBottom=innerHeight+scrollY>=document.documentElement.scrollHeight-80;el.innerHTML=h;if(scroll||atBottom)scrollTo(0,document.documentElement.scrollHeight)}
 function renderAccount(){let h=pageHead("Account","profile");
-  h+=FB_ON?accountCard()+pnCard():'<div class="card"><p class="note" style="margin:0">Accounts work on the Al Ibada website and Android app. This copy saves your record to your Claude account instead.</p></div>';
+  h+=FB_ON?accountCard()+pnCard()+acCard():'<div class="card"><p class="note" style="margin:0">Accounts work on the Al Ibada website and phone app. This copy saves your record to your Claude account instead.</p></div>';
   $("#view").innerHTML=h}
 /* ---------- sounds ---------- */
 const SOUNDS={chime:{n:"Chime",notes:[[587.33,0],[783.99,.45],[987.77,.9],[783.99,1.5]],type:"sine",dur:1.3},
@@ -3639,7 +3696,7 @@ function renderSummary(){
 
 const PALS=[["classic","Classic"],["emerald","Emerald"],["ocean","Ocean"],["plum","Plum"],["sand","Soft sand"],["contrast","High contrast"]];const PAL_SW={"classic": ["#0e1a2e", "#1b2d4a", "#e3b24a"], "emerald": ["#0b2a22", "#17614a", "#d9a93f"], "ocean": ["#0a2238", "#0f5f7c", "#3cc0d6"], "plum": ["#2a1336", "#5d2c72", "#ee9fbd"], "sand": ["#3b2a1a", "#7a5430", "#e2ab55"], "contrast": ["#000000", "#1a1a1a", "#9a6700"]};
 function applyLook(){const S=state.settings,R=document.documentElement;const pal=PAL_SW[S.palette]?S.palette:"classic";if(pal==="classic")delete R.dataset.palette;else R.dataset.palette=pal;
-  R.dataset.glass=S.glass!==false&&pal!=="contrast"?"1":"0";const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",PAL_SW[pal][0])}
+  R.dataset.glass=S.glass!==false&&pal!=="contrast"?"1":"0";const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",PAL_SW[pal][0]);if(NATIVE)setTimeout(nativeBars,0)}
 function lookCard(){const S=state.settings;const pal=PAL_SW[S.palette]?S.palette:"classic";const T=state.learn.p.theme||"";
   return '<div class="card" id="look"><h2>Appearance</h2><div class="field"><label>Colour theme</label><div class="pal">'+PALS.map(([k,n])=>'<button class="'+(pal===k?"on":"")+'" data-act="look-pal" data-v="'+k+'" aria-pressed="'+(pal===k)+'"><span class="sw3">'+PAL_SW[k].map(c=>'<i style="background:'+c+'"></i>').join("")+'</span>'+n+'</button>').join("")+'</div></div>'+
     '<div class="field"><label>Mode</label><div class="lseg sm">'+[["","Auto"],["light","Light"],["dark","Dark"]].map(([v,t])=>'<button class="'+(T===v?"on":"")+'" data-act="look-mode" data-v="'+v+'">'+t+'</button>').join("")+'</div></div>'+
@@ -3679,19 +3736,19 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
     '<div class="field" style="margin-top:12px"><label for="f-before">Ring</label><select id="f-before" data-set="alarmBefore">'+[[0,"At prayer time"],[5,"5 minutes before"],[10,"10 minutes before"],[15,"15 minutes before"],[30,"30 minutes before"]].map(([v,n])=>'<option value="'+v+'"'+(+S.alarmBefore===v?" selected":"")+'>'+n+'</option>').join("")+'</select></div>'+
     '<label class="toggle"><span>Keep screen on while open</span><input type="checkbox" id="f-awake" data-set="keepAwake"'+(S.keepAwake?" checked":"")+'></label>'+
     '<div class="btnrow" style="margin-top:12px"><button class="btn primary" data-act="test">Test alarm</button></div>'+
-    (NATIVE?(state.exactOff?'<div class="banner" style="margin-top:12px"><span>Allow exact alarms so each alarm rings right on time.</span><button class="btn" data-act="exact">Allow</button></div>':"")+
-      '<p class="note">Alarms ring as phone notifications with sound, even when the app is closed. Buttons on the alarm let you log the prayer straight away. Open the app at least once a month so the next alarms stay scheduled.</p>':
+    (NATIVE?(state.notifOff?'<div class="banner" style="margin-top:12px"><span>Notifications are off, so alarms can\'t ring. Turn them on for Al Ibada in your phone\'s settings.</span></div>':"")+(state.exactOff?'<div class="banner" style="margin-top:12px"><span>Allow exact alarms so each alarm rings right on time.</span><button class="btn" data-act="exact">Allow</button></div>':"")+
+      '<p class="note">Alarms ring as phone notifications with sound, even when the app is closed. Buttons on the alarm let you log the prayer straight away. Open the app at least once a '+(IOS?"week":"month")+' so the next alarms stay scheduled.</p>':
       '<p class="note">Alarms ring with sound and a full-screen reminder while this app is open on your phone or computer. For alarms when the app is closed, set your phone\'s clock alarms to the times above.</p>')+'</div>';
   h+=soundCard();
   const n=Object.keys(state.logs).length;
   h+='<div class="card"><h2>Your record</h2><div style="margin-bottom:10px">'+syncHTML().replace('id="sync" class="sync','class="sync').replace("<i></i>",'<i></i>')+'</div>'+
     '<p class="note" style="margin-top:0">'+n+' day'+(n===1?"":"s")+' logged. '+(auth?"Your record is saved to your Al Ibada account and on this device.":NATIVE?"Your record is saved on this phone. Create an account or download a backup to keep it safe.":coll?"Your record is saved to your Claude account, so it is the same on your phone and computer.":"Your record is saved in this browser.")+'</p>'+
-    '<div class="btnrow"><button class="btn" data-act="export">Download backup</button><label class="btn" for="f-import" style="display:inline-block">Restore backup</label><input type="file" id="f-import" accept="application/json,.json" hidden></div></div>';
+    '<div class="btnrow"><button class="btn" data-act="export">Download backup</button><label class="btn" for="f-import" style="display:inline-block">Restore backup</label><input type="file" id="f-import" accept="application/json,.json" hidden></div></div>'+aboutCard();
   $("#view").innerHTML=h}
 
 function render(){logRev++;setTimeout(maybeCelebrateWeek,600);applyLook();
-  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar","achievements","trophies","medal","league","medaladmin","users"].includes(T)?"profile":["today","excused","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","relief","reliefadmin","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
-  document.body.classList.toggle("no-band",T!=="today");document.body.classList.toggle("on-dash",T==="home");document.body.classList.toggle("wide",T==="home"||T==="summary"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["excused","alquran","dhikr","calendar","fasting","zakat","charity","relief","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin","achievements","trophies","medal","league","medaladmin","users"].includes(T));renderBand();
+  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar","achievements","trophies","medal","league","medaladmin","users","deleteaccount","reports"].includes(T)?"profile":["today","excused","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","relief","reliefadmin","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin","getapp"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
+  document.body.classList.toggle("no-band",T!=="today");document.body.classList.toggle("on-dash",T==="home");document.body.classList.toggle("wide",T==="home"||T==="summary"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["excused","alquran","dhikr","calendar","fasting","zakat","charity","relief","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin","achievements","trophies","medal","league","medaladmin","users","reports"].includes(T));renderBand();
   if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin"].includes(T))slStop();if(T!=="qibla")compStop();if(T!=="lread")rdClose();if(T!=="tafsir"&&T!=="qtopic"&&typeof tfIO!=="undefined"&&tfIO){tfIO.disconnect();tfIO=null}if(T!=="arabic")try{arA.pause()}catch{}
   if(T==="summary")renderSummary();else if(T==="settings")renderPrefs();else if(T==="qada")renderQada(state.qAnim);else if(T==="profile")renderProfile();else if(T==="account")renderAccount();
   else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else if(T==="learn")renderLearnHub();else if(LXR[T])LXR[T]();else if(LBR[T])LBR[T]();else if(T==="home")renderDash();else if(T==="ai")renderAI();else if(T==="alquran")renderAlQuran();else if(T==="dhikr")renderDhikr();else if(T==="tasbih")renderTasbih();else if(T==="calendar")renderCalendar();else if(T==="fasting")renderFasting();else if(T==="zakat")renderZakat();else if(T==="quran")renderQuran();else if(T==="read")renderReader();else if(T==="salah")renderSalah();else if(T==="lesson")renderLesson();else if(T==="practice")renderPractice();else if(T==="compare")renderCompare();else if(T==="madhhab")renderMadhhab();else if(T==="admin")renderAdmin();else if(T==="avatar")renderAvatar();else if(T==="knowledge")renderLearnSoon(T);else renderToday();state.qAnim=false;updateDots();
@@ -3700,8 +3757,9 @@ function render(){logRev++;setTimeout(maybeCelebrateWeek,600);applyLook();
 /* ---------- sheet & alarm layer ---------- */
 let ringing=null;
 function renderLayer(){const L=$("#layer");
+  if(state.sf&&!ringing){state.menu=false;L.innerHTML=sfSheet();return}
   if(state.menu&&!ringing){L.innerHTML='<div class="menu-scrim" data-act="menuclose"></div><nav class="menu" aria-label="Menu"><div class="mh">'+(FB_ON&&auth?avatarHTML(myName(),auth.uid,44)+'<div style="min-width:0"><b>'+esc(myName())+'</b><div class="muted" style="font-size:12px;overflow:hidden;text-overflow:ellipsis">'+esc(auth.email)+'</div></div>':'<b>Al Ibada <span style="color:var(--gold)">Namaz</span></b>')+'</div>'+
-    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#achievements"><span class="mi-e">🏅</span>My Achievements</a><a href="#league"><span class="mi-e">🏆</span>Weekly League</a><a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>'+(rlCanAdmin()?'<a href="#reliefadmin"><span class="mi-e">🤲</span>Relief admin</a>':'')+(slAdmin()?'<a href="#users"><span class="mi-e">👥</span>Users overview</a><a href="#admin"><span class="mi-e">🛠️</span>Content admin</a><a href="#libadmin"><span class="mi-e">📚</span>Library admin</a><a href="#medaladmin"><span class="mi-e">🏅</span>Medals admin</a>':slStaff()?'<a href="#admin"><span class="mi-e">📝</span>Review lessons</a>':'')+
+    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#achievements"><span class="mi-e">🏅</span>My Achievements</a><a href="#league"><span class="mi-e">🏆</span>Weekly League</a><a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>'+(gaOn()?'<a href="#getapp"><span class="mi-e">📱</span>Get the app</a>':"")+(rlCanAdmin()?'<a href="#reliefadmin"><span class="mi-e">🤲</span>Relief admin</a>':'')+(slAdmin()?'<a href="#users"><span class="mi-e">👥</span>Users overview</a><a href="#reports"><span class="mi-e">🚩</span>Reports'+(RP.open?' <span class="cp hot">'+RP.open+'</span>':"")+'</a><a href="#admin"><span class="mi-e">🛠️</span>Content admin</a><a href="#libadmin"><span class="mi-e">📚</span>Library admin</a><a href="#medaladmin"><span class="mi-e">🏅</span>Medals admin</a>':slStaff()?'<a href="#admin"><span class="mi-e">📝</span>Review lessons</a>':'')+
     (FB_ON?(auth?'<a href="#account"><span class="mi-e">👤</span>Account</a><button class="mi" data-act="au-out"><span class="mi-e">↩︎</span>Log out</button>':'<a href="#account"><span class="mi-e">🔑</span>Log in or create account</a>'):'')+'</nav>';return}
   if(ringing){const p=pAt(ringing.k,ringing.p);const s=(state.logs[ringing.k]||{})[p.k];const sun=p.k==="sunrise";
     L.innerHTML='<div class="alarm" role="alertdialog" aria-label="'+p.n+' alarm"><div class="pulse">'+bellSVG.replace("<svg",'<svg width="40" height="40" style="color:var(--gold)"')+'</div>'+
@@ -3835,7 +3893,7 @@ document.addEventListener("click",async e=>{if(state.menu&&e.target.closest(".me
     if(NATIVE){try{const FS=Plug("Filesystem"),SH=Plug("Share");const name="al-ibada-backup-"+keyOf(today0())+".json";
         const w=await FS.writeFile({path:name,data,directory:"CACHE",encoding:"utf8"});await SH.share({title:"Al Ibada backup",url:w.uri,dialogTitle:"Save or send your backup"})}
       catch(err){if(!/cancel/i.test(String(err&&err.message||err)))toast("Could not share the backup")}return}
-    if(!window.claude){try{const u=URL.createObjectURL(new Blob([data],{type:"application/json"}));const l=document.createElement("a");l.href=u;l.download="al-ibada-backup-"+keyOf(today0())+".json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Backup saved")}catch{toast("Could not save the backup")}return}
+    if(!window.claude){try{const u=URL.createObjectURL(new Blob([data],{type:"application/json"}));const l=document.createElement("a");l.href=u;l.download="al-ibada-backup-"+keyOf(today0())+".json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(!NATIVE)toast("Backup saved")}catch{toast("Could not save the backup")}return}
     try{const dl=await claude.use("downloads");if(!dl)throw 0;await dl.save({filename:"al-ibada-backup-"+keyOf(today0())+".json",data});toast("Backup saved")}
     catch(err){if(err&&err.code==="declined")return;try{await navigator.clipboard.writeText(data);toast("Download unavailable here. Backup copied instead")}catch{toast("Download is not available in this view")}}}
 });
@@ -3922,7 +3980,7 @@ function applyLearnRemote(data,merge){const R=normLearn(data);const L=state.lear
 function mergeStamped(a,b){const o=Object.assign({},a||{});for(const k in b||{}){if(!o[k]||(b[k].t||0)>(o[k].t||0))o[k]=b[k]}return o}
 function mergeRecent(a,b){const seen=new Set(),out=[];[...(a||[]),...(b||[])].sort((x,y)=>(y.t||0)-(x.t||0)).forEach(r=>{const k=r.m+r.n;if(!seen.has(k)&&out.length<6){seen.add(k);out.push(r)}});return out}
 function applyTheme(){const t=state.learn.p.theme;if(t)document.documentElement.dataset.theme=t;else if(document.documentElement.dataset.theme&&document.documentElement.dataset.alTheme)delete document.documentElement.dataset.theme;
-  if(t)document.documentElement.dataset.alTheme="1";else delete document.documentElement.dataset.alTheme}
+  if(t)document.documentElement.dataset.alTheme="1";else delete document.documentElement.dataset.alTheme;if(NATIVE)setTimeout(nativeBars,0)}
 
 /* data: cached in the Cache API so surahs read once also open offline */
 const qMem=new Map();
@@ -4608,7 +4666,7 @@ const notYet=mh=>'<div class="sl-na">This lesson has not yet been verified for t
 
 /* ---------- pages ---------- */
 function slTrSeg(){const T=state.learn.p.tr||"en";return'<div class="lseg sm sl-tr">'+[["en","English"],["ml","മലയാളം"],["both","Both"]].map(([v,t])=>'<button class="'+(T===v?"on":"")+'" data-act="sl-tr" data-v="'+v+'">'+t+'</button>').join("")+'</div>'}
-function slGate(title){if(FB_ON)return false;$("#view").innerHTML='<div class="learn">'+topbar("#learn",title)+'<div class="card"><p class="sl-p" style="margin-top:0">The Salah Academy loads scholar-reviewed lessons from the Al Ibada server, so it works in the Al Ibada website and Android app.</p><a class="btn primary sl-wide" href="https://hadiabidameri.github.io/al-ibada/app/" target="_blank" rel="noopener">Open the web app</a></div></div>';return true}
+function slGate(title){if(FB_ON)return false;$("#view").innerHTML='<div class="learn">'+topbar("#learn",title)+'<div class="card"><p class="sl-p" style="margin-top:0">The Salah Academy loads scholar-reviewed lessons from the Al Ibada server, so it works in the Al Ibada website and phone app.</p><a class="btn primary sl-wide" href="https://hadiabidameri.github.io/al-ibada/app/" target="_blank" rel="noopener">Open the web app</a></div></div>';return true}
 function slProg(){const S=SLs();const ids=lxSalahIds().filter(slAvail);const d=ids.filter(i=>S.done[i]).length;return{d,n:ids.length,p:ids.length?Math.round(d*100/ids.length):0}}
 
 function renderSalah(){if(slGate("Salah Academy"))return;slLoad();if(auth&&!state.slRoleAt){state.slRoleAt=1;slLoadRole().then(r=>{if(r)slLoadVersions().then(slRerender).catch(()=>{})})}
@@ -4725,7 +4783,7 @@ let slAd={busy:false,msg:"",roles:null,seed:null,imp:""};
 async function slAdLoad(force){if(slAd.busy)return;slAd.busy=true;try{await slLoadRole();if(slStaff()){await Promise.all([slLoadVersions(force),slLoad(true)]);if(slAdmin()&&(force||!slAd.roles))slAd.roles=await fsList("learn_roles")}slAd.msg=""}
   catch(e){slAd.msg="Couldn't load: "+(e.code===403?"permission denied. Have the new security rules been published?":e.message)}slAd.busy=false;if(state.tab==="admin")renderAdmin()}
 function renderAdmin(){const T=state.adTab||(slAdmin()?"lessons":"queue");const vid=state.arg;
-  if(!FB_ON){$("#view").innerHTML='<div class="learn sl">'+topbar("#profile","Content admin")+'<div class="card"><p class="sl-p" style="margin:0">Content admin works in the Al Ibada website and Android app.</p></div></div>';return}
+  if(!FB_ON){$("#view").innerHTML='<div class="learn sl">'+topbar("#profile","Content admin")+'<div class="card"><p class="sl-p" style="margin:0">Content admin works in the Al Ibada website and phone app.</p></div></div>';return}
   if(!auth){$("#view").innerHTML='<div class="learn sl">'+topbar("#profile","Content admin")+'<div class="card"><p class="sl-p" style="margin-top:0">Log in with your content-team account.</p><a class="btn primary sl-wide" href="#account">Log in</a></div></div>';return}
   if(!state.adLoaded||(slStaff()&&!slAd.busy&&Date.now()-SV.at>20000)){state.adLoaded=1;slAdLoad(true)}
   if(!slStaff()){$("#view").innerHTML='<div class="learn sl">'+topbar("#profile","Content admin")+'<div class="card">'+(slAd.busy?'<p class="sl-p">Checking your access…</p>':
@@ -5017,8 +5075,8 @@ function renderDash(){const art=artOn();document.body.classList.toggle("fx-still
     '<div class="dh-body"><div class="dh-hh"><div class="dh-hi">'+(hr<12?"Good morning":hr<17?"Good afternoon":"Good evening")+(signed?", "+esc(myName()):"")+'</div>'+
     '<div class="dh-dates"><span class="dl">'+esc(t.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+'</span><span class="ds">'+esc(t.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}))+'</span><span class="dh-h">'+esc(hStr(t))+' · <span dir="rtl" lang="ar">'+esc(hStr(t,true))+'</span></span></div></div>'+
     (np?dhMain(np,tk):'')+'</div></div>';
-  h+=pnNudge()+'<h2 class="dsh-t'+(art?' art':'')+'">Features</h2>'+(art?DDEFS:'')+'<div class="dgrid'+(art?' arts'+(artMoves()?'':' still'):'')+'">'+DASH.map(c=>'<a class="dcard dc-'+c.k+(art?' art':'')+'" href="'+c.h+'">'+(art?cardArt(c.k):'<span class="dc-ic">'+XI[c.k]+'</span>')+'<b>'+c.t+'</b><span class="dc-d">'+c.d+'</span>'+
-    (meta[c.k]?'<small class="dc-m">'+esc(meta[c.k])+'</small>':'')+'<span class="dc-go" aria-hidden="true">'+XI.go+'</span></a>').join("")+'</div>';
+  h+=rpNudge()+pnNudge()+'<h2 class="dsh-t'+(art?' art':'')+'">Features</h2>'+(art?DDEFS:'')+'<div class="dgrid'+(art?' arts'+(artMoves()?'':' still'):'')+'">'+DASH.map(c=>'<a class="dcard dc-'+c.k+(art?' art':'')+'" href="'+c.h+'">'+(art?cardArt(c.k):'<span class="dc-ic">'+XI[c.k]+'</span>')+'<b>'+c.t+'</b><span class="dc-d">'+c.d+'</span>'+
+    (meta[c.k]?'<small class="dc-m">'+esc(meta[c.k])+'</small>':'')+'<span class="dc-go" aria-hidden="true">'+XI.go+'</span></a>').join("")+'</div>'+gaChip();
   $("#view").innerHTML='<div class="dash">'+h+'</div>';dashWatch()}
 
 /* ---------- shared page pieces ---------- */
@@ -5027,7 +5085,7 @@ function fTile(o){const inner='<span class="ft-e">'+o.e+'</span><span class="ft-
   if(o.soon)return'<div class="ftile soon" aria-disabled="true">'+inner+'<em class="ft-soon">Coming soon</em></div>';
   if(o.act)return'<button class="ftile" data-act="'+o.act+'"'+(o.v?' data-v="'+o.v+'"':'')+'>'+inner+'<span class="ft-go">'+XI.go+'</span></button>';
   return'<a class="ftile" href="'+o.h+'"'+(o.x||'')+'>'+inner+'<span class="ft-go">'+XI.go+'</span></a>'}
-const fGroup=(t,tiles,note)=>'<section class="fgrp"><h3>'+t+'</h3><div class="fgrid">'+tiles.map(fTile).join("")+'</div>'+(note?'<p class="note">'+note+'</p>':'')+'</section>';
+const fGroup=(t,tiles,note)=>{if(NATIVE){tiles=tiles.filter(x=>!x.soon&&x.h!=="#knowledge");if(!tiles.length)return"";if(/coming soon/i.test(note||""))note=""}return'<section class="fgrp"><h3>'+t+'</h3><div class="fgrid">'+tiles.map(fTile).join("")+'</div>'+(note?'<p class="note">'+note+'</p>':'')+'</section>'};
 
 /* ---------- Salah Tracker extras (the page itself is the existing Today page) ---------- */
 function salahMoreHTML(){return fGroup("More for your Salah",[
@@ -5074,7 +5132,7 @@ function renderLearnIslam(){const read=totalRead();const pq=Math.floor(read*1000
 /* ---------- AI Islamic (placeholder only) ---------- */
 function renderAI(){$("#view").innerHTML='<div class="aip"><div class="ai-hero"><div class="ai-orb">'+XI.ai+'</div><h1>AI Islamic</h1><p>Your intelligent Islamic companion.</p></div>'+
   '<a class="card ai-feat" href="#coach"><span class="ai-fi">🎙️</span><span class="ai-fb"><b>Recitation Coach</b><small>Recite the Quran aloud and the coach checks every word, on your phone. Your voice is never recorded or sent.</small></span><span class="ai-fgo">›</span></a>'+
-  '<div class="card ai-note"><b>More coming</b><p>More AI-powered Islamic features will appear here once they are designed and checked, with clear sources for anything religious.</p></div></div>'}
+  (NATIVE?"":'<div class="card ai-note"><b>More coming</b><p>More AI-powered Islamic features will appear here once they are designed and checked, with clear sources for anything religious.</p></div>')+'</div>'}
 
 /* ---------- Dhikr & Dua ---------- */
 const TB_PRE=[{id:"sub",t:"SubhanAllah",ar:"سُبْحَانَ اللَّهِ",m:"Glory be to Allah"},{id:"ham",t:"Alhamdulillah",ar:"الْحَمْدُ لِلَّهِ",m:"All praise is for Allah"},
@@ -5253,7 +5311,7 @@ function renderZakat(){const z=zS();const C=zCalc();const cur=z.cur;
   h+='<div class="card zk"><h2>Deductions & liabilities</h2><div class="field"><label>Debts and bills due now, '+cur+'</label><input type="number" inputmode="decimal" min="0" step="any" data-z="debts" value="'+esc(z.debts||"")+'" placeholder="0"></div>'+
     '<label class="toggle"><span>Deduct these debts</span><input type="checkbox" data-z="debt"'+(z.debt?" checked":"")+'></label><p class="note">Scholars differ on whether debts reduce Zakat, and on long-term loans such as a mortgage. Many deduct only what is due now. Ask a scholar if you are unsure.</p></div>';
   h+='<div class="card zk"><h2>Hawl (one Hijri year)</h2><div class="field"><label>Date your wealth first reached the Nisab</label><input type="date" data-z="hawl" value="'+esc(z.hawl||"")+'"></div><div id="zk-hawl">'+zHawlHTML(C)+'</div>'+
-    '<div class="xrow" style="padding:6px 0 0"><div><b>Zakat due reminder</b><small class="muted">A reminder when your Hawl completes</small></div><em class="ft-soon">Coming soon</em></div></div>';
+    (NATIVE?"":'<div class="xrow" style="padding:6px 0 0"><div><b>Zakat due reminder</b><small class="muted">A reminder when your Hawl completes</small></div><em class="ft-soon">Coming soon</em></div>')+'</div>';
   h+='<div class="card zk-res" id="zk-res">'+zResHTML(C)+'</div>';
   h+='<p class="note" style="text-align:center">This calculator follows the choices you make above. It is a help, not a fatwa. For your own situation, please consult a qualified scholar.</p>'}
   $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
@@ -5326,8 +5384,8 @@ document.addEventListener("submit",e=>{const f=e.target.closest("form[data-form]
   else if(k==="z-pay"){const amt=xn(g("amt"));const d=g("d");if(!amt||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;zS().pay.push({id:xid(),amt,cur:g("cur"),d,to:g("to"),note:g("note")});xSave();renderZakat();toast("Payment saved")}});
 
 const PAGES=["add","home","ai","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","today","summary","profile","settings","account","qada","community","friend","chat","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","admin","avatar","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"];const DEPTH={library:1,books:2,hadith:2,tafsir:2,mylib:2,libsearch:2,libadmin:2,qtopic:3,book:3,lread:4,find:1,qibla:2,mosques:2,mosque:3,hajj:2,prophets:2,quiz:2,arabic:2,home:0,ai:0,today:1,alquran:1,dhikr:1,tasbih:2,calendar:1,fasting:1,zakat:1,charity:1,summary:0,learn:1,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2,quran:2,salah:2,knowledge:2,read:3,lesson:3,practice:4,compare:4,madhhab:3,admin:2,avatar:2};
-function route(){if(mauto.on)mautoStop();document.documentElement.classList.remove("mus-lock");if(state.tab==="read"&&qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}state.qNav=(state.qNav||0)+1;state.qCont=null;state.qAy=null;state.mp=null;let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";if(h==="alquran"){history.replaceState(null,"","#quran");h="quran"}if(h==="charity"){history.replaceState(null,"","#relief");h="relief"}
-  if(h==="add"){state.addQ=arg?"@"+arg:"";state.found=null;lsSet("alibada.addq",state.addQ);history.replaceState(null,"","#community");h="community"}
+function route(){if(mauto.on)mautoStop();state.sf=null;document.documentElement.classList.remove("mus-lock");if(state.tab==="read"&&qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}state.qNav=(state.qNav||0)+1;state.qCont=null;state.qAy=null;state.mp=null;let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";if(h==="alquran"){history.replaceState(null,"","#quran");h="quran"}if(h==="charity"){history.replaceState(null,"","#relief");h="relief"}
+  if(NATIVE&&h==="knowledge")h="learn";if(h==="add"){state.addQ=arg?"@"+arg:"";state.found=null;lsSet("alibada.addq",state.addQ);history.replaceState(null,"","#community");h="community"}
   if(h==="community"&&FB_ON&&auth){const q=lsGet("alibada.addq","");if(q){state.addQ=q;lsSet("alibada.addq","");setTimeout(()=>{const i=$("#f-fr-q");if(i){i.value=q;findFriend()}},300)}}
   if(h!=="community"){state.found=null;state.addQ=""}const prev=state.tab;const nt=PAGES.includes(h)?h:"home";
   if(nt==="qada"&&prev!=="qada"){state.qFrom=["profile","settings"].includes(prev)?"profile":prev==="today"?"today":"summary";state.qShow=14;state.qAnim=true}
@@ -5393,7 +5451,7 @@ function findRerender(){if(["find","qibla","mosques","mosque"].includes(state.ta
 function locLine(){if(!FL)return"";const ago=Math.round((Date.now()-FL.at)/60000);
   return'<p class="fd-loc">'+(FL.src==="gps"?"📍 Your location":FL.src==="city"?"🏙️ "+esc(FL.label||"Prayer-times city"):"🔎 "+esc(FL.label||"Searched place"))+' · '+FL.lat.toFixed(4)+', '+FL.lng.toFixed(4)+(FL.acc?' · ±'+fmtKm(FL.acc/1000):'')+
     ' · '+(ago<2?"just now":ago<60?ago+" min ago":ago<1440?Math.round(ago/60)+" h ago":Math.round(ago/1440)+" days ago")+'</p>'}
-function locErrHTML(){const e=F.err;if(!e)return"";const M={denied:["Location permission is off","Al Ibada can't see your location, so it can't work out the Qibla or find mosques near you. To allow it, open your browser's site settings (the lock or ⓘ icon next to the address) and set Location to Allow, then try again. On a phone, also check that Location is switched on for your browser in the phone's settings."],
+function locErrHTML(){const e=F.err;if(!e)return"";const M={denied:["Location permission is off","Al Ibada can't see your location, so it can't work out the Qibla or find mosques near you. "+(NATIVE?"To allow it, open your phone's settings, choose Al Ibada, then Location, and allow it. Then try again.":"To allow it, open your browser's site settings (the lock or ⓘ icon next to the address) and set Location to Allow, then try again. On a phone, also check that Location is switched on for your browser in the phone's settings.")],
   nogeo:["Location isn't available on this device","This browser doesn't offer location. You can still use your prayer-times city or search for a place below."],
   timeout:["Finding your location took too long","Move near a window or outdoors, check that Location is on, and try again."],
   unavail:["Your location couldn't be found","Check that Location (GPS) is switched on and try again, or use your prayer-times city instead."]}[e];
@@ -5933,7 +5991,7 @@ function lxAdOpts(){let o="";for(const m in LXM)for(const sec in LXM[m].secs)o+=
    grader). Tafsir = spa5k/tafsir_api (same pinned version as the Quran reader). Topics = a word index built from the
    Quranic Arabic Corpus. Personal data (progress, bookmarks, notes, highlights, goals) = users/{uid}/docs/library. */
 /* the website the Library files come from: the site this app is served from, else the public website (Android app, artifact) */
-const LIB_SITE=(()=>{try{const m=/^https?:$/.test(location.protocol)&&location.pathname.match(/^(.*\/)app\/(index\.html)?$/);if(m)return location.origin+m[1]}catch{}return"https://hadiabidameri.github.io/al-ibada/"})();
+const LIB_SITE=(()=>{try{if(/^(https?|capacitor):$/.test(location.protocol)&&/\/app\/(index\.html)?$/.test(location.pathname))return new URL("../",location.href.split("#")[0]).href}catch{}return"https://hadiabidameri.github.io/al-ibada/"})();
 const LIB_HAD=["https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/","https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/"];
 const LIB_QT=["https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/","https://raw.githubusercontent.com/fawazahmed0/quran-api/1/editions/"];
 const LIB_PAGES=["library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"];
@@ -6105,7 +6163,7 @@ function libFmtSize(b){if(!b)return"";if(b<1024)return b+" B";if(b<1048576)retur
 function libAgo(t){const d=Math.round((Date.now()-t)/864e5);return d<=0?"today":d===1?"yesterday":d<30?d+" days ago":new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
 async function libShare(title,text,url){try{if(navigator.share){await navigator.share({title,text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText([text,url].filter(Boolean).join("\n"));toast("Copied to share")}catch{toast("Sharing isn't available on this device")}}
-const libAppUrl=h=>LIB_SITE+"app/"+h;
+const libAppUrl=h=>(NATIVE?SITE_URL:LIB_SITE)+"app/"+h;
 
 
 /* ---------- Library home ---------- */
@@ -7358,7 +7416,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^
    Adding a book creates a draft edition with its licence and source filled in and every review check unticked.
    Nothing becomes public until an admin checks the book in the editor and publishes it. ---------- */
 const ST={idx:null,err:"",busy:false,loading:false,sel:{},prog:"",msg:"",lang:""};
-const ST_URL=()=>LIB_SITE+"library/starter/";
+const ST_URL=()=>(NATIVE?SITE_URL:LIB_SITE)+"library/starter/";
 async function stLoad(){if(ST.idx||ST.loading)return;ST.loading=true;ST.err="";
   try{const r=await fetch(ST_URL()+"index.json",{cache:"no-cache"});if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();if(!j||!Array.isArray(j.books))throw new Error("the list is damaged");ST.idx=j}
   catch(e){ST.err="Couldn't load the starter list"+(navigator.onLine===false?" because you're offline.":": "+(e.message||e))}
@@ -7435,7 +7493,7 @@ window.__lib=()=>({LU:JSON.parse(JSON.stringify(LU)),eds:Object.keys(LIB.eds),al
    orange = possible tajweed, blue = pronunciation, purple = melody, grey = unable to verify. Red only when confirmed.
    Explanation texts are DRAFTS until a teacher reviews them: only the content team sees them (Hadi, 2026-12-20). */
 const CO_ABS="https://hadiabidameri.github.io/al-ibada/vendor/tilawa/";
-const CO_BASE=(/^https?:$/.test(location.protocol)&&/\/app\/(index\.html)?$/.test(location.pathname))?new URL("../vendor/tilawa/",location.href).href:CO_ABS;
+const CO_BASE=(/^(https?|capacitor):$/.test(location.protocol)&&/\/app\/(index\.html)?$/.test(location.pathname))?new URL("../vendor/tilawa/",location.href).href:CO_ABS;
 const CO_MB=27,CO_PART=120;
 const CO_MEM=["wrong_word","omitted_word","added_word","skipped_passage"];
 const CO_TAJ=["madd_natural","missing_shadda","ghunna","qalqalah","tafkheem"];
@@ -7448,12 +7506,12 @@ Object.assign(CO_I.S,{
   privacy_web:["Everything is checked on this device. Your voice is never recorded, saved or sent anywhere, and Tilawa sends no usage data. Internet is needed once to download the coach (about 27 MB); after that it works offline.",
     "എല്ലാം ഈ ഉപകരണത്തിൽ തന്നെ പരിശോധിക്കുന്നു. നിങ്ങളുടെ ശബ്ദം ഒരിക്കലും റെക്കോർഡ് ചെയ്യുകയോ സൂക്ഷിക്കുകയോ അയയ്ക്കുകയോ ഇല്ല; Tilawa ഉപയോഗ വിവരങ്ങൾ അയയ്ക്കുന്നില്ല. പരിശീലകനെ (ഏകദേശം 27 MB) ഡൗൺലോഡ് ചെയ്യാൻ ഒരിക്കൽ ഇന്റർനെറ്റ് വേണം; അതിനുശേഷം ഓഫ്‌ലൈനായി പ്രവർത്തിക്കും.",
     "يُفحَص كل شيء على هذا الجهاز. لا يُسجَّل صوتك ولا يُحفَظ ولا يُرسَل إلى أي مكان، ولا يرسل Tilawa أي بيانات استخدام. يلزم الإنترنت مرة واحدة لتنزيل المدرب (نحو 27 ميغابايت)، ثم يعمل دون اتصال."],
-  rules_tf_web:["Madd lengths (Muttasil, Munfasil, Lazim): measured by TajweedFormer in the Android app only, being tested before they are shown",
-    "മദ്ദ് നീളങ്ങൾ (മുത്തസിൽ, മുൻഫസിൽ, ലാസിം): Android ആപ്പിൽ മാത്രം TajweedFormer അളക്കുന്നു; കാണിക്കുന്നതിന് മുമ്പ് പരിശോധിക്കുന്നു",
-    "أطوال المدود (المتصل، المنفصل، اللازم): يقيسها TajweedFormer في تطبيق Android فقط، وتُختبَر قبل عرضها"],
-  tf_web:["Letter-by-letter checks by TajweedFormer are in the Android app only. Here, pronunciation and tajweed notes come from Tilawa's experimental checks.",
-    "TajweedFormer-ന്റെ അക്ഷരം തോറുമുള്ള പരിശോധന Android ആപ്പിൽ മാത്രം. ഇവിടെ ഉച്ചാരണ, തജ്‌വീദ് കുറിപ്പുകൾ Tilawa-യുടെ പരീക്ഷണ പരിശോധനകളിൽ നിന്നാണ്.",
-    "فحص TajweedFormer حرفًا بحرف موجود في تطبيق Android فقط. هنا تأتي ملاحظات النطق والتجويد من فحوص Tilawa التجريبية."],
+  rules_tf_web:["Madd lengths (Muttasil, Munfasil, Lazim): not checked yet",
+    "മദ്ദ് നീളങ്ങൾ (മുത്തസിൽ, മുൻഫസിൽ, ലാസിം): ഇതുവരെ പരിശോധിക്കുന്നില്ല",
+    "أطوال المدود (المتصل، المنفصل، اللازم): لا تُفحَص بعد"],
+  tf_web:["Pronunciation and tajweed notes come from Tilawa's experimental checks.",
+    "ഉച്ചാരണ, തജ്‌വീദ് കുറിപ്പുകൾ Tilawa-യുടെ പരീക്ഷണ പരിശോധനകളിൽ നിന്നാണ്.",
+    "تأتي ملاحظات النطق والتجويد من فحوص Tilawa التجريبية."],
   pron_off:["Pronunciation and tajweed checks were off for this take. They are experimental; you can turn them on above.","ഈ ശ്രമത്തിൽ ഉച്ചാരണ, തജ്‌വീദ് പരിശോധനകൾ ഓഫായിരുന്നു. അവ പരീക്ഷണാത്മകമാണ്; മുകളിൽ ഓണാക്കാം.","كانت فحوص النطق والتجويد متوقفة في هذه المحاولة. إنها تجريبية، ويمكنك تشغيلها في الأعلى."],
   checks:["Pronunciation and tajweed checks","ഉച്ചാരണ, തജ്‌വീദ് പരിശോധനകൾ","فحوص النطق والتجويد"],
   checks_sub:["Experimental: never shown in red. Ask a teacher before changing how you recite.","പരീക്ഷണാത്മകം: ഒരിക്കലും ചുവപ്പിൽ കാണിക്കില്ല. പാരായണ രീതി മാറ്റുന്നതിന് മുമ്പ് ഒരു അധ്യാപകനോട് ചോദിക്കുക.","تجريبية: لا تظهر بالأحمر أبدًا. اسأل معلّمًا قبل أن تغيّر طريقة تلاوتك."],
@@ -7534,7 +7592,7 @@ function coSignedOut(){CU=coNormU(null);lsSet(COU_LS,CU)}
 async function coIsCached(){if(CO.cached!=null)return CO.cached;try{const c=await caches.open("tilawa-models");const ks=await c.keys();CO.cached=ks.some(r=>/tilawa-v3-lite/.test(r.url))}catch{CO.cached=false}return CO.cached}
 async function coLoad(){if(CO.st==="ready"||CO.st==="loading")return;CO.st="loading";CO.p=0;CO.stage="code";CO.err="";coPaint();
   try{if(!CO.mod)CO.mod=await import(CO_BASE+"tilawa-web.mjs");
-    CO.eng=await CO.mod.createTilawa({assetBase:CO_BASE+"v3/",tier:"lite",wasmPaths:CO_BASE+"v3/runtime/ort/1.30.0/",telemetry:false,
+    CO.eng=await CO.mod.createTilawa({assetBase:(NATIVE?CO_ABS:CO_BASE)+"v3/",tier:"lite",wasmPaths:CO_BASE+"v3/runtime/ort/1.30.0/",telemetry:false,
       onProgress:p=>{CO.stage=p.stage;CO.p=p.stage==="model"?p.fraction:p.stage==="reference"?p.fraction:1;coPaintLoad()}});
     CO.st="ready";CO.cached=true}
   catch(e){CO.st="error";CO.err=String(e&&e.message||e);console.warn("coach load",e)}
@@ -7686,7 +7744,7 @@ function renderCoach(){const P=coPrefs();const R=CO.R&&(CO.R.live||CO.R.ended)&&
   if(CO.PQ)h+='<div class="card co-pq"><b>'+coT("practising")+': '+coRef(P.s,P.a1,P.a2)+'</b><small>'+coModeName(CO.PQ.m)+'</small><button class="btn sm" data-act="co-back"'+(live?" disabled":"")+'>'+coT("whole_passage")+'</button></div>';
   else h+=coPickHTML(P,live);
   /* Listen: needs the Qari's reference recording, which has not been added yet */
-  h+='<div class="card co-listen"><b>'+coT("listen")+'</b><p class="note">'+coT("no_reference")+'</p></div>';
+  if(!NATIVE)h+='<div class="card co-listen"><b>'+coT("listen")+'</b><p class="note">'+coT("no_reference")+'</p></div>';
   /* engine + start */
   if(CO.st==="ready"){h+=live?'<div class="co-ctl"><div id="co-bar" class="co-bar"></div><button class="btn primary co-go stop" data-act="co-stop">'+coT("finish")+'</button></div>':
       '<div class="co-ctl"><button class="btn primary co-go" data-act="co-start">🎙️ '+coT("start_reciting")+'</button></div>'}
@@ -7918,7 +7976,7 @@ async function rlLoadRole(force){if(!FB_ON||!auth){rlRole=null;return null}if(!f
   lsSet("alibada.rrole",rlRole);return rlRole}
 function rlSignedOut(){rlRole=null;lsSet("alibada.rrole",null);RL.all=null;RL.mine=null}
 function rlRerender(){if(state.tab==="home"){renderDash();return}if(typeof libRerender==="function")libRerender();else render()}
-function rlDashMeta(){return"Al Ihsan Relief"+(rlLive()?"":" · Preview")}
+function rlDashMeta(){return"Al Ihsan Relief"+(rlLive()||NATIVE?"":" · Preview")}
 
 /* ---------- shared pieces ---------- */
 const rlEmpty=(ic,t,d,extra)=>'<div class="rf-empty"><span class="rf-empty-ic" aria-hidden="true">'+ic+'</span><b>'+t+'</b>'+(d?'<p>'+d+'</p>':'')+(extra||'')+'</div>';
@@ -7926,9 +7984,9 @@ const rlStChip=s=>{const x=RL_ST[s]||["Unknown",""];return'<span class="rf-st rf
 const rlDChip=s=>{const x=RL_DST[s]||[s||"Unknown","muted"];return'<span class="rf-ds rf-ds-'+x[1]+'">'+x[0]+'</span>'};
 function rlLoading(){return'<div class="rload sm"><span class="spin"></span>Loading…</div>'}
 function rlNoteErr(){return RL.err&&RL.tried?'<p class="note rf-warn" role="status">We couldn\'t load the latest information. '+(RL.at?'Showing what was saved on this device.':'Please check your connection and try again.')+'</p>':''}
-function rlPreviewBar(){if(rlLive())return"";return'<div class="rf-pv" role="note"><span aria-hidden="true">'+RL_IC.lock+'</span><div><b>Preview: donations are not open yet</b><span>Al Ihsan Relief will accept contributions only after the required permissions and payment approvals are confirmed. No money can be given or taken in the app until then.</span></div></div>'}
+function rlPreviewBar(){if(rlLive())return"";if(NATIVE)return'<p class="note" style="margin:0">This page is for information. No money is collected in the app.</p>';return'<div class="rf-pv" role="note"><span aria-hidden="true">'+RL_IC.lock+'</span><div><b>Preview: donations are not open yet</b><span>Al Ihsan Relief will accept contributions only after the required permissions and payment approvals are confirmed. No money can be given or taken in the app until then.</span></div></div>'}
 function rlHero(){return'<section class="rf-hero">'+RL_HERO+'<div class="rf-hero-in"><div class="rf-ar" lang="ar" dir="rtl">الإحسان</div><div class="rf-name">AL IHSAN RELIEF</div><div class="rf-cat">Humanitarian Initiative</div>'+
-  '<div class="rf-tag">Compassion in Action.</div>'+(rlLive()?'':'<span class="rf-mode">Preview</span>')+'</div></section>'}
+  '<div class="rf-tag">Compassion in Action.</div>'+(rlLive()||NATIVE?'':'<span class="rf-mode">Preview</span>')+'</div></section>'}
 function rlPrjStatus(cat){const L=rlPubPrj().filter(p=>p.cat===cat);if(!L.length)return{txt:"No projects yet",cls:"none",n:0};
   const by=k=>L.filter(p=>p.status===k).length;const parts=[];["active","verifying","planned","paused","completed"].forEach(k=>{const n=by(k);if(n)parts.push(n+" "+RL_ST[k][0].toLowerCase())});
   return{txt:parts.join(" · ")||L.length+" projects",cls:by("active")?"active":by("completed")?"completed":"planned",n:L.length,acc:L.filter(rlAccepting)}}
@@ -7953,12 +8011,12 @@ const RL_DEFN='<dl class="rf-defs-l"><div><dt>Received</dt><dd>Money successfull
 const RL_NOREP='Financial reports will be published when verified information becomes available.';
 
 /* ---------- pages ---------- */
-function renderRelief(){const a=rlArgs();const sub=a[0]||"";if(FB_ON)rlLoad();if(FB_ON&&auth&&!rlRoleAt)rlLoadRole().then(()=>{if(rlMgr()&&state.tab==="relief")rlRerender()});
+function renderRelief(){const a=rlArgs();if(NATIVE&&a[0]==="give"){a[0]="";history.replaceState(null,"","#relief")}const sub=a[0]||"";if(FB_ON)rlLoad();if(FB_ON&&auth&&!rlRoleAt)rlLoadRole().then(()=>{if(rlMgr()&&state.tab==="relief")rlRerender()});
   document.body.classList.toggle("wide",!sub);document.body.classList.toggle("mid",!!sub);
   const V=$("#view");let h;
   if(sub==="a")h=rlActPage(a[1]);else if(sub==="p")h=rlPrjPage(a[1]);else if(sub==="give")h=rlGivePage(a[1]||"");else if(sub==="done")h=rlDonePage(a[1]);
   else if(sub==="reports")h=rlReportsPage(a[1]);else if(sub==="mine")h=rlMinePage();else if(sub==="notes")h=rlNotesPage();else if(sub==="privacy")h=rlPrivacyPage();else h=rlHome();
-  V.innerHTML=RL_DEFS+'<div class="fpage rf">'+h+'</div>'}
+  V.innerHTML=RL_DEFS+'<div class="fpage rf">'+(NATIVE?h.replace(/href="#relief\/give/g,'target="_blank" rel="noopener" href="'+SITE_URL+'app/#relief/give'):h)+'</div>'}
 
 function rlHome(){const C=rlCfg();const live=rlLive();const signed=FB_ON&&!!auth;const R=RL.reports.filter(r=>!r.withdrawn)[0];
   let h=topbar("#home","<b>Al Ihsan Relief</b>")+rlHero();
@@ -7979,10 +8037,10 @@ function rlHome(){const C=rlCfg();const live=rlLive();const signed=FB_ON&&!!auth
   else h+=rlEmpty(RL_IC.chart,"No reports yet",RL_NOREP)+'<div class="rf-tiles rf-tiles-0">'+["Received","Allocated","Spent","Remaining"].map(t=>'<div class="rf-tile"><small>'+t+'</small><b>—</b></div>').join("")+'</div>';
   h+=RL_DEFN+'<a class="btn rf-wide" href="#relief/reports">Open transparency reports</a></div></section>';
   /* give */
-  h+='<section class="rf-sec"><div class="card rf-givebox"><div><h2>Make a voluntary contribution</h2>'+(live?'<p>Choose an amount and a project. You will see every fee before you confirm, and you can give anonymously.</p>':
+  h+='<section class="rf-sec">'+(NATIVE&&!live?'':'<div class="card rf-givebox"><div><h2>Make a voluntary contribution</h2>'+(live?'<p>Choose an amount and a project. You will see every fee before you confirm, and you can give anonymously.</p>':
     '<p>Donations are not open yet. You can look at how giving will work: nothing is charged and nothing is saved.</p>')+'</div>'+
-    '<a class="btn primary rf-givebtn" href="#relief/give">'+(live?"Donate":"Preview the donation form")+'</a></div>'+
-    '<div class="rf-links"><a class="ftile" href="#relief/mine"><span class="ft-e" aria-hidden="true">🧾</span><span class="ft-b"><b>My donations</b><small>'+(signed?"History and receipts":"Log in to see your history and receipts")+'</small></span></a>'+
+    '<a class="btn primary rf-givebtn" href="#relief/give">'+(live?"Donate":"Preview the donation form")+'</a></div>')+
+    '<div class="rf-links">'+(NATIVE&&!live?'':'<a class="ftile" href="#relief/mine"><span class="ft-e" aria-hidden="true">🧾</span><span class="ft-b"><b>My donations</b><small>'+(signed?"History and receipts":"Log in to see your history and receipts")+'</small></span></a>')+
     '<a class="ftile" href="#relief/privacy"><span class="ft-e" aria-hidden="true">🔒</span><span class="ft-b"><b>Privacy</b><small>How donor information is used</small></span></a>'+
     (chS().recs.length?'<a class="ftile" href="#relief/notes"><span class="ft-e" aria-hidden="true">📒</span><span class="ft-b"><b>My earlier Sadaqah notes</b><small>'+chS().recs.length+' private notes from the old Charity Manager</small></span></a>':'')+
     (rlCanAdmin()?'<a class="ftile" href="#reliefadmin"><span class="ft-e" aria-hidden="true">🛠️</span><span class="ft-b"><b>Relief admin</b><small>Projects, finances and reports</small></span></a>':'')+'</div></section>';
@@ -8224,7 +8282,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^
   if(a==="rf-cur"){state.rlCur=v;render();return}
   if(a==="rf-scope"){state.rlScope=v;render();return}
   if(a==="rf-notes-csv"){rlNotesCsv();return}
-  if(a==="rf-doc"){b.disabled=true;try{const f=await rlGetPub("relief_docs/"+v+"/file/data");if(!f||!f.data)throw 0;const w=window.open();if(w){if(/^data:image\//.test(f.data))w.document.write('<title>Document</title><img src="'+f.data.replace(/"/g,"")+'" style="max-width:100%">');else{const r=await fetch(f.data);w.location=URL.createObjectURL(await r.blob())}}}
+  if(a==="rf-doc"){b.disabled=true;try{const f=await rlGetPub("relief_docs/"+v+"/file/data");if(!f||!f.data)throw 0;if(NATIVE){await nativeSave(f.data,"relief-document."+({"application/pdf":"pdf","image/png":"png","image/webp":"webp"}[(/^data:([^;,]+)/.exec(f.data)||[])[1]]||"jpg"));b.disabled=false;return}const w=window.open();if(w){if(/^data:image\//.test(f.data))w.document.write('<title>Document</title><img src="'+f.data.replace(/"/g,"")+'" style="max-width:100%">');else{const r=await fetch(f.data);w.location=URL.createObjectURL(await r.blob())}}}
     catch{toast("The document could not be opened")}b.disabled=false;return}});
 document.addEventListener("change",e=>{const t=e.target;if(state.tab!=="relief"||!t.closest||!t.closest("form[data-form=rf-give]"))return;
   if(t.name==="anon"){const f=$("#rf-namef");if(f)f.hidden=t.value!=="0";rlGiveRead(t.form)}
@@ -9173,7 +9231,7 @@ async function rwSend(save){const S=rwSh;if(!S||!S.blob)return;const fn="al-ibad
     if(NATIVE&&Plug("Filesystem")&&Plug("Share")){const w=await Plug("Filesystem").writeFile({path:fn,data:await rwB64(S.blob),directory:"CACHE"});await Plug("Share").share({title,files:[w.uri]});return}
     if(window.claude&&claude.use){const dl=await claude.use("downloads");if(dl){await dl.save({filename:fn,data:S.blob});toast("Picture saved");return}}
     const file=new File([S.blob],fn,{type:"image/png"});if(!save&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title});return}
-    const l=document.createElement("a");l.href=S.url;l.download=fn;document.body.appendChild(l);l.click();l.remove();toast("Picture saved")}catch(e){if(!e||e.name!=="AbortError")toast("Could not share the picture. Try Save picture.")}}
+    const l=document.createElement("a");l.href=S.url;l.download=fn;document.body.appendChild(l);l.click();l.remove();if(!NATIVE)toast("Picture saved")}catch(e){if(!e||e.name!=="AbortError")toast("Could not share the picture. Try Save picture.")}}
 
 /* ---------- content admins can add medals; the conditions always use a measure the app can count ---------- */
 function renderMedalAdmin(){const en=rwEnter();let h=topbar("#profile","<b>Medals admin</b>");if(!slAdmin()){rwPage(h+'<div class="card"><p class="note" style="margin:0">Only content admins can open this page.</p></div>',"",en);return}
@@ -9253,7 +9311,7 @@ function pnSeen(){if(!auth)return;const k=auth.uid+"|"+keyOf(today0())+"|"+state
 function pnAfterSync(){pnPush();pnSeen()}
 function pnCard(){if(!FB_ON||!auth)return"";
   return'<form class="card" id="pn-form" novalidate><h2>About you</h2>'+pnFields(true)+'<p class="au-err" id="pn-err" role="alert" hidden></p><button class="btn primary" id="pn-go" type="submit" style="width:100%;padding:12px">Save</button></form>'+
-    '<details class="card pn-sees"><summary>What the Al Ibada admin can see</summary><p>Your name, email, username, gender, age, time zone, the day you joined and the last day you opened the app.</p><p>The admin page does not show your prayers, Qada, chats or anything else you save.</p></details>'}
+    '<details class="card pn-sees"><summary>What the Al Ibada admin can see</summary><p>Your name, email, username, gender, age, time zone, the day you joined and the last day you opened the app.</p><p>The admin page does not show your prayers, Qada, chats or anything else you save.</p><p>If someone reports a message, the admins can see that message and who sent it.</p></details>'}
 async function pnSaveCard(){const er=m=>{const e=$("#pn-err");if(e){e.textContent=m||"";e.hidden=!m}};er("");const p=pnRead(true);if(p.err){er(p.err);return}
   const b=$("#pn-go");if(b){b.disabled=true;b.textContent="Saving…"}pnKeep(p);const ok=await pnPush();render();toast(ok?"Saved":"Saved on this device. It will sync when you are online.")}
 function pnNudge(){if(!FB_ON||!auth||!auth.pnOk||auth.pnW||myGender()||Date.now()<lsGet("alibada.pnLater",0))return"";
@@ -9300,7 +9358,7 @@ function renderUsers(){const V=$("#view");let h=topbar("#profile","<b>Users over
   h+=(PN.err?'<div class="card"><p class="note" style="margin:0">Could not refresh. These are the numbers from '+esc(new Date(PN.at).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))+'.</p></div>':'')+
     '<section class="card"><div class="pn-hero"><b>'+pnN(A.n)+(PN.part?"+":"")+'</b><span>'+(A.n===1?"account":"accounts")+' in Al Ibada</span></div><div class="pn-kp">'+
     [[A.new30,"joined in the last 30 days"+(A.prev30?" ("+(dl>0?"+"+dl:dl<0?"−"+-dl:"same as")+(dl?" vs":"")+" the 30 days before)":"")],[A.a7,"opened the app in the last 7 days"],[A.a30,"opened the app in the last 30 days"]].map(([n,t])=>'<div><b>'+pnN(n)+'</b><span>'+t+'</span></div>').join("")+'</div>'+
-    '<p class="note" style="margin:10px 0 0">The current Android app only reports the day someone logs in, so app users are counted less often than website users until the next app version.</p></section>';
+    '<p class="note" style="margin:10px 0 0">Phone app versions 1.0.18 and older only report the day someone logs in, so those people are counted less often.</p></section>';
   const G=[["female","f"],["male","m"],["","n"]].map(([k,c])=>({n:A.g[k],t:PN_G[k]||"Not given yet",c})),kn=A.g.female+A.g.male;
   h+='<section class="card"><h3>Gender</h3><p class="pn-say">'+(!kn?"Nobody has chosen a gender yet.":A.g.female===A.g.male?"Equal numbers of women and men so far.":(A.g.female>A.g.male?"More women":"More men")+": "+pnPc(Math.max(A.g.female,A.g.male),kn)+" of those who answered.")+'</p>'+
     (A.n?'<div class="pn-sb" role="img" aria-label="'+G.map(x=>x.t+" "+x.n+", "+pnPc(x.n,A.n)).join("; ")+'">'+G.filter(x=>x.n).map(x=>{const w=x.n*100/A.n;return'<i class="pn-c-'+x.c+(w<16?" t":"")+'" style="flex:'+x.n+' 1 0'+(x.c==="n"?";color:var(--ink)":"")+'" data-pntip="'+x.t+": "+pnN(x.n)+" ("+pnPc(x.n,A.n)+")"+'">'+(w<16?"":pnPc(x.n,A.n))+'</i>'}).join("")+'</div>':'')+
@@ -9446,7 +9504,164 @@ document.addEventListener("keydown",e=>{if(!state.xs)return;if(e.key==="Escape")
 window.__exc=()=>({s:excS(),share:shareOn(),qada:qadaCounts().total,streak:streakDays(),raw:streakDays(true),n:excCount(),week:(w=>({medal:w.medal,due:w.due,lost:w.c.missed+w.c.none}))(weekAward(monday(today0()))),pub:auth?JSON.parse(JSON.stringify(shareOn()?myStats():hidStats())):null,fasts:excFasts()});
 
 
-route();checkAlarms();applyWake();if(NATIVE)nativeInit();initDb().then(()=>{if(!coll)ensureAwardStart();rwBoot=true;rwSoon(600)});
+/* ================= Store release (2026-12-23): community safety, account deletion, about, get the app =================
+   Google Play and the App Store ask every app with accounts and chat for: community rules people agree to before they
+   post, a way to report messages and people, a way to block someone, account deletion inside the app, and links to the
+   privacy policy and terms. The database rules for blocks and reports are in firestore.rules. */
+const SITE_URL="https://hadiabidameri.github.io/al-ibada/";
+/* Where people get the phone app. Fill in play / ios when the store pages are live; the page and the menu follow. */
+const APP_DL={play:"",ios:"",apk:SITE_URL+"download/al-ibada.apk"};
+const TOS_V=1;
+const SF_WHY=[["abuse","Harassment or bullying"],["hate","Hate, threats or violence"],["sexual","Sexual content"],["spam","Spam or a scam"],["islam","Insulting religion"],["other","Something else"]];
+
+/* ----- words that are not allowed in messages, names and group titles (kept encoded so the list is not readable here) ----- */
+const SF_BAD=(()=>{try{return new Set(new TextDecoder().decode(Uint8Array.from(atob("ZnVja3xmdWNrZXJ8ZnVja2Vyc3xmdWNraW5nfGZ1Y2tlZHxtb3RoZXJmdWNrZXJ8ZnVpdHxzaGl0fHNoaXR0eXxidWxsc2hpdHxiaXRjaHxiaXRjaGVzfGJhc3RhcmR8YmFzdGFyZHN8YXNzaG9sZXxhc3Nob2xlc3xkaWNraGVhZHxjdW50fGN1bnRzfHB1c3N5fGNvY2tzdWNrZXJ8d2Fua2VyfHdhbmtlcnN8dHdhdHxzbHV0fHNsdXRzfHdob3JlfHdob3Jlc3xob3JlfGZhZ2dvdHxmYWdnb3RzfGZhZ3xuaWdnZXJ8bmlnZ2Vyc3xuaWdnYXxwYWtpfGNoaW5rfGtpa2V8cmV0YXJkfHJldGFyZGVkfG1vcm9ufHBvcm58cG9ybm98cG9ybmh1Ynx4eHh8bnVkZXN8Ymxvd2pvYnxoYW5kam9ifGRpbGRvfG9yZ2FzbXxqaXp6fGN1bXxyYXBpc3R8a3lzfG1hZGFyY2hvZHxiZWhuY2hvZHxiZWhlbmRvY2hvZHxjaHV0aXlhfGNodXRpYXxnYW5kdXxnYW5uZHxoYXJhbWl8aGFyYW16YWRhfHJhbmRpfGhvc2hpYXJwb3J8bG9kYXxsdW5kfGJoc2RrfG15YXJlfG15aXJlfHBvb3JpfGt1bm5hfGt1bmRpfHBhdmRpbWFuZXxwdXJuZ2FsYXZvYXJlc3x0aGVuZGl8YXlpcnxzaGFybW9vdGF8a3Vzb21ta3xrb3NvbW1rfGtvc29ta3xtdXRhbmF8c2hhcm11dGF82YPYs9mF2YN82YPYs9in2YXZg3zYtNix2YXZiNi32Kl82LTYsdmF2YjYt3zZgtit2KjYqXzZhdmG2YrZiNmDfNiy2KjZinzYt9mK2LJ82LnYp9mH2LHYqXzgtK7gtYjgtLDgtY184LSu4LWI4LSw4LWHfOC0quC1guC0seC0v3zgtKrgtYLgtLHgtY184LSV4LWB4LSj4LWN4LSjfOC0pOC0vuC0r+C1i+C0s+C0v3zgtKrgtYHgtKPgtY3gtJ/gtJrgtY3gtJrgtL984KSu4KS+4KSm4KSw4KSa4KWL4KSmfOCkrOCkueCkqOCkmuCli+CkpnzgpK3gpYvgpLjgpKHgpLzgpYDgpJXgpYd84KSa4KWC4KSk4KS/4KSv4KS+fOCksOCkguCkoeClgHzgpLngpLDgpL7gpK7gpYB82YXYp9iv2LHahtmI2K982KjbgdmG2obZiNivfNqG2YjYqtuM2Kd82LHZhtqI24x82K3Ysdin2YXYstin2K/bgQ=="),c=>c.charCodeAt(0))).split("|"))}catch{return new Set()}})();
+function sfClean(t){const s=String(t||"").toLowerCase().normalize("NFKC").replace(/[\u064B-\u065F\u0640]/g,"");
+  const L={"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s","!":"i"};const w=s.split(/[^\p{L}\p{M}\p{N}@$!*]+/u).filter(Boolean);
+  return!w.some(x=>{const y=x.replace(/^[!*@$]+|[!*]+$/g,"");const z=y.replace(/[013457@$!]/g,c=>L[c]);return[y,z,z.replace(/(.)\1{2,}/g,"$1"),z.replace(/(.)\1{2,}/g,"$1$1")].some(v=>SF_BAD.has(v))})}
+const SF_NO="That has words that aren't allowed in Al Ibada. Please change it.";
+
+/* ----- community rules: shown once before the first message, group or friend request ----- */
+const tosOk=()=>+state.settings.tos>=TOS_V;
+function sfNeedTos(then){if(tosOk())return false;state.sf={step:"rules",then};renderLayer();return true}
+
+/* ----- blocking: blocks/{me}_{them}. A block ends the friendship; the database refuses requests and direct messages from a blocked person ----- */
+let sfBl=lsGet("alibada.blocks",{});
+const sfIs=uid=>!!sfBl[uid];
+async function sfLoadBlocks(){try{const r=await fsQuery("","blocks",flt("by","EQUAL",auth.uid));sfBl={};r.forEach(x=>{sfBl[x.data.uid]={name:x.data.name||"",at:x.data.at||""}});lsSet("alibada.blocks",sfBl)}catch{}}
+/* what the community pages show: nothing from people I blocked */
+function sfFilter(c){const n=u=>!sfIs(u);return Object.assign({},c,{friends:c.friends.filter(f=>n(f.uid)),incoming:c.incoming.filter(r=>n(r.from)),outgoing:c.outgoing.filter(r=>n(r.to)),
+  chats:c.chats.filter(x=>x.type==="dm"?!x.members.some(sfIs):n(x.admin)).map(x=>x.last&&sfIs(x.last.by)?Object.assign({},x,{last:null}):x)})}
+async function sfBlock(uid,name){const me=auth.uid;
+  await fsSet("blocks/"+me+"_"+uid,{by:me,uid,name:String(name||"").slice(0,60),at:new Date()});sfBl[uid]={name,at:new Date().toISOString()};lsSet("alibada.blocks",sfBl);
+  await Promise.all([me+"_"+uid,uid+"_"+me].map(id=>fsDel("requests/"+id).catch(()=>{})));
+  comm=sfFilter(comm);lsSet(COMM_LS,comm);loadCommunity(true)}
+async function sfUnblock(uid){await fsDel("blocks/"+auth.uid+"_"+uid);delete sfBl[uid];lsSet("alibada.blocks",sfBl)}
+
+/* ----- the report / block sheet ----- */
+function sfOpen(o){state.sf=Object.assign({step:"menu",why:"",note:"",err:""},o);renderLayer()}
+function sfClose(){state.sf=null;renderLayer()}
+function sfSheet(){const S=state.sf,n=esc(S.name||"this person");let h="",t="";
+  if(S.step==="rules"){t="Community rules";h='<p class="note">Al Ibada is a place to encourage each other in worship. Before you write to others, please agree to these rules.</p><ul class="sf-ul"><li>Be kind. No insults, bullying, threats or hate.</li><li>No sexual, violent or illegal content.</li><li>No spam, scams or selling.</li><li>Respect other people\'s privacy.</li></ul>'+
+      '<p class="note">We do not accept abuse. Messages that break the rules are removed and the account can be closed. You can report or block anyone at any time. <a class="linkbtn" href="'+SITE_URL+'terms/" target="_blank" rel="noopener">Read the full terms</a></p>'+
+      '<div class="actions"><button class="btn" data-act="sf-x">Not now</button><button class="btn primary grow" data-act="sf-agree">I agree</button></div>'}
+  else if(S.step==="menu"){t=S.kind==="group"?S.title||"Group":S.name||"Al Ibada member";h=(S.text?'<p class="sf-q">'+esc(S.text.slice(0,200))+'</p>':"")+'<div class="sf-list">'+
+      (S.text?'<button class="btn" data-act="sf-report">Report this message</button>':'<button class="btn" data-act="sf-report">Report '+(S.kind==="group"?"this group":n)+'</button>')+
+      (S.uid?'<button class="btn danger" data-act="sf-block">Block '+n+'</button>':"")+'<button class="btn" data-act="sf-x">Cancel</button></div>'}
+  else if(S.step==="report"){t="Report";h=(S.text?'<p class="sf-q">'+esc(S.text.slice(0,200))+'</p>':"")+'<p class="note">What is wrong? '+(S.kind==="group"?"The group is":n+" is")+' not told who reported.</p><form id="sf-form" novalidate><div class="sf-list" role="radiogroup" aria-label="Reason">'+
+      SF_WHY.map(([k,l])=>'<label><input type="radio" name="sf-why" value="'+k+'"'+(S.why===k?" checked":"")+'><span>'+l+'</span></label>').join("")+'</div>'+
+      '<div class="field" style="margin-top:12px"><label for="sf-note">Anything else we should know? (optional)</label><textarea id="sf-note" rows="3" maxlength="500">'+esc(S.note)+'</textarea></div>'+
+      '<p class="au-err" role="alert"'+(S.err?"":" hidden")+'>'+esc(S.err)+'</p><div class="actions"><button class="btn" type="button" data-act="sf-x">Cancel</button><button class="btn primary grow" type="submit"'+(S.busy?" disabled":"")+'>'+(S.busy?"Sending…":"Send report")+'</button></div></form>'}
+  else if(S.step==="done"){t="Thank you";h='<p class="note">We received your report. We look at reports within 24 hours and remove what breaks the rules.'+(S.uid&&!sfIs(S.uid)?" You can also block "+n+" so they can't contact you.":"")+'</p><div class="sf-list">'+(S.uid&&!sfIs(S.uid)?'<button class="btn danger" data-act="sf-block">Block '+n+'</button>':"")+'<button class="btn primary" data-act="sf-x">Done</button></div>'}
+  else if(S.step==="block"){t="Block "+(S.name||"this person")+"?";h='<ul class="sf-ul"><li>You will no longer be friends.</li><li>They can\'t send you messages or friend requests.</li><li>You won\'t see their messages in groups.</li><li>They are not told.</li></ul>'+
+      '<p class="au-err" role="alert"'+(S.err?"":" hidden")+'>'+esc(S.err)+'</p><div class="actions"><button class="btn" data-act="sf-x">Cancel</button><button class="btn danger fill grow" data-act="sf-block2"'+(S.busy?" disabled":"")+'>'+(S.busy?"Blocking…":"Block")+'</button></div>'}
+  return'<div class="scrim" data-act="sf-x"></div><div class="sheet wrap sf-sheet" role="dialog" aria-modal="true" aria-label="'+esc(t)+'"><div class="grab"></div><h2>'+esc(t)+'</h2>'+h+'</div>'}
+async function sfSend(){const S=state.sf;if(!S||S.busy)return;const f=$("#sf-form");S.why=(f.querySelector('input[name="sf-why"]:checked')||{}).value||"";S.note=($("#sf-note").value||"").trim().slice(0,500);
+  if(!S.why){S.err="Choose a reason.";renderLayer();return}S.busy=true;S.err="";renderLayer();
+  try{await fsSet("reports/"+auth.uid+"_"+rid(),{by:auth.uid,byName:myName().slice(0,60),uid:S.uid||"",name:String(S.name||S.title||"").slice(0,60),kind:S.kind,cid:S.cid||"",mid:S.mid||"",text:String(S.text||"").slice(0,2000),why:S.why,note:S.note,status:"open",at:new Date()},null,true);S.step="done"}
+  catch{S.err="Couldn't send the report. Check your connection and try again."}S.busy=false;if(state.sf===S)renderLayer()}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^='sf-']");if(!b)return;const a=b.dataset.act,S=state.sf;
+  if(a==="sf-x")sfClose();
+  else if(a==="sf-agree"){const f=S&&S.then;setSetting({tos:TOS_V});sfClose();if(f)f()}
+  else if(a==="sf-user")sfOpen({kind:"user",uid:b.dataset.u,name:b.dataset.n||""});
+  else if(a==="sf-chat"){const c=comm.chats.find(x=>x.id===state.arg);if(!c)return;if(c.type==="group")sfOpen({kind:"group",cid:c.id,title:c.title||"Group"});else{const o=c.members.find(u=>u!==auth.uid);sfOpen({kind:"user",uid:o,name:(c.names||{})[o]||"Friend",cid:c.id})}}
+  else if(a==="sf-msg"){const m=(chatMsgs[state.arg]||[]).find(x=>x.id===b.dataset.id);if(m)sfOpen({kind:"msg",uid:m.by,name:m.name||"",cid:state.arg,mid:m.id,text:m.text})}
+  else if(a==="sf-report"&&S){S.step="report";renderLayer()}
+  else if(a==="sf-block"&&S){S.step="block";S.err="";renderLayer()}
+  else if(a==="sf-block2"&&S&&!S.busy){S.busy=true;renderLayer();
+    try{const away=(state.tab==="chat"||state.tab==="friend")&&S.kind!=="msg"||(state.tab==="chat"&&(comm.chats.find(x=>x.id===state.arg)||{}).type==="dm");await sfBlock(S.uid,S.name);state.sf=null;renderLayer();toast((S.name||"This person")+" is blocked");if(away)location.hash="#community";else render()}
+    catch{S.busy=false;S.err="Couldn't block. Check your connection and try again.";if(state.sf===S)renderLayer()}}
+  else if(a==="sf-unblock"){b.disabled=true;try{await sfUnblock(b.dataset.u);toast("Unblocked");render()}catch{b.disabled=false;toast("Couldn't unblock. Check your connection.")}}});
+document.addEventListener("submit",e=>{if(e.target.id==="sf-form"){e.preventDefault();sfSend()}else if(e.target.id==="ac-form"){e.preventDefault();acSubmit()}});
+document.addEventListener("keydown",e=>{if(state.sf&&e.key==="Escape"){e.stopImmediatePropagation();sfClose()}},true);
+function sfBlockedCard(){const l=Object.entries(sfBl);if(!l.length)return"";return'<div class="card"><h2>Blocked people</h2>'+l.map(([u,x])=>'<div class="frrow">'+avatarHTML(x.name,u,40)+'<div class="frn"><b>'+esc(x.name||"Al Ibada member")+'</b></div><button class="btn sm" data-act="sf-unblock" data-u="'+esc(u)+'">Unblock</button></div>').join("")+'</div>'}
+
+/* ----- reports: for content admins ----- */
+const RP={at:0,list:[],busy:false,err:"",open:0,role:""};
+/* the admin role is asked for once per login; true while the answer is on its way */
+function rpRole(){if(slAdmin()||RP.role===auth.uid)return false;RP.role=auth.uid;slLoadRole().catch(()=>{}).then(()=>{if(state.tab==="reports")renderReports();else if(state.tab==="home"&&slAdmin())renderDash()});return true}
+async function rpLoad(force){if(!slAdmin()||RP.busy||(!force&&Date.now()-RP.at<60e3))return;RP.busy=true;const was=RP.open;
+  try{const r=await fsQuery("","reports",null,["at","DESCENDING"],200);RP.list=r.map(x=>Object.assign({id:x.id},x.data));RP.open=RP.list.filter(x=>x.status==="open").length;RP.err=""}catch(e){RP.err=e.code===403?"The new database rules are not published yet.":"Couldn't load the reports."}
+  RP.at=Date.now();RP.busy=false;if(state.tab==="reports")renderReports();else if(state.tab==="home"&&RP.open!==was)renderDash()}
+function renderReports(){let h=pageHead("Reports","profile");if(FB_ON&&auth&&rpRole()){$("#view").innerHTML=h+'<div class="card"><p class="note" style="margin:0">Checking your account…</p></div>';return}if(!slAdmin()){$("#view").innerHTML=h+'<div class="card"><p class="note" style="margin:0">Only content admins can open this page.</p></div>';return}
+  const L=RP.list,o=L.filter(x=>x.status==="open"),d=L.filter(x=>x.status!=="open").slice(0,50);const W=k=>(SF_WHY.find(x=>x[0]===k)||["","Other"])[1];
+  const row=x=>'<div class="rp-row"><b>'+esc(W(x.why))+'</b> <span class="muted">· '+esc(x.kind==="msg"?"message from "+(x.name||"?"):x.kind==="group"?"group "+(x.name||"?"):"profile of "+(x.name||"?"))+' · '+esc(ago(x.at))+'</span>'+(x.text?'<p class="sf-q">'+esc(x.text)+'</p>':"")+(x.note?'<p>'+esc(x.note)+'</p>':"")+'<p class="note">Reported by '+esc(x.byName||"?")+(x.uid?' · account id '+esc(x.uid):"")+'</p>'+
+    (x.status==="open"?'<div class="btnrow">'+(x.mid?'<button class="btn sm danger" data-act="rp-del" data-id="'+esc(x.id)+'">Delete the message</button>':"")+'<button class="btn sm" data-act="rp-done" data-id="'+esc(x.id)+'">Mark as done</button></div>':'<p class="note">'+(x.status==="removed"?"Message deleted":"Done")+'</p>')+'</div>';
+  h+='<div class="card"><h2>Open reports</h2><p class="note">Please look at each report within 24 hours. To close an account, copy its id and disable it in <a class="linkbtn" href="https://console.firebase.google.com/project/al-ibada/authentication/users" target="_blank" rel="noopener">Firebase, Authentication</a>.</p>'+(RP.err?'<p class="au-err" role="alert">'+esc(RP.err)+'</p>':o.length?o.map(row).join(""):'<p class="note">'+(RP.at?"No open reports.":"Loading…")+'</p>')+'</div>'+(d.length?'<div class="card"><h2>Handled</h2>'+d.map(row).join("")+'</div>':"");
+  $("#view").innerHTML=h;rpLoad()}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^='rp-']");if(!b)return;const x=RP.list.find(r=>r.id===b.dataset.id);if(!x)return;
+  if(b.dataset.act==="rp-del"&&!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to delete";return}b.disabled=true;
+  try{if(b.dataset.act==="rp-del"){await fsDel("chats/"+x.cid+"/msgs/"+x.mid);/* the chat list preview, only when it still shows this message */await fsSet("chats/"+x.cid,{last:{mid:x.mid,by:x.uid,name:x.name,text:"Message removed",at:new Date()}},["last"]).catch(()=>{})}const st=b.dataset.act==="rp-del"?"removed":"done";await fsSet("reports/"+x.id,{status:st,hBy:auth.uid,hAt:new Date()},["status","hBy","hAt"]);x.status=st;RP.open=RP.list.filter(r=>r.status==="open").length;renderReports();toast(st==="removed"?"Message deleted":"Marked as done")}
+  catch{b.disabled=false;toast("Couldn't do that. Try again.")}});
+/* a line on the dashboard for content admins while a report is waiting */
+function rpNudge(){if(!FB_ON||!auth)return"";if(!slAdmin()){rpRole();return""}rpLoad();return RP.open?'<a class="card nudge" href="#reports" style="text-decoration:none;color:var(--ink)"><span class="cta-e" style="font-size:28px" aria-hidden="true">🚩</span><span><b>'+RP.open+' report'+(RP.open===1?"":"s")+' to look at</b><span class="note">Please answer within 24 hours.</span></span><span class="qopen">Open ›</span></a>':""}
+
+/* ----- account deletion ----- */
+let acBusy=false;
+function renderDeleteAccount(){let h=pageHead("Delete account","account");
+  if(!FB_ON||!auth){$("#view").innerHTML=h+'<div class="card"><h2>Delete your Al Ibada account</h2><p class="note">Log in first, then open this page again to delete your account and everything saved with it.</p><a class="btn primary" href="#account">Log in</a></div>';return}
+  if(slStaff()||rlMgr()){$("#view").innerHTML=h+'<div class="card"><p class="note" style="margin:0">This account has a team role. Ask another admin to remove the role first, then you can delete the account.</p></div>';return}
+  h+='<div class="card"><h2>This can\'t be undone</h2><p class="note" style="margin-top:0">When you delete your account, all of this is removed from our server straight away:</p><ul class="ac-list"><li>Your name, email, username, phone number, picture, gender and date of birth</li><li>Your prayer record, Qada, fasting, settings, Quran and Library progress</li><li>Your medals and league scores</li><li>Your friends, friend requests and the messages you sent</li></ul>'+
+    '<p class="note">Reports about abuse are kept until they are handled. The record on this '+(NATIVE?"phone":"device")+' is erased too.</p><div class="btnrow"><button class="btn" data-act="export">Download backup first</button></div></div>'+
+    '<form class="card" id="ac-form" novalidate><div class="field"><label for="ac-pass">Password for '+esc(auth.email)+'</label><input id="ac-pass" type="password" autocomplete="current-password"></div><label class="toggle"><span>I understand that my record will be deleted</span><input type="checkbox" id="ac-ok"></label><p class="au-err" id="ac-err" role="alert" hidden></p><button class="btn danger fill" id="ac-go" type="submit" style="width:100%;padding:12px;margin-top:12px">Delete my account</button></form>';
+  $("#view").innerHTML=h}
+const acName=p=>"projects/"+FB.projectId+"/databases/(default)/documents/"+p;
+async function acDel(paths){for(let i=0;i<paths.length;i+=200)await fsx(":commit",{method:"POST",body:{writes:paths.slice(i,i+200).map(p=>({delete:acName(p)}))}})}
+async function acSubmit(){if(acBusy||!auth)return;const er=m=>{const e=$("#ac-err");if(e){e.textContent=m||"";e.hidden=!m}};er("");const pass=($("#ac-pass")||{}).value||"";
+  if(!pass){er("Enter your password.");return}if(!$("#ac-ok").checked){er("Tick the box to confirm.");return}
+  const step=t=>{const b=$("#ac-go");if(b){b.disabled=!!t;b.textContent=t||"Delete my account"}};acBusy=true;step("Checking your password…");
+  try{const j=await fbPost("signInWithPassword",{email:auth.email,password:pass,returnSecureToken:true});if(j.localId!==auth.uid)throw new Error("INVALID_LOGIN_CREDENTIALS");
+    Object.assign(auth,{idToken:j.idToken,refreshToken:j.refreshToken,exp:Date.now()+((+j.expiresIn||3600)-60)*1000})}
+  catch(e){acBusy=false;step("");er(authMsg(e));return}
+  /* from here nothing may be written back to the server */
+  const me=auth.uid,keep=coll;coll=null;lastPull=Infinity;clearTimeout(flushT);clearTimeout(statsT);clearInterval(chatPoll);dirty.clear();
+  try{step("Deleting…");
+    const ids=async(col,f)=>(await fsQuery("",col,flt(f,"EQUAL",me))).map(x=>col+"/"+x.id);
+    const chats=await fsQuery("","chats",flt("members","ARRAY_CONTAINS",me));
+    for(const c of chats){const ms=await fsQuery("chats/"+c.id,"msgs",flt("by","EQUAL",me));await acDel(ms.map(m=>"chats/"+c.id+"/msgs/"+m.id));
+      const up={names:Object.assign({},c.data.names,{[me]:"Deleted account"})};if(c.data.last&&c.data.last.by===me)up.last=Object.assign({},c.data.last,{text:"Message deleted",name:"Deleted account",at:new Date(c.data.last.at||Date.now())});
+      await fsSet("chats/"+c.id,up,Object.keys(up))}
+    const p=[].concat(await ids("requests","from"),await ids("requests","to"),await ids("blocks","by"));
+    const u=await fsGet("users/"+me)||{};const own=async k=>{const d=await fsGet(k);return d&&d.uid===me?[k]:[]};
+    for(const h of new Set([u.handle,auth.handle].filter(Boolean)))p.push(...await own("handles/"+h));
+    for(const t of new Set([u.phone,auth.phone].filter(Boolean)))p.push(...await own("phones/"+t));
+    p.push(...await own("emails/"+auth.email.toLowerCase()),"stats/"+me);
+    const docs=await fsx("/users/"+me+"/docs?pageSize=300&mask.fieldPaths=updated");(docs.documents||[]).forEach(d=>p.push("users/"+me+"/docs/"+d.name.split("/").pop()));
+    await acDel(p);
+    const wk=await ids("lb_weeks","uid"),aw=await ids("medal_awards","uid");
+    const mark=await fsGet("gone/"+me)?[]:[{update:{name:acName("gone/"+me),fields:encF({at:new Date()})}}];/* deleting is final: see firestore.rules */
+    await fsx(":commit",{method:"POST",body:{writes:mark.concat(["users/"+me,"lb_members/"+me,"medal_prog/"+me].map(x=>({delete:acName(x)})))}});await acDel(wk.concat(aw));
+    await fbPost("delete",{idToken:auth.idToken})}
+  catch(e){acBusy=false;coll=keep;lastPull=0;console.warn("delete account",e);if(state.tab==="deleteaccount"){step("");er(/fetch|network|load/i.test(String(e&&e.message))?"The connection was lost before everything was deleted. Please try again to finish.":"Something went wrong before everything was deleted ("+String(e&&e.message||e)+"). Please try again to finish.")}return}
+  /* erase this device's copy, then start clean */
+  auth=null;try{Object.keys(localStorage).filter(k=>k.startsWith("alibada.")).forEach(k=>localStorage.removeItem(k));for(const k of await caches.keys())if(k.startsWith("lib-"))await caches.delete(k)}catch{}
+  try{const LN=Plug("LocalNotifications");if(LN){const q=await LN.getPending();if(q.notifications.length)await LN.cancel({notifications:q.notifications.map(n=>({id:n.id}))})}}catch{}
+  try{sessionStorage.setItem("alibada.bye","1")}catch{}history.replaceState(null,"","#home");location.reload()}
+try{if(sessionStorage.getItem("alibada.bye")){sessionStorage.removeItem("alibada.bye");setTimeout(()=>toast("Your account and your record were deleted.",6000),600)}}catch{}
+function acCard(){if(!FB_ON||!auth)return"";return sfBlockedCard()+'<div class="card"><h2>Delete account</h2><p class="note" style="margin-top:0">Remove your account and everything saved with it.</p><a class="btn danger" href="#deleteaccount">Delete my account</a></div>'}
+
+/* ----- about: version, privacy, terms, help ----- */
+let appVer="";
+const legalLine=()=>'<p class="note" style="margin:12px 0 0;text-align:center">By creating an account you confirm that you are 13 or older and agree to the <a class="linkbtn" href="'+SITE_URL+'terms/" target="_blank" rel="noopener">terms and community rules</a> and the <a class="linkbtn" href="'+SITE_URL+'privacy/" target="_blank" rel="noopener">privacy policy</a>.</p>';
+function aboutCard(){const row=(p,t)=>'<a class="ab-row" href="'+SITE_URL+p+'/" target="_blank" rel="noopener"><span>'+t+'</span><small aria-hidden="true">›</small></a>';
+  return'<div class="card" id="about"><h2>About Al Ibada</h2>'+(NATIVE&&appVer?'<div class="ab-row"><span>Version</span><small class="num">'+esc(appVer)+'</small></div>':"")+row("privacy","Privacy policy")+row("terms","Terms and community rules")+row("support","Help and contact")+
+    (gaOn()?'<a class="ab-row" href="#getapp"><span>Get the phone app</span><small aria-hidden="true">›</small></a>':"")+'</div>'}
+
+/* ----- get the app (website only) ----- */
+const gaOn=()=>!NATIVE&&!window.claude;
+const gaPhone='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.500 18.500h3"/></svg>';
+function gaChip(){if(!gaOn())return"";try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return""}catch{}return'<a class="ga-chip" href="#getapp">'+gaPhone+'Get the Al Ibada app</a>'}
+function renderGetApp(){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),x=' target="_blank" rel="noopener"';
+  const and='<div class="card"><h2>Android</h2>'+(APP_DL.play?'<p class="note" style="margin:0">Install Al Ibada from Google Play.</p><a class="btn primary ga-b" href="'+APP_DL.play+'"'+x+'>Get it on Google Play</a>':
+    '<p class="note" style="margin:0">Download the app straight from this website. Google Play is coming.</p><a class="btn primary ga-b" href="'+APP_DL.apk+'" download>'+gaPhone+'Download for Android</a><ol class="ga-steps"><li>Tap Download for Android on your phone and open the file.</li><li>If your phone asks, allow installs from your browser, then tap Install.</li><li>Open Al Ibada, allow notifications and log in.</li></ol>')+'</div>';
+  const app='<div class="card"><h2>iPhone</h2>'+(APP_DL.ios?'<p class="note" style="margin:0">Install Al Ibada from the App Store.</p><a class="btn primary ga-b" href="'+APP_DL.ios+'"'+x+'>Download on the App Store</a>':
+    '<p class="note" style="margin:0">The App Store version is coming. Until then you can add this website to your Home Screen:</p><ol class="ga-steps"><li>Open Al Ibada in Safari and tap Share.</li><li>Choose Add to Home Screen, then Add.</li></ol>')+'</div>';
+  $("#view").innerHTML='<div class="fpage">'+topbar("#home","<b>Get the app</b>")+'<div class="card ga-hero"><img src="../img/icon-192.png" alt="" width="84" height="84"><h2>Al Ibada on your phone</h2><p class="note" style="margin:0">Prayer alarms that ring even when the app is closed, with buttons to log the prayer. Your account and record stay the same.</p></div>'+(ios?app+and:and+app)+'</div>'}
+LXR.deleteaccount=()=>renderDeleteAccount();LXR.reports=()=>renderReports();LXR.getapp=()=>NATIVE?renderPrefs():renderGetApp();PAGES.push("deleteaccount","reports","getapp");Object.assign(DEPTH,{deleteaccount:2,reports:2,getapp:1});
+/* test hook */
+window.__store=()=>({clean:sfClean,blocks:sfBl,sf:state.sf,plat:PLAT,rp:RP});
+
+if(NATIVE)nativeShims();route();checkAlarms();applyWake();if(NATIVE)nativeInit();initDb().then(()=>{if(!coll)ensureAwardStart();rwBoot=true;rwSoon(600)});
 })();
 </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script></body></html>
