@@ -1041,6 +1041,92 @@ body.mid .app{max-width:760px}
 @media (min-width:980px){.dh-body{gap:44px}.dh-hi{font-size:32px}.dh-dates{font-size:15px}
   .dh-main{grid-template-columns:176px 330px;gap:44px}.dh-ring{width:176px;height:176px}.dh-in b{font-size:22px}.dh-in small{font-size:14px}.dh-cd{font-size:33px}
   .dh-p{font-size:15.5px;padding:6px 12px}}
+/* moving sky behind the top card: one scene for each prayer time, plus the morning. Only transform and opacity move */
+.dh-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.dh-sky>*{position:absolute;display:none}
+.dhead>.dh-body{position:relative;z-index:1}
+.dhead[data-sky]{padding-bottom:48px;--ox:calc(50% + 12px);--tx:50%;--k1:#0b1838;--k2:#16315c;--k3:#2b4f7e;--town:#071022;--far:#132747;--lit:0}
+.dhead[data-sky] .dh-sky{background:linear-gradient(180deg,var(--k1),var(--k2) 55%,var(--k3));background:linear-gradient(180deg,color-mix(in srgb,var(--k1) 82%,var(--band)),color-mix(in srgb,var(--k2) 86%,var(--band2)) 55%,var(--k3))}
+.dhead[data-sky] .dh-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(5,13,27,.5)}
+.dhead[data-sky] .dh-five{background:rgba(5,13,27,.42);border-radius:14px;padding:4px 3px}
+.dhead[data-sky] :is(.dh-brand,.dh-hh){text-shadow:0 1px 4px rgba(5,13,27,.55)}
+.dhead[data-sky] .dh-dates .dh-h{color:#fff}
+.dhead[data-sky] .dh-ic{background:rgba(5,13,27,.32)}
+/* the town */
+.dh-sky .k-town{display:block;left:0;right:0;bottom:0;width:100%;height:100px}
+.k-far{fill:var(--far)}.k-near{fill:var(--town)}.k-win{fill:#ffd27a;opacity:var(--lit)}
+/* stars */
+.k-star{inset:0;bottom:60px;background-repeat:repeat;animation:k-tw 4.5s ease-in-out infinite}
+.k-star.k1{background-image:radial-gradient(1.3px 1.3px at 24px 30px,#fff,transparent),radial-gradient(1px 1px at 96px 84px,#fff,transparent),radial-gradient(1.5px 1.5px at 171px 21px,#fff,transparent),radial-gradient(1px 1px at 222px 118px,#fff,transparent),radial-gradient(1.2px 1.2px at 139px 142px,#fff,transparent);background-size:263px 171px}
+.k-star.k2{background-image:radial-gradient(1.6px 1.6px at 61px 52px,#fff6dc,transparent),radial-gradient(1px 1px at 147px 98px,#fff,transparent),radial-gradient(1.2px 1.2px at 201px 40px,#dfeaff,transparent),radial-gradient(1px 1px at 18px 131px,#fff,transparent);background-size:227px 157px;animation-duration:6s;animation-delay:-2.2s}
+.k-star.k3{background-image:radial-gradient(1.8px 1.8px at 118px 16px,#fff,transparent),radial-gradient(1.1px 1.1px at 44px 104px,#dfeaff,transparent),radial-gradient(1.4px 1.4px at 262px 71px,#fff6dc,transparent);background-size:311px 193px;animation-duration:3.6s;animation-delay:-1.1s}
+@keyframes k-tw{0%,100%{opacity:.95}50%{opacity:.25}}
+.k-shoot{width:90px;height:2px;border-radius:2px;top:16px;left:34%;background:linear-gradient(90deg,transparent,#fff);opacity:0;animation:k-shoot 9s linear infinite 2s}
+@keyframes k-shoot{0%,88%{opacity:0;transform:rotate(18deg) translateX(0)}89.5%{opacity:.9}96%,100%{opacity:0;transform:rotate(18deg) translateX(300px)}}
+/* sun, moon, light */
+.k-orb{width:46px;height:46px;left:var(--ox);top:15px;margin-left:-23px;border-radius:50%;background:radial-gradient(circle at 45% 42%,#fff6cf,#ffd65c 60%,#ffb93a)}
+.k-glow{width:300px;height:300px;left:var(--ox);top:-112px;margin-left:-150px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,110,.5),rgba(255,190,80,.16) 38%,transparent 68%);animation:k-breathe 6s ease-in-out infinite}
+@keyframes k-breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.14);opacity:1}}
+.k-rays{width:420px;height:420px;left:var(--ox);top:-172px;margin-left:-210px;border-radius:50%;background:repeating-conic-gradient(rgba(255,226,140,.2) 0 7deg,transparent 12deg 25deg,rgba(255,226,140,.2) 30deg);-webkit-mask:radial-gradient(circle,transparent 27px,#000 30px,transparent 66%);mask:radial-gradient(circle,transparent 27px,#000 30px,transparent 66%);animation:k-spin 60s linear infinite}
+@keyframes k-spin{to{transform:rotate(360deg)}}
+.k-moon{width:40px;height:40px;left:var(--ox);top:15px;margin-left:-20px;animation:k-float 9s ease-in-out infinite}
+.k-moon svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes k-float{0%,100%{transform:translateY(-2px) rotate(-3deg)}50%{transform:translateY(3px) rotate(3deg)}}
+.k-beams{inset:-60px -10% 0;background:repeating-linear-gradient(112deg,transparent 0 46px,rgba(255,205,120,.17) 70px 92px,transparent 120px 168px);-webkit-mask:linear-gradient(180deg,#000,transparent 86%);mask:linear-gradient(180deg,#000,transparent 86%);animation:k-beam 13s ease-in-out infinite alternate}
+@keyframes k-beam{from{transform:translateX(-46px);opacity:.55}to{transform:translateX(46px);opacity:1}}
+.k-dust{left:0;right:0;top:0;height:200%;background-image:radial-gradient(1.7px 1.7px at 31px 44px,#ffe2a0,transparent),radial-gradient(1.2px 1.2px at 121px 128px,#ffe2a0,transparent),radial-gradient(1.5px 1.5px at 188px 71px,#ffd27a,transparent),radial-gradient(1.1px 1.1px at 77px 171px,#ffe2a0,transparent);background-size:223px 200px;opacity:.75;animation:k-dust 26s linear infinite}
+@keyframes k-dust{to{transform:translate3d(24px,-200px,0)}}
+/* clouds and mist */
+.k-cl{left:0;width:100%;top:20px;transform:translateX(37%);animation:k-drift 54s linear infinite}
+.k-cl svg{display:block;width:120px;height:44px;fill:#fff;opacity:.17}
+.k-cl.k2{top:86px;animation-duration:78s;animation-delay:-41s}.k-cl.k2 svg{width:84px;height:30px;opacity:.13}
+.k-cl.k3{top:4px;animation-duration:96s;animation-delay:-70s}.k-cl.k3 svg{width:160px;height:56px;opacity:.11}
+.k-cl.k1{animation-delay:-20s}
+@keyframes k-drift{from{transform:translateX(-170px)}to{transform:translateX(100%)}}
+.k-mist{left:-30%;right:-30%;bottom:30px;height:74px;background:radial-gradient(38% 46% at 28% 60%,rgba(255,214,196,.34),transparent),radial-gradient(34% 40% at 66% 48%,rgba(255,226,214,.28),transparent);animation:k-mist 17s ease-in-out infinite alternate}
+@keyframes k-mist{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+/* hanging lamps */
+.k-lamp{top:-4px;width:22px;height:62px;transform-origin:50% 0;animation:k-swing 4.6s ease-in-out infinite alternate}
+.k-lamp svg{display:block;width:100%;height:100%;overflow:visible}
+.k-lamp.k1{left:calc(var(--ox) - 48px)}.k-lamp.k2{left:calc(var(--ox) - 11px);animation-duration:3.7s;animation-delay:-1.4s}.k-lamp.k2 svg{height:50px}.k-lamp.k3{left:calc(var(--ox) + 26px);animation-duration:5.2s;animation-delay:-2.6s}
+@keyframes k-swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+
+/* Fajr: first light behind the town, fading stars, mist */
+.dhead[data-sky="fajr"]{--k1:#0a1233;--k2:#2b2f66;--k3:#b0607a;--far:#3a2f5c;--town:#120f2b;--lit:.75}
+.dhead[data-sky="fajr"] :is(.k-star.k1,.k-star.k3,.k-glow,.k-mist,.k-moon){display:block}
+.dhead[data-sky="fajr"] .k-glow{width:120%;height:220px;left:-10%;margin:0;top:auto;bottom:-104px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,176,120,.85),rgba(255,140,130,.3) 50%,transparent);animation-duration:8s}
+.dhead[data-sky="fajr"] .k-star{opacity:.6;bottom:120px}.dhead[data-sky="fajr"] .k-moon{width:28px;height:28px;margin-left:-14px}
+/* Morning: the sun is up, light clouds */
+.dhead[data-sky="morning"]{--k1:#0e375e;--k2:#1b587f;--k3:#d0925c;--far:#2f5672;--town:#0d2338}
+.dhead[data-sky="morning"] :is(.k-orb,.k-glow,.k-cl.k1,.k-cl.k2,.k-mist){display:block}
+.dhead[data-sky="morning"] .k-orb{left:var(--tx);top:auto;bottom:34px;width:64px;height:64px;margin-left:-32px;animation:k-rise 12s ease-in-out infinite alternate}
+.dhead[data-sky="morning"] .k-glow{left:var(--tx);top:auto;bottom:-84px}
+@keyframes k-rise{from{transform:translateY(12px)}to{transform:translateY(-10px)}}
+/* Dhuhr: the sun is high, turning rays, clouds */
+.dhead[data-sky="dhuhr"]{--k1:#0b3f6b;--k2:#165a86;--k3:#4a92b4;--far:#2a6485;--town:#0c2c45}
+.dhead[data-sky="dhuhr"] :is(.k-orb,.k-glow,.k-rays,.k-cl){display:block}
+.dhead[data-sky="dhuhr"] .k-glow{background:radial-gradient(circle,rgba(255,214,110,.42),rgba(255,190,80,.1) 34%,transparent 62%)}
+/* Asr: golden slanting light, floating dust */
+.dhead[data-sky="asr"]{--k1:#1a3a5e;--k2:#5a4f55;--k3:#d08a3c;--far:#6b4c3c;--town:#2a1a18}
+.dhead[data-sky="asr"] :is(.k-orb,.k-glow,.k-beams,.k-dust,.k-cl.k2){display:block}
+.dhead[data-sky="asr"] .k-orb{background:radial-gradient(circle at 45% 42%,#fff0bd,#ffc648 60%,#f79a2b)}
+/* Maghrib: the sun goes down behind the mosque, lamps swing */
+.dhead[data-sky="maghrib"]{--k1:#1c1544;--k2:#6a2a5e;--k3:#e8703a;--far:#6d2f4e;--town:#1c0f26;--lit:.9}
+.dhead[data-sky="maghrib"] :is(.k-orb,.k-glow,.k-lamp,.k-star.k3){display:block}
+.dhead[data-sky="maghrib"] .k-orb{left:var(--tx);top:auto;bottom:20px;width:78px;height:78px;margin-left:-39px;background:radial-gradient(circle at 50% 40%,#ffdf8a,#ff9a45 55%,#f4603a);animation:k-rise 14s ease-in-out infinite alternate}
+.dhead[data-sky="maghrib"] .k-glow{left:var(--tx);top:auto;bottom:-96px;background:radial-gradient(circle,rgba(255,150,80,.6),rgba(255,110,80,.2) 40%,transparent 68%)}
+.dhead[data-sky="maghrib"] .k-star{bottom:150px;opacity:.7}
+/* Isha: moon, twinkling stars, a shooting star, lit windows */
+.dhead[data-sky="isha"]{--k1:#050b1f;--k2:#0c1a3d;--k3:#1d3566;--far:#142650;--town:#040a19;--lit:.95}
+.dhead[data-sky="isha"] :is(.k-star,.k-shoot,.k-moon,.k-glow){display:block}
+.dhead[data-sky="isha"] .k-glow{width:200px;height:200px;margin-left:-100px;top:-66px;background:radial-gradient(circle,rgba(214,226,255,.3),transparent 66%)}
+.k-win{animation:k-lit 7s ease-in-out infinite}
+@keyframes k-lit{0%,100%{opacity:var(--lit)}50%{opacity:calc(var(--lit)*.72)}}
+@media (max-width:639px){.dhead[data-sky] .dh-main{gap:12px}}
+@media (max-width:359px){.dhead[data-sky] .dh-main{gap:6px}.dhead[data-sky] .dh-p{gap:4px;padding-left:5px}.dh-sky :is(.k-lamp.k1,.k-lamp.k3){display:none!important}}
+@media (min-width:640px){.dhead[data-sky]{padding-bottom:40px}.k-cl svg{opacity:.28}.k-cl.k2 svg{opacity:.18}.k-cl.k3 svg{opacity:.15}}
+@media (min-width:980px){.dhead[data-sky]{padding-bottom:36px;--ox:calc((100% - 168px)/2);--tx:var(--ox)}.dh-sky .k-town{left:-168px;width:calc(100% + 168px)}}
+@media (prefers-reduced-motion:reduce){.dh-sky *{animation:none!important}}
 .dsh-t{font-family:var(--f-display);font-size:17px;font-weight:600;margin:18px 2px 10px}
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (min-width:640px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
@@ -3333,9 +3419,10 @@ function lookCard(){const S=state.settings;const pal=PAL_SW[S.palette]?S.palette
   return '<div class="card" id="look"><h2>Appearance</h2><div class="field"><label>Colour theme</label><div class="pal">'+PALS.map(([k,n])=>'<button class="'+(pal===k?"on":"")+'" data-act="look-pal" data-v="'+k+'" aria-pressed="'+(pal===k)+'"><span class="sw3">'+PAL_SW[k].map(c=>'<i style="background:'+c+'"></i>').join("")+'</span>'+n+'</button>').join("")+'</div></div>'+
     '<div class="field"><label>Mode</label><div class="lseg sm">'+[["","Auto"],["light","Light"],["dark","Dark"]].map(([v,t])=>'<button class="'+(T===v?"on":"")+'" data-act="look-mode" data-v="'+v+'">'+t+'</button>').join("")+'</div></div>'+
     '<label class="toggle"><span>Glass effect'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-glass"'+(S.glass!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
-    '<p class="note" style="margin:6px 0 0">Prayer status colours stay the same in every theme. High contrast makes text and borders easiest to read.</p></div>'}
+    '<label class="toggle"><span>Moving sky on the Dashboard'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-sky"'+(S.sky!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
+    '<p class="note" style="margin:6px 0 0">Prayer status colours stay the same in every theme. The moving sky changes with each prayer time. High contrast makes text and borders easiest to read.</p></div>'}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='look-']");if(!b)return;const a=b.dataset.act;
-  if(a==="look-pal")setSetting({palette:b.dataset.v});else if(a==="look-glass")setSetting({glass:b.checked});else if(a==="look-mode"){state.learn.p.theme=b.dataset.v;applyTheme();learnSave(true)}
+  if(a==="look-pal")setSetting({palette:b.dataset.v});else if(a==="look-glass")setSetting({glass:b.checked});else if(a==="look-sky")setSetting({sky:b.checked});else if(a==="look-mode"){state.learn.p.theme=b.dataset.v;applyTheme();learnSave(true)}
   applyLook();const c=document.getElementById("look");if(c)c.outerHTML=lookCard()});
 function jmCard(){const j=state.settings.jumuah||{};const t=jmTimes();
   return'<div class="card" id="jm-set"><h2>'+JIC.replace('class="jic"','class="jic" style="width:20px;height:20px;vertical-align:-3px;margin-right:6px"')+'Jumu\'ah (Friday Prayer)</h2>'+
@@ -4656,7 +4743,15 @@ const DR=2*Math.PI*64;
 function dhPrev(np){for(let i=0;i<2;i++){const k=keyOf(addDays(today0(),-i)),T=prayerTimes(k);for(const p of PRAYERS.slice().reverse()){const at=atDate(k,T[p.k]).getTime();if(at<=Date.now())return at}}return np.at.getTime()-864e5}
 function dhLeft(np){const a=dhPrev(np),b=np.at.getTime();return Math.max(0,Math.min(1,(b-Date.now())/(b-a)))}
 function dhCd(np){const m=Math.max(0,Math.round((np.at-Date.now())/60000)),h=Math.floor(m/60);return h?h+"<i>h</i> "+pad(m%60)+"<i>m</i>":m+"<i>min</i>"}
-function dhTick(np){const el=$("#dh-cd");if(!el||!np)return;el.innerHTML=dhCd(np);el.closest(".dhead").className="dhead "+cdClass(np.at-Date.now());$("#dh-arc").style.strokeDashoffset=(DR*(1-dhLeft(np))).toFixed(1)}
+function dhTick(np){const el=$("#dh-cd");if(!el||!np)return;el.innerHTML=dhCd(np);const c=el.closest(".dhead");c.className="dhead "+cdClass(np.at-Date.now());if(c.dataset.sky)c.dataset.sky=dhScene();$("#dh-arc").style.strokeDashoffset=(DR*(1-dhLeft(np))).toFixed(1)}
+/* the sky behind the card follows the prayer times; the time between sunrise and Dhuhr has its own morning scene */
+const dhSky=()=>'<div class="dh-sky" aria-hidden="true"><i class="k-star k1"></i><i class="k-star k2"></i><i class="k-star k3"></i><i class="k-shoot"></i><i class="k-glow"></i><i class="k-rays"></i><i class="k-beams"></i><i class="k-orb"></i><i class="k-moon">'+dhMoon()+'</i><i class="k-cl k1"><svg viewBox="0 0 120 44"><path d="M18 42a14 14 0 0 1-1-28 22 22 0 0 1 41-5 17 17 0 0 1 27 9 12.500 12.500 0 0 1 17 24z"/></svg></i><i class="k-cl k2"><svg viewBox="0 0 120 44"><path d="M18 42a14 14 0 0 1-1-28 22 22 0 0 1 41-5 17 17 0 0 1 27 9 12.500 12.500 0 0 1 17 24z"/></svg></i><i class="k-cl k3"><svg viewBox="0 0 120 44"><path d="M18 42a14 14 0 0 1-1-28 22 22 0 0 1 41-5 17 17 0 0 1 27 9 12.500 12.500 0 0 1 17 24z"/></svg></i><svg class="k-town" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMax slice"><path class="k-far" d="M0 86h60V110h-60zM66 80h44V110h-44zM300 84h70V110h-70zM380 78h46V110h-46zM742 82h60V110h-60zM812 76h40V110h-40zM1040 84h74V110h-74zM1130 79h70V110h-70zM73 80C71.2 68.8 82.3 64.7 88 56.8C93.7 64.7 104.8 68.8 103 80zM387 78C385.1 66 396.9 61.7 403 53.2C409.1 61.7 420.9 66 419 78zM818 76C816.3 65.5 826.7 61.7 832 54.3C837.3 61.7 847.7 65.5 846 76zM1147 79C1144.8 65.5 1158.2 60.6 1165 51.1C1171.8 60.6 1185.2 65.5 1183 79zM125.5 66h5V110h-5zM123.3 82h9.4V85.5h-9.4zM123.9 64.5h8.2V67.5h-8.2zM125.4 65C125.1 63 127 62.3 128 59.5C129 62.3 130.9 63 130.6 65zM127.55 60.54h0.9v-5.2h-0.9zM129.3 50.2a2.4 2.4 0 1 0 1.1 3.2a1.9 1.9 0 1 1 -1.1 -3.2zM445.5 62h5V110h-5zM443.3 78h9.4V81.5h-9.4zM443.9 60.5h8.2V63.5h-8.2zM445.4 61C445.1 59 447 58.3 448 55.5C449 58.3 450.9 59 450.6 61zM447.55 56.54h0.9v-5.2h-0.9zM449.3 46.2a2.4 2.4 0 1 0 1.1 3.2a1.9 1.9 0 1 1 -1.1 -3.2zM787.5 64h5V110h-5zM785.3 80h9.4V83.5h-9.4zM785.9 62.5h8.2V65.5h-8.2zM787.4 63C787.1 61 789 60.3 790 57.5C791 60.3 792.9 61 792.6 63zM789.55 58.54h0.9v-5.2h-0.9zM791.3 48.2a2.4 2.4 0 1 0 1.1 3.2a1.9 1.9 0 1 1 -1.1 -3.2zM1101.5 64h5V110h-5zM1099.3 80h9.4V83.5h-9.4zM1099.9 62.5h8.2V65.5h-8.2zM1101.4 63C1101.1 61 1103 60.3 1104 57.5C1105 60.3 1106.9 61 1106.6 63zM1103.55 58.54h0.9v-5.2h-0.9zM1105.3 48.2a2.4 2.4 0 1 0 1.1 3.2a1.9 1.9 0 1 1 -1.1 -3.2z"/><path class="k-near" d="M548 74h104V110h-104zM573 75C569.8 54.8 589.7 47.5 600 33.1C610.3 47.5 630.2 54.8 627 75zM599.31 34.15h1.4v-8.0h-1.4zM602.0 18.8a3.7 3.7 0 1 0 1.7 5.0a2.9 2.9 0 1 1 -1.7 -5.0zM549.5 75C548.2 67.1 556 64.3 560 58.7C564 64.3 571.8 67.1 570.5 75zM629.5 75C628.2 67.1 636 64.3 640 58.7C644 64.3 651.8 67.1 650.5 75zM536 82h128V110h-128zM519.5 28h9V110h-9zM517.3 44h13.4V47.5h-13.4zM517.9 26.5h12.2V29.5h-12.2zM519.3 27C518.8 23.5 522.2 22.2 524 17.2C525.8 22.2 529.2 23.5 528.7 27zM523.55 18.172h0.9v-5.2h-0.9zM525.3 7.8a2.4 2.4 0 1 0 1.1 3.2a1.9 1.9 0 1 1 -1.1 -3.2zM671.5 28h9V110h-9zM669.3 44h13.4V47.5h-13.4zM669.9 26.5h12.2V29.5h-12.2zM671.3 27C670.8 23.5 674.2 22.2 676 17.2C677.8 22.2 681.2 23.5 680.7 27zM675.55 18.172h0.9v-5.2h-0.9zM677.3 7.8a2.4 2.4 0 1 0 1.1 3.2a1.9 1.9 0 1 1 -1.1 -3.2zM0 94h120V110h-120zM118 90h46V110h-46zM196 95h110V110h-110zM330 92h54V110h-54zM384 97h110V110h-110zM690 95h96V110h-96zM800 91h52V110h-52zM852 97h120V110h-120zM990 92h60V110h-60zM1080 95h120V110h-120zM214 86h64V110h-64zM227 87C224.7 72.8 238.8 67.6 246 57.5C253.2 67.6 267.3 72.8 265 87zM245.52 58.55h1.0v-5.6h-1.0zM247.4 47.6a2.6 2.6 0 1 0 1.2 3.5a2.0 2.0 0 1 1 -1.2 -3.5zM202.5 52h7V110h-7zM200.3 68h11.4V71.5h-11.4zM200.9 50.5h10.2V53.5h-10.2zM202.4 51C201.9 48.3 204.6 47.3 206 43.4C207.4 47.3 210.1 48.3 209.6 51zM205.55 44.356h0.9v-5.2h-0.9zM207.3 34.0a2.4 2.4 0 1 0 1.1 3.2a1.9 1.9 0 1 1 -1.1 -3.2zM906 87h58V110h-58zM918 88C916 75.2 928.5 70.7 935 61.6C941.5 70.7 954 75.2 952 88zM934.52 62.65h1.0v-5.6h-1.0zM936.4 51.7a2.6 2.6 0 1 0 1.2 3.5a2.0 2.0 0 1 1 -1.2 -3.5zM968.5 54h7V110h-7zM966.3 70h11.4V73.5h-11.4zM966.9 52.5h10.2V55.5h-10.2zM968.4 53C967.9 50.3 970.6 49.3 972 45.4C973.4 49.3 976.1 50.3 975.6 53zM971.55 46.356h0.9v-5.2h-0.9zM973.3 36.0a2.4 2.4 0 1 0 1.1 3.2a1.9 1.9 0 1 1 -1.1 -3.2zM158.8 110Q159.1 91.0 163.2 72h1.5Q161.5 91.0 161.5 110zM164.0 72q-7.3 -9.1 -16.1 -2.8q8.1 -2.8 16.1 4.4zM164.0 72q-6.0 -7.2 -13.3 6.6q6.6 -6.1 13.3 -5.1zM164.0 72q-3.0 -10.4 -6.6 -9.5q3.3 -0.5 6.6 11.0zM164.0 72q3.0 -10.6 6.6 -10.4q-3.3 -0.1 -6.6 12.0zM164.0 72q6.4 -9.3 14.2 -3.8q-7.1 -2.5 -14.2 5.3zM164.0 72q6.4 -7.2 14.2 6.6q-7.1 -6.1 -14.2 -5.1zM350.6 110Q350.9 88.0 346.1 66h1.8Q353.8 88.0 353.8 110zM347.0 66q-8.4 -10.6 -18.7 -3.3q9.4 -3.2 18.7 5.1zM347.0 66q-6.9 -8.4 -15.4 7.7q7.7 -7.1 15.4 -5.9zM347.0 66q-3.5 -12.1 -7.7 -11.0q3.9 -0.6 7.7 12.8zM347.0 66q3.5 -12.3 7.7 -12.1q-3.9 -0.2 -7.7 13.9zM347.0 66q7.4 -10.8 16.5 -4.4q-8.2 -2.9 -16.5 6.2zM347.0 66q7.4 -8.4 16.5 7.7q-8.2 -7.1 -16.5 -5.9zM492.9 110Q493.1 92.0 497.3 74h1.4Q495.4 92.0 495.4 110zM498.0 74q-6.5 -8.2 -14.4 -2.5q7.2 -2.5 14.4 3.9zM498.0 74q-5.4 -6.5 -11.9 6.0q6.0 -5.5 11.9 -4.6zM498.0 74q-2.7 -9.3 -6.0 -8.5q3.0 -0.4 6.0 9.9zM498.0 74q2.7 -9.5 6.0 -9.3q-3.0 -0.1 -6.0 10.7zM498.0 74q5.7 -8.3 12.8 -3.4q-6.4 -2.2 -12.8 4.8zM498.0 74q5.7 -6.5 12.8 6.0q-6.4 -5.5 -12.8 -4.6zM710.7 110Q711.0 90.0 716.2 70h1.6Q713.6 90.0 713.6 110zM717.0 70q-7.7 -9.6 -17.0 -3.0q8.5 -3.0 17.0 4.6zM717.0 70q-6.3 -7.6 -14.0 7.0q7.0 -6.4 14.0 -5.4zM717.0 70q-3.1 -11.0 -7.0 -10.0q3.5 -0.5 7.0 11.6zM717.0 70q3.1 -11.2 7.0 -11.0q-3.5 -0.2 -7.0 12.6zM717.0 70q6.8 -9.8 15.0 -4.0q-7.5 -2.6 -15.0 5.6zM717.0 70q6.8 -7.6 15.0 7.0q-7.5 -6.4 -15.0 -5.4zM872.8 110Q873.0 91.0 869.2 72h1.5Q875.5 91.0 875.5 110zM870.0 72q-7.3 -9.1 -16.1 -2.8q8.1 -2.8 16.1 4.4zM870.0 72q-6.0 -7.2 -13.3 6.6q6.6 -6.1 13.3 -5.1zM870.0 72q-3.0 -10.4 -6.6 -9.5q3.3 -0.5 6.6 11.0zM870.0 72q3.0 -10.6 6.6 -10.4q-3.3 -0.1 -6.6 12.0zM870.0 72q6.4 -9.3 14.2 -3.8q-7.1 -2.5 -14.2 5.3zM870.0 72q6.4 -7.2 14.2 6.6q-7.1 -6.1 -14.2 -5.1zM1028.6 110Q1029.0 89.0 1034.2 68h1.7Q1031.7 89.0 1031.7 110zM1035.0 68q-8.0 -10.1 -17.9 -3.2q8.9 -3.1 17.9 4.8zM1035.0 68q-6.6 -8.0 -14.7 7.4q7.4 -6.8 14.7 -5.7zM1035.0 68q-3.3 -11.6 -7.4 -10.5q3.7 -0.5 7.4 12.2zM1035.0 68q3.3 -11.8 7.4 -11.6q-3.7 -0.2 -7.4 13.2zM1035.0 68q7.1 -10.3 15.8 -4.2q-7.9 -2.7 -15.8 5.9zM1035.0 68q7.1 -8.0 15.8 7.4q-7.9 -6.8 -15.8 -5.7zM0 102h1200V110h-1200z"/><path class="k-win" d="M564.5 92v-4.5a1.5 1.5 0 0 1 3 0v4.5zM581.5 92v-4.5a1.5 1.5 0 0 1 3 0v4.5zM615.5 92v-4.5a1.5 1.5 0 0 1 3 0v4.5zM632.5 92v-4.5a1.5 1.5 0 0 1 3 0v4.5zM522.5 38v-4.5a1.5 1.5 0 0 1 3 0v4.5zM674.5 38v-4.5a1.5 1.5 0 0 1 3 0v4.5zM522.5 60v-4.5a1.5 1.5 0 0 1 3 0v4.5zM674.5 60v-4.5a1.5 1.5 0 0 1 3 0v4.5zM230.5 97v-4.5a1.5 1.5 0 0 1 3 0v4.5zM244.5 97v-4.5a1.5 1.5 0 0 1 3 0v4.5zM258.5 97v-4.5a1.5 1.5 0 0 1 3 0v4.5zM920.5 98v-4.5a1.5 1.5 0 0 1 3 0v4.5zM933.5 98v-4.5a1.5 1.5 0 0 1 3 0v4.5zM946.5 98v-4.5a1.5 1.5 0 0 1 3 0v4.5zM204.5 62v-4.5a1.5 1.5 0 0 1 3 0v4.5zM970.5 64v-4.5a1.5 1.5 0 0 1 3 0v4.5zM18.5 102v-4.5a1.5 1.5 0 0 1 3 0v4.5zM58.5 103v-4.5a1.5 1.5 0 0 1 3 0v4.5zM132.5 99v-4.5a1.5 1.5 0 0 1 3 0v4.5zM140.5 99v-4.5a1.5 1.5 0 0 1 3 0v4.5zM288.5 103v-4.5a1.5 1.5 0 0 1 3 0v4.5zM418.5 104v-4.5a1.5 1.5 0 0 1 3 0v4.5zM460.5 104v-4.5a1.5 1.5 0 0 1 3 0v4.5zM748.5 103v-4.5a1.5 1.5 0 0 1 3 0v4.5zM820.5 99v-4.5a1.5 1.5 0 0 1 3 0v4.5zM1010.5 100v-4.5a1.5 1.5 0 0 1 3 0v4.5zM1118.5 103v-4.5a1.5 1.5 0 0 1 3 0v4.5zM1158.5 103v-4.5a1.5 1.5 0 0 1 3 0v4.5zM594 102v-11a6 6 0 0 1 12 0v11z"/></svg><i class="k-mist"></i><i class="k-dust"></i><i class="k-lamp k1"><svg viewBox="0 0 22 62"><path d="M11 0v26" stroke="#e9b85c" stroke-width="1"/><circle cx="11" cy="42" r="19" fill="#ffc45a" opacity=".22"/><path d="M11 25l5 6H6zM4.500 31h13l1.500 3H3zM5 50h12l-2 4H7zM9.500 54h3v4l-1.500 3-1.500-3z" fill="#e9b85c"/><path d="M4 34h14l1 8-2.500 8h-11L3 42z" fill="#ffdf94"/><path d="M8.300 34L7.500 42l1.500 8M13.700 34l.800 8-1.500 8M3 42h16" fill="none" stroke="#b9802d" stroke-width=".9"/></svg></i><i class="k-lamp k2"><svg viewBox="0 0 22 62"><path d="M11 0v26" stroke="#e9b85c" stroke-width="1"/><circle cx="11" cy="42" r="19" fill="#ffc45a" opacity=".22"/><path d="M11 25l5 6H6zM4.500 31h13l1.500 3H3zM5 50h12l-2 4H7zM9.500 54h3v4l-1.500 3-1.500-3z" fill="#e9b85c"/><path d="M4 34h14l1 8-2.500 8h-11L3 42z" fill="#ffdf94"/><path d="M8.300 34L7.500 42l1.500 8M13.700 34l.800 8-1.500 8M3 42h16" fill="none" stroke="#b9802d" stroke-width=".9"/></svg></i><i class="k-lamp k3"><svg viewBox="0 0 22 62"><path d="M11 0v26" stroke="#e9b85c" stroke-width="1"/><circle cx="11" cy="42" r="19" fill="#ffc45a" opacity=".22"/><path d="M11 25l5 6H6zM4.500 31h13l1.500 3H3zM5 50h12l-2 4H7zM9.500 54h3v4l-1.500 3-1.500-3z" fill="#e9b85c"/><path d="M4 34h14l1 8-2.500 8h-11L3 42z" fill="#ffdf94"/><path d="M8.300 34L7.500 42l1.500 8M13.700 34l.800 8-1.500 8M3 42h16" fill="none" stroke="#b9802d" stroke-width=".9"/></svg></i></div>';
+/* the moon has the shape of the Hijri day: a thin crescent at the start, full in the middle, thin again at the end */
+function dhMoon(){const d=Math.max(2,Math.min(28,hParts(today0()).d||4)),a=2*Math.PI*d/29.53,x=(16*Math.abs(Math.cos(a))).toFixed(2),wane=a>Math.PI;
+  return'<svg viewBox="-20 -20 40 40"><circle r="16" fill="#dfe8ff" opacity=".13"/><path'+(wane?' transform="scale(-1 1)"':'')+' d="M0-16A16 16 0 0 1 0 16A'+x+' 16 0 0 '+(Math.cos(a)>0?0:1)+' 0-16z" fill="#fff1c4"/>'+(Math.cos(a)<-.3?'<g fill="#e2cf9a" opacity=".5"><circle cx="-4" cy="-5" r="3.200"/><circle cx="4.500" cy="2" r="2.200"/><circle cx="-2.500" cy="6.500" r="1.700"/></g>':'')+'</svg>'}
+const skyOn=()=>state.settings.sky!==false&&state.settings.palette!=="contrast";
+function dhScene(){const k=keyOf(today0()),T=prayerTimes(k),n=Date.now(),on=x=>n>=atDate(k,T[x]).getTime();
+  return on("isha")||!on("fajr")?"isha":on("maghrib")?"maghrib":on("asr")?"asr":on("dhuhr")?"dhuhr":on("sunrise")?"morning":"fajr"}
 /* a tick only for prayers logged as prayed. Nothing marks a missed or excused one: others may see this screen */
 function dhMain(np,tk){const T=prayerTimes(tk),day=state.logs[tk]||{},tom=np.k!==tk;
   return'<a class="dh-main" href="#today"><div class="dh-ring"><svg viewBox="0 0 144 144" aria-hidden="true"><circle cx="72" cy="72" r="64"/><circle id="dh-arc" cx="72" cy="72" r="64" style="stroke-dasharray:'+DR.toFixed(1)+';stroke-dashoffset:'+(DR*(1-dhLeft(np))).toFixed(1)+'"/></svg>'+
@@ -4671,7 +4766,7 @@ function renderDash(){const t=today0(),tk=keyOf(t),np=nextPrayer();const signed=
     quran:L.last?"Continue: "+sInfo(surahOf(L.last.a)).en:"",
     fast:nf?(nf.g.getTime()===t.getTime()?"Today: ":keyOf(nf.g)===keyOf(addDays(t,1))?"Tomorrow: ":nf.g.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})+": ")+FNAME[nf.k[0]]:"",
     dhikr:(()=>{const n=tbDayTotal(tk);return n?n.toLocaleString()+" dhikr counted today":""})(),lib:libDashMeta(),relief:rlDashMeta()};
-  let h='<div class="dhead'+(np?" "+cdClass(np.at-Date.now()):"")+'"><div class="dh-top"><div class="dh-brand"><span class="dh-logo">☾</span><b>Al Ibada</b></div><div class="dh-act'+(signed?" in":"")+'">'+syncHTML()+
+  let h='<div class="dhead'+(np?" "+cdClass(np.at-Date.now()):"")+'"'+(skyOn()?' data-sky="'+dhScene()+'">'+dhSky():'>')+'<div class="dh-top"><div class="dh-brand"><span class="dh-logo">☾</span><b>Al Ibada</b></div><div class="dh-act'+(signed?" in":"")+'">'+syncHTML()+
     '<a class="dh-ic" href="#settings" data-act="tosound" aria-label="Notifications and prayer alarms">'+XI.bell+(state.settings.alarmsOn?'<i class="dh-dot"></i>':'')+'</a>'+
     (FB_ON?(signed?'<a href="#profile" aria-label="Profile">'+avatarHTML(myName(),auth.uid,36)+'</a>':'<a class="loginchip" href="#account">Log in</a>'):'')+'</div></div>'+
     '<div class="dh-body"><div class="dh-hh"><div class="dh-hi">'+(hr<12?"Good morning":hr<17?"Good afternoon":"Good evening")+(signed?", "+esc(myName()):"")+'</div>'+
