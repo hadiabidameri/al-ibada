@@ -613,7 +613,7 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .ay-n{font-size:12px;font-weight:700;color:var(--muted);background:var(--chip);padding:3px 9px;border-radius:99px}
 .sajda{font-style:normal;color:var(--gold);margin-left:4px}
 .ay-acts{display:flex;gap:2px}
-.ay.done .rd{color:#fff;background:var(--l-read)}
+.ay.done .ayrd{color:#fff;background:var(--l-read)}
 .ay-ar{font-family:var(--f-quran);font-size:var(--afs);line-height:2.1;text-align:right;margin:6px 0 8px;color:var(--ink);word-spacing:2px}
 .ay-end{font-size:.8em;color:var(--gold);white-space:nowrap}
 .ay-tl{font-style:italic;color:var(--muted);font-size:14px;margin:0 0 6px}
@@ -4193,7 +4193,7 @@ function renderReader(){if(state.learn.p.mode==="mushaf")return renderMushaf();d
     return pre+'<article class="ay'+(isRead(x.id)?" done":"")+(state.qAy&&state.qAy.id===x.id?" sel":"")+'" id="ay-'+x.id+'" data-id="'+x.id+'"><div class="ay-top"><span class="ay-n num">'+x.s+':'+x.a+(x.sajda?' <em class="sajda">Sajdah</em>':"")+'</span><span class="ay-acts">'+
       '<button class="lico sm" data-act="q-play" data-id="'+x.id+'" aria-label="Play ayah '+x.a+'">'+IC.play+'</button>'+
       '<button class="lico sm bm'+(state.learn.bm[x.id]?" on":"")+'" data-act="q-bm" data-id="'+x.id+'" aria-label="Bookmark">'+(state.learn.bm[x.id]?IC.bmOn:IC.bm)+'</button>'+
-      '<button class="lico sm rd" data-act="q-rd" data-id="'+x.id+'" aria-label="Mark as read">'+IC.check+'</button>'+
+      '<button class="lico sm ayrd" data-act="q-rd" data-id="'+x.id+'" aria-label="Mark as read">'+IC.check+'</button>'+
       '<button class="lico sm" data-act="q-ay" data-id="'+x.id+'" aria-label="Tafsir, notes and more for ayah '+x.a+'">'+IC.more+'</button></span></div>'+
       '<p class="ay-ar" dir="rtl" lang="ar">'+esc(x.ar)+' <span class="ay-end">﴿'+arNum(x.a)+'﴾</span></p>'+
       '<p class="ay-tl">'+esc(x.tl)+'</p><p class="ay-en">'+esc(x.en)+'</p><p class="ay-ml" lang="ml">'+esc(x.ml)+'</p>'+(qNote(x.id)?'<p class="ay-note"><b>My note:</b> '+esc(qNote(x.id))+'</p>':'')+'</article>'}).join("")+
