@@ -1596,6 +1596,7 @@ html.rd-lock,html.rd-lock body{overflow:hidden;overscroll-behavior:none}
 .rd-main p,.rd-main h2,.rd-main h3,.rd-main blockquote{margin:0 0 .85em;overflow-wrap:break-word}
 .rd[data-al="justify"] .rd-main p{text-align:justify;hyphens:auto}
 .rd-main h2{font-size:1.25em;line-height:1.35;margin-top:1.1em}.rd-main h3{font-size:1.08em;margin-top:1em}
+.rd-main p.v{white-space:pre-line;padding-inline-start:12px}
 .rd-main blockquote{border-inline-start:3px solid var(--gold);padding-inline-start:14px;color:color-mix(in srgb,var(--rink) 85%,var(--rmute))}
 .rd-main p.li{padding-inline-start:1.2em;position:relative}.rd-main p.li::before{content:"•";position:absolute;inset-inline-start:.3em;color:var(--rmute)}
 .rd-main.nocopy{-webkit-touch-callout:none}
@@ -1649,6 +1650,19 @@ mark.rd-hl{color:inherit;border-radius:2px;padding:0;cursor:pointer}
 .lib-filt .lib-sbox{flex:2 1 260px;margin:0;padding:0 8px 0 12px}
 .lib-filt .lib-sbox input{padding:9px 0;font-size:14px}
 .rd .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+/* starter books (Library admin) */
+.st-hold{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#e0a100 14%,transparent);font-size:13px;line-height:1.45}
+.st-langs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.st-langs .chip small{opacity:.7;font-weight:600}
+.st-cat{margin:18px 4px 8px;font-size:15px}
+.st-row{display:flex;gap:12px;align-items:flex-start;padding:12px}
+.st-ck{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--gold)}
+span.st-ck{color:var(--s-ontime)}span.st-ck svg{width:22px;height:22px}
+.st-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.st-b b{font-size:16px;line-height:1.5}.st-b>span{font-size:13px;color:var(--muted)}.st-b .st-sub{color:var(--ink)}
+.st-b small{color:var(--muted);font-size:12px}.st-b small a{color:inherit}
+.st-desc{margin:4px 0;font-size:13px;line-height:1.55}
+.st-done{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.st-bar .btn svg{width:17px;height:17px;vertical-align:-3px}
 
 /* ---------- Recitation Coach (2026-12-20; colours and panels upgraded 2026-12-21) ---------- */
 .coach .card{margin-bottom:12px}
@@ -5722,6 +5736,9 @@ const libFontsOn=new Set(["Noto+Sans+Malayalam:wght@400;600"]);
 function libFontLoad(code){const L=libLang(code);if(!L.g||libFontsOn.has(L.g))return;libFontsOn.add(L.g);
   const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+L.g+"&display=swap";document.head.appendChild(l)}
 /* attributes for a block of text in language `code` (lang, dir, font) */
+const LIB_RTLCH=/[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+/* language attrs for text that may be written in another script (e.g. an English note on an Arabic book) */
+function libLT(s,code){return libLang(code).dir==="rtl"&&!LIB_RTLCH.test(s||"")?' dir="ltr"':libLA(code)}
 function libLA(code,extra){const L=libLang(code);libFontLoad(code);return' lang="'+esc(L.code)+'" dir="'+L.dir+'"'+(L.font?' style="--lf:'+esc(L.font)+(L.lh?';--llh:'+L.lh:'')+(extra?';'+extra:'')+'"':extra?' style="'+extra+'"':'')}
 const libLangName=(code,both)=>{const L=libLang(code);return both&&L.native!==L.name?L.native+" · "+L.name:L.native};
 
@@ -5841,7 +5858,7 @@ function libCard(e,opt){opt=opt||{};const c=libCat((e.cats||[])[0]);const pct=li
   return'<a class="lib-card" href="#book/'+encodeURIComponent(e.id)+'"><span class="lib-cov">'+libCoverHTML(e)+(pct&&opt.prog!==false?'<i class="lib-cprog" style="--p:'+pct+'%"></i>':'')+'</span>'+
     '<span class="lib-cb"><b class="lib-ct"'+libLA(e.lang)+'>'+esc(e.title||"Untitled")+'</b><span class="lib-ca"'+libLA(e.lang)+'>'+esc(e.author||"")+'</span>'+
     '<span class="lib-cm"><span class="lib-lang">'+esc(L.native)+(e._n>1?' <em>+'+(e._langs.length-1)+'</em>':'')+'</span>'+(c?'<span>'+esc(c.name)+'</span>':'')+'</span>'+
-    (opt.desc!==false&&e.desc?'<span class="lib-cd"'+libLA(e.lang)+'>'+esc(e.desc)+'</span>':'')+
+    (opt.desc!==false&&e.desc?'<span class="lib-cd"'+libLT(e.desc,e.lang)+'>'+esc(e.desc)+'</span>':'')+
     (opt.cont&&pct?'<span class="lib-cnt">'+(LU.pos[e.id]&&LU.pos[e.id].lbl?esc(LU.pos[e.id].lbl)+' · ':'')+pct+'%</span>':'')+'</span></a>'}
 const libRow=(list,opt)=>'<div class="lib-row">'+list.map(e=>libCard(e,opt)).join("")+'</div>';
 const libGrid=(list,opt)=>'<div class="lib-grid">'+list.map(e=>libCard(e,opt)).join("")+'</div>';
@@ -5955,7 +5972,7 @@ function renderBook(){libLoad();const id=libArgs()[0]||"";let e=libEd(id);if(!e&
   const dl=libDL()[id];const eds=libEditions(e);const staff=e.status&&e.status!=="published";
   let h=topbar("#books","<b>Book details</b>",'<button class="lback" data-act="lib-share" data-id="'+esc(id)+'" aria-label="Share book details">'+IC.share+'</button>');
   if(staff)h+='<div class="card lib-warn"><b>Not public</b><p>This edition is '+esc(e.status)+'. Only Library staff can see it. Publish it in Library admin after the review.</p></div>';
-  h+='<div class="lib-dtop"><div class="lib-dcov">'+libCoverHTML(e,true)+'</div><div class="lib-dmeta"><h1'+libLA(e.lang)+'>'+esc(e.title)+'</h1>'+(e.sub?'<p class="lib-dsub"'+libLA(e.lang)+'>'+esc(e.sub)+'</p>':'')+
+  h+='<div class="lib-dtop"><div class="lib-dcov">'+libCoverHTML(e,true)+'</div><div class="lib-dmeta"><h1'+libLA(e.lang)+'>'+esc(e.title)+'</h1>'+(e.sub?'<p class="lib-dsub"'+libLT(e.sub,e.lang)+'>'+esc(e.sub)+'</p>':'')+
     '<p class="lib-dau"'+libLA(e.lang)+'>'+esc(e.author||"")+'</p>'+(e.translator?'<p class="lib-dtr">Translated by <span'+libLA(e.lang)+'>'+esc(e.translator)+'</span></p>':'')+
     '<div class="lib-chips"><span class="chip">'+esc(L.native)+(L.native!==L.name?' · '+esc(L.name):'')+'</span>'+(e.cats||[]).map(c=>libCat(c)).filter(Boolean).map(c=>'<a class="chip" href="#books/cat/'+encodeURIComponent(c.id)+'">'+esc(c.name)+'</a>').join("")+'</div>'+
     (pct?'<div class="lib-dprog"><i class="lib-bar"><i style="width:'+pct+'%"></i></i><small>'+pct+'% read'+(pos&&pos.lbl?' · '+esc(pos.lbl):'')+'</small></div>':'')+'</div></div>';
@@ -5968,14 +5985,14 @@ function renderBook(){libLoad();const id=libArgs()[0]||"";let e=libEd(id);if(!e&
     (canDl?libDlBtn(e,dl):'<span class="btn lib-dis" title="The licence of this book does not allow downloads">'+LIB_IC.dl+' No download</span>')+
     '<button class="btn" data-act="lib-share" data-id="'+esc(id)+'">'+IC.share+' Share</button></div>';
   if(dl&&dl.st&&dl.st!=="done")h+='<div id="lib-dlp">'+libDlProgHTML(id)+'</div>';
-  if(e.desc)h+='<div class="card"><h3>About this book</h3><p class="lib-desc"'+libLA(e.lang)+'>'+esc(e.desc).replace(/\n+/g,"</p><p class=\"lib-desc\""+libLA(e.lang)+">")+'</p></div>';
+  if(e.desc){const da=libLT(e.desc,e.lang);h+='<div class="card"><h3>About this book</h3><p class="lib-desc"'+da+'>'+esc(e.desc).replace(/\n+/g,"</p><p class=\"lib-desc\""+da+">")+'</p></div>';}
   const row=(k,v,raw)=>v?'<div><dt>'+k+'</dt><dd>'+(raw?v:esc(v))+'</dd></div>':'';
-  h+='<div class="card"><h3>Details</h3><dl class="lib-dl">'+row("Title",'<span'+libLA(e.lang)+'>'+esc(e.title)+'</span>',1)+row("Author",'<span'+libLA(e.lang)+'>'+esc(e.author||"")+'</span>'+(e.authorOrig?' · <span'+libLA(e.olang||e.lang)+'>'+esc(e.authorOrig)+'</span>':''),1)+
+  h+='<div class="card"><h3>Details</h3><dl class="lib-dl">'+row("Title",'<span'+libLA(e.lang)+'>'+esc(e.title)+'</span>',1)+row("Author",'<span'+libLA(e.lang)+'>'+esc(e.author||"")+'</span>'+(e.authorOrig?' · <span'+libLT(e.authorOrig,e.olang||e.lang)+'>'+esc(e.authorOrig)+'</span>':''),1)+
     row("Translator",e.translator)+row("Publisher",e.publisher)+row("Published",e.year?String(e.year):"")+row("Edition",e.edition)+
     row("Original language",OL.native+(OL.native!==OL.name?" · "+OL.name:""))+row("This edition",L.native+(L.native!==L.name?" · "+L.name:"")+(e.orig?" (original)":" (translation)"))+
     row("Other languages",eds.filter(x=>x.id!==id).map(x=>libLang(x.lang).native).join(", "))+row("Category",(e.cats||[]).map(c=>(libCat(c)||{}).name).filter(Boolean).join(", "))+
     row("Pages",e.pages?String(e.pages):"")+row("Format",e.fmt==="pdf"?"PDF (original page images"+(e.scan?", scanned":"")+")":"Text, "+((e.toc||[]).length)+" chapter"+((e.toc||[]).length===1?"":"s"))+
-    row("Source",e.src?(/^https:\/\//.test(e.src)?'<a href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc(e.src.replace(/^https:\/\//,"").slice(0,60))+'</a>':esc(e.src)):"",1)+
+    row("Source",e.src?(/^https:\/\//.test(e.src)?'<a href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc((()=>{let u=e.src;try{u=decodeURI(u)}catch{}u=u.replace(/^https:\/\//,"");return u.length>60?u.slice(0,59)+"…":u})())+'</a>':esc(e.src)):"",1)+
     row("Reviewed",e.reviewedAt?"Checked by "+(e.reviewedByName||"the Library team")+" on "+new Date(e.reviewedAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"")+'</dl></div>';
   h+='<div class="card lib-lic"><h3>Copyright and licence</h3><p><b>'+esc(lic.name||"Licence not stated")+'</b>'+(lic.holder?' · © '+esc(lic.holder):'')+(lic.url?' · <a href="'+esc(lic.url)+'" target="_blank" rel="noopener">Read the licence</a>':'')+'</p>'+(lic.note?'<p class="note">'+esc(lic.note)+'</p>':'')+
     '<ul class="lib-perm"><li class="'+(canRead?"y":"n")+'">'+(canRead?"Read online":"Not readable online")+'</li><li class="'+(canDl?"y":"n")+'">'+(canDl?"Download for offline reading":"No download")+'</li><li class="'+(lic.copy?"y":"n")+'">'+(lic.copy?"Copy text":"No copying")+'</li><li class="'+(lic.share?"y":"n")+'">'+(lic.share?"Share quotes":"No sharing of text")+'</li></ul></div>';
@@ -6129,7 +6146,7 @@ function rdAct(){if(RD)RD.last=Date.now()}
 /* ----- text books ----- */
 function rdBlockHTML(ci,c){const hls=Object.entries(LU.hl).filter(([,h])=>h.ed===RD.id&&h.ch===ci);const ns=Object.entries(LU.notes).filter(([,n])=>n.ed===RD.id&&n.ch===ci);
   return(c.b||[]).map((b,i)=>{const k=b[0],t=String(b[1]||"");const tag=k==="h2"||k==="h1"?"h2":k==="h3"?"h3":k==="q"?"blockquote":"p";
-    const mine=ns.filter(([,n])=>n.p===i);return'<'+tag+' data-p="'+i+'" dir="auto"'+(k==="li"?' class="li"':'')+'>'+rdInline(t,i,hls)+(mine.length?'<button class="rd-nb" data-x="1" contenteditable="false" data-act="rd-nopen" data-id="'+esc(mine[0][0])+'" aria-label="Open note">'+IC.note+'</button>':'')+'</'+tag+'>'}).join("")}
+    const mine=ns.filter(([,n])=>n.p===i);return'<'+tag+' data-p="'+i+'" dir="auto"'+(k==="li"?' class="li"':k==="v"?' class="v"':'')+'>'+rdInline(t,i,hls)+(mine.length?'<button class="rd-nb" data-x="1" contenteditable="false" data-act="rd-nopen" data-id="'+esc(mine[0][0])+'" aria-label="Open note">'+IC.note+'</button>':'')+'</'+tag+'>'}).join("")}
 function rdInline(t,pi,hls){const cuts=[];hls.forEach(([id,h])=>{if(pi<h.s[0]||pi>h.e[0])return;const a=pi===h.s[0]?h.s[1]:0,b=pi===h.e[0]?h.e[1]:t.length;if(b>a)cuts.push([a,b,id,h.c||"y"])});
   if(!cuts.length)return esc(t);const pts=new Set([0,t.length]);cuts.forEach(c=>{pts.add(Math.max(0,Math.min(t.length,c[0])));pts.add(Math.max(0,Math.min(t.length,c[1])))});const P=[...pts].sort((x,y)=>x-y);let out="";
   for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];const seg=esc(t.slice(a,b));const c=cuts.find(x=>x[0]<=a&&x[1]>=b);out+=c?'<mark class="rd-hl c-'+c[3]+'" data-hl="'+esc(c[2])+'">'+seg+'</mark>':seg}return out}
@@ -6150,7 +6167,7 @@ async function rdOpen(ci,p,f,flash){const toc=RD.e.toc||[];const main=$("#rd-mai
   if(RD.mode==="page"){main.innerHTML='<div class="rd-pw" id="rd-pw"><div class="rd-flow" id="rd-flow">'+rdChHTML(ci,c)+'<span class="rd-endm"></span></div></div>';
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;if(!RD)return;rdPaginate();RD.want={p:p||0,f:f||0};rdGoPos(p||0,f||0,true)}
   else{main.innerHTML=(ci>0?'<button class="btn rd-prevch" data-act="rd-prevch">Previous chapter: <span dir="auto">'+esc(rdChTitle(ci-1))+'</span></button>':'')+'<section class="rd-ch" data-ch="'+ci+'">'+rdChHTML(ci,c)+'</section><div class="rd-more" id="rd-moresent"></div>';
-    if(document.fonts&&document.fonts.ready)await document.fonts.ready;if(!RD)return;const el=rdPara(ci,p||0);main.scrollTop=el&&(p||f)?el.offsetTop+el.offsetHeight*(f||0)-8:rdSec(ci).offsetTop-8;RD.maxTop=main.scrollTop}
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;if(!RD)return;const el=rdPara(ci,p||0),sec=rdSec(ci);if(!el&&!sec)return;main.scrollTop=el&&(p||f||!sec)?el.offsetTop+el.offsetHeight*(f||0)-8:sec.offsetTop-8;RD.maxTop=main.scrollTop}
   if(flash){const el=rdPara(ci,p);if(el){el.classList.add("rd-flash");setTimeout(()=>el.classList.remove("rd-flash"),2200)}}
   rdFoot();rdSavePos()}
 /* continuous scrolling: the next chapter is added below as you read; the previous one is added above on request */
@@ -6320,12 +6337,26 @@ async function pdfLib(){if(PDFJS)return PDFJS;const base=LIB_SITE+"vendor/pdfjs/
   try{const w=new Worker(URL.createObjectURL(new Blob(['import "'+base+'pdf.worker.min.mjs";'],{type:"text/javascript"})),{type:"module"});m.GlobalWorkerOptions.workerPort=w}catch{m.GlobalWorkerOptions.workerSrc=base+"pdf.worker.min.mjs"}
   PDFJS=m;libKeepPdfJs();return m}
 /* keep the PDF viewer files in the Library cache, so downloaded PDFs open offline after app updates too (the website's offline handler looks in every cache) */
-async function libKeepPdfJs(){if(!navigator.onLine||!window.caches)return;try{const c=await caches.open(LIB_C);for(const f of["pdf.min.mjs","pdf.worker.min.mjs"]){const u=LIB_SITE+"vendor/pdfjs/"+f;if(!(await c.match(u))){const r=await fetch(u);if(r.ok)await c.put(u,r)}}}catch{}}
-async function pdfOpen(pos){const main=$("#rd-main");const e=RD.e;
-  try{if(!RD.doc){const lib=await pdfLib();let src=null;try{const c=await caches.open(LIB_C);const r=await c.match(libKey("ed/"+RD.id+"/file"));if(r)src={data:new Uint8Array(await r.arrayBuffer())}}catch{}
-      if(!src){if(!navigator.onLine)throw Object.assign(new Error("offline"),{offline:true});if(!e.file||!e.file.url)throw new Error("This book has no file yet");src={url:e.file.url}}
-      const doc=await lib.getDocument(Object.assign(src,{isEvalSupported:false})).promise;if(!RD)return;RD.doc=doc;RD.np=doc.numPages;const p1=await doc.getPage(1);const v=p1.getViewport({scale:1});RD.ar=v.height/v.width}
-  }catch(err){if(!RD)return;main.innerHTML=libEmpty(err.offline?"📴":"⚠️",err.offline?"You're offline":"This PDF couldn't be opened",err.offline?"Download the book while you're online to read it without internet.":esc(String(err.message||err)),'<button class="btn" data-act="rd-retry">Try again</button>');return}
+async function libKeepPdfJs(){if(!navigator.onLine||!window.caches)return;try{const c=await caches.open(LIB_C);for(const f of["pdf.min.mjs","pdf.worker.min.mjs","wasm/openjpeg.wasm","wasm/jbig2.wasm","wasm/qcms_bg.wasm"]){const u=LIB_SITE+"vendor/pdfjs/"+f;if(!(await c.match(u))){const r=await fetch(u);if(r.ok)await c.put(u,r)}}}catch{}}
+/* Load a remote PDF in pieces (HTTP Range) so the first pages show without downloading the whole scan. Falls back to a normal load. */
+async function pdfRangeSrc(lib,url){let r;try{r=await fetch(url,{headers:{Range:"bytes=0-262143"}})}catch{return null}
+  if(r.status===200)return{data:new Uint8Array(await r.arrayBuffer())};
+  const m=r.status===206&&(r.headers.get("Content-Range")||"").match(/\/(\d+)\s*$/);if(!m||!lib.PDFDataRangeTransport)return null;
+  const total=+m[1];const first=new Uint8Array(await r.arrayBuffer());if(first.length>=total)return{data:first};
+  const rt=new lib.PDFDataRangeTransport(total,first);
+  rt.requestDataRange=async(b,e)=>{for(let t=0;t<4;t++){try{const x=await fetch(url,{headers:{Range:"bytes="+b+"-"+(e-1)}});if(x.status!==206&&x.status!==200)throw new Error("HTTP "+x.status);
+        let buf=new Uint8Array(await x.arrayBuffer());if(x.status===200)buf=buf.subarray(b,e);rt.onDataRange(b,buf);return}catch{await new Promise(z=>setTimeout(z,1500*(t+1)))}}
+    if(RD&&RD.doc)toast("Part of this book couldn't load. Check your connection.")};
+  return{range:rt,rangeChunkSize:262144,disableAutoFetch:true,disableStream:true}}
+/* options for every PDF: image decoders (JPEG 2000 / JBIG2 scans), standard fonts and character maps, all from the site */
+const pdfOpts=()=>{const b=LIB_SITE+"vendor/pdfjs/";return{isEvalSupported:false,wasmUrl:b+"wasm/",standardFontDataUrl:b+"standard_fonts/",cMapUrl:b+"cmaps/",cMapPacked:true}};
+async function pdfLoadDoc(R){const lib=await pdfLib();let src=null;try{const c=await caches.open(LIB_C);const r=await c.match(libKey("ed/"+R.id+"/file"));if(r)src={data:new Uint8Array(await r.arrayBuffer())}}catch{}
+  if(!src){if(!navigator.onLine)throw Object.assign(new Error("offline"),{offline:true});if(!R.e.file||!R.e.file.url)throw new Error("This book has no file yet");src=await pdfRangeSrc(lib,R.e.file.url)||{url:R.e.file.url}}
+  const doc=await lib.getDocument(Object.assign(src,pdfOpts())).promise;const p1=await doc.getPage(1);const v=p1.getViewport({scale:1});R.doc=doc;R.np=doc.numPages;R.ar=v.height/v.width}
+async function pdfOpen(pos){const main=$("#rd-main");const R=RD;
+  /* the page can ask twice while the book opens: share one load */
+  try{if(!R.doc){if(!R.docP)R.docP=pdfLoadDoc(R);await R.docP;if(RD!==R)return}}
+  catch(err){R.docP=null;if(RD!==R)return;main.innerHTML=libEmpty(err.offline?"📴":"⚠️",err.offline?"You're offline":"This PDF couldn't be opened",err.offline?"Download the book while you're online to read it without internet.":esc(String(err.message||err)),'<button class="btn" data-act="rd-retry">Try again</button>');return}
   RD.page=Math.max(0,Math.min(RD.np-1,(pos.pg||1)-1));RD.f=pos.f||0;pdfLayout();rdFoot();rdSavePos()}
 function pdfLayout(){const main=$("#rd-main");if(!main||!RD||!RD.doc)return;if(RD.pobs){RD.pobs.disconnect();RD.pobs=null}
   if(RD.mode==="page"){main.innerHTML='<div class="pdf-pg" id="pdf-pg"><canvas id="pdf-c"></canvas></div>';pdfRender(RD.page,$("#pdf-c"),"fit")}
@@ -6791,19 +6822,19 @@ function renderLibAdmin(){const a=libArgs();const T=a[0]||"books";const V=$("#vi
     V.innerHTML='<div class="fpage lib">'+laHead()+libEmpty("🛠️","No Library admin access","Only admins can manage the Library. The project owner can add admins in Content admin, under People.")+'</div>';return}
   if(!LA.at&&!LA.busy)laLoad();
   if(T==="books"&&a[1])return laBookEd(decodeURIComponent(a[1]));
-  const tabs=[["books","Books"],["langs","Languages"],["cats","Categories"],["hadith","Hadith"],["tafsir","Tafsir"],["topics","Topics"]];
+  const tabs=[["books","Books"],["starter","Starter books"],["langs","Languages"],["cats","Categories"],["hadith","Hadith"],["tafsir","Tafsir"],["topics","Topics"]];
   let h=laHead()+'<nav class="lib-tabs">'+tabs.map(([k,t])=>'<a class="chip'+(k===T?" on":"")+'" href="#libadmin/'+k+'">'+t+'</a>').join("")+'</nav>';
   if(LA.msg)h+='<p class="note la-err">'+esc(LA.msg)+'</p>';if(LA.busy)h+='<div class="rload sm"><span class="spin"></span>Loading…</div>';
-  h+=T==="langs"?laLangsHTML():T==="cats"?laCatsHTML():T==="hadith"?laHadithHTML():T==="tafsir"?laTafsirHTML():T==="topics"?laTopicsHTML():laBooksHTML();
+  h+=T==="starter"?laStarterHTML():T==="langs"?laLangsHTML():T==="cats"?laCatsHTML():T==="hadith"?laHadithHTML():T==="tafsir"?laTafsirHTML():T==="topics"?laTopicsHTML():laBooksHTML();
   V.innerHTML='<div class="fpage lib la">'+h+'</div>'}
 
 /* ---------- books list ---------- */
 function laBooksHTML(){const all=laAll();const F=state.laF||"all";const n=s=>all.filter(e=>(e.status||"draft")===s).length;
-  let h='<div class="la-bar"><a class="btn primary" href="#libadmin/books/new">'+LIB_IC.plus+' Add a book</a><select id="la-bf" aria-label="Filter by status"><option value="all">All ('+all.length+')</option>'+Object.keys(LA_ST).map(s=>'<option value="'+s+'"'+(F===s?" selected":"")+'>'+LA_ST[s]+' ('+n(s)+')</option>').join("")+'</select></div>';
+  let h='<div class="la-bar"><a class="btn primary" href="#libadmin/books/new">'+LIB_IC.plus+' Add a book</a><a class="btn" href="#libadmin/starter">Add starter books</a><select id="la-bf" aria-label="Filter by status"><option value="all">All ('+all.length+')</option>'+Object.keys(LA_ST).map(s=>'<option value="'+s+'"'+(F===s?" selected":"")+'>'+LA_ST[s]+' ('+n(s)+')</option>').join("")+'</select></div>';
   h+='<p class="note">Add each language edition as its own book and link translations to the original. A book becomes public only after you tick the review checks and publish it.</p>';
   const list=all.filter(e=>F==="all"||(e.status||"draft")===F).sort((x,y)=>String(y.updatedAt||"").localeCompare(String(x.updatedAt||"")));
   if(!list.length)return h+libEmpty("📚",all.length?"No books with this status":"No books yet","Add a book with its licence, file and cover, then review and publish it.");
-  return h+list.map(e=>{const L=libLang(e.lang);const orig=e.orig?null:(LIB.all||{})[e.work];
+  return h+list.map(e=>{const L=libLang(e.lang);const orig=e.orig||e.work===e.id?null:(LIB.all||{})[e.work];
     return'<a class="card lib-mrow la-row" href="#libadmin/books/'+encodeURIComponent(e.id)+'"><span class="lib-hcov">'+libCoverHTML(e)+'</span><span class="lib-mrb"><b'+libLA(e.lang)+'>'+esc(e.title||"Untitled")+'</b><span'+libLA(e.lang)+'>'+esc(e.author||"")+'</span>'+
       '<small>'+esc(L.native)+' · '+(e.orig?"Original":"Translation"+(orig?" of "+esc(orig.title):""))+' · '+(e.fmt==="pdf"?"PDF":"Text, "+(e.chN||0)+" chapters")+(e.updatedAt?' · updated '+libAgo(Date.parse(e.updatedAt)):'')+'</small></span>'+laChip(e.status)+'</a>'}).join("")}
 document.addEventListener("change",e=>{if(e.target.id==="la-bf"){state.laF=e.target.value;laRerender()}});
@@ -6825,7 +6856,7 @@ function laBookEd(id){if(state.laB&&state.laB.key===id&&$("#lb-title"))laCollect
   h+='<datalist id="la-langs">'+langs.map(c=>'<option value="'+esc(c)+'">'+esc(libLangName(c,true))+'</option>').join("")+'</datalist>';
   /* 1. edition */
   h+='<section class="card la-sec"><h3>1. Edition</h3><div class="lseg sm"><button class="'+(d.orig?"on":"")+'" data-act="la-orig" data-v="1">Original</button><button class="'+(!d.orig?"on":"")+'" data-act="la-orig" data-v="0">Translation</button></div>'+
-    (!d.orig?'<div class="field"><label for="lb-work">Translation of</label><select id="lb-work"><option value="">Choose the original book</option>'+origs.map(x=>'<option value="'+esc(x.work||x.id)+'"'+((x.work||x.id)===d.work?" selected":"")+'>'+esc(x.title)+' · '+esc(libLang(x.lang).native)+'</option>').join("")+'</select><small class="note">Add the original edition first, even as a draft, so readers can switch between editions.</small></div>':'')+
+    (!d.orig?'<div class="field"><label for="lb-work">Translation of</label><select id="lb-work"><option value="">Choose the original book</option><option value="__self"'+(d.work&&(d.work==="__self"||d.work===B.id)?" selected":"")+'>The original isn\'t in the Library yet</option>'+origs.map(x=>'<option value="'+esc(x.work||x.id)+'"'+((x.work||x.id)===d.work?" selected":"")+'>'+esc(x.title)+' · '+esc(libLang(x.lang).native)+'</option>').join("")+'</select><small class="note">Add the original edition first, even as a draft, so readers can switch between editions.</small></div>':'')+
     '<div class="la-2">'+inp("lang","Language of this edition (code, e.g. ar, ur, ml, en)",d.lang,' list="la-langs" autocomplete="off" required')+inp("olang","Original language of the work",d.olang||(!d.orig?"":d.lang),' list="la-langs" autocomplete="off"')+'</div><p class="note" id="lb-langname">'+esc(laLangNote(d.lang))+'</p></section>';
   /* 2. details */
   h+='<section class="card la-sec"><h3>2. Book details</h3><p class="note">Copy names exactly as printed in the book, in their original spelling and script.</p>'+inp("title","Title",d.title,' dir="auto" required')+inp("sub","Subtitle",d.sub,' dir="auto"')+
@@ -6867,6 +6898,7 @@ function laBookEd(id){if(state.laB&&state.laB.key===id&&$("#lb-title"))laCollect
     '<label class="lib-sw"><input type="checkbox" id="lb-rmeta"'+(rv.meta?" checked":"")+'> Title, author, translator and publisher match the book.</label>'+
     '<label class="lib-sw"><input type="checkbox" id="lb-rtext"'+(rv.text?" checked":"")+'> The text or file matches the source edition, with nothing missing or changed.</label>'+
     (!d.orig?'<label class="lib-sw"><input type="checkbox" id="lb-rtr"'+(rv.trans?" checked":"")+'> This translation is by the named translator and has been reviewed. It is not a machine or AI translation.</label>':'')+
+    (d.hold?'<p class="note st-hold" role="note">⚠ Not ready to publish yet: '+esc(d.hold)+' Once that is sorted out, tap Clear this note, then save.</p><button class="btn sm" data-act="la-unhold">Clear this note</button>':'')+
     (d.reviewedAt?'<p class="note">Last checked by '+esc(d.reviewedByName||"an admin")+' on '+new Date(d.reviewedAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})+'.</p>':'')+'</section>';
   h+='<div class="la-acts"><button class="btn" data-act="la-save" data-st="draft"'+(B.busy?" disabled":"")+'>Save draft</button><button class="btn" data-act="la-save" data-st="review"'+(B.busy?" disabled":"")+'>Save for review</button><button class="btn primary" data-act="la-save" data-st="published"'+(B.busy?" disabled":"")+'>'+(d.status==="published"?"Save and keep published":"Publish")+'</button>'+
     (d.status==="published"?'<button class="btn" data-act="la-save" data-st="hidden"'+(B.busy?" disabled":"")+'>Unpublish</button>':'')+(B.id?'<button class="btn lib-danger" data-act="la-del">Delete</button>':'')+'</div>';
@@ -6900,7 +6932,7 @@ async function laSave(st){const B=state.laB;const d=laCollect();if(!B||B.busy)re
       d.chN=chs.length;d.toc=chs.map(c=>({t:c.t,len:(c.b||[]).reduce((s,b)=>s+String(b[1]||"").length,0)}));d.size=chs.reduce((s,c)=>s+JSON.stringify(c).length,0);d.file=null}
     if(d.fmt==="pdf"){d.chN=0}
     if(B.cov!==undefined){B.prog="Saving the cover…";laProgPaint();if(B.cov){await fsSet("lib_eds/"+id+"/media/cover",{img:B.cov.img});d.thumb=B.cov.thumb}else{await fsDel("lib_eds/"+id+"/media/cover").catch(()=>{});d.thumb=""}}
-    if(d.orig){d.work=id;if(!d.olang)d.olang=d.lang}
+    if(d.orig){d.work=id;if(!d.olang)d.olang=d.lang}else if(d.work==="__self")d.work=id;
     const now=laNowIso();d.status=st;d.updatedAt=now;d.updatedBy=auth.uid;if(!B.id){d.createdAt=now;d.createdBy=auth.uid}
     const r=B.rv||{};d.review={lic:!!r.lic,meta:!!r.meta,text:!!r.text,trans:!d.orig&&!!r.trans};
     if(st==="published"){d.publishedAt=d.publishedAt||now;d.reviewedAt=now;d.reviewedBy=auth.uid;d.reviewedByName=myName()}
@@ -6980,7 +7012,7 @@ document.addEventListener("change",async e=>{const t=e.target;const B=state.laB;
 async function laPdfCheck(){const B=state.laB;laCollect();const u=B.d.file&&B.d.file.url;const el=$("#la-pdfr");if(!u){B.pdfMsg="Enter the PDF address first.";laRerender();return}
   if(el)el.innerHTML='<div class="rload sm"><span class="spin"></span>Opening the PDF…</div>';
   try{let size=0;try{const r=await fetch(u,{method:"HEAD"});size=+r.headers.get("content-length")||0}catch{}
-    const pdfjs=await pdfLib();const task=pdfjs.getDocument({url:u,disableAutoFetch:true});const doc=await task.promise;const n=doc.numPages;let chars=0;
+    const pdfjs=await pdfLib();const task=pdfjs.getDocument(Object.assign(await pdfRangeSrc(pdfjs,u)||{url:u,disableAutoFetch:true},pdfOpts()));const doc=await task.promise;const n=doc.numPages;let chars=0;
     for(let i=1;i<=Math.min(3,n);i++){const tc=await(await doc.getPage(i)).getTextContent();chars+=tc.items.reduce((s,x)=>s+(x.str||"").trim().length,0)}
     let toc=[];try{const ol=await doc.getOutline();if(ol)for(const o of ol.slice(0,200)){let pg=1;try{let dest=o.dest;if(typeof dest==="string")dest=await doc.getDestination(dest);if(dest&&dest[0])pg=(await doc.getPageIndex(dest[0]))+1}catch{}toc.push({t:o.title,pg})}}catch{}
     const d=B.d;d.pages=n;if(size)d.size=size;d.scan=chars<20;if(toc.length&&!(d.toc||[]).length)d.toc=toc;
@@ -7068,6 +7100,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^
   else if(a==="la-orig"&&B){laCollect();B.d.orig=b.dataset.v==="1";if(B.d.orig)B.d.work="";laRerender()}
   else if(a==="la-fmt"&&B){laCollect();B.d.fmt=b.dataset.v;laRerender()}
   else if(a==="la-covdel"&&B){laCollect();B.cov=null;laRerender()}
+  else if(a==="la-unhold"&&B){laCollect();B.d.hold="";laRerender()}
   else if(a==="la-pdfchk")laPdfCheck();
   else if(a==="la-save")laSave(b.dataset.st);
   else if(a==="la-del"){if(!libSure(b,"Tap again to delete this book for everyone"))return;laDelete()}
@@ -7092,6 +7125,69 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^
   else if(a==="la-tpcancel"){state.laTpE=null;laRerender()}
   else if(a==="la-tpdel"){if(!libSure(b,"Tap again"))return;state.laTp.extra.splice(+b.dataset.i,1);laRerender()}
   else if(a==="la-tpsave"){try{await fsSet("lib_cfg/topics",state.laTp);LIB.cfg.topics=JSON.parse(JSON.stringify(state.laTp));libCPut("catalogue",Object.assign({},LIB,{all:null}));state.laTp=null;toast("Topic settings saved");laRerender()}catch(err){toast("Couldn't save: "+(err.code===403?"permission denied":err.message))}}});
+
+/* ---------- Library admin: starter books. A prepared list of public-domain and CC BY-SA books (site library/starter/,
+   copied from Arabic Wikisource, Project Gutenberg and Wikimedia Commons with their sources and licences).
+   Adding a book creates a draft edition with its licence and source filled in and every review check unticked.
+   Nothing becomes public until an admin checks the book in the editor and publishes it. ---------- */
+const ST={idx:null,err:"",busy:false,loading:false,sel:{},prog:"",msg:"",lang:""};
+const ST_URL=()=>LIB_SITE+"library/starter/";
+async function stLoad(){if(ST.idx||ST.loading)return;ST.loading=true;ST.err="";
+  try{const r=await fetch(ST_URL()+"index.json",{cache:"no-cache"});if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();if(!j||!Array.isArray(j.books))throw new Error("the list is damaged");ST.idx=j}
+  catch(e){ST.err="Couldn't load the starter list"+(navigator.onLine===false?" because you're offline.":": "+(e.message||e))}
+  ST.loading=false;if(state.tab==="libadmin"&&libArgs()[0]==="starter")laRerender()}
+const stHave=slug=>laAll().find(e=>e.starter===slug)||null;
+function stFmt(b){return b.fmt==="pdf"?"Scanned pages (PDF)"+(b.pages?", "+b.pages+" pages":"")+(b.size?", "+libFmtSize(b.size):""):"Text, "+b.chN+" chapter"+(b.chN===1?"":"s")+(b.size?", "+libFmtSize(b.size):"")}
+function laStarterHTML(){
+  if(!ST.idx){if(!ST.loading&&!ST.err)stLoad();return ST.err?libEmpty("📚","Starter list not available",esc(ST.err),'<button class="btn" data-act="st-retry">Try again</button>'):'<div class="rload"><span class="spin"></span>Loading the list…</div>'}
+  const all=ST.idx.books;const langs=[...new Set(all.map(b=>b.lang))];if(ST.lang&&!langs.includes(ST.lang))ST.lang="";
+  const books=ST.lang?all.filter(b=>b.lang===ST.lang):all;const left=books.filter(b=>!stHave(b.slug));const nSel=all.filter(b=>ST.sel[b.slug]&&!stHave(b.slug)).length;
+  let h='<div class="card la-sec"><h3>Starter books</h3><p class="note">'+all.length+' classic books in '+langs.length+' language'+(langs.length===1?"":"s")+' that are free to share: public-domain works copied as they are from Arabic Wikisource, Project Gutenberg and scans on Wikimedia Commons. The source and licence of each book are filled in for you.</p>'+
+    '<p class="note">Adding a book saves it as a <b>draft</b>. Readers can\'t see it until you open it, check the text, licence and details, tick the review checks and publish it. You can still change the title, description and cover.</p></div>';
+  if(ST.msg)h+='<p class="note la-err" role="status">'+esc(ST.msg)+'</p>';
+  if(langs.length>1)h+='<div class="chips st-langs" role="group" aria-label="Language">'+[["",all.length]].concat(langs.map(c=>[c,all.filter(b=>b.lang===c).length])).map(([c,n])=>'<button class="chip'+(ST.lang===c?" on":"")+'" data-act="st-lang" data-v="'+esc(c)+'" aria-pressed="'+(ST.lang===c)+'">'+esc(c?libLang(c).name:"All languages")+' <small>'+n+'</small></button>').join("")+'</div>';
+  h+='<div class="la-bar st-bar"><button class="btn" data-act="st-all"'+(ST.busy||!left.length?" disabled":"")+'>'+(left.length&&nSel===left.length?"Clear selection":"Select all")+'</button>'+
+    '<button class="btn primary" data-act="st-add"'+(ST.busy||!nSel?" disabled":"")+'>'+LIB_IC.plus+' Add '+(nSel?nSel+" ":"")+'selected as draft'+(nSel===1?"":"s")+'</button></div>';
+  h+='<div id="st-prog" role="status">'+(ST.busy?'<div class="rload sm"><span class="spin"></span>'+esc(ST.prog)+'</div>':'')+'</div>';
+  if(!left.length)h+='<p class="note">All '+(ST.lang?libLang(ST.lang).name+" ":"")+'starter books are added. Open each one from the Books tab to review and publish it.</p>';
+  const cats=libCats();const groups=cats.map(c=>({c,list:books.filter(b=>(b.cats||[])[0]===c.id)})).filter(g=>g.list.length);
+  const rest=books.filter(b=>!cats.some(c=>c.id===(b.cats||[])[0]));if(rest.length)groups.push({c:{name:"Other"},list:rest});
+  groups.forEach(g=>{h+='<h3 class="st-cat">'+esc((g.c.icon?g.c.icon+" ":"")+g.c.name)+'</h3>';
+    g.list.forEach(b=>{const have=stHave(b.slug);const lic=b.lic||{};const L=libLang(b.lang);
+      h+='<div class="card st-row'+(have?" st-have":"")+'">'+(have?'<span class="st-ck">'+LIB_IC.done+'</span>':'<input type="checkbox" class="st-ck" data-st="'+esc(b.slug)+'" aria-label="Choose '+esc(b.sub||b.title)+'"'+(ST.sel[b.slug]?" checked":"")+(ST.busy?" disabled":"")+'>')+
+        '<div class="st-b"><b'+libLA(b.lang)+'>'+esc(b.title)+'</b>'+(b.sub?'<span class="st-sub"'+libLT(b.sub,b.lang)+'>'+esc(b.sub)+'</span>':'')+
+        '<span'+libLA(b.lang)+'>'+esc(b.author)+'</span>'+(b.translator?'<span>Translated by '+esc(b.translator)+'</span>':'')+
+        '<small>'+esc(L.native)+(L.native!==L.name?' · '+esc(L.name):'')+' · '+(b.orig?"Original":"Translation")+' · '+stFmt(b)+(b.year?' · '+b.year:'')+'</small>'+
+        '<p class="st-desc"'+libLT(b.desc,b.lang)+'>'+esc(b.desc||"")+'</p>'+
+        '<small>Licence: '+esc(lic.name||"")+(lic.holder?" ("+esc(lic.holder)+")":"")+' · <a href="'+esc(b.src)+'" target="_blank" rel="noopener">Source</a></small>'+
+        (b.hold?'<p class="st-hold">⚠ Keep as a draft for now. '+esc(b.hold)+'</p>':'')+
+        (have?'<div class="st-done">'+laChip(have.status)+'<a class="btn sm" href="#libadmin/books/'+encodeURIComponent(have.id)+'">Open to review</a></div>':'')+'</div></div>'})});
+  return h}
+function stPaint(){const el=$("#st-prog");if(el)el.innerHTML=ST.busy?'<div class="rload sm"><span class="spin"></span>'+esc(ST.prog)+'</div>':''}
+async function stAddOne(b,step){const id="b"+rid();const now=laNowIso();let toc=[],chN=0,size=b.size||0;
+  if(b.fmt==="text"){step("downloading the text");const r=await fetch(ST_URL()+encodeURIComponent(b.slug)+".json",{cache:"no-cache"});if(!r.ok)throw new Error("couldn't download the text (HTTP "+r.status+")");
+    const j=await r.json();const chs=j&&j.ch;if(!Array.isArray(chs)||!chs.length||j.slug!==b.slug)throw new Error("the text file is damaged");
+    for(let n=0;n<chs.length;n++){step("saving chapter "+(n+1)+" of "+chs.length);await fsSet("lib_eds/"+id+"/ch/"+n,{t:chs[n].t,b:JSON.stringify(chs[n].b)})}
+    chN=chs.length;toc=chs.map(c=>({t:c.t,len:(c.b||[]).reduce((s,x)=>s+String(x[1]||"").length,0)}));size=chs.reduce((s,c)=>s+JSON.stringify(c).length,0)}
+  else toc=Array.isArray(b.toc)?b.toc:[];
+  const rec=Object.assign(laNewDoc(),{title:b.title,sub:b.sub||"",author:b.author||"",authorOrig:b.authorOrig||"",translator:b.translator||"",publisher:b.publisher||"",edition:b.edition||"",year:b.year||null,pages:b.pages||null,
+    lang:b.lang,olang:b.olang||b.lang,orig:b.orig!==false,work:id,cats:(b.cats||[]).filter(c=>libCat(c)),desc:b.desc||"",toc,fmt:b.fmt==="pdf"?"pdf":"text",scan:!!b.scan,file:b.fmt==="pdf"?{url:b.file.url,type:"pdf"}:null,size,chN,
+    lic:Object.assign({name:"",holder:"",url:"",note:"",read:true,dl:false,copy:false,share:false},b.lic||{}),src:b.src||"",status:"draft",review:{lic:false,meta:false,text:false,trans:false},
+    starter:b.slug,hold:b.hold||"",createdAt:now,createdBy:auth.uid,updatedAt:now,updatedBy:auth.uid});
+  step("saving the book details");await fsSet("lib_eds/"+id,rec);LIB.all=LIB.all||{};LIB.all[id]=rec;return id}
+async function stAdd(){if(ST.busy||!ST.idx)return;const want=ST.idx.books.filter(b=>ST.sel[b.slug]&&!stHave(b.slug));if(!want.length){toast("Choose at least one book");return}
+  ST.busy=true;ST.msg="";let ok=0;laRerender();
+  for(let i=0;i<want.length;i++){const b=want[i];const pre="Adding "+(i+1)+" of "+want.length+": "+(b.sub||b.title);
+    try{await stAddOne(b,s=>{ST.prog=pre+" ("+s+")…";stPaint()});ok++;delete ST.sel[b.slug]}
+    catch(e){ST.msg="Couldn't add "+(b.sub||b.title)+": "+(e.code===403?"permission denied. Check that the Library security rules are published in the Firebase console and that you are a Library admin.":e.message||e)+(ok?" The "+ok+" book"+(ok===1?"":"s")+" before it "+(ok===1?"was":"were")+" added.":"");break}}
+  ST.busy=false;ST.prog="";if(!ST.msg)ST.msg=ok+" book"+(ok===1?" was":"s were")+" added as draft"+(ok===1?"":"s")+". Open each one to check it and publish it.";
+  if(state.tab==="libadmin")laRerender()}
+document.addEventListener("change",e=>{const t=e.target;if(t.matches&&t.matches("input[data-st]")&&state.tab==="libadmin"){ST.sel[t.dataset.st]=t.checked;const y=scrollY;laRerender();scrollTo(0,y)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='st-']");if(!b||state.tab!=="libadmin")return;const a=b.dataset.act;
+  if(a==="st-retry"){ST.err="";ST.idx=null;stLoad();laRerender()}
+  else if(a==="st-lang"){ST.lang=b.dataset.v||"";laRerender()}
+  else if(a==="st-all"&&ST.idx){const left=ST.idx.books.filter(x=>!stHave(x.slug));const all=left.length&&left.every(x=>ST.sel[x.slug]);left.forEach(x=>{ST.sel[x.slug]=!all});laRerender()}
+  else if(a==="st-add")stAdd()});
 
 /* ---------- Library: routes and app hooks ---------- */
 Object.assign(XI,{lib:LIB_IC.lib,hadith:LIB_IC.hadith,tafsir:LIB_IC.tafsir,books:LIB_IC.books});
