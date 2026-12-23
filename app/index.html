@@ -2548,7 +2548,9 @@ const CITIES=[
   ["Lagos",6.5244,3.3792,"Africa/Lagos","MWL",1],["Nairobi",-1.2921,36.8219,"Africa/Nairobi","MWL",1],
   ["Casablanca",33.5731,-7.5898,"Africa/Casablanca","Morocco",1]];
 /* people who saved one of these cities before 2026-12-24 still have the old method: change it once */
-function methFix(s){if(!s||s.mv>=2||!s.city)return s;const f={"Kuala Lumpur":["Singapore","Malaysia"],Jakarta:["Singapore","Indonesia"],Casablanca:["MWL","Morocco"],Amman:["MWL","Jordan"]}[s.city];
+const ll2=x=>Math.round(+x*100)/100;
+function methFix(s){if(s&&s.city==="My location")for(const k of ["lat","lng"])if(s[k]!=null&&!isNaN(+s[k]))s[k]=ll2(s[k]);
+  if(!s||s.mv>=2||!s.city)return s;const f={"Kuala Lumpur":["Singapore","Malaysia"],Jakarta:["Singapore","Indonesia"],Casablanca:["MWL","Morocco"],Amman:["MWL","Jordan"]}[s.city];
   if(f&&s.method===f[0])s.method=f[1];s.mv=2;return s}
 
 /* ---------- helpers ---------- */
@@ -3730,7 +3732,7 @@ function jmCard(){const j=state.settings.jumuah||{};const t=jmTimes();
 function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]===S.city);const acct=pageHead("Settings","profile");
   let zones=[];try{zones=Intl.supportedValuesOf("timeZone")}catch{zones=[...new Set(CITIES.map(c=>c[3]))]}
   if(!zones.includes(S.tz))zones.unshift(S.tz);
-  let h=acct+lookCard()+'<a class="card sl-setmh" href="#madhhab"><span><b>My Madhhab</b><small class="muted">'+esc(SLs().mh?MHN[SLs().mh]:"Not chosen yet")+' · used by the Salah Academy</small></span><span class="lgo" style="width:34px;height:34px">'+IC.back.replace('d="M15 5l-7 7 7 7"','d="M9 5l7 7-7 7"')+'</span></a><div class="card"><h2>Prayer times</h2>'+
+  let h=acct+lookCard()+(!lnOpen("salah")&&!lnOpen("hajj")?"":'<a class="card sl-setmh" href="#madhhab"><span><b>My Madhhab</b><small class="muted">'+esc(SLs().mh?MHN[SLs().mh]:"Not chosen yet")+' · used by the Salah Academy</small></span><span class="lgo" style="width:34px;height:34px">'+IC.back.replace('d="M15 5l-7 7 7 7"','d="M9 5l7 7-7 7"')+'</span></a>')+'<div class="card"><h2>Prayer times</h2>'+
     '<div class="field"><label for="f-city">City</label><select id="f-city" data-set="city">'+CITIES.map(c=>'<option'+(c[0]===S.city?" selected":"")+'>'+esc(c[0])+'</option>').join("")+'<option value="__custom"'+(isPreset?"":" selected")+'>Other place (enter coordinates)</option></select></div>'+
     '<div class="grid2"><div class="field"><label for="f-lat">Latitude</label><input id="f-lat" inputmode="decimal" data-set="lat" value="'+esc(S.lat)+'"></div>'+
     '<div class="field"><label for="f-lng">Longitude</label><input id="f-lng" inputmode="decimal" data-set="lng" value="'+esc(S.lng)+'"></div></div>'+
@@ -3771,7 +3773,7 @@ let ringing=null;
 function renderLayer(){const L=$("#layer");
   if(state.sf&&!ringing){state.menu=false;L.innerHTML=sfSheet();return}
   if(state.menu&&!ringing){L.innerHTML='<div class="menu-scrim" data-act="menuclose"></div><nav class="menu" aria-label="Menu"><div class="mh">'+(FB_ON&&auth?avatarHTML(myName(),auth.uid,44)+'<div style="min-width:0"><b>'+esc(myName())+'</b><div class="muted" style="font-size:12px;overflow:hidden;text-overflow:ellipsis">'+esc(auth.email)+'</div></div>':'<b>Al Ibada <span style="color:var(--gold)">Namaz</span></b>')+'</div>'+
-    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#achievements"><span class="mi-e">🏅</span>My Achievements</a><a href="#league"><span class="mi-e">🏆</span>Weekly League</a><a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>'+(gaOn()?'<a href="#getapp"><span class="mi-e">📱</span>Get the app</a>':"")+(rlCanAdmin()?'<a href="#reliefadmin"><span class="mi-e">🤲</span>Relief admin</a>':'')+(slAdmin()?'<a href="#users"><span class="mi-e">👥</span>Users overview</a><a href="#reports"><span class="mi-e">🚩</span>Reports'+(RP.open?' <span class="cp hot">'+RP.open+'</span>':"")+'</a><a href="#admin"><span class="mi-e">🛠️</span>Content admin</a><a href="#libadmin"><span class="mi-e">📚</span>Library admin</a><a href="#medaladmin"><span class="mi-e">🏅</span>Medals admin</a>':slStaff()?'<a href="#admin"><span class="mi-e">📝</span>Review lessons</a>':'')+
+    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#achievements"><span class="mi-e">🏅</span>My Achievements</a><a href="#league"><span class="mi-e">🏆</span>Weekly League</a>'+(lnOpen("salah")||lnOpen("hajj")?'<a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>':"")+(gaOn()?'<a href="#getapp"><span class="mi-e">📱</span>Get the app</a>':"")+(rlCanAdmin()?'<a href="#reliefadmin"><span class="mi-e">🤲</span>Relief admin</a>':'')+(slAdmin()?'<a href="#users"><span class="mi-e">👥</span>Users overview</a><a href="#reports"><span class="mi-e">🚩</span>Reports'+(RP.open?' <span class="cp hot">'+RP.open+'</span>':"")+'</a><a href="#admin"><span class="mi-e">🛠️</span>Content admin</a><a href="#libadmin"><span class="mi-e">📚</span>Library admin</a><a href="#medaladmin"><span class="mi-e">🏅</span>Medals admin</a>':slStaff()?'<a href="#admin"><span class="mi-e">📝</span>Review lessons</a>':'')+
     (FB_ON?(auth?'<a href="#account"><span class="mi-e">👤</span>Account</a><button class="mi" data-act="au-out"><span class="mi-e">↩︎</span>Log out</button>':'<a href="#account"><span class="mi-e">🔑</span>Log in or create account</a>'):'')+'</nav>';return}
   if(ringing){const p=pAt(ringing.k,ringing.p);const s=(state.logs[ringing.k]||{})[p.k];const sun=p.k==="sunrise";
     L.innerHTML='<div class="alarm" role="alertdialog" aria-label="'+p.n+' alarm"><div class="pulse">'+bellSVG.replace("<svg",'<svg width="40" height="40" style="color:var(--gold)"')+'</div>'+
@@ -3931,7 +3933,8 @@ document.addEventListener("change",e=>{const el=e.target;
     const c=CITIES.find(x=>x[0]===el.value);setSetting({city:c[0],lat:c[1],lng:c[2],tz:c[3],method:c[4],asr:c[5],setupSeen:true});renderPrefs();renderBand();return}
   let v=el.type==="checkbox"?el.checked:el.value;
   if(k==="lat"||k==="lng"){v=parseFloat(v);if(isNaN(v)||(k==="lat"&&Math.abs(v)>66)||Math.abs(v)>180){toast(k==="lat"?"Latitude must be between -66 and 66":"Longitude must be between -180 and 180");renderPrefs();return}
-    setSetting({[k]:v,city:CITIES.some(c=>c[0]===state.settings.city&&c[k==="lat"?1:2]===v)?state.settings.city:"My location",setupSeen:true})}
+    const own=CITIES.find(c=>c[0]===state.settings.city&&c[k==="lat"?1:2]===v);
+    if(!own){const S=state.settings;setSetting({lat:ll2(S.lat),lng:ll2(S.lng),[k]:ll2(v),city:"My location",setupSeen:true})}}
   else if(k==="h24")setSetting({h24:v==="1"});
   else if(k==="asr"||k==="weekStart"||k==="alarmBefore"||k==="volAlarm"||k==="volFx")setSetting({[k]:+v});
   else setSetting({[k]:v});
@@ -4550,7 +4553,7 @@ async function fsPub(path){if(auth)return fsx(path);const r=await fetch(FSROOT()
   const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error((j.error&&(j.error.status||j.error.message))||("HTTP "+r.status));e.code=r.status;throw e}return j}
 async function fsList(coll,pub){const out=[];let tok="";do{const p="/"+coll+"?pageSize=300"+(tok?"&pageToken="+encodeURIComponent(tok):"");const j=await(pub?fsPub(p):fsx(p));
   (j.documents||[]).forEach(d=>out.push(docOf(d)));tok=j.nextPageToken||""}while(tok);return out}
-const SL_PAGES=["salah","lesson","practice","compare","madhhab","admin"];
+const SL_PAGES=["salah","lesson","practice","compare","madhhab","admin","learn","hajj","prophets","quiz"];
 let slTry=0;async function slLoad(force){if(!FB_ON||slBusy)return;if(!force&&(Date.now()-SL.at<5*60e3||Date.now()-slTry<30e3))return;slTry=Date.now();slBusy=true;const was=SL.at;
   try{const[ls,lv]=await Promise.all([fsList("learn_lessons",1),fsList("learn_live",1)]);const L={},V={};ls.forEach(d=>{L[d.id]=d.data});
     lv.forEach(d=>{try{const x=d.data;V[d.id]={lessonId:x.lessonId,madhhab:x.madhhab,rev:x.rev,c:JSON.parse(x.jsonMl||x.json),ml:!!x.jsonMl,src:x.src||{},rv:x.reviewers||"",at:x.publishedAt||""}}catch{}});
@@ -4980,7 +4983,7 @@ const XI={
 const DASH=[
   {k:"salah",h:"#today",t:"Salah Tracker",d:"Manage daily prayers and worship progress."},
   {k:"quran",h:"#quran",t:"Al Quran",d:"Read, listen and understand the Holy Quran."},
-  {k:"dhikr",h:"#dhikr",t:"Dhikr & Dua",d:"Daily remembrance, supplications and Tasbih."},
+  {k:"dhikr",h:"#dhikr",t:NATIVE?"Dhikr":"Dhikr & Dua",d:NATIVE?"Daily remembrance with a Tasbih counter.":"Daily remembrance, supplications and Tasbih."},
   {k:"learn",h:"#learn",t:"Learn Islam",d:"Explore Islamic knowledge and educational resources."},
   {k:"lib",h:"#library",t:"Library",d:"Islamic books, Hadith and Tafsir in many languages."},
   {k:"cal",h:"#calendar",t:"Islamic Calendar",d:"Explore Hijri dates and important Islamic occasions."},
@@ -5097,7 +5100,11 @@ function fTile(o){const inner='<span class="ft-e">'+o.e+'</span><span class="ft-
   if(o.soon)return'<div class="ftile soon" aria-disabled="true">'+inner+'<em class="ft-soon">Coming soon</em></div>';
   if(o.act)return'<button class="ftile" data-act="'+o.act+'"'+(o.v?' data-v="'+o.v+'"':'')+'>'+inner+'<span class="ft-go">'+XI.go+'</span></button>';
   return'<a class="ftile" href="'+o.h+'"'+(o.x||'')+'>'+inner+'<span class="ft-go">'+XI.go+'</span></a>'}
-const fGroup=(t,tiles,note)=>{if(NATIVE){tiles=tiles.filter(x=>!x.soon&&x.h!=="#knowledge");if(!tiles.length)return"";if(/coming soon/i.test(note||""))note=""}return'<section class="fgrp"><h3>'+t+'</h3><div class="fgrid">'+tiles.map(fTile).join("")+'</div>'+(note?'<p class="note">'+note+'</p>':'')+'</section>'};
+/* phone app: lesson pages stay out of sight until something in them is reviewed and published, then they appear by themselves */
+const LN_H={"#salah":"salah","#salah/sec13":"janazah","#hajj":"hajj","#prophets":"prophets","#quiz":"quiz"};
+function lnOpen(m){if(!NATIVE||slStaff())return true;return Object.values(SL.live||{}).some(v=>{const l=(SL.lessons||{})[v.lessonId];if(!l)return false;const x=lxMod(l);return m==="janazah"?!x&&+l.section===13:m==="salah"?!x:x===m})}
+const lnAny=()=>["salah","hajj","prophets","quiz"].some(lnOpen);
+const fGroup=(t,tiles,note)=>{if(NATIVE){tiles=tiles.filter(x=>!x.soon&&x.h!=="#knowledge"&&(!LN_H[x.h]||lnOpen(LN_H[x.h])));if(!tiles.length)return"";if(/coming soon/i.test(note||""))note=""}return'<section class="fgrp"><h3>'+t+'</h3><div class="fgrid">'+tiles.map(fTile).join("")+'</div>'+(note?'<p class="note">'+note+'</p>':'')+'</section>'};
 
 /* ---------- Salah Tracker extras (the page itself is the existing Today page) ---------- */
 function salahMoreHTML(){return fGroup("More for your Salah",[
@@ -5158,7 +5165,7 @@ const tbGet=id=>tbAll().find(x=>x.id===id)||TB_PRE[0];
 function tbDayTotal(k){const d=((state.settings.tasbih||{}).log||{})[k]||{};let n=0;for(const i in d)n+=+d[i]||0;return n}
 let tbUndo=[];
 function renderDhikr(){const tk=keyOf(today0());const T=tbS();let mon=0;const pre=tk.slice(0,7);for(const k in T.log)if(k.startsWith(pre))mon+=tbDayTotal(k);
-  let h=fpHead("#home","Dhikr &amp; Dua","Daily remembrance, supplications and Tasbih.","dhikr");
+  let h=fpHead("#home",NATIVE?"Dhikr":"Dhikr &amp; Dua",NATIVE?"Daily remembrance with a Tasbih counter and your own dhikr.":"Daily remembrance, supplications and Tasbih.","dhikr");
   h+=fGroup("Digital Tasbih",[{e:"📿",t:"Tasbih counter",d:"Today "+tbDayTotal(tk).toLocaleString()+" · this month "+mon.toLocaleString(),h:"#tasbih"},{e:"🗂️",t:"My dhikr & collections",d:T.custom.length+" custom dhikr · "+T.cols.length+" collection"+(T.cols.length===1?"":"s"),h:"#tasbih/mine"}]);
   h+=fGroup("Adhkar",[{e:"🌅",t:"Morning Adhkar",d:"Arabic, transliteration, meaning, audio",soon:1},{e:"🌇",t:"Evening Adhkar",d:"Arabic, transliteration, meaning, audio",soon:1},{e:"🕌",t:"After Salah Adhkar",d:"Remembrance after the obligatory prayer",soon:1}],
     "The Adhkar will be taken from Hisn al-Muslim with each hadith reference, repetition count and audio. Malayalam meanings will be added only from a reviewed translation.");
@@ -5709,16 +5716,16 @@ const LXFIG={
 /* ---------- Learn Islam hub ---------- */
 function renderLearnHub(){const read=totalRead();const pq=Math.floor(read*1000/QTOTAL)/10;let sp=null;try{if(SL&&SL.lessons&&Object.keys(SL.lessons).length)sp=slProg()}catch{}
   if(FB_ON)slLoad();const X=LX();const qa=Object.values(X.qa);const qc=qa.filter(x=>x.ok).length;const pr=lxLessons("prophets");const prd=pr.filter(l=>SLs().done[l.id]).length;const ard=AR_L.filter(l=>X.ar[l.id]&&X.ar[l.id].on).length;
-  let h=fpHead("#home","Learn Islam","Explore Islamic knowledge and educational resources. Religious lessons appear only after a qualified scholar has reviewed them.","learn");
+  let h=fpHead("#home","Learn Islam","Explore Islamic knowledge and educational resources."+(lnAny()?" Religious lessons appear only after a qualified scholar has reviewed them.":""),"learn");
   h+=fGroup("Worship",[{e:"🕌",t:"Salah Academy",d:"Learn to pray step by step, by Madhhab",h:"#salah"},{e:"🕊️",t:"Janazah Guide",d:"Funeral prayer and burial, in the Salah Academy",h:"#salah/sec13"},
-    {e:"🕋",t:"Hajj & Umrah Guide",d:"Step by step, with duas and checklists",h:"#hajj"},{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#quran"}]);
+    (lnOpen("hajj")?{e:"🕋",t:"Hajj & Umrah Guide",d:"Step by step, with duas and checklists",h:"#hajj"}:{e:"🧳",t:"Hajj & Umrah checklists",d:"Tick off what to prepare and pack",h:"#hajj/check"}),{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#quran"}]);
   h+=fGroup("Knowledge",[{e:"❓",t:"Islamic Knowledge Quiz",d:"Six categories, three levels, daily challenge",h:"#quiz"},{e:"📚",t:"Stories of the Prophets",d:"From the Quran, with lessons",h:"#prophets"},
     {e:"ﺍ",t:"Arabic Learning",d:"Alphabet to Quranic words and grammar",h:"#arabic"},{e:"💡",t:"Islamic knowledge",d:"Teachings, good habits, 99 Names",h:"#knowledge"}]);
   h+=fGroup("Coming soon",[{e:"🤲",t:"Dua memorisation",d:"Learn duas with audio and repetition",soon:1},{e:"📜",t:"Hadith learning",d:"Short hadith with references",soon:1}],"Sections marked coming soon are being prepared from verified sources only.");
-  h+='<div class="card"><h2>Learning progress</h2><div class="lpro2 lx-pro"><div><b class="num">'+pq+'%</b><span>of the Quran read</span></div><div><b class="num">'+(sp?sp.d+'<small>/'+sp.n+'</small>':'–')+'</b><span>Salah lessons done</span></div>'+
-    '<div><b class="num">'+qa.length+'</b><span>quiz answers'+(qa.length?' · '+Math.round(qc*100/qa.length)+'% right':'')+'</span></div><div><b class="num">'+prd+(pr.length?'<small>/'+pr.length+'</small>':'')+'</b><span>Prophets\' stories read</span></div>'+
+  h+='<div class="card"><h2>Learning progress</h2><div class="lpro2 lx-pro"><div><b class="num">'+pq+'%</b><span>of the Quran read</span></div>'+(lnOpen("salah")?'<div><b class="num">'+(sp?sp.d+'<small>/'+sp.n+'</small>':'–')+'</b><span>Salah lessons done</span></div>':"")+
+    (lnOpen("quiz")?'<div><b class="num">'+qa.length+'</b><span>quiz answers'+(qa.length?' · '+Math.round(qc*100/qa.length)+'% right':'')+'</span></div>':"")+(lnOpen("prophets")?'<div><b class="num">'+prd+(pr.length?'<small>/'+pr.length+'</small>':'')+'</b><span>Prophets\' stories read</span></div>':"")+
     '<div><b class="num">'+ard+'<small>/'+AR_L.length+'</small></b><span>Arabic lessons</span></div></div>'+
-    (sp?'':'<p class="note" style="margin:8px 0 0">Open the Salah Academy once to load your lesson progress.</p>')+'</div>';
+    (sp||!lnOpen("salah")?'':'<p class="note" style="margin:8px 0 0">Open the Salah Academy once to load your lesson progress.</p>')+'</div>';
   $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
 
 /* list of lessons in a module (like a Salah Academy section) */
@@ -5732,9 +5739,9 @@ const lxWait=what=>'<div class="card sl-wait"><b>Being reviewed</b><p class="sl-
 const HJ_CHK={
   prep:{t:"Preparation checklist",items:["Check that your passport is valid for the whole trip (many authorities ask for at least six months)","Book with an authorised Hajj or Umrah operator and get your visa or permit","Ask your doctor or travel clinic which vaccinations and health certificates your country requires","Plan the cost of the trip from money earned lawfully","Write down any debts and what others owe you, and settle what you can","Tell your family your plans and leave them your contact details","Read this guide's lessons on the steps before you travel","Choose and save the duas you want to make","Note questions about your own situation to ask a scholar you trust","Get Ihram clothing ready (men) and comfortable, modest clothing (women)","Practise walking long distances in the footwear you will use"]},
   travel:{t:"Travel checklist",items:["Passport, visa or permit, and copies on paper and on your phone","Tickets, hotel and operator contact details","Ihram clothing (men): two plain white sheets, and a spare set","Money belt or pouch for documents","Unscented soap, shampoo and toiletries","Unscented sunscreen and lip balm","Comfortable sandals","Personal medicines, with prescriptions","Small first-aid kit, including plasters for blisters","Phone charger, power bank and plug adapter","Refillable water bottle","Small prayer mat","Small pouch for pebbles (Hajj)","This app, opened once online so your saved lessons work offline"]}};
-function renderHajj(){if(slGate("Hajj & Umrah Guide"))return;lxPrep();const tab=["umrah","check"].includes(state.arg)?state.arg:"hajj";const mh=SLs().mh;
-  let h=topbar("#learn","<b>Hajj &amp; Umrah</b>",'<a class="sl-mhchip" href="#madhhab">'+esc(mh?MHN[mh]:"Madhhab")+'</a>');h+=lxStaffBar();
-  h+='<div class="lseg sm lx-tabs">'+[["hajj","Hajj"],["umrah","Umrah"],["check","Checklists"]].map(([k,t])=>'<button class="'+(tab===k?"on":"")+'" data-act="lx-htab" data-v="'+k+'">'+t+'</button>').join("")+'</div>';
+function renderHajj(){if(slGate("Hajj & Umrah Guide"))return;lxPrep();const op=lnOpen("hajj");const tab=!op?"check":["umrah","check"].includes(state.arg)?state.arg:"hajj";const mh=SLs().mh;
+  let h=topbar("#learn","<b>Hajj &amp; Umrah</b>",op?'<a class="sl-mhchip" href="#madhhab">'+esc(mh?MHN[mh]:"Madhhab")+'</a>':"");h+=lxStaffBar();
+  if(op)h+='<div class="lseg sm lx-tabs">'+[["hajj","Hajj"],["umrah","Umrah"],["check","Checklists"]].map(([k,t])=>'<button class="'+(tab===k?"on":"")+'" data-act="lx-htab" data-v="'+k+'">'+t+'</button>').join("")+'</div>';
   if(tab==="check"){h+=hjChecklists();$("#view").innerHTML='<div class="learn sl lx">'+h+'</div>';return}
   const range=tab==="hajj"?[1,8]:[11,18];const all=lxLessons("hajj");const ls=all.filter(l=>+l.section>=range[0]&&+l.section<=range[1]);const av=ls.filter(l=>slAvail(l.id));const S=SLs();const dn=av.filter(l=>S.done[l.id]).length;
   h+='<div class="card lx-hero"><span class="lx-hic">🕋</span><div><b>'+(tab==="hajj"?"Hajj guide":"Umrah guide")+'</b><p class="sl-p">'+(tab==="hajj"?"The pilgrimage to Makkah in Dhu al-Hijjah: preparation, the types of Hajj, Ihram, each day\'s rites, Tawaf and Saʿi, and the duas.":"The lesser pilgrimage, which can be made at any time of year: Ihram, Tawaf, Saʿi and shaving or trimming the hair.")+'</p>'+
