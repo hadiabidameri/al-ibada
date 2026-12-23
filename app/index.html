@@ -42,7 +42,9 @@ body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[h
 *{box-sizing:border-box}
 html,body{background:var(--bg)}
 body{color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+/* the strip behind the phone's status bar (white signs): always dark, above the pages and sheets, below the alarm. The page starts under it, so only things that
+   are fixed to the top of the screen add the height themselves */
+html::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:48;background:var(--band);pointer-events:none}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -399,7 +401,7 @@ a.qsum:active{transform:scale(.985)}
 .au-err{background:color-mix(in srgb,var(--s-late) 12%,var(--surface));color:var(--t-late);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;margin:0 0 12px}
 /* Profile, community and chat */
 body.no-band .band{display:none}
-body.no-band main{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+body.no-band main{padding-top:12px}
 .phead{display:flex;align-items:center;gap:12px;min-height:44px}
 .phead h2{margin:0;font-size:22px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .phead a.iconbtn{text-decoration:none;color:var(--ink)}
@@ -423,7 +425,7 @@ body.no-band main{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
 .hl a{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;flex:none;width:64px}
 .hl a span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px color-mix(in srgb,var(--gold) 70%,transparent);transition:transform .15s}
 .hl a:active span{transform:scale(.92)}
-.ptabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
 .ptabs button{border:0;background:none;padding:12px 0;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
 .ptabs button.on{color:var(--ink);border-color:var(--ink)}
 .ptab-body{display:flex;flex-direction:column;gap:16px;animation:pgFade .25s ease-out}
@@ -464,7 +466,7 @@ a.commcard{display:block;color:inherit;text-decoration:none}
 .chn{flex:1;min-width:0;display:flex;flex-direction:column}.chn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .chatrow.unread .chn b,.chatrow.unread .chn span{color:var(--ink);font-weight:700}
 .cht{font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:flex-end;gap:6px}.cht i{width:10px;height:10px;border-radius:50%;background:var(--g-jamaah)}
-.chathead{position:sticky;top:0;z-index:6;background:var(--bg);padding:6px 0;margin-top:-6px}
+.chathead{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding:6px 0;margin-top:-6px}
 .chathead h2{font-size:17px}.chathead small a{color:var(--gold)}
 .msgs{display:flex;flex-direction:column;gap:4px;padding-bottom:70px;min-height:50vh}
 .mday{align-self:center;font-size:11px;font-weight:700;color:var(--muted);background:var(--chip);border-radius:999px;padding:3px 10px;margin:10px 0 6px}
@@ -546,7 +548,8 @@ button.card.nudge>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 .lrec{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .lrec a{flex:none;display:flex;flex-direction:column;padding:10px 14px;border-radius:12px;background:var(--chip);text-decoration:none;color:inherit;min-width:120px}
 .lrec span{font-size:12px}
-.ltop{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px;padding:calc(env(safe-area-inset-top,0px) + 4px) 16px 8px}
+.ltop{display:flex;align-items:center;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin:0 -16px;padding:4px 16px 8px}
+html.mus-lock .ltop{top:0}
 .ltop .lt{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;min-width:0;font-family:var(--f-display);font-size:18px;line-height:1.15}
 .ltop .lt b{font-weight:600}.ltop .lt small{font-size:15px;color:var(--muted)}
 .lback,.lico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);flex:none;padding:0;text-decoration:none}
@@ -1419,7 +1422,7 @@ body.on-dash .dfx{display:block;position:fixed;inset:0;z-index:-1;overflow:hidde
 .ch-goal{margin-bottom:12px}.ch-gh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
 .ch-bar{height:10px;border-radius:999px;background:var(--chip);overflow:hidden;margin-top:6px}.ch-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--fc-charity-i),#f3a3b9)}
 /* AI Islamic */
-.aip{padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+.aip{padding-top:8px}
 .ai-hero{position:relative;overflow:hidden;border-radius:24px;padding:34px 20px 30px;text-align:center;color:var(--band-ink);background:radial-gradient(90% 80% at 50% 0%,#28457a 0%,var(--band2) 45%,var(--band) 100%)}
 .ai-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(227,178,74,.35) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);opacity:.6}
 .ai-orb{position:relative;width:118px;height:118px;margin:0 auto 14px;color:var(--gold);filter:drop-shadow(0 0 18px rgba(227,178,74,.35))}
@@ -1470,7 +1473,7 @@ body.on-dash .dfx{display:block;position:fixed;inset:0;z-index:-1;overflow:hidde
 .fd-ol{padding-left:20px;line-height:1.55;color:var(--ink)}.fd-ol li{margin:6px 0}
 .fd-fig8{width:180px;display:block;margin:4px auto 0}.fd-fig8 path{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:6 5}.fd-fig8 rect{fill:var(--surface);stroke:var(--ink);stroke-width:2}
 .fd-mapc{padding:0;overflow:hidden}
-.fd-map{position:relative;height:min(62vh,460px);background:var(--chip)}.fd-map.sm{height:min(42vh,340px)}
+.fd-map{position:relative;isolation:isolate;height:min(62vh,460px);background:var(--chip)}.fd-map.sm{height:min(42vh,340px)}
 .fd-mapmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);margin:0}
 .fd-maperr{position:absolute;left:8px;right:8px;bottom:8px;z-index:500;background:var(--surface);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:var(--shadow)}
 .fd-mapbtns{position:absolute;right:10px;top:10px;z-index:500;display:flex;gap:6px}.fd-mapbtns button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 11px;font:600 12.5px system-ui;box-shadow:var(--shadow)}
@@ -1839,7 +1842,7 @@ i.g{background:#1f9d57}i.r{background:#d64045}i.o{background:#e8710a}i.b{backgro
 .co-mnote{margin:6px 2px 8px}
 .co-pron small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px;line-height:1.4}
 .co-pron span{font-weight:600}
-.co-ctl{position:sticky;top:8px;z-index:5;display:flex;gap:10px;align-items:center;margin:0 0 12px}
+.co-ctl{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;display:flex;gap:10px;align-items:center;margin:0 0 12px}
 .co-go{flex:1;padding:14px;font-size:16px;border-radius:14px}
 .co-go.stop{flex:0 0 auto;min-width:96px;background:#d64045;border-color:#d64045;color:#fff}
 .co-bar{flex:1;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);min-height:28px;font-size:14px}
