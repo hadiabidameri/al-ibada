@@ -2502,18 +2502,25 @@ const ICONS={
 ICONS.exc='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="#fff"/><rect x="17" y="16.500" width="4.800" height="15" rx="2.400" fill="#6f58c4"/><rect x="26.200" y="16.500" width="4.800" height="15" rx="2.400" fill="#6f58c4"/></svg>';
 const sf=k=>k&&k!=="none"?"url(#sg-"+k+")":"var(--s-none)";
 const SNAME=Object.fromEntries(STATUSES.map(s=>[s.k,s.n]));SNAME.exc="Excused";
+/* add = minutes that the official timetable adds to the calculation (or takes away). Measured against the published tables of
+   Diyanet, UAE Awqaf, JAKIM, MUIS, Kemenag and the Habous ministry, 2024 to 2026; Jordan as listed by Aladhan.
+   ishaRam = minutes from Maghrib to Isha in Ramadan (Umm al-Qura). */
 const METHODS={
   MWL:{n:"Muslim World League",fajr:18,isha:17},
   ISNA:{n:"ISNA (North America)",fajr:15,isha:15},
   Egypt:{n:"Egyptian General Authority",fajr:19.5,isha:17.5},
-  Makkah:{n:"Umm al-Qura, Makkah",fajr:18.5,ishaMin:90},
+  Makkah:{n:"Umm al-Qura, Makkah",fajr:18.5,ishaMin:90,ishaRam:120},
   Karachi:{n:"University of Islamic Sciences, Karachi",fajr:18,isha:18},
   Gulf:{n:"Gulf region",fajr:19.5,ishaMin:90},
-  Dubai:{n:"Dubai (UAE)",fajr:18.2,isha:18.2},
+  Dubai:{n:"Dubai (UAE)",fajr:18.2,isha:18.2,add:{sunrise:-3,dhuhr:2,asr:1,maghrib:3}},
   Kuwait:{n:"Kuwait",fajr:18,isha:17.5},
   Qatar:{n:"Qatar",fajr:18,ishaMin:90},
-  Singapore:{n:"Singapore / Malaysia",fajr:20,isha:18},
-  Turkey:{n:"Diyanet, Turkey",fajr:18,isha:17},
+  Singapore:{n:"Singapore (MUIS)",fajr:20,isha:18,add:{fajr:1,sunrise:1,dhuhr:1,asr:1,maghrib:1,isha:1}},
+  Malaysia:{n:"Malaysia (JAKIM)",fajr:18,isha:18,add:{fajr:2,sunrise:-1,dhuhr:2,asr:2,maghrib:2,isha:2}},
+  Indonesia:{n:"Indonesia (Kemenag)",fajr:20,isha:18,add:{fajr:2,dhuhr:2,asr:2,maghrib:3,isha:2}},
+  Turkey:{n:"Diyanet, Turkey",fajr:18,isha:17,add:{sunrise:-7,dhuhr:4,asr:4,maghrib:7}},
+  Morocco:{n:"Morocco (Habous)",fajr:19,isha:17,add:{sunrise:-3,dhuhr:5,asr:1,maghrib:5}},
+  Jordan:{n:"Jordan (Awqaf)",fajr:18,isha:18,add:{maghrib:5}},
   Tehran:{n:"Institute of Geophysics, Tehran",fajr:17.7,isha:14,maghrib:4.5},
   Jafari:{n:"Shia Ithna Ashari (Jafari)",fajr:16,isha:14,maghrib:4}};
 const CITIES=[
@@ -2522,15 +2529,15 @@ const CITIES=[
   ["Dubai",25.2048,55.2708,"Asia/Dubai","Dubai",1],["Abu Dhabi",24.4539,54.3773,"Asia/Dubai","Dubai",1],
   ["Doha",25.2854,51.531,"Asia/Qatar","Qatar",1],["Kuwait City",29.3759,47.9774,"Asia/Kuwait","Kuwait",1],
   ["Manama",26.2235,50.5876,"Asia/Bahrain","Gulf",1],["Muscat",23.588,58.3829,"Asia/Muscat","Gulf",1],
-  ["Cairo",30.0444,31.2357,"Africa/Cairo","Egypt",1],["Amman",31.9539,35.9106,"Asia/Amman","MWL",1],
+  ["Cairo",30.0444,31.2357,"Africa/Cairo","Egypt",1],["Amman",31.9539,35.9106,"Asia/Amman","Jordan",1],
   ["Baghdad",33.3152,44.3661,"Asia/Baghdad","MWL",1],["Istanbul",41.0082,28.9784,"Europe/Istanbul","Turkey",1],
   ["Tehran",35.6892,51.389,"Asia/Tehran","Tehran",1],["Kabul",34.5553,69.2075,"Asia/Kabul","Karachi",2],
   ["Karachi",24.8607,67.0011,"Asia/Karachi","Karachi",2],["Lahore",31.5204,74.3587,"Asia/Karachi","Karachi",2],
   ["Islamabad",33.6844,73.0479,"Asia/Karachi","Karachi",2],["Delhi",28.6139,77.209,"Asia/Kolkata","Karachi",2],
   ["Mumbai",19.076,72.8777,"Asia/Kolkata","Karachi",2],["Hyderabad",17.385,78.4867,"Asia/Kolkata","Karachi",2],
   ["Dhaka",23.8103,90.4125,"Asia/Dhaka","Karachi",2],["Chittagong",22.3569,91.7832,"Asia/Dhaka","Karachi",2],
-  ["Kuala Lumpur",3.139,101.6869,"Asia/Kuala_Lumpur","Singapore",1],["Singapore",1.3521,103.8198,"Asia/Singapore","Singapore",1],
-  ["Jakarta",-6.2088,106.8456,"Asia/Jakarta","Singapore",1],["London",51.5074,-0.1278,"Europe/London","MWL",1],
+  ["Kuala Lumpur",3.139,101.6869,"Asia/Kuala_Lumpur","Malaysia",1],["Singapore",1.3521,103.8198,"Asia/Singapore","Singapore",1],
+  ["Jakarta",-6.2088,106.8456,"Asia/Jakarta","Indonesia",1],["London",51.5074,-0.1278,"Europe/London","MWL",1],
   ["Birmingham",52.4862,-1.8904,"Europe/London","MWL",1],["Manchester",53.4808,-2.2426,"Europe/London","MWL",1],
   ["Paris",48.8566,2.3522,"Europe/Paris","MWL",1],["Berlin",52.52,13.405,"Europe/Berlin","MWL",1],
   ["Amsterdam",52.3676,4.9041,"Europe/Amsterdam","MWL",1],["Stockholm",59.3293,18.0686,"Europe/Stockholm","MWL",1],
@@ -2539,7 +2546,10 @@ const CITIES=[
   ["Los Angeles",34.0522,-118.2437,"America/Los_Angeles","ISNA",1],["Sydney",-33.8688,151.2093,"Australia/Sydney","MWL",1],
   ["Melbourne",-37.8136,144.9631,"Australia/Melbourne","MWL",1],["Johannesburg",-26.2041,28.0473,"Africa/Johannesburg","MWL",1],
   ["Lagos",6.5244,3.3792,"Africa/Lagos","MWL",1],["Nairobi",-1.2921,36.8219,"Africa/Nairobi","MWL",1],
-  ["Casablanca",33.5731,-7.5898,"Africa/Casablanca","MWL",1]];
+  ["Casablanca",33.5731,-7.5898,"Africa/Casablanca","Morocco",1]];
+/* people who saved one of these cities before 2026-12-24 still have the old method: change it once */
+function methFix(s){if(!s||s.mv>=2||!s.city)return s;const f={"Kuala Lumpur":["Singapore","Malaysia"],Jakarta:["Singapore","Indonesia"],Casablanca:["MWL","Morocco"],Amman:["MWL","Jordan"]}[s.city];
+  if(f&&s.method===f[0])s.method=f[1];s.mv=2;return s}
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -2566,6 +2576,8 @@ function tzOffset(tz,date){
     return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)-date.getTime())/3600000}
   catch{return -date.getTimezoneOffset()/60}}
 const timeCache=new Map();
+/* Ramadan by the Umm al-Qura calendar */
+let ramFmt=null;function isRamadan(y,m,d){try{ramFmt=ramFmt||new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{month:"numeric",timeZone:"UTC"});return parseInt(ramFmt.format(new Date(Date.UTC(y,m-1,d,12))))===9}catch{return false}}
 function prayerTimes(dateKey){
   const S=state.settings;const ck=dateKey+S.lat+S.lng+S.tz+S.method+S.asr;
   if(timeCache.has(ck))return timeCache.get(ck);
@@ -2582,9 +2594,9 @@ function prayerTimes(dateKey){
        isha:M.isha!=null?angleT(M.isha,p.isha):NaN}}
   const night=24-(T.sunset-T.sunrise);
   if(isNaN(T.fajr))T.fajr=T.sunrise-night*M.fajr/60;
-  if(M.ishaMin)T.isha=T.maghrib+M.ishaMin/60;else if(isNaN(T.isha))T.isha=T.sunset+night*M.isha/60;
+  if(M.ishaMin)T.isha=T.maghrib+(M.ishaRam&&isRamadan(y,m,d)?M.ishaRam:M.ishaMin)/60;else if(isNaN(T.isha))T.isha=T.sunset+night*M.isha/60;
   const off=tzOffset(S.tz,new Date(Date.UTC(y,m-1,d,12)))-lng/15;
-  const out={};for(const k in T)out[k]=T[k]+off;out.dhuhr+=1/60;
+  const out={};for(const k in T)out[k]=T[k]+off+((M.add||{})[k]||0)/60;out.dhuhr+=1/60;
   timeCache.set(ck,out);return out}
 function fmtH(h){if(h==null||isNaN(h))return"--:--";let mins=Math.round(fixH(h)*60);const H=Math.floor(mins/60)%24,Mi=mins%60;
   if(state.settings.h24)return pad(H)+":"+pad(Mi);return((H%12)||12)+":"+pad(Mi)+(H<12?" AM":" PM")}
@@ -2593,11 +2605,11 @@ function atDate(dateKey,h){const d=parseKey(dateKey);return new Date(d.getTime()
 /* ---------- state & storage ---------- */
 function guessCity(){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{}
   return CITIES.find(c=>c[3]===tz)||CITIES[0]}
-function defaults(){const c=guessCity();return{city:c[0],lat:c[1],lng:c[2],tz:c[3],method:c[4],asr:c[5],h24:false,weekStart:1,
+function defaults(){const c=guessCity();return{city:c[0],lat:c[1],lng:c[2],tz:c[3],method:c[4],mv:2,asr:c[5],h24:false,weekStart:1,
   alarmsOn:true,alarms:{fajr:true,sunrise:false,dhuhr:true,asr:true,maghrib:true,isha:true},alarmBefore:0,keepAwake:false,setupSeen:false,palette:"classic",glass:true,qada:{backlog:{},madeUp:{}}}}
 const LS="alibada.v1";
 const state={logs:{},settings:defaults(),sync:"local",tab:"home",dayKey:keyOf(today0()),period:"week",anchor:today0(),sheet:null,expanded:null};let justLogged=null;
-(function loadLocal(){const j=lsGet(LS,null);if(j){state.logs=j.logs||{};Object.assign(state.settings,j.settings||{});state.settings.alarms=Object.assign(defaults().alarms,(j.settings||{}).alarms||{});state.settings.qada=normQada(state.settings.qada)}})();
+(function loadLocal(){const j=lsGet(LS,null);if(j){state.logs=j.logs||{};Object.assign(state.settings,methFix(j.settings)||{});state.settings.alarms=Object.assign(defaults().alarms,(j.settings||{}).alarms||{});state.settings.qada=normQada(state.settings.qada)}})();
 const saveLocal=()=>lsSet(LS,{logs:state.logs,settings:state.settings});
 
 let coll=null;const dirty=new Set();let writing=null,flushT=null,firstServer=true;
@@ -2610,7 +2622,7 @@ async function flush(){if(!coll||writing)return;
   writing=null}
 function setSync(s){state.sync=s;document.querySelectorAll("#sync").forEach(el=>el.outerHTML=syncHTML())}
 function applyRemote(id,data,merge){let changed=false;
-  if(id==="settings"){const merged=Object.assign({},state.settings,data);merged.alarms=Object.assign({},state.settings.alarms,data.alarms||{});merged.qada=normQada(data.qada||state.settings.qada);
+  if(id==="settings"){const merged=Object.assign({},state.settings,methFix(data));merged.alarms=Object.assign({},state.settings.alarms,data.alarms||{});merged.qada=normQada(data.qada||state.settings.qada);
     if(JSON.stringify(merged)!==JSON.stringify(state.settings)){state.settings=merged;timeCache.clear();changed=true}}
   else if(id==="learn"){const dl=!!(merge||+lsGet("alibada.learnDirty",0)||dirty.has("learn")||writing==="learn");if(applyLearnRemote(data,dl)){changed=true;if(["learn","quran","alquran","home"].includes(state.tab))setTimeout(render,0)}
     if(dl&&!merge){if(JSON.stringify(normLearn(data))!==JSON.stringify(state.learn)){dirty.add("learn");clearTimeout(flushT);flushT=setTimeout(flush,600)}else lsSet("alibada.learnDirty",0)}}
@@ -4059,7 +4071,7 @@ function renderLearnSoon(kind){const S=kind==="salah";
   const items=S?["Wudu (ablution) step by step","Prayer preparation, Takbiratul Ihram, Qiyam, Ruku, Sujud, Jalsah, Tashahhud, Durood Ibrahim, Salam","Guides for 2, 3 and 4 rakat prayers","Arabic, transliteration, English and Malayalam meaning, with audio","Common mistakes during Salah","Lesson progress that continues where you stopped"]:
     ["Daily Duas by occasion, with references","Morning & evening Adhkar with a Tasbeeh counter","Short Surahs memorisation centre","Islamic teachings by level","Daily habits tracker","99 Names of Allah"];
   $("#view").innerHTML='<div class="learn">'+topbar("#learn",S?"Salah Academy":"Islamic Knowledge")+'<div class="card lsoonc"><div class="lsec-ic '+(S?"s":"k")+'" style="margin:0 auto 12px">'+(S?IC.salah:IC.know)+'</div>'+
-    '<h2 style="text-align:center">Coming in the next update</h2><p class="note" style="text-align:center;margin-top:0">This section is being built from verified sources only: Quran text from the Quran library and Duas and Adhkar with their Hadith references. Nothing is written by AI.</p>'+
+    '<h2 style="text-align:center">Being prepared</h2><p class="note" style="text-align:center;margin-top:0">This section is being built from verified sources only: Quran text from the Quran library and Duas and Adhkar with their Hadith references. Nothing is written by AI.</p>'+
     '<ul class="lsoonl">'+items.map(x=>'<li>'+x+'</li>').join("")+'</ul><a class="btn primary" style="display:block;text-align:center;margin-top:12px" href="#quran">Read the Quran meanwhile</a></div></div>'}
 
 /* ---------- Quran index: Surah / Juz' / Saved ---------- */
@@ -6203,7 +6215,7 @@ function renderLibrary(){libLoad();hdIdxLoad();tpIdxLoad();const all=libPub();co
   h+=libSec("Browse categories",'<a class="lnk" href="#books">All books</a>','<div class="lib-cats">'+cats.map(c=>'<a class="lib-catc" href="#books/cat/'+encodeURIComponent(c.id)+'"><span>'+esc(c.icon||"📘")+'</span><b>'+esc(c.name)+'</b><small>'+cnt(c)+'</small></a>').join("")+'</div>');
   const langs=libLangsInUse().map(c=>[c,all.filter(e=>e.lang===c).length]).sort((a,b)=>b[1]-a[1]);
   h+=libSec("Browse by language","",langs.length?'<div class="lib-langs">'+langs.map(([c,n])=>'<a class="lib-langc" href="#books/lang/'+encodeURIComponent(c)+'"><b'+libLA(c)+'>'+esc(libLang(c).native)+'</b><small>'+esc(libLang(c).name)+' · '+n+'</small></a>').join("")+'</div>':'<p class="note">Languages appear here as soon as books in them are published. Hadith and Tafsir already come in several languages.</p>');
-  h+='<p class="note lib-free">The Library is free for everyone, with no ads and no locked books. Al Ibada is supported only by voluntary donations.</p>';
+  h+='<p class="note lib-free">The Library is free for everyone, with no ads and no locked books.</p>';
   $("#view").innerHTML='<div class="fpage lib">'+h+'</div>';libWireSearch()}
 function libContinue(){return Object.entries(LU.pos).filter(([id])=>LIB.eds[id]&&!(LU.hist[id]&&LU.hist[id].done)).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([id])=>Object.assign({id},LIB.eds[id])).slice(0,12)}
 /* recommendations: only real, published books in the reader's interests or in categories/authors they already read */
