@@ -5993,7 +5993,7 @@ function renderBook(){libLoad();const id=libArgs()[0]||"";let e=libEd(id);if(!e&
     row("Other languages",eds.filter(x=>x.id!==id).map(x=>libLang(x.lang).native).join(", "))+row("Category",(e.cats||[]).map(c=>(libCat(c)||{}).name).filter(Boolean).join(", "))+
     row("Pages",e.pages?String(e.pages):"")+row("Format",e.fmt==="pdf"?"PDF (original page images"+(e.scan?", scanned":"")+")":"Text, "+((e.toc||[]).length)+" chapter"+((e.toc||[]).length===1?"":"s"))+
     row("Source",e.src?(/^https:\/\//.test(e.src)?'<a href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc((()=>{let u=e.src;try{u=decodeURI(u)}catch{}u=u.replace(/^https:\/\//,"");return u.length>60?u.slice(0,59)+"…":u})())+'</a>':esc(e.src)):"",1)+
-    row("Reviewed",e.reviewedAt?"Checked by "+(e.reviewedByName||"the Library team")+" on "+new Date(e.reviewedAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"")+'</dl></div>';
+    row("Reviewed",e.reviewedAt&&e.reviewedByName?"Checked by "+e.reviewedByName+" on "+new Date(e.reviewedAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"")+'</dl></div>';
   h+='<div class="card lib-lic"><h3>Copyright and licence</h3><p><b>'+esc(lic.name||"Licence not stated")+'</b>'+(lic.holder?' · © '+esc(lic.holder):'')+(lic.url?' · <a href="'+esc(lic.url)+'" target="_blank" rel="noopener">Read the licence</a>':'')+'</p>'+(lic.note?'<p class="note">'+esc(lic.note)+'</p>':'')+
     '<ul class="lib-perm"><li class="'+(canRead?"y":"n")+'">'+(canRead?"Read online":"Not readable online")+'</li><li class="'+(canDl?"y":"n")+'">'+(canDl?"Download for offline reading":"No download")+'</li><li class="'+(lic.copy?"y":"n")+'">'+(lic.copy?"Copy text":"No copying")+'</li><li class="'+(lic.share?"y":"n")+'">'+(lic.share?"Share quotes":"No sharing of text")+'</li></ul></div>';
   if(eds.length>1)h+='<div class="card"><h3>Available editions</h3><p class="note">Each edition has its own pages and keeps its own reading position.</p><div class="lib-eds">'+eds.map(x=>'<a class="lib-edr'+(x.id===id?" on":"")+'" href="#book/'+encodeURIComponent(x.id)+'"><b'+libLA(x.lang)+'>'+esc(libLang(x.lang).native)+'</b><span>'+(x.orig?"Original":"Translation"+(x.translator?" by "+esc(x.translator):""))+'</span><small'+libLA(x.lang)+'>'+esc(x.title)+'</small>'+(libPct(x.id)?'<em>'+libPct(x.id)+'%</em>':'')+'</a>').join("")+'</div></div>';
@@ -6893,13 +6893,15 @@ function laBookEd(id){if(state.laB&&state.laB.key===id&&$("#lb-title"))laCollect
     '<div class="la-perm"><label class="lib-sw"><input type="checkbox" id="lb-pread"'+(lic.read!==false?" checked":"")+'> Read online</label><label class="lib-sw"><input type="checkbox" id="lb-pdl"'+(lic.dl?" checked":"")+'> Download for offline reading</label>'+
     '<label class="lib-sw"><input type="checkbox" id="lb-pcopy"'+(lic.copy?" checked":"")+'> Copy text</label><label class="lib-sw"><input type="checkbox" id="lb-pshare"'+(lic.share?" checked":"")+'> Share quotes</label></div></section>';
   /* 6. review */
-  h+='<section class="card la-sec"><h3>6. Review before publishing</h3><p class="note">All checks are needed to publish. They are saved with your name and the date.</p>'+
+  h+='<section class="card la-sec"><h3>6. Review before publishing</h3><p class="note">All checks are needed to publish. They are saved with the date and your account.</p>'+
     '<label class="lib-sw"><input type="checkbox" id="lb-rlic"'+(rv.lic?" checked":"")+'> I checked the licence. It allows free reading in Al Ibada.</label>'+
     '<label class="lib-sw"><input type="checkbox" id="lb-rmeta"'+(rv.meta?" checked":"")+'> Title, author, translator and publisher match the book.</label>'+
     '<label class="lib-sw"><input type="checkbox" id="lb-rtext"'+(rv.text?" checked":"")+'> The text or file matches the source edition, with nothing missing or changed.</label>'+
     (!d.orig?'<label class="lib-sw"><input type="checkbox" id="lb-rtr"'+(rv.trans?" checked":"")+'> This translation is by the named translator and has been reviewed. It is not a machine or AI translation.</label>':'')+
     (d.hold?'<p class="note st-hold" role="note">⚠ Not ready to publish yet: '+esc(d.hold)+' Once that is sorted out, tap Clear this note, then save.</p><button class="btn sm" data-act="la-unhold">Clear this note</button>':'')+
-    (d.reviewedAt?'<p class="note">Last checked by '+esc(d.reviewedByName||"an admin")+' on '+new Date(d.reviewedAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})+'.</p>':'')+'</section>';
+    '<label class="lib-sw"><input type="checkbox" id="lb-rname"'+(laNamed(B)?" checked":"")+'> Show readers “Checked by '+esc(myName())+'” on the book page. Untick this if someone else did the checks.</label>'+
+    '<div class="field"><label for="lb-anote">Note for admins (not shown on the book page)</label><textarea id="lb-anote" rows="2" dir="auto" maxlength="1000">'+esc(d.adminNote||"")+'</textarea></div>'+
+    (d.reviewedAt?'<p class="note">'+(d.reviewedByName?'Last checked by '+esc(d.reviewedByName)+' on ':'Last published without naming who checked it, on ')+new Date(d.reviewedAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})+'.</p>':'')+'</section>';
   h+='<div class="la-acts"><button class="btn" data-act="la-save" data-st="draft"'+(B.busy?" disabled":"")+'>Save draft</button><button class="btn" data-act="la-save" data-st="review"'+(B.busy?" disabled":"")+'>Save for review</button><button class="btn primary" data-act="la-save" data-st="published"'+(B.busy?" disabled":"")+'>'+(d.status==="published"?"Save and keep published":"Publish")+'</button>'+
     (d.status==="published"?'<button class="btn" data-act="la-save" data-st="hidden"'+(B.busy?" disabled":"")+'>Unpublish</button>':'')+(B.id?'<button class="btn lib-danger" data-act="la-del">Delete</button>':'')+'</div>';
   if(B.busy)h+='<div class="rload sm"><span class="spin"></span>'+esc(B.prog||"Saving…")+'</div>';
@@ -6908,6 +6910,8 @@ function laLangCodes(){return[...new Set(Object.keys(LIB.langs||{}).concat(laAll
 function laCanon(code){try{return Intl.getCanonicalLocales(String(code||"").trim())[0]||""}catch{return""}}
 function laLangNote(code){const c=laCanon(code);if(!c)return code?"“"+code+"” is not a valid language code (BCP 47).":"";const L=libLang(c);return L.native+(L.native!==L.name?" · "+L.name:"")+" · "+(L.dir==="rtl"?"right to left":"left to right")}
 document.addEventListener("input",e=>{if(e.target.id==="lb-lang"){const n=$("#lb-langname");if(n)n.textContent=laLangNote(e.target.value)}});
+/* show the publishing admin as the checker? (default yes, unless the last publish named nobody) */
+function laNamed(B){return B.rvName!==undefined?B.rvName:!(B.d.reviewedAt&&!B.d.reviewedByName)}
 /* read the form into state.laB.d */
 function laCollect(){const B=state.laB;if(!B)return null;const d=B.d;const v=id=>{const el=$("#lb-"+id);return el?el.value.trim():undefined};const ck=id=>{const el=$("#lb-"+id);return el?el.checked:undefined};
   const set=(k,x)=>{if(x!==undefined)d[k]=x};["title","sub","author","authorOrig","translator","publisher","edition","desc","src"].forEach(k=>set(k,v(k)));
@@ -6918,7 +6922,7 @@ function laCollect(){const B=state.laB;if(!B)return null;const d=B.d;const v=id=
   [["pread","read"],["pdl","dl"],["pcopy","copy"],["pshare","share"]].forEach(([i,k])=>{const x=ck(i);if(x!==undefined)lic[k]=x});
   if(d.fmt==="pdf"){const u=v("furl");if(u!==undefined)d.file=u?{url:u,type:"pdf"}:null;set("scan",ck("scan"));const t=v("ptoc");if(t!==undefined)d.toc=t.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)\s*\|\s*(\d+)\s*$/);return m?{t:m[1],pg:+m[2]}:{t:x,pg:1}})}
   else if(B.chs)document.querySelectorAll(".la-ch input[data-ch]").forEach(i=>{const c=B.chs[+i.dataset.ch];if(c)c.t=i.value.trim()||("Chapter "+(+i.dataset.ch+1))});
-  const r={lic:ck("rlic"),meta:ck("rmeta"),text:ck("rtext"),trans:ck("rtr")};B.rv=r;const sp=v("split");if(sp!==undefined)B.split=sp;const jn=v("join");if(jn!==undefined)B.join=jn==="1";return d}
+  const r={lic:ck("rlic"),meta:ck("rmeta"),text:ck("rtext"),trans:ck("rtr")};B.rv=r;const rn=ck("rname");if(rn!==undefined)B.rvName=rn;set("adminNote",v("anote"));const sp=v("split");if(sp!==undefined)B.split=sp;const jn=v("join");if(jn!==undefined)B.join=jn==="1";return d}
 function laProblems(d,B,st){const p=[];if(!d.title)p.push("a title");if(!d.author)p.push("the author");if(!laCanon(d.lang))p.push("a valid language code");if(d.olang&&!laCanon(d.olang))p.push("a valid original-language code");
   if(!d.orig&&!d.work)p.push("the original book this translates");if(!d.orig&&!d.translator)p.push("the translator's name");if(d.lic.url&&!/^https:\/\//.test(d.lic.url))p.push("a licence link that starts with https://");
   if(d.fmt==="pdf"&&d.file&&d.file.url&&!/^https:\/\//.test(d.file.url))p.push("a PDF address that starts with https://");
@@ -6935,7 +6939,7 @@ async function laSave(st){const B=state.laB;const d=laCollect();if(!B||B.busy)re
     if(d.orig){d.work=id;if(!d.olang)d.olang=d.lang}else if(d.work==="__self")d.work=id;
     const now=laNowIso();d.status=st;d.updatedAt=now;d.updatedBy=auth.uid;if(!B.id){d.createdAt=now;d.createdBy=auth.uid}
     const r=B.rv||{};d.review={lic:!!r.lic,meta:!!r.meta,text:!!r.text,trans:!d.orig&&!!r.trans};
-    if(st==="published"){d.publishedAt=d.publishedAt||now;d.reviewedAt=now;d.reviewedBy=auth.uid;d.reviewedByName=myName()}
+    if(st==="published"){const nm=laNamed(B);d.publishedAt=d.publishedAt||now;d.reviewedAt=now;d.reviewedBy=auth.uid;d.reviewedByName=nm?myName():""}
     B.prog="Saving the book…";laProgPaint();const rec=Object.assign({},d);delete rec.id;await fsSet("lib_eds/"+id,rec);
     LIB.all=LIB.all||{};LIB.all[id]=rec;if(st==="published")LIB.eds[id]=rec;else delete LIB.eds[id];libCPut("catalogue",Object.assign({},LIB,{all:null}));libChMem.clear();libCovers.delete(id);
     B.id=id;B.key=id;B.chs=null;B.cov=undefined;B.busy=false;B.msg=st==="published"?(was==="published"?"Saved. The published book is updated.":"Published. Readers can now find this book."):st==="hidden"?"Unpublished. Readers can no longer open it.":st==="review"?"Saved for review.":"Draft saved.";
