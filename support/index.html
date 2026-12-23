@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Help and contact · Al Ibada</title>
+<meta name="description" content="Help with Al Ibada: contact, alarms, accounts, safety and privacy.">
+<meta name="theme-color" content="#0e1a2e">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Instrument+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../pages.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="../"><img src="../img/icon-192.png" alt="">Al Ibada</a>
+<h1>Help and contact</h1>
+<p>We are happy to help.</p>
+</div></header>
+<main class="wrap">
+<div class="box"><h2>Write to us</h2><p>Email: <span data-email="Al Ibada help">our contact address will be added here</span></p><p>Tell us which phone or browser you use and what happened. A picture of the screen helps.</p></div>
+<h2>Common questions</h2>
+<h3>My prayer alarms do not ring</h3>
+<ul><li>On the website, alarms ring only while the page is open. The phone app rings when it is closed.</li><li>Allow notifications for Al Ibada in your phone's settings.</li><li>On Android, open the phone's settings for Al Ibada and set the battery to "Unrestricted".</li><li>Check that your phone is not on silent or Do Not Disturb.</li><li>Open the app at least once a week on iPhone, or once a month on Android, so the next alarms are set.</li></ul>
+<h3>The prayer times are different from my mosque</h3>
+<p>Open Settings and check your city, the calculation method and the Asr setting. If your mosque says something different, follow your mosque.</p>
+<h3>I forgot my password</h3>
+<p>On the log in page, tap "Forgot password?" and we send you a link. Look in your spam folder too.</p>
+<h3>Someone is bothering me</h3>
+<p>Tap ⋯ next to the message or on the person's profile, then choose Report or Block. We look at reports within 24 hours. If you are in danger, please call your local emergency number.</p>
+<h3>How do I get my record on a new phone?</h3>
+<p>Create an account and log in with the same email on both phones. Without an account, use Settings, Your record, Download backup, and restore the file on the new phone.</p>
+<h3>How do I delete my account?</h3>
+<p>Go to Profile, Account, Delete my account. <a href="../delete-account/">See the steps</a>.</p>
+</main>
+<footer><div class="wrap"><nav aria-label="More pages"><a href="../privacy/">Privacy policy</a><a href="../terms/">Terms and community rules</a><a href="../support/" aria-current="page">Help and contact</a><a href="../delete-account/">Delete your account</a></nav></div></footer>
+<script src="../support/contact.js"></script>
+<script>
+document.querySelectorAll("[data-email]").forEach(function(e){var m=window.AL_IBADA_EMAIL||"";if(!m)return;var a=document.createElement("a");a.href="mailto:"+m+(e.dataset.email?"?subject="+encodeURIComponent(e.dataset.email):"");a.textContent=m;e.replaceChildren(a)});
+</script>
+</body>
+</html>

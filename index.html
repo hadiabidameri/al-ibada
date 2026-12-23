@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Al Ibada Namaz Tracker</title>
-<meta name="description" content="Log your five daily prayers as Not prayed, Late, On time or In Jamaah. Prayer-time alarms, colourful weekly, monthly and yearly charts, Qada tracking and weekly medals.">
+<meta name="description" content="Log your five daily prayers as Not prayed, Late, On time or In Jamaah. Prayer-time alarms, Quran, Qibla, weekly, monthly and yearly summaries, Qada tracking and a friendly weekly league.">
 <meta name="theme-color" content="#0e1a2e">
 <meta property="og:title" content="Al Ibada Namaz Tracker">
 <meta property="og:description" content="Track your five daily prayers, get alarms, and watch your progress grow.">
-<meta property="og:image" content="img/today.webp">
+<meta property="og:image" content="https://hadiabidameri.github.io/al-ibada/img/home.webp">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
 :root{
   --night:#0e1a2e; --night2:#1b2d4a; --night-ink:#eef2f8; --night-muted:#9fb0c8; --gold:#e3b24a;
   --bg:#f3f5f8; --surface:#fff; --ink:#141a24; --muted:#5d6878; --line:#e2e6ec;
-  --s-missed:#111111; --s-late:#d7263d; --s-ontime:#f5c21b; --s-jamaah:#1e9e57;
+  --s-missed:#5d6676; --s-late:#ff6b7e; --s-ontime:#22cc8a; --s-jamaah:#ffcd45;
   --f-display:"Reem Kufi","Instrument Sans",system-ui,sans-serif;
   --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -54,11 +54,11 @@ nav .links a:hover{color:var(--night-ink)}
 .btn svg{width:20px;height:20px}
 .btn.gold{background:var(--gold);color:var(--night)}
 .btn.ghost{border:1.5px solid rgba(238,242,248,.35);color:var(--night-ink)}
-.btn.green{background:var(--s-jamaah);color:#fff}
+.btn.green{background:var(--s-ontime);color:#06281a}
 .small{font-size:13px;color:var(--night-muted);margin-top:14px}
 .phones{position:relative;height:540px;display:flex;justify-content:center}
 .phone{width:250px;border-radius:34px;padding:9px;background:#05080f;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 1.5px #2b3a52;position:absolute;top:40px}
-.phone img{display:block;width:100%;border-radius:26px}
+.phone img{display:block;width:100%;height:auto;border-radius:26px}
 .phone.p1{transform:translateX(-120px) rotate(-6deg);z-index:1}
 .phone.p2{z-index:2;top:0}
 .phone.p3{transform:translateX(120px) rotate(6deg);z-index:1}
@@ -77,9 +77,9 @@ section h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
 .st b{font-family:var(--f-display);font-size:24px;font-weight:600}
 .st span{font-size:14px;opacity:.9}
 .st.missed{background:var(--s-missed);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.st.late{background:var(--s-late);color:#fff}
-.st.ontime{background:var(--s-ontime);color:#2a2200}
-.st.jamaah{background:var(--s-jamaah);color:#fff}
+.st.late{background:var(--s-late);color:#33060d}
+.st.ontime{background:var(--s-ontime);color:#06281a}
+.st.jamaah{background:var(--s-jamaah);color:#2a2200}
 
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media (max-width:900px){.features{grid-template-columns:repeat(2,1fr)}}
@@ -92,7 +92,7 @@ section h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
 .showcase{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
 @media (max-width:900px){.showcase{grid-template-columns:repeat(2,1fr)}}
 .showcase figure{margin:0;display:flex;flex-direction:column;gap:10px}
-.showcase img{width:100%;border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,46,.08)}
+.showcase img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,46,.08)}
 .showcase figcaption{font-size:14px;color:var(--muted);text-align:center}
 
 .get{background:var(--night);color:var(--night-ink);border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
@@ -106,6 +106,8 @@ section h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
 .card-dark{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:24px}
 .card-dark h3{font-size:22px;margin-bottom:6px}
 footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px;text-align:center}
+.legal{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin-top:10px}
+.legal a{padding:8px 0}
 footer .ar{font-family:var(--f-display);font-size:20px;color:var(--ink);margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
@@ -123,17 +125,17 @@ footer .ar{font-family:var(--f-display);font-size:20px;color:var(--ink);margin-b
       <div>
         <div class="eyebrow">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا</div>
         <h1>Every prayer, <em>counted</em> with care.</h1>
-        <p class="lead">Al Ibada helps you log your five daily prayers, rings at prayer time, and shows your progress in bright, simple charts. Week by week, you can see yourself grow.</p>
+        <p class="lead">Al Ibada helps you log your five daily prayers, rings at prayer time, and shows your progress clearly. The Quran, the Qibla, dhikr and a Zakat calculator are in the same place.</p>
         <div class="ctas">
           <a class="btn gold" href="app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Open the web app</a>
           <a class="btn ghost" href="download/al-ibada.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download for Android</a>
         </div>
-        <p class="small">Free. No account needed. Your prayer log stays on your own device.</p>
+        <p class="small">Free, with no ads. You can start without an account.</p>
       </div>
       <div class="phones" aria-label="App screenshots with example data">
-        <div class="phone p1"><img src="img/summary.webp" alt="Monthly summary with coloured tiles and a donut chart" width="390" height="844"></div>
-        <div class="phone p2"><img src="img/today.webp" alt="Today screen with the five prayers and their status icons" width="390" height="844"></div>
-        <div class="phone p3"><img src="img/awards.webp" alt="Weekly award and Qada counter" width="390" height="844"></div>
+        <div class="phone p1"><img src="img/summary.webp" alt="Month summary with a calendar of all five prayers" width="390" height="844"></div>
+        <div class="phone p2"><img src="img/home.webp" alt="Dashboard with the next prayer, today's times and the features" width="390" height="844"></div>
+        <div class="phone p3"><img src="img/today.webp" alt="Salah Tracker with the five prayers of today" width="390" height="844"></div>
       </div>
     </div>
   </div>
@@ -148,8 +150,8 @@ footer .ar{font-family:var(--f-display);font-size:20px;color:var(--ink);margin-b
       <div class="statuses">
         <div class="st missed"><svg viewBox="0 0 48 48"><circle cx="22" cy="27" r="16" fill="#fff"/><path d="M14 25q3 3 6 0M24 25q3 3 6 0" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M17 35q5-4 10 0" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="30.5" r="2.2" fill="#ffb3bd"/><circle cx="31.5" cy="30.5" r="2.2" fill="#ffb3bd"/><text x="33" y="13" fill="#fff" font-size="10" font-weight="800" font-family="system-ui">z</text><text x="39" y="7" fill="#fff" font-size="7" font-weight="800" font-family="system-ui">z</text></svg><b>Not prayed</b><span>Counted toward your Qada so you never lose track.</span></div>
         <div class="st late"><svg viewBox="0 0 48 48"><circle cx="23" cy="26" r="16" fill="#fff"/><circle cx="23" cy="26" r="12.5" fill="none" stroke="#f8c9cf" stroke-width="2"/><path d="M23 17v9l6 4" stroke="#b81d30" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="26" r="2" fill="#b81d30"/><path d="M40 10q3 4 0 6.5q-3-2.5 0-6.5z" fill="#fff"/><path d="M3 14h5M2 20h4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><b>Late</b><span>Prayed after its time. Still prayed, alhamdulillah.</span></div>
-        <div class="st ontime"><svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="#fff"/><path d="M16 26.5l5.5 5.5L33 20.5" stroke="#c99400" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 6l1.3 3.2L44.5 10.5l-3.2 1.3L40 15l-1.3-3.2L35.5 10.5l3.2-1.3z" fill="#fff"/><circle cx="7" cy="12" r="2" fill="#fff"/></svg><b>On time</b><span>Prayed within its time, with a bright chime.</span></div>
-        <div class="st jamaah"><svg viewBox="0 0 48 48"><path d="M14 13q10-11 20 0z" fill="#e3b24a"/><rect x="23.2" y="3" width="1.6" height="4" rx=".8" fill="#e3b24a"/><circle cx="11" cy="24" r="4.6" fill="#fff"/><path d="M3.5 41q0-10 7.5-10t7.5 10z" fill="#fff"/><circle cx="37" cy="24" r="4.6" fill="#fff"/><path d="M29.5 41q0-10 7.5-10t7.5 10z" fill="#fff"/><circle cx="24" cy="21.5" r="5.4" fill="#fff"/><path d="M15 42q0-12 9-12t9 12z" fill="#fff" stroke="#157a42" stroke-width="1.2"/></svg><b>In Jamaah</b><span>Prayed in congregation. Stars, crescents and <bdi lang="ar">ما شاء الله</bdi>.</span></div>
+        <div class="st ontime"><svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="#fff"/><path d="M16 26.5l5.5 5.5L33 20.5" stroke="#0f8f5c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 6l1.3 3.2L44.5 10.5l-3.2 1.3L40 15l-1.3-3.2L35.5 10.5l3.2-1.3z" fill="#fff"/><circle cx="7" cy="12" r="2" fill="#fff"/></svg><b>On time</b><span>Prayed within its time, with a bright chime.</span></div>
+        <div class="st jamaah"><svg viewBox="0 0 48 48"><path d="M14 13q10-11 20 0z" fill="#8a5a00"/><rect x="23.2" y="3" width="1.6" height="4" rx=".8" fill="#8a5a00"/><circle cx="11" cy="24" r="4.6" fill="#fff"/><path d="M3.5 41q0-10 7.5-10t7.5 10z" fill="#fff"/><circle cx="37" cy="24" r="4.6" fill="#fff"/><path d="M29.5 41q0-10 7.5-10t7.5 10z" fill="#fff"/><circle cx="24" cy="21.5" r="5.4" fill="#fff"/><path d="M15 42q0-12 9-12t9 12z" fill="#fff" stroke="#8a5a00" stroke-width="1.2"/></svg><b>In Jamaah</b><span>Prayed in congregation. Stars, crescents and <bdi lang="ar">ما شاء الله</bdi>.</span></div>
       </div>
     </div>
   </section>
@@ -162,10 +164,13 @@ footer .ar{font-family:var(--f-display);font-size:20px;color:var(--ink);margin-b
       <div class="features">
         <div class="f"><div class="ic">🕌</div><h3>Prayer times for your city</h3><p>Calculated for over 40 cities or your own coordinates, with methods like Umm al-Qura, Dubai, ISNA, Karachi and Hanafi Asr. Sunrise is shown too.</p></div>
         <div class="f"><div class="ic">⏰</div><h3>Five daily alarms</h3><p>A gentle chime at each prayer, or a few minutes before. On Android, alarms ring even when the app is closed, with buttons to log the prayer right from the notification.</p></div>
-        <div class="f"><div class="ic">📊</div><h3>Week, month and year</h3><p>Counts like "27 on time, 5 in Jamaah, 3 late", donut charts, a day-by-day grid and a full-year heatmap. Every prayer gets its own summary too.</p></div>
+        <div class="f"><div class="ic">📊</div><h3>Week, month and year</h3><p>Counts like "27 on time, 5 in Jamaah, 3 late", a calendar of every day, and the prayer that needs the most care.</p></div>
         <div class="f"><div class="ic">🔁</div><h3>Qada tracker and calculator</h3><p>Missed prayers are added automatically. Work out older ones from dates, tap "Made up 1" as you pray them, and see when you will finish.</p></div>
-        <div class="f"><div class="ic">🥇</div><h3>Weekly medals</h3><p>Earn Gold, Silver or Bronze every week, plus badges like Fajr Champion and Masjid Lover. Your trophy shelf keeps them all.</p></div>
-        <div class="f"><div class="ic">🌙</div><h3>Private and works offline</h3><p>No sign-up and no ads. Your log stays on your device, and you can download a backup any time.</p></div>
+        <div class="f"><div class="ic">🥇</div><h3>Friends and weekly league</h3><p>Add friends, encourage each other in a weekly league, and collect medals in your trophy room.</p></div>
+        <div class="f"><div class="ic">📖</div><h3>Quran, Qibla and dhikr</h3><p>Read by page or with translation and audio, practise with the Recitation Coach, find the Qibla and count your dhikr.</p></div>
+        <div class="f"><div class="ic">🎓</div><h3>Learn and read</h3><p>Learn Arabic step by step, from the letters to Quranic words, and open a library of books, hadith and tafsir. Lessons on salah, Hajj and the Prophets will open after scholars have reviewed them.</p></div>
+        <div class="f"><div class="ic">🌙</div><h3>Private, and works offline</h3><p>No ads. Use it without an account, or log in to have your record on every device. You can delete it any time.</p></div>
+        <div class="f"><div class="ic">📅</div><h3>Calendar, fasting and Zakat</h3><p>The Hijri calendar, a fasting log for Ramadan and other days, and a Zakat calculator.</p></div>
       </div>
     </div>
   </section>
@@ -174,12 +179,12 @@ footer .ar{font-family:var(--f-display);font-size:20px;color:var(--ink);margin-b
     <div class="wrap">
       <div class="kicker">A look inside</div>
       <h2>Bright, simple screens</h2>
-      <p class="sub">Black for not prayed, red for late, yellow for on time and green for Jamaah. The screenshots use example data.</p>
+      <p class="sub">Grey for not prayed, red for late, green for on time and gold for Jamaah. The screenshots use example data.</p>
       <div class="showcase">
-        <figure><img src="img/today.webp" alt="Today screen" loading="lazy" width="390" height="844"><figcaption>Today, with live prayer times</figcaption></figure>
-        <figure><img src="img/log.webp" alt="Logging a prayer" loading="lazy" width="390" height="844"><figcaption>Tap a prayer to log it</figcaption></figure>
-        <figure><img src="img/summary.webp" alt="Monthly summary" loading="lazy" width="390" height="844"><figcaption>Monthly summary</figcaption></figure>
-        <figure><img src="img/awards.webp" alt="Weekly award and Qada" loading="lazy" width="390" height="844"><figcaption>Weekly award and Qada</figcaption></figure>
+        <figure><img src="img/alarm.webp" alt="Alarm at Maghrib with buttons to log the prayer" loading="lazy" width="390" height="844"><figcaption>Alarm with one-tap logging</figcaption></figure>
+        <figure><img src="img/today.webp" alt="Salah Tracker with the five prayers" loading="lazy" width="390" height="844"><figcaption>Today, with live prayer times</figcaption></figure>
+        <figure><img src="img/mushaf.webp" alt="A page of the Mushaf" loading="lazy" width="390" height="844"><figcaption>The Quran, page by page</figcaption></figure>
+        <figure><img src="img/league.webp" alt="Weekly League with friends" loading="lazy" width="390" height="844"><figcaption>Weekly league with friends</figcaption></figure>
       </div>
     </div>
   </section>
@@ -213,6 +218,7 @@ footer .ar{font-family:var(--f-display);font-size:20px;color:var(--ink);margin-b
 <footer>
   <div class="ar">تَقَبَّلَ اللهُ مِنَّا وَمِنْكُمْ</div>
   Al Ibada Namaz Tracker · Made with care for the ummah
+  <div class="legal"><a href="privacy/">Privacy</a><a href="terms/">Terms and community rules</a><a href="support/">Help</a><a href="delete-account/">Delete your account</a></div>
 </footer>
 
 <script>
