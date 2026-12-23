@@ -2034,6 +2034,72 @@ html[data-lite] .rw-float.vis,html[data-lite] .mx.vis>.mx-sh::before,html[data-l
 .pg-in .rw-in .rwh,.pg-back .rw-in .rwh{animation:none}
 .rw-more{display:block;width:100%;margin-top:10px;border:1px dashed color-mix(in srgb,var(--c) 45%,var(--line));background:transparent;border-radius:14px;padding:11px;font-weight:600;color:var(--ink)}
 .prof .hl{gap:6px;justify-content:space-between}.prof .hl a{flex:1 0 50px;width:auto}.prof .hl a span{width:52px;height:52px;font-size:22px}
+/* ================= Gender, date of birth and the admin users overview (2026-12-23) ================= */
+:root{--pn-f:#f47230;--pn-m:#257de0;--pn-a:#00b894;--pn-n:#c3cad4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pn-f:#e76624;--pn-m:#338ced;--pn-a:#00a888;--pn-n:#4a5567}}
+:root[data-theme="dark"]{--pn-f:#e76624;--pn-m:#338ced;--pn-a:#00a888;--pn-n:#4a5567}
+.pn-fs{border:0;padding:0;margin:0 0 12px;min-width:0}
+.pn-fs legend{font-size:13px;font-weight:600;color:var(--muted);padding:0;margin-bottom:6px}
+.pn-fs legend small{font-weight:500}
+.pn-gs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pn-gs label{position:relative;display:block;cursor:pointer}
+.pn-gs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pn-gs span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;font-weight:600}
+.pn-gs span i{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);flex:none}
+.pn-gs input:checked+span{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--surface))}
+.pn-gs input:checked+span i{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 0 4px,transparent 4.6px)}
+.pn-gs input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.pn-ds{display:grid;grid-template-columns:3fr 5fr 4fr;gap:8px}
+.pn-ds select{width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px 8px}
+.pn-pv{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.pn-sees summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}.pn-sees p{font-size:13px;margin:8px 0 0}
+.card.pn-nudge{display:flex;align-items:center;gap:12px;border-color:color-mix(in srgb,var(--gold) 50%,var(--line));margin:14px 0 16px}
+.pn-nudge .btn{text-decoration:none}
+.pn-nudge .cta-e{font-size:28px}.pn-nudge>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
+.pn-nudge .pn-x{border:0;background:none;color:var(--muted);font-size:18px;width:36px;height:36px;border-radius:50%;flex:none}
+/* overview */
+.pn{display:flex;flex-direction:column;gap:14px}
+.pn .card{margin:0}.pn h3{margin-bottom:6px}
+.pn-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pn-hero b{display:block;font-family:var(--f-body);font-size:52px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.pn-hero span{font-size:14px;color:var(--muted)}
+.pn-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pn-kp div{background:var(--chip);border-radius:12px;padding:10px 12px;min-width:0}
+.pn-kp b{display:block;font-size:22px;line-height:1.15;font-weight:700}.pn-kp span{font-size:12px;color:var(--muted);line-height:1.25;display:block}
+.pn-say{font-size:17px;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.pn-sb{display:flex;gap:2px;height:28px}
+.pn-sb i{display:flex;align-items:center;min-width:3px;border-radius:4px;color:#fff;font-style:normal;font-size:13px;font-weight:700;padding-left:8px;white-space:nowrap;box-sizing:border-box}
+.pn-sb i.t{padding:0}
+.pn-c-f{background:var(--pn-f)}.pn-c-m{background:var(--pn-m)}.pn-c-n{background:var(--pn-n)}.pn-c-a{background:var(--pn-a)}
+.pn-lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.pn-lg span{display:inline-flex;align-items:center;gap:7px}.pn-lg i{width:10px;height:10px;border-radius:3px;flex:none}.pn-lg b{font-weight:700}
+.pn-bars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center}
+.pn-bars li{display:contents}
+.pn-bars .l{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.pn-bars .b{display:flex;align-items:center;gap:8px;height:34px;border-left:1px solid var(--line)}
+.pn-bars .b i{height:18px;min-width:0;border-radius:0 4px 4px 0;flex:none}
+.pn-bars .b b{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.pn-bars li.z .l,.pn-bars li.z b{color:var(--muted);font-weight:500}
+.pn-col{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.pn-col li{display:flex;flex-direction:column;align-items:center;min-width:0}
+.pn-col .p{width:100%;height:120px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid var(--line)}
+.pn-col .p b{font-size:12px;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
+.pn-col .p i{display:block;width:100%;max-width:24px;border-radius:4px 4px 0 0}
+.pn-col li.z b{color:var(--muted);font-weight:500}
+.pn-col span{font-size:11.5px;color:var(--muted);margin-top:4px}
+.pn-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pn-f .seg{flex:1;min-width:240px}
+.pn-two{display:grid;gap:14px}
+@media (min-width:720px){.pn-two{grid-template-columns:1fr 1fr;align-items:start}.pn-bars .l{max-width:150px}}
+.pn-find{display:flex;gap:8px;margin-bottom:8px}.pn-find input,.pn-find select{min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}.pn-find input{flex:1}
+.pn-u{border-top:1px solid var(--line)}.pn-u:first-child{border-top:0}
+.pn-u summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 0;min-height:44px}.pn-u summary::-webkit-details-marker{display:none}
+.pn-u summary>span:first-child{flex:1;min-width:0}.pn-u summary b,.pn-u summary small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn-u small{color:var(--muted);font-size:12.5px}.pn-u summary>small{flex:none;text-align:right}
+.pn-u summary::after{content:"›";color:var(--muted);font-size:18px;transition:transform .15s}.pn-u[open] summary::after{transform:rotate(90deg)}
+.pn-u .dl{padding:2px 0 14px}
+.pn-tip{position:fixed;z-index:90;pointer-events:none;max-width:240px;background:var(--ink);color:var(--surface);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:600;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+[data-pntip]{cursor:default}
+@media (forced-colors:active){.pn-sb i,.pn-bars .b i,.pn-col .p i,.pn-lg i{border:1px solid CanvasText}}
 </style>
 
 <div class="app">
@@ -2238,27 +2304,28 @@ const fbColl={doc:id=>({set:body=>fsPut(id,body)})};
 let lastPull=0;
 async function cloudSync(force){if(!FB_ON||!auth)return;if(!force&&Date.now()-lastPull<30000)return;lastPull=Date.now();awOwner();
   if(!coll)setSync("wait");
-  try{const remote=await fsGetAll();try{const pr=await fsReq("");const f=pr.fields||{};if(f.handle&&f.handle.stringValue)auth.handle=f.handle.stringValue;if(f.phone&&f.phone.stringValue)auth.phone=f.phone.stringValue;if(f.av&&"stringValue"in f.av){auth.av=f.av.stringValue;lsSet("alibada.av",auth.av)}else if(lsGet("alibada.av","")&&lsGet("alibada.cloudUid","")!==auth.uid){auth.av=lsGet("alibada.av","");fsSet("users/"+auth.uid,{av:auth.av},["av"]).catch(()=>{})}lsSet(AUTH_LS,auth)}catch{}const merge=lsGet("alibada.cloudUid","")!==auth.uid;let changed=false;
+  try{const remote=await fsGetAll();try{const pr=await fsReq("");const f=pr.fields||{};if(f.handle&&f.handle.stringValue)auth.handle=f.handle.stringValue;if(f.phone&&f.phone.stringValue)auth.phone=f.phone.stringValue;if(f.av&&"stringValue"in f.av){auth.av=f.av.stringValue;lsSet("alibada.av",auth.av)}else if(lsGet("alibada.av","")&&lsGet("alibada.cloudUid","")!==auth.uid){auth.av=lsGet("alibada.av","");fsSet("users/"+auth.uid,{av:auth.av},["av"]).catch(()=>{})}pnRemote(f);lsSet(AUTH_LS,auth)}catch{}const merge=lsGet("alibada.cloudUid","")!==auth.uid;let changed=false;
     for(const id in remote){if(!merge&&id!=="learn"&&id!=="library"&&id!=="coach"&&id!=="awards"&&(dirty.has(id)||writing===id))continue;if(applyRemote(id,remote[id],merge))changed=true}
     if(merge){new Set(Object.keys(state.logs).map(k=>k.slice(0,4))).forEach(y=>dirty.add("y"+y));dirty.add("settings");dirty.add("learn");if(libHasData())dirty.add("library");if(coHas())dirty.add("coach");lsSet("alibada.cloudUid",auth.uid);fsProfile().catch(()=>{})}
-    coll=fbColl;setSync("ok");loadAcctCreated();if(changed){saveLocal();render()}if(dirty.size)flush();ensureAwardStart();rwAfterSync();
+    coll=fbColl;setSync("ok");loadAcctCreated();if(changed){saveLocal();render()}if(dirty.size)flush();ensureAwardStart();rwAfterSync();pnAfterSync();
     if(merge)publishEmail();publishStats();loadCommunity(true)}
   catch(e){if(auth)setSync("err")}}
 async function signOut(silent){if(auth)lsSet("alibada.av","");if(coll===fbColl&&dirty.size){try{clearTimeout(flushT);await flush()}catch{}}
   auth=null;lsSet(AUTH_LS,null);comm={friends:[],incoming:[],outgoing:[],chats:[],stats:{}};lsSet(COMM_LS,comm);chatMsgs={};clearInterval(chatPoll);lsSet("alibada.cloudUid","");coll=null;dirty.clear();
   state.logs={};const keep=state.settings;state.settings=Object.assign(defaults(),{city:keep.city,lat:keep.lat,lng:keep.lng,tz:keep.tz,method:keep.method,asr:keep.asr,h24:keep.h24,weekStart:keep.weekStart,alarmsOn:keep.alarmsOn,alarms:keep.alarms,palette:keep.palette,glass:keep.glass,alarmBefore:keep.alarmBefore,setupSeen:true});
-  state.settings.qada=normQada(null);libSignedOut();rlSignedOut();coSignedOut();awSignedOut();{const kp=state.learn.p;const km=(state.learn.salah||{}).mh||"";state.learn=defLearn();state.learn.p=kp;state.learn.salah.mh=km;slRole=null;lsSet("alibada.lrole",null);state.slRoleAt=0;state.adLoaded=0;SV={at:0,list:{}};qBits=null;lsSet("alibada.learn",state.learn);if(typeof qStop==="function")qStop()}saveLocal();setSync("local");render();if(["community","friend","chat","account","league","medaladmin"].includes(state.tab))location.hash="#profile";if(!silent)toast("Logged out. Your record is safe in your account.")}
+  state.settings.qada=normQada(null);libSignedOut();rlSignedOut();coSignedOut();awSignedOut();pnClear();{const kp=state.learn.p;const km=(state.learn.salah||{}).mh||"";state.learn=defLearn();state.learn.p=kp;state.learn.salah.mh=km;slRole=null;lsSet("alibada.lrole",null);state.slRoleAt=0;state.adLoaded=0;SV={at:0,list:{}};qBits=null;lsSet("alibada.learn",state.learn);if(typeof qStop==="function")qStop()}saveLocal();setSync("local");render();if(["community","friend","chat","account","league","medaladmin","users"].includes(state.tab))location.hash="#profile";if(!silent)toast("Logged out. Your record is safe in your account.")}
 async function doAuth(kind){if(authBusy)return;const v=id=>((document.getElementById(id)||{}).value||"").trim();
   const email=v("f-au-email"),pass=(document.getElementById("f-au-pass")||{}).value||"",name=v("f-au-name");
   const err=m=>{const e=$("#au-err");if(e){e.textContent=m;e.hidden=!m}};err("");
   if(kind!=="reset"&&(!email||!pass)){err("Enter your email and password.");return}
   if(kind==="signup"&&!name){err("Enter your name.");return}
+  const pn=kind==="signup"?pnRead(true):null;if(pn&&pn.err){err(pn.err);return}
   authBusy=true;const btn=$("#au-go");if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent="Please wait…"}
   try{if(kind==="reset"){if(!email){err("Enter your email first.");return}await fbPost("sendOobCode",{requestType:"PASSWORD_RESET",email});state.authMode="login";render();toast("Password reset email sent to "+email);return}
     let j=await fbPost(kind==="signup"?"signUp":"signInWithPassword",{email,password:pass,returnSecureToken:true});
     if(kind==="signup"){try{const u=await fbPost("update",{idToken:j.idToken,displayName:name,returnSecureToken:true});j=Object.assign(j,{displayName:name,idToken:u.idToken||j.idToken,refreshToken:u.refreshToken||j.refreshToken})}catch{}
       fbPost("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:j.idToken}).catch(()=>{})}
-    setAuth(j,name);await cloudSync(true);location.hash=lsGet("alibada.addq","")?"#community":"#profile";render();toast(kind==="signup"?"Welcome, "+(auth.name||"friend")+"! Your record now saves to your account.":"Logged in. Assalamu alaikum, "+(auth.name||auth.email)+"!")}
+    setAuth(j,name);if(pn)pnKeep(pn);state.pnD=null;await cloudSync(true);location.hash=lsGet("alibada.addq","")?"#community":"#profile";render();toast(kind==="signup"?"Welcome, "+(auth.name||"friend")+"! Your record now saves to your account.":"Logged in. Assalamu alaikum, "+(auth.name||auth.email)+"!")}
   catch(e){err(authMsg(e))}
   finally{authBusy=false;const b=$("#au-go");if(b){b.disabled=false;if(b.dataset.t)b.textContent=b.dataset.t}}}
 function accountCard(){if(!FB_ON)return"";
@@ -2273,7 +2340,7 @@ function accountCard(){if(!FB_ON)return"";
     '<form id="au-form" data-kind="'+m+'" novalidate>'+
     (m==="signup"?'<div class="field"><label for="f-au-name">Your name</label><input id="f-au-name" autocomplete="name" maxlength="40"></div>':'')+
     '<div class="field"><label for="f-au-email">Email</label><input id="f-au-email" type="email" autocomplete="email" inputmode="email"></div>'+
-    (m!=="reset"?'<div class="field"><label for="f-au-pass">Password</label><input id="f-au-pass" type="password" minlength="6" autocomplete="'+(m==="signup"?"new-password":"current-password")+'"></div>':'')+
+    (m!=="reset"?'<div class="field"><label for="f-au-pass">Password</label><input id="f-au-pass" type="password" minlength="6" autocomplete="'+(m==="signup"?"new-password":"current-password")+'"></div>':'')+(m==="signup"?pnFields(true):'')+
     '<p class="au-err" id="au-err" role="alert" hidden></p>'+
     '<button class="btn primary" id="au-go" type="submit" style="width:100%;padding:12px">'+(m==="signup"?"Create account":m==="reset"?"Send reset link":"Log in")+'</button></form>'+
     (m==="login"?'<button class="pclear" style="margin-top:10px" data-act="au-mode" data-v="reset">Forgot password?</button>':m==="reset"?'<button class="pclear" style="margin-top:10px" data-act="au-mode" data-v="login">Back to log in</button>':'')+'</div>'}
@@ -2715,12 +2782,13 @@ async function saveProfile(){const v=id=>(($(id)||{}).value||"").trim();const n=
   const err=m=>{const e=$("#pe-err");if(e){e.textContent=m;e.hidden=!m}};err("");
   if(!n){err("Enter your name.");return}if(!HANDLE_RE.test(h)){err("Usernames use 3 to 20 letters, numbers, dots or underscores.");return}
   const p=ph?normPhone(ph):"";if(ph&&!p){err("Enter the phone number with its country code, like +971 50 123 4567.");return}
+  const pn=pnRead();if(pn.err){err(pn.err);return}
   const b=$("#pe-go");if(b){b.disabled=true;b.textContent="Saving…"}
   try{if(!(await claimHandle(h))){err("@"+h+" is taken. Try another username.");return}
     if(!(await setPhone(p))){err("That phone number is already used by another account.");return}
     if(n!==auth.name){try{const t=await idToken();await fbPost("update",{idToken:t,displayName:n,returnSecureToken:false})}catch{}auth.name=n;lsSet(AUTH_LS,auth)}
     fsSet("handles/"+h,{uid:auth.uid,name:n}).catch(()=>{});if(auth.phone)fsSet("phones/"+auth.phone,{uid:auth.uid,name:n,handle:h}).catch(()=>{});
-    fsProfile().catch(()=>{});publishStats();publishEmail();state.editProfile=false;renderProfile();renderBand();toast("Profile saved")}
+    fsProfile().catch(()=>{});if(pn.g!==myGender()||pn.dob!==(auth.dob||"")){pnKeep(pn);pnPush()}state.pnD=null;publishStats();publishEmail();state.editProfile=false;renderProfile();renderBand();toast("Profile saved")}
   catch{err("Couldn't save. Check your connection.")}finally{const b2=$("#pe-go");if(b2){b2.disabled=false;b2.textContent="Save"}}}
 async function acceptReq(id){try{await fsSet("requests/"+id,{status:"accepted",acceptedAt:new Date()},["status","acceptedAt"]);celebrate("jamaah",null,true);toast("You are now friends");publishStats();await loadCommunity(true)}catch{toast("Couldn't accept. Try again.")}}
 async function dropReq(id,msg){try{await fsDel("requests/"+id);toast(msg);await loadCommunity(true)}catch{toast("Couldn't do that. Try again.")}}
@@ -2878,7 +2946,7 @@ function renderProfile(){const S=state.settings;const signed=FB_ON&&!!auth;const
     '<span>'+(w.medal==="grow"?"🌱 Growing this week":"🏅 On track for "+MEDALS[w.medal].n)+' · <b class="num">'+w.points+'</b> points</span></div>'+
     (state.editProfile&&signed?'<form class="card pedit2" id="pedit-form" novalidate><h3>Edit profile</h3><a class="btn sm" href="#avatar" style="display:inline-block;margin:0 0 12px;text-decoration:none">📷 Change profile picture</a><div class="field"><label for="f-pname">Name</label><input id="f-pname" maxlength="40" value="'+esc(name)+'" autocomplete="name"></div>'+
       '<div class="field"><label for="f-phandle">Username</label><div class="atin"><span>@</span><input id="f-phandle" maxlength="21" value="'+esc(auth.handle||"")+'" autocapitalize="none" autocomplete="username" spellcheck="false" placeholder="yourname"></div><span class="note">Friends can find you with this. Letters, numbers, dots and underscores.</span></div>'+
-      '<div class="field"><label for="f-pphone">Mobile number (optional)</label><input id="f-pphone" type="tel" inputmode="tel" value="'+esc(auth.phone||"")+'" placeholder="+971 50 123 4567" autocomplete="tel"><span class="note">Only used so friends who know your number can find you. It is never shown to anyone.</span></div>'+
+      '<div class="field"><label for="f-pphone">Mobile number (optional)</label><input id="f-pphone" type="tel" inputmode="tel" value="'+esc(auth.phone||"")+'" placeholder="+971 50 123 4567" autocomplete="tel"><span class="note">Only used so friends who know your number can find you. It is never shown to anyone.</span></div>'+pnFields()+
       '<p class="au-err" id="pe-err" role="alert" hidden></p><div class="pbtns"><button class="btn primary" id="pe-go" type="submit">Save</button><button class="btn" type="button" data-act="pedit">Cancel</button></div></form>':
     '<div class="pbtns">'+(signed?'<button class="btn" data-act="pedit">Edit profile</button><button class="btn" data-act="share">'+(auth.handle?"Share invite":"Share app")+'</button>':
       (FB_ON?'<a class="btn primary" href="#account">Log in or create account</a>':'<a class="btn" href="#settings">Settings</a>')+'<button class="btn" data-act="share">Share app</button>')+'</div>')+
@@ -2900,10 +2968,10 @@ function renderProfile(){const S=state.settings;const signed=FB_ON&&!!auth;const
         '<div class="cpills">'+(n?'<span class="cp hot">'+n+' friend request'+(n>1?"s":"")+'</span>':'')+(u?'<span class="cp hot">'+u+' unread chat'+(u>1?"s":"")+'</span>':'')+'<span class="cp">'+comm.friends.length+' friend'+(comm.friends.length===1?"":"s")+'</span><span class="cp">'+comm.chats.length+' chat'+(comm.chats.length===1?"":"s")+'</span></div></a>';
       h+=leaderboard(5)}}
   else{h+='<div class="card"><h3>Personal details</h3><dl class="dl">'+
-      (signed?'<dt>Name</dt><dd>'+esc(name)+'</dd><dt>Email</dt><dd>'+esc(auth.email)+'</dd>'+(memberSince()?'<dt>Member since</dt><dd>'+memberSince()+'</dd>':''):'<dt>Account</dt><dd>Not logged in</dd>')+
+      (signed?'<dt>Name</dt><dd>'+esc(name)+'</dd><dt>Email</dt><dd>'+esc(auth.email)+'</dd>'+(memberSince()?'<dt>Member since</dt><dd>'+memberSince()+'</dd>':'')+'<dt>Gender</dt><dd>'+(PN_G[myGender()]||'<a href="#account" class="linkbtn">Add</a>')+'</dd><dt>Date of birth</dt><dd>'+(auth.dob?esc(parseKey(auth.dob).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"})):'<a href="#account" class="linkbtn">Add</a>')+'</dd>':'<dt>Account</dt><dd>Not logged in</dd>')+
       '<dt>City</dt><dd>'+esc(S.city)+'</dd><dt>Prayer times</dt><dd>'+esc((METHODS[S.method]||{}).n||"")+'</dd><dt>Asr</dt><dd>'+(+S.asr===2?"Hanafi":"Standard")+'</dd>'+
       '<dt>Days logged</dt><dd class="num">'+Object.keys(state.logs).length+'</dd><dt>Qada left</dt><dd class="num">'+qadaCounts().total.toLocaleString()+'</dd></dl>'+
-      '<div class="btnrow" style="margin-top:12px"><a class="btn" href="#settings">Change in Settings</a>'+(signed?'<button class="btn" data-act="pedit">Edit name</button>':'')+'</div></div>'}
+      '<div class="btnrow" style="margin-top:12px"><a class="btn" href="#settings">Change in Settings</a>'+(signed?'<button class="btn" data-act="pedit">Edit profile</button>':'')+'</div></div>'}
   h+='</div>';$("#view").innerHTML=h;updateDots();if(signed)loadCommunity()}
 /* ---------- Community page ---------- */
 function renderCommunity(){let h=pageHead("Community","profile");
@@ -2954,7 +3022,7 @@ function renderMsgs(scroll){const el=$("#msgs");if(!el)return;const id=state.arg
     h+='<div class="msg'+(mine?" mine":"")+(m.pending?" pend":"")+'">'+(showName?'<b class="mn" style="color:hsl('+hue(m.by)+' 55% 45%)">'+esc(m.name)+'</b>':'')+'<span class="mt">'+esc(m.text)+'</span><small>'+esc(d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))+'</small></div>'});
   const atBottom=innerHeight+scrollY>=document.documentElement.scrollHeight-80;el.innerHTML=h;if(scroll||atBottom)scrollTo(0,document.documentElement.scrollHeight)}
 function renderAccount(){let h=pageHead("Account","profile");
-  h+=FB_ON?accountCard():'<div class="card"><p class="note" style="margin:0">Accounts work on the Al Ibada website and Android app. This copy saves your record to your Claude account instead.</p></div>';
+  h+=FB_ON?accountCard()+pnCard():'<div class="card"><p class="note" style="margin:0">Accounts work on the Al Ibada website and Android app. This copy saves your record to your Claude account instead.</p></div>';
   $("#view").innerHTML=h}
 /* ---------- sounds ---------- */
 const SOUNDS={chime:{n:"Chime",notes:[[587.33,0],[783.99,.45],[987.77,.9],[783.99,1.5]],type:"sine",dur:1.3},
@@ -3216,8 +3284,8 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
   $("#view").innerHTML=h}
 
 function render(){logRev++;setTimeout(maybeCelebrateWeek,600);applyLook();
-  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar","achievements","trophies","medal","league","medaladmin"].includes(T)?"profile":["today","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","relief","reliefadmin","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
-  document.body.classList.toggle("no-band",!["today","summary"].includes(T));document.body.classList.toggle("wide",T==="home"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["alquran","dhikr","calendar","fasting","zakat","charity","relief","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin","achievements","trophies","medal","league","medaladmin"].includes(T));renderBand();
+  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar","achievements","trophies","medal","league","medaladmin","users"].includes(T)?"profile":["today","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","relief","reliefadmin","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
+  document.body.classList.toggle("no-band",!["today","summary"].includes(T));document.body.classList.toggle("wide",T==="home"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["alquran","dhikr","calendar","fasting","zakat","charity","relief","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin","achievements","trophies","medal","league","medaladmin","users"].includes(T));renderBand();
   if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin"].includes(T))slStop();if(T!=="qibla")compStop();if(T!=="lread")rdClose();if(T!=="tafsir"&&T!=="qtopic"&&typeof tfIO!=="undefined"&&tfIO){tfIO.disconnect();tfIO=null}if(T!=="arabic")try{arA.pause()}catch{}
   if(T==="summary")renderSummary();else if(T==="settings")renderPrefs();else if(T==="qada")renderQada(state.qAnim);else if(T==="profile")renderProfile();else if(T==="account")renderAccount();
   else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else if(T==="learn")renderLearnHub();else if(LXR[T])LXR[T]();else if(LBR[T])LBR[T]();else if(T==="home")renderDash();else if(T==="ai")renderAI();else if(T==="alquran")renderAlQuran();else if(T==="dhikr")renderDhikr();else if(T==="tasbih")renderTasbih();else if(T==="calendar")renderCalendar();else if(T==="fasting")renderFasting();else if(T==="zakat")renderZakat();else if(T==="quran")renderQuran();else if(T==="read")renderReader();else if(T==="salah")renderSalah();else if(T==="lesson")renderLesson();else if(T==="practice")renderPractice();else if(T==="compare")renderCompare();else if(T==="madhhab")renderMadhhab();else if(T==="admin")renderAdmin();else if(T==="avatar")renderAvatar();else if(T==="knowledge")renderLearnSoon(T);else renderToday();state.qAnim=false;updateDots();
@@ -3227,7 +3295,7 @@ function render(){logRev++;setTimeout(maybeCelebrateWeek,600);applyLook();
 let ringing=null;
 function renderLayer(){const L=$("#layer");
   if(state.menu&&!ringing){L.innerHTML='<div class="menu-scrim" data-act="menuclose"></div><nav class="menu" aria-label="Menu"><div class="mh">'+(FB_ON&&auth?avatarHTML(myName(),auth.uid,44)+'<div style="min-width:0"><b>'+esc(myName())+'</b><div class="muted" style="font-size:12px;overflow:hidden;text-overflow:ellipsis">'+esc(auth.email)+'</div></div>':'<b>Al Ibada <span style="color:var(--gold)">Namaz</span></b>')+'</div>'+
-    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#achievements"><span class="mi-e">🏅</span>My Achievements</a><a href="#league"><span class="mi-e">🏆</span>Weekly League</a><a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>'+(rlCanAdmin()?'<a href="#reliefadmin"><span class="mi-e">🤲</span>Relief admin</a>':'')+(slAdmin()?'<a href="#admin"><span class="mi-e">🛠️</span>Content admin</a><a href="#libadmin"><span class="mi-e">📚</span>Library admin</a><a href="#medaladmin"><span class="mi-e">🏅</span>Medals admin</a>':slStaff()?'<a href="#admin"><span class="mi-e">📝</span>Review lessons</a>':'')+
+    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#achievements"><span class="mi-e">🏅</span>My Achievements</a><a href="#league"><span class="mi-e">🏆</span>Weekly League</a><a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>'+(rlCanAdmin()?'<a href="#reliefadmin"><span class="mi-e">🤲</span>Relief admin</a>':'')+(slAdmin()?'<a href="#users"><span class="mi-e">👥</span>Users overview</a><a href="#admin"><span class="mi-e">🛠️</span>Content admin</a><a href="#libadmin"><span class="mi-e">📚</span>Library admin</a><a href="#medaladmin"><span class="mi-e">🏅</span>Medals admin</a>':slStaff()?'<a href="#admin"><span class="mi-e">📝</span>Review lessons</a>':'')+
     (FB_ON?(auth?'<a href="#account"><span class="mi-e">👤</span>Account</a><button class="mi" data-act="au-out"><span class="mi-e">↩︎</span>Log out</button>':'<a href="#account"><span class="mi-e">🔑</span>Log in or create account</a>'):'')+'</nav>';return}
   if(ringing){const p=pAt(ringing.k,ringing.p);const s=(state.logs[ringing.k]||{})[p.k];const sun=p.k==="sunrise";
     L.innerHTML='<div class="alarm" role="alertdialog" aria-label="'+p.n+' alarm"><div class="pulse">'+bellSVG.replace("<svg",'<svg width="40" height="40" style="color:var(--gold)"')+'</div>'+
@@ -3333,7 +3401,7 @@ document.addEventListener("click",async e=>{if(state.menu&&e.target.closest(".me
   else if(a==="menu"){state.menu=true;renderLayer();if(FB_ON&&auth&&!state.slRoleAt){state.slRoleAt=1;slLoadRole().then(()=>{if(state.menu)renderLayer()}).catch(()=>{})}}
   else if(a==="menuclose"){state.menu=false;renderLayer()}
   else if(a==="ptab"){state.pTab=b.dataset.v;renderProfile()}
-  else if(a==="pedit"){state.editProfile=!state.editProfile;renderProfile();const i=$("#f-pname");i&&i.focus()}
+  else if(a==="pedit"){state.pnD=null;state.editProfile=!state.editProfile;renderProfile();const i=$("#f-pname");i&&i.focus()}
   else if(a==="share"){const mine=FB_ON&&auth&&auth.handle;const url=mine?inviteURL():"https://hadiabidameri.github.io/al-ibada/";const text=mine?"Add me on Al Ibada Namaz Tracker, my username is @"+auth.handle+". Let's keep our prayers on track together.":"Track your five daily prayers with me on Al Ibada Namaz Tracker.";
     try{if(NATIVE&&Plug("Share"))await Plug("Share").share({title:"Al Ibada",text,url});else if(navigator.share)await navigator.share({title:"Al Ibada",text,url});else{await navigator.clipboard.writeText(text+" "+url);toast("Invite link copied")}}catch{}}
   else if(a==="accept"){acceptReq(b.dataset.id)}
@@ -4501,7 +4569,7 @@ function renderDash(){const t=today0(),tk=keyOf(t),np=nextPrayer();const signed=
     '<div class="dh-sal">Assalamu alaikum. Your worship, all in one place.</div>'+
     '<div class="dh-dates"><span>'+esc(t.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+'</span><span class="dh-h">'+esc(hStr(t))+' · <span dir="rtl" lang="ar">'+esc(hStr(t,true))+'</span></span></div>'+
     (np?'<a class="dh-next" href="#today"><span><small>Next prayer</small><b>'+esc(np.p.n)+'</b></span><div class="next">'+cdHTML(np)+'</div></a>':'')+'</div>';
-  h+='<h2 class="dsh-t">Features</h2><div class="dgrid">'+DASH.map(c=>'<a class="dcard dc-'+c.k+'" href="'+c.h+'"><span class="dc-ic">'+XI[c.k]+'</span><b>'+c.t+'</b><span class="dc-d">'+c.d+'</span>'+
+  h+=pnNudge()+'<h2 class="dsh-t">Features</h2><div class="dgrid">'+DASH.map(c=>'<a class="dcard dc-'+c.k+'" href="'+c.h+'"><span class="dc-ic">'+XI[c.k]+'</span><b>'+c.t+'</b><span class="dc-d">'+c.d+'</span>'+
     (meta[c.k]?'<small class="dc-m">'+esc(meta[c.k])+'</small>':'')+'<span class="dc-go" aria-hidden="true">'+XI.go+'</span></a>').join("")+'</div>';
   $("#view").innerHTML='<div class="dash">'+h+'</div>'}
 
@@ -4813,7 +4881,7 @@ function route(){if(mauto.on)mautoStop();document.documentElement.classList.remo
   if(h==="community"&&FB_ON&&auth){const q=lsGet("alibada.addq","");if(q){state.addQ=q;lsSet("alibada.addq","");setTimeout(()=>{const i=$("#f-fr-q");if(i){i.value=q;findFriend()}},300)}}
   if(h!=="community"){state.found=null;state.addQ=""}const prev=state.tab;const nt=PAGES.includes(h)?h:"home";
   if(nt==="qada"&&prev!=="qada"){state.qFrom=["profile","settings"].includes(prev)?"profile":prev==="today"?"today":"summary";state.qShow=14;state.qAnim=true}
-  state.qSet=false;if(state.menu){state.menu=false}if(nt!=="community")state.newGroup=false;if(nt!=="profile")state.editProfile=false;if(nt==="avatar"&&prev!=="avatar")AE=null;
+  state.qSet=false;if(state.menu){state.menu=false}if(nt!=="community")state.newGroup=false;if(nt!=="profile")state.editProfile=false;if(nt!==prev)state.pnD=null;if(nt==="avatar"&&prev!=="avatar")AE=null;
   if(nt==="madhhab"&&prev!=="madhhab")state.mhBack=state.lastHash&&!state.lastHash.startsWith("#madhhab")?state.lastHash:"#salah";if(nt==="practice"&&prev!=="practice")state.slPr=null;state.prevHash=state.lastHash;state.lastHash=location.hash||"#home";state.tab=nt;state.arg=arg||null;render();window.scrollTo(0,0);
   const v=$("#view");if(v&&nt==="lread")v.classList.remove("pg-in","pg-back","pg-fade");if(v&&prev&&prev!==nt&&nt!=="lread"){v.classList.remove("pg-in","pg-back","pg-fade");void v.offsetWidth;const a=DEPTH[nt]||0,b=DEPTH[prev]||0;v.classList.add(a>b?"pg-in":a<b?"pg-back":"pg-fade")}}
 window.addEventListener("hashchange",route);
@@ -8605,6 +8673,130 @@ LXR.achievements=()=>renderAchievements();LXR.trophies=()=>renderTrophies();LXR.
 /* test hook (app globals aren't reachable from the test runner) */
 window.__rw=()=>({AW:awBody(),u:AWu,L:Object.assign({},RWL),LG:JSON.parse(JSON.stringify(LG)),synced:rwSynced,join:joinDay(),today:rwToday(),me:rwUid()&&joinDay()?lgMe(lgCur()):null,rows:rwUid()&&joinDay()?lgRows(lgCur()).map(r=>[r.name,r.w.pts,r.rank,r.w.from]):[],tot:rwTotals(),pend:rwPend(),ms:Object.fromEntries(Object.entries(rwCalc(true).ms).map(([k,x])=>[k,x.v])),eval:()=>rwEval(),show:id=>{if(!AW.a[id])AW.a[id]={on:rwToday(),t:1,s:1,ok:0};rwCelebrate(rwFind(id))},many:l=>rwMany(l),server:()=>rwServer()});
 
+
+/* ================= Gender, date of birth and the admin users overview =================
+   Saved on the private account document users/{uid}: gender "female" | "male", dob "YYYY-MM-DD" (optional),
+   tz (time zone name) and seen (last day the app was opened while logged in). Friends can never read that
+   document, and none of this goes into stats, emails, handles, phones or requests. Besides the person, only the
+   project owner's verified account can read it (firestore.rules), for the overview at #users. Prayer records and
+   everything else under users/{uid}/docs stay readable by the person alone. */
+const PN_G={female:"Female",male:"Male"};
+function myGender(){const g=FB_ON&&auth&&auth.gender;return g==="female"||g==="male"?g:""}
+const isWoman=()=>myGender()==="female";
+const pnDay=(y,m,d)=>{const x=new Date(+y,+m-1,+d);return x.getFullYear()===+y&&x.getMonth()===+m-1&&x.getDate()===+d?y+"-"+pad(m)+"-"+pad(d):""};
+function pnDob(v){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(String(v||""));if(!m||!pnDay(m[1],+m[2],+m[3]))return"";return v>=(new Date().getFullYear()-120)+"-01-01"&&v<=keyOf(today0())?v:""}
+function pnAge(dob,now){if(!pnDob(dob))return null;const[y,m,d]=dob.split("-").map(Number);const n=now||new Date();return n.getFullYear()-y-((n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d))?1:0)}
+
+/* ---------- the two questions: used by Create account, Account and Edit profile ---------- */
+function pnFields(need){const D=state.pnD||{};const g=D.g!==undefined?D.g:myGender();const cur=(auth&&auth.dob||"").split("-");const val=(k,i)=>D[k]!==undefined?String(D[k]):cur.length===3?String(+cur[i]):"";
+  const y0=new Date().getFullYear(),o=(v,t,s)=>'<option value="'+v+'"'+(String(v)===s?" selected":"")+'>'+esc(t)+'</option>';const list=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+  return'<fieldset class="pn-fs"><legend>Gender</legend><div class="pn-gs">'+Object.keys(PN_G).map(k=>'<label><input type="radio" name="pn-g" data-pn="g" value="'+k+'"'+(g===k?" checked":"")+(need?" required":"")+'><span><i></i>'+PN_G[k]+'</span></label>').join("")+'</div></fieldset>'+
+    '<fieldset class="pn-fs"><legend>Date of birth <small>(optional)</small></legend><div class="pn-ds">'+
+    '<select data-pn="d" id="pn-d" aria-label="Day" autocomplete="bday-day">'+o("","Day",val("d",2))+list(31,i=>o(i+1,i+1,val("d",2))).join("")+'</select>'+
+    '<select data-pn="m" id="pn-m" aria-label="Month" autocomplete="bday-month">'+o("","Month",val("m",1))+list(12,i=>o(i+1,new Date(2000,i,1).toLocaleDateString(undefined,{month:"long"}),val("m",1))).join("")+'</select>'+
+    '<select data-pn="y" id="pn-y" aria-label="Year" autocomplete="bday-year">'+o("","Year",val("y",0))+list(101,i=>o(y0-i,y0-i,val("y",0))).join("")+'</select></div></fieldset>'+
+    '<p class="pn-pv">🔒 Helps us show the features meant for you and understand who uses Al Ibada. Only you and the Al Ibada admin can see this, never friends or the community.</p>'}
+/* returns {g,dob} or {err} */
+function pnRead(need){const g=(document.querySelector('input[name="pn-g"]:checked')||{}).value||"";const v=k=>(document.getElementById("pn-"+k)||{}).value||"";const d=v("d"),m=v("m"),y=v("y");
+  if(need&&!g)return{err:"Choose male or female."};if(!d&&!m&&!y)return{g,dob:""};
+  if(!d||!m||!y)return{err:"Choose the day, month and year of your birth, or leave all three empty."};
+  const k=pnDob(pnDay(y,m,d));return k?{g,dob:k}:{err:"That date of birth doesn't look right."}}
+/* kept on the device first (pnW = still to be sent), so it survives a lost connection */
+function pnKeep(p){Object.assign(auth,{gender:p.g,dob:p.dob,pnW:1});lsSet(AUTH_LS,auth);state.pnD=null}
+async function pnPush(){if(!auth||!auth.pnW)return true;const u=auth.uid,g=auth.gender||"",d=auth.dob||"";
+  try{await fsSet("users/"+u,{gender:g,dob:d},["gender","dob"]);if(auth&&auth.uid===u&&(auth.gender||"")===g&&(auth.dob||"")===d){delete auth.pnW;auth.pnOk=1;lsSet(AUTH_LS,auth)}return true}catch{return false}}
+/* the account document as it is on the server; an answer that is still waiting to be sent wins */
+function pnRemote(f){if(!auth||auth.pnW)return;const s=k=>(f[k]&&f[k].stringValue)||"";const g=PN_G[s("gender")]?s("gender"):"",d=pnDob(s("dob"));
+  const ch=(auth.gender||"")!==g||(auth.dob||"")!==d||!auth.pnOk;Object.assign(auth,{gender:g,dob:d,pnOk:1});if(ch)setTimeout(()=>{if(["home","profile","today"].includes(state.tab)&&!state.editProfile)slRerender()},0)}
+/* once a day: last opened day and time zone, for the overview */
+function pnSeen(){if(!auth)return;const k=auth.uid+"|"+keyOf(today0())+"|"+state.settings.tz;if(lsGet("alibada.pnSeen","")===k)return;
+  fsSet("users/"+auth.uid,{seen:new Date(),tz:String(state.settings.tz||"").slice(0,60)},["seen","tz"]).then(()=>lsSet("alibada.pnSeen",k)).catch(()=>{})}
+function pnAfterSync(){pnPush();pnSeen()}
+function pnCard(){if(!FB_ON||!auth)return"";
+  return'<form class="card" id="pn-form" novalidate><h2>About you</h2>'+pnFields(true)+'<p class="au-err" id="pn-err" role="alert" hidden></p><button class="btn primary" id="pn-go" type="submit" style="width:100%;padding:12px">Save</button></form>'+
+    '<details class="card pn-sees"><summary>What the Al Ibada admin can see</summary><p>Your name, email, username, gender, age, time zone, the day you joined and the last day you opened the app.</p><p>The admin page does not show your prayers, Qada, chats or anything else you save.</p></details>'}
+async function pnSaveCard(){const er=m=>{const e=$("#pn-err");if(e){e.textContent=m||"";e.hidden=!m}};er("");const p=pnRead(true);if(p.err){er(p.err);return}
+  const b=$("#pn-go");if(b){b.disabled=true;b.textContent="Saving…"}pnKeep(p);const ok=await pnPush();render();toast(ok?"Saved":"Saved on this device. It will sync when you are online.")}
+function pnNudge(){if(!FB_ON||!auth||!auth.pnOk||auth.pnW||myGender()||Date.now()<lsGet("alibada.pnLater",0))return"";
+  return'<div class="card pn-nudge"><span class="cta-e" aria-hidden="true">👤</span><span><b>Complete your profile</b><span class="note">Choose male or female so Al Ibada can show the features meant for you.</span></span><a class="btn sm primary" href="#account">Add</a><button class="pn-x" data-act="pn-later" aria-label="Not now">✕</button></div>'}
+
+/* ---------- admin: users overview ---------- */
+const PN_AGES=[["Under 13",0,12],["13–17",13,17],["18–24",18,24],["25–34",25,34],["35–44",35,44],["45–54",45,54],["55–64",55,64],["65 and over",65,200]];
+const PN_TZ=(()=>{const o={};("India:Asia/Kolkata,Asia/Calcutta|United Arab Emirates:Asia/Dubai|Saudi Arabia:Asia/Riyadh|Qatar:Asia/Qatar|Kuwait:Asia/Kuwait|Bahrain:Asia/Bahrain|Oman:Asia/Muscat|Yemen:Asia/Aden|Pakistan:Asia/Karachi|Bangladesh:Asia/Dhaka|Sri Lanka:Asia/Colombo|Nepal:Asia/Kathmandu,Asia/Katmandu|Maldives:Indian/Maldives|Afghanistan:Asia/Kabul|Iran:Asia/Tehran|Iraq:Asia/Baghdad|Jordan:Asia/Amman|Lebanon:Asia/Beirut|Syria:Asia/Damascus|Palestine:Asia/Gaza,Asia/Hebron|Israel:Asia/Jerusalem|Türkiye:Europe/Istanbul,Asia/Istanbul|Egypt:Africa/Cairo|Sudan:Africa/Khartoum|Libya:Africa/Tripoli|Tunisia:Africa/Tunis|Algeria:Africa/Algiers|Morocco:Africa/Casablanca|Nigeria:Africa/Lagos|Ghana:Africa/Accra|Senegal:Africa/Dakar|Kenya:Africa/Nairobi|Somalia:Africa/Mogadishu|Ethiopia:Africa/Addis_Ababa|Tanzania:Africa/Dar_es_Salaam|Uganda:Africa/Kampala|South Africa:Africa/Johannesburg|Malaysia:Asia/Kuala_Lumpur,Asia/Kuching|Singapore:Asia/Singapore|Indonesia:Asia/Jakarta,Asia/Makassar,Asia/Jayapura,Asia/Pontianak|Brunei:Asia/Brunei|Thailand:Asia/Bangkok|Philippines:Asia/Manila|China:Asia/Shanghai,Asia/Urumqi|Hong Kong:Asia/Hong_Kong|Japan:Asia/Tokyo|South Korea:Asia/Seoul|Uzbekistan:Asia/Tashkent,Asia/Samarkand|Kazakhstan:Asia/Almaty|United Kingdom:Europe/London|Ireland:Europe/Dublin|France:Europe/Paris|Germany:Europe/Berlin|Netherlands:Europe/Amsterdam|Belgium:Europe/Brussels|Spain:Europe/Madrid|Italy:Europe/Rome|Switzerland:Europe/Zurich|Austria:Europe/Vienna|Sweden:Europe/Stockholm|Norway:Europe/Oslo|Denmark:Europe/Copenhagen|Finland:Europe/Helsinki|Bosnia and Herzegovina:Europe/Sarajevo|Russia:Europe/Moscow|United States:America/New_York,America/Chicago,America/Denver,America/Los_Angeles,America/Phoenix,America/Detroit,America/Anchorage,Pacific/Honolulu|Canada:America/Toronto,America/Vancouver,America/Edmonton,America/Winnipeg,America/Halifax,America/Regina|Australia:Australia/Sydney,Australia/Melbourne,Australia/Brisbane,Australia/Perth,Australia/Adelaide|New Zealand:Pacific/Auckland").split("|").forEach(x=>{const i=x.indexOf(":");x.slice(i+1).split(",").forEach(z=>o[z]=x.slice(0,i))});return o})();
+const pnWhere=tz=>!tz?"":PN_TZ[tz]||String(tz).split("/").pop().replace(/_/g," ");
+const pnN=n=>n.toLocaleString("en");
+const pnPc=(n,t)=>{if(!t)return"0%";const p=n*100/t;return p>0&&p<1?"<1%":p>99&&p<100?">99%":Math.round(p)+"%"};
+const pnLs=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+/* pure: numbers for one group of users. now = Date */
+function pnStats(L,now){const t=+now,D=864e5;const s={n:L.length,g:{female:0,male:0,"":0},ages:PN_AGES.map(()=>0),ageN:0,avg:null,new30:0,prev30:0,a7:0,a30:0,months:[],where:[],whereN:0};let sum=0;const w={},mi={};
+  for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);const k=keyOf(d).slice(0,7);mi[k]=s.months.length;s.months.push({k,n:0,d})}
+  L.forEach(u=>{s.g[u.g]++;const a=pnAge(u.dob,now);if(a!=null&&a>=0){s.ageN++;sum+=a;s.ages[PN_AGES.findIndex(x=>a>=x[1]&&a<=x[2])]++}
+    const j=u.join?t-u.join:NaN;if(j<30*D)s.new30++;else if(j<60*D)s.prev30++;const e=u.seen?t-u.seen:NaN;if(e<7*D)s.a7++;if(e<30*D)s.a30++;
+    if(u.join){const k=keyOf(new Date(u.join)).slice(0,7);if(k in mi)s.months[mi[k]].n++}
+    const c=pnWhere(u.tz);if(c){w[c]=(w[c]||0)+1;s.whereN++}});
+  if(s.ageN)s.avg=Math.round(sum/s.ageN);s.where=Object.entries(w).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const mx=Math.max(...s.ages);s.top=mx?PN_AGES.filter((x,i)=>s.ages[i]===mx).map(x=>x[0]):[];return s}
+/* only in memory, never stored on the device; cleared on log out */
+let PN={at:0,L:[],err:"",busy:false,uid:""};
+const pnClear=()=>{PN={at:0,L:[],err:"",busy:false,uid:""};state.pnD=null;state.pnQ="";state.pnF="";state.pnMore=0};
+async function pnLoad(){if(PN.busy||!auth)return;const P=PN;P.busy=true;P.err="";const me=auth.uid;pnRe();
+  try{const L=[];let tok="",i=0;const mask=["name","email","handle","gender","dob","tz","seen"].map(x=>"mask.fieldPaths="+x).join("&");
+    do{const j=await fsx("/users?pageSize=300&"+mask+(tok?"&pageToken="+encodeURIComponent(tok):""));
+      (j.documents||[]).forEach(d=>{const x=decF(d.fields||{});const S=v=>typeof v==="string"?v:"";L.push({id:d.name.split("/").pop(),name:S(x.name)||S(x.email).split("@")[0]||"No name",email:S(x.email),handle:S(x.handle),g:PN_G[x.gender]?x.gender:"",dob:pnDob(x.dob),tz:S(x.tz),seen:Date.parse(x.seen)||0,join:Date.parse(d.createTime)||0})});tok=j.nextPageToken||""}while(tok&&++i<100);
+    P.L=L;P.part=!!tok;P.at=Date.now()}
+  catch(e){P.err=e.code===403?"locked":"net";if(e.code===403){try{const j=await fbPost("lookup",{idToken:await idToken()});P.ver=!!((j.users||[])[0]||{}).emailVerified}catch{P.ver=true}}}
+  P.busy=false;if(P===PN&&auth&&auth.uid===me)pnRe()}
+function pnRe(){if(state.tab!=="users")return;const y=scrollY;renderUsers();scrollTo(0,y)}
+function renderUsers(){const V=$("#view");let h=topbar("#profile","<b>Users overview</b>",PN.at?'<button class="btn sm" data-act="pn-re"'+(PN.busy?" disabled":"")+'>'+(PN.busy?"Loading…":"Refresh")+'</button>':"");
+  const out=x=>{V.innerHTML='<div class="fpage pn">'+h+x+'</div>'};
+  if(!FB_ON||!auth)return out('<div class="card"><p class="note" style="margin:0 0 12px">Log in with the admin account to see this page.</p><a class="btn primary" href="#account">Log in</a></div>');
+  if(!slAdmin()){if(!state.slRoleAt){state.slRoleAt=1;slLoadRole().then(pnRe);return out('<div class="card"><p class="note" style="margin:0">Checking your account…</p></div>')}
+    return out('<div class="card"><p class="note" style="margin:0">Only the Al Ibada admin can open this page.</p></div>')}
+  if(!PN.at&&!PN.err){if(!PN.busy)setTimeout(pnLoad,0);return out('<div class="card"><p class="note" style="margin:0">Loading users…</p></div>')}
+  if(PN.err==="locked")return out(PN.ver===false?'<div class="card"><h2>Verify your email first</h2><p class="note">User details open only for the owner\'s account with a verified email. We\'ll send a link to '+esc(auth.email)+'. Tap it, then come back here.</p><div class="btnrow"><button class="btn primary" data-act="pn-ver">Send the link</button><button class="btn" data-act="pn-verd">I tapped the link</button></div></div>':
+    '<div class="card"><h2>This page is locked</h2><p class="note">Only the project owner\'s account can see user details. If this is the owner\'s account, publish the newest database rules in Firebase, then try again.</p><button class="btn primary" data-act="pn-verd">Try again</button></div>');
+  if(PN.err&&!PN.at)return out('<div class="card"><p class="note">The user list could not be loaded. Check your connection.</p><button class="btn primary" data-act="pn-re">Try again</button></div>');
+  const now=new Date(),A=pnStats(PN.L,now),F=state.pnF||"",L=F?PN.L.filter(u=>u.g===F):PN.L,s=F?pnStats(L,now):A,cls="pn-c-"+(F==="female"?"f":F==="male"?"m":"a"),who=F==="female"?"female users":F==="male"?"male users":"users";
+  const dl=A.new30-A.prev30;
+  h+=(PN.err?'<div class="card"><p class="note" style="margin:0">Could not refresh. These are the numbers from '+esc(new Date(PN.at).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))+'.</p></div>':'')+
+    '<section class="card"><div class="pn-hero"><b>'+pnN(A.n)+(PN.part?"+":"")+'</b><span>'+(A.n===1?"account":"accounts")+' in Al Ibada</span></div><div class="pn-kp">'+
+    [[A.new30,"joined in the last 30 days"+(A.prev30?" ("+(dl>0?"+"+dl:dl<0?"−"+-dl:"same as")+(dl?" vs":"")+" the 30 days before)":"")],[A.a7,"opened the app in the last 7 days"],[A.a30,"opened the app in the last 30 days"]].map(([n,t])=>'<div><b>'+pnN(n)+'</b><span>'+t+'</span></div>').join("")+'</div>'+
+    '<p class="note" style="margin:10px 0 0">The current Android app only reports the day someone logs in, so app users are counted less often than website users until the next app version.</p></section>';
+  const G=[["female","f"],["male","m"],["","n"]].map(([k,c])=>({n:A.g[k],t:PN_G[k]||"Not given yet",c})),kn=A.g.female+A.g.male;
+  h+='<section class="card"><h3>Gender</h3><p class="pn-say">'+(!kn?"Nobody has chosen a gender yet.":A.g.female===A.g.male?"Equal numbers of women and men so far.":(A.g.female>A.g.male?"More women":"More men")+": "+pnPc(Math.max(A.g.female,A.g.male),kn)+" of those who answered.")+'</p>'+
+    (A.n?'<div class="pn-sb" role="img" aria-label="'+G.map(x=>x.t+" "+x.n+", "+pnPc(x.n,A.n)).join("; ")+'">'+G.filter(x=>x.n).map(x=>{const w=x.n*100/A.n;return'<i class="pn-c-'+x.c+(w<16?" t":"")+'" style="flex:'+x.n+' 1 0'+(x.c==="n"?";color:var(--ink)":"")+'" data-pntip="'+x.t+": "+pnN(x.n)+" ("+pnPc(x.n,A.n)+")"+'">'+(w<16?"":pnPc(x.n,A.n))+'</i>'}).join("")+'</div>':'')+
+    '<div class="pn-lg">'+G.map(x=>'<span><i class="pn-c-'+x.c+'"></i>'+x.t+' <b>'+pnN(x.n)+'</b></span>').join("")+'</div></section>';
+  h+='<div class="pn-f"><div class="seg" role="group" aria-label="Show">'+[["","Everyone"],["female","Female"],["male","Male"]].map(([k,n])=>'<button data-act="pn-f" data-v="'+k+'" aria-pressed="'+(F===k)+'" class="'+(F===k?"on":"")+'">'+n+'</button>').join("")+'</div></div>';
+  const bars=(R,tot,of)=>{const mx=Math.max(1,...R.map(r=>r[1]));return'<ul class="pn-bars">'+R.map(([t,n])=>'<li'+(n?"":' class="z"')+'><span class="l" title="'+esc(t)+'">'+esc(t)+'</span><span class="b" data-pntip="'+esc(t)+": "+pnN(n)+" ("+pnPc(n,tot)+" of "+of+")"+'"><i class="'+cls+'" style="width:calc((100% - 52px) * '+(n/mx).toFixed(4)+')"></i><b>'+pnN(n)+'</b></span></li>').join("")+'</ul>'};
+  h+='<div class="pn-two"><section class="card"><h3>Age</h3>'+(s.ageN?'<p class="pn-say">'+(s.top.length>1?'The biggest age groups are '+esc(pnLs(s.top))+' (same number).':'The biggest age group is '+esc(s.top[0])+'.')+'</p>'+bars(PN_AGES.map((x,i)=>[x[0],s.ages[i]]),s.ageN,"those who gave a date of birth")+
+      '<p class="note" style="margin:8px 0 0">From the '+pnN(s.ageN)+' of '+pnN(s.n)+' '+who+' who gave a date of birth. Average age '+s.avg+'.</p>':'<p class="note" style="margin:0">No '+who+' have given a date of birth yet.</p>')+'</section>';
+  const W=s.where.length>8?s.where.slice(0,7).concat([["Other places",s.where.slice(7).reduce((a,x)=>a+x[1],0)]]):s.where;
+  h+='<section class="card"><h3>Where they are</h3>'+(s.whereN?'<p class="pn-say">'+(s.where[1]&&s.where[1][1]===s.where[0][1]?esc(pnLs(s.where.filter(x=>x[1]===s.where[0][1]).slice(0,3).map(x=>x[0])))+' have the most '+who+'.':esc(s.where[0][0])+' has the most '+who+'.')+'</p>'+bars(W,s.whereN,"those with a known time zone")+'<p class="note" style="margin:8px 0 0">Worked out from the time zone of '+pnN(s.whereN)+' of '+pnN(s.n)+' '+who+', not from their location.</p>':'<p class="note" style="margin:0">This fills in as people open the updated website.</p>')+'</section></div>';
+  const mm=Math.max(1,...s.months.map(x=>x.n));
+  h+='<section class="card"><h3>New '+who+' each month</h3><ol class="pn-col">'+s.months.map(x=>{const f=x.d.toLocaleDateString("en",{month:"long",year:"numeric"});return'<li'+(x.n?"":' class="z"')+' aria-label="'+f+": "+x.n+'" data-pntip="'+f+": "+pnN(x.n)+'"><div class="p"><b>'+pnN(x.n)+'</b><i class="'+cls+'" style="height:'+(x.n?Math.max(3,Math.round(96*x.n/mm)):0)+'px"></i></div><span>'+x.d.toLocaleDateString("en",{month:"short"}).slice(0,3)+'</span></li>'}).join("")+'</ol></section>';
+  h+='<section class="card"><h3>People</h3><div class="pn-find"><input id="pn-q" type="search" placeholder="Search name, email or username" aria-label="Search users" autocomplete="off" value="'+esc(state.pnQ||"")+'"><select id="pn-s" aria-label="Sort by">'+[["join","Newest"],["seen","Last opened"],["name","Name"]].map(([k,n])=>'<option value="'+k+'"'+((state.pnS||"join")===k?" selected":"")+'>'+n+'</option>').join("")+'</select></div><div id="pn-list">'+pnList(L)+'</div></section>';
+  h+='<p class="note" style="text-align:center;margin:0">Private details. Please don\'t share this page. Prayer records, Qada, chats and other saved entries are not part of it.</p>';
+  out("")}
+function pnList(L){L=L||(state.pnF?PN.L.filter(u=>u.g===state.pnF):PN.L);const q=(state.pnQ||"").trim().toLowerCase().replace(/^@/,"");const k=state.pnS||"join";
+  const R=(q?L.filter(u=>(u.name+" "+u.email+" "+u.handle).toLowerCase().includes(q)):L.slice()).sort((a,b)=>k==="name"?a.name.localeCompare(b.name):(b[k]||0)-(a[k]||0));
+  if(!R.length)return'<p class="note" style="margin:8px 0 0">Nobody matches.</p>';const n=30+(state.pnMore||0);const dt=t=>t?new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"Not known";
+  return R.slice(0,n).map(u=>{const a=pnAge(u.dob);const w=pnWhere(u.tz);return'<details class="pn-u"><summary><span><b>'+esc(u.name)+'</b><small>'+esc([PN_G[u.g]||"Gender not given",a!=null?a+" years":"",w].filter(Boolean).join(" · "))+'</small></span><small>'+(k==="seen"?"opened<br>"+dt(u.seen):"joined<br>"+dt(u.join))+'</small></summary><dl class="dl"><dt>Email</dt><dd>'+esc(u.email||"Not known")+'</dd>'+(u.handle?'<dt>Username</dt><dd>@'+esc(u.handle)+'</dd>':'')+'<dt>Gender</dt><dd>'+(PN_G[u.g]||"Not given")+'</dd><dt>Age</dt><dd>'+(a!=null?a:"Not given")+'</dd><dt>Time zone</dt><dd>'+esc(u.tz||"Not known")+'</dd><dt>Joined</dt><dd>'+dt(u.join)+'</dd><dt>Last opened</dt><dd>'+dt(u.seen)+'</dd></dl></details>'}).join("")+
+    (R.length>n?'<button class="btn" style="width:100%;margin-top:8px" data-act="pn-more">Show more ('+pnN(R.length-n)+' left)</button>':"")}
+
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b||b.dataset.act.slice(0,3)!=="pn-")return;const a=b.dataset.act;
+  if(a==="pn-later"){lsSet("alibada.pnLater",Date.now()+14*864e5);const c=b.closest(".pn-nudge");if(c)c.remove()}
+  else if(a==="pn-re")pnLoad();else if(a==="pn-f"){state.pnF=b.dataset.v;state.pnMore=0;pnRe();const x=document.querySelector('[data-act=pn-f][data-v="'+b.dataset.v+'"]');x&&x.focus({preventScroll:true})}
+  else if(a==="pn-more"){state.pnMore=(state.pnMore||0)+50;$("#pn-list").innerHTML=pnList()}
+  else if(a==="pn-ver"){b.disabled=true;try{await fbPost("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:await idToken()});toast("Link sent to "+auth.email,3500)}catch(x){toast(authMsg(x),3500)}b.disabled=false}
+  else if(a==="pn-verd"){auth.exp=0;PN.err="";pnRe()}});// exp=0: the next request gets a fresh sign-in token that carries the verified email
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.pn){(state.pnD=state.pnD||{})[t.dataset.pn]=t.value}else if(t.id==="pn-s"){state.pnS=t.value;$("#pn-list").innerHTML=pnList()}});
+document.addEventListener("input",e=>{if(e.target.id==="pn-q"){state.pnQ=e.target.value;state.pnMore=0;$("#pn-list").innerHTML=pnList()}});
+document.addEventListener("submit",e=>{if(e.target.id==="pn-form"){e.preventDefault();pnSaveCard()}});
+/* exact numbers on hover, or on tap */
+{let tip=null;const off=()=>{if(tip){tip.remove();tip=null}};document.addEventListener("pointerover",e=>{const m=e.target.closest&&e.target.closest("[data-pntip]");if(!m){off();return}off();tip=document.createElement("div");tip.className="pn-tip";tip.setAttribute("aria-hidden","true");tip.textContent=m.dataset.pntip;document.body.appendChild(tip);
+  const r=m.getBoundingClientRect(),w=tip.offsetWidth,ht=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,Math.min(r.left+r.width/2,e.clientX)-w/2))+"px";tip.style.top=(r.top-ht-6<8?r.bottom+6:r.top-ht-6)+"px"});
+ addEventListener("scroll",off,{passive:true});addEventListener("hashchange",off)}
+LXR.users=()=>renderUsers();PAGES.push("users");DEPTH.users=2;
 
 route();checkAlarms();applyWake();if(NATIVE)nativeInit();initDb().then(()=>{if(!coll)ensureAwardStart();rwBoot=true;rwSoon(600)});
 })();
