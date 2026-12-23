@@ -1,6 +1,6 @@
 {
  "v": 1,
- "built": "2026-12-19",
+ "built": "2026-12-23",
  "books": [
   {
    "slug": "tahawiyya",
@@ -447,7 +447,7 @@
    "orig": false,
    "fmt": "text",
    "chN": 10,
-   "size": 72913,
+   "size": 72843,
    "src": "https://www.gutenberg.org/ebooks/58977",
    "lic": {
     "name": "Public domain",
@@ -458,6 +458,187 @@
     "copy": true,
     "share": true,
     "note": "Public domain (author/translator died more than 70 years ago). Text from Project Gutenberg eBook #58977; the Project Gutenberg header and licence are removed."
+   }
+  },
+  {
+   "slug": "kashf-al-mahjub",
+   "title": "The Kashf al-Mahjub",
+   "sub": "The Revelation of the Veiled: the oldest Persian treatise on Sufism",
+   "author": "Ali ibn Uthman al-Hujwiri (Data Ganj Bakhsh)",
+   "translator": "Reynold A. Nicholson",
+   "cats": [
+    "manners"
+   ],
+   "desc": "The classic Persian manual of the Sufi path by Shaykh Ali al-Hujwiri of Lahore (d. about 465 AH), known as Data Ganj Bakhsh: knowledge, poverty, sincerity, the early masters, and the inner meaning of prayer, zakat, fasting and Hajj. Translated into English by R. A. Nicholson (d. 1945) in 1911. The translator notes that he abridged in places. Sayings of the Prophet ﷺ are quoted as the author gives them, without grading; see Hadith & Sunnah for graded narrations.",
+   "year": 1911,
+   "publisher": "E. J. Brill, Leiden; Luzac & Co., London",
+   "edition": "E. J. W. Gibb Memorial Series, vol. XVII. Translated from the Lahore edition, compared with manuscripts in the India Office and the British Museum.",
+   "lang": "en",
+   "olang": "fa",
+   "orig": false,
+   "fmt": "text",
+   "chN": 27,
+   "size": 895962,
+   "src": "https://www.gutenberg.org/ebooks/64786",
+   "lic": {
+    "name": "Public domain",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Public domain: the author lived in the 5th century AH and the translator died in 1945. Text from Project Gutenberg eBook #64786; the Project Gutenberg header and licence are removed. Changes: laid out in chapters for the app; the list of corrections and the index (page numbers) are left out; footnotes are placed after the paragraphs they belong to."
+   }
+  },
+  {
+   "slug": "ghazali-teachings",
+   "title": "Some Religious and Moral Teachings of al-Ghazzali",
+   "sub": "Extracts from Ihya Ulum al-Din",
+   "author": "Abu Hamid al-Ghazali",
+   "translator": "Syed Nawab Ali",
+   "cats": [
+    "manners"
+   ],
+   "desc": "Short extracts from Imam al-Ghazali's (d. 505 AH) Ihya Ulum al-Din on the nature of man, freedom and responsibility, pride, friendship, love, the unity of God, the love of God and contentment with His will. Freely rendered into English (a loose, not word-for-word translation) by Professor Syed Nawab Ali (d. 1929) of Baroda in 1921. Sayings of the Prophet ﷺ are quoted as the author gives them, without grading; see Hadith & Sunnah for graded narrations.",
+   "year": 1921,
+   "publisher": "A. G. Widgery, Baroda (Gaekwad Studies in Religion and Philosophy, X)",
+   "lang": "en",
+   "olang": "ar",
+   "orig": false,
+   "fmt": "text",
+   "chN": 10,
+   "size": 132730,
+   "src": "https://www.gutenberg.org/ebooks/73140",
+   "lic": {
+    "name": "Public domain",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Public domain: the translator died in 1929 (dates from the Online Library of Liberty). Text from Project Gutenberg eBook #73140; the Project Gutenberg header and licence are removed. Changes: the introduction by A. G. Widgery (d. 1968) and its notes 1 to 11, the contents list of the Ihya that is part of it, and the publisher's advertisements are left out, because Widgery's writing may still be under copyright outside the US."
+   }
+  },
+  {
+   "slug": "secrets-of-the-self",
+   "title": "The Secrets of the Self",
+   "sub": "Asrar-i Khudi: a philosophical poem",
+   "author": "Muhammad Iqbal",
+   "translator": "Reynold A. Nicholson",
+   "cats": [
+    "general"
+   ],
+   "desc": "Allama Muhammad Iqbal's (d. 1938) Persian poem on building the self through love of God and of the Prophet ﷺ, faith and action, translated into English with an introduction and notes by R. A. Nicholson (d. 1945) in 1920.",
+   "year": 1920,
+   "publisher": "Macmillan and Co., London",
+   "lang": "en",
+   "olang": "fa",
+   "orig": false,
+   "fmt": "text",
+   "chN": 20,
+   "size": 116962,
+   "src": "https://www.gutenberg.org/ebooks/57317",
+   "lic": {
+    "name": "Public domain",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Public domain: the author died in 1938 and the translator in 1945. Text from Project Gutenberg eBook #57317; the Project Gutenberg header and licence are removed. Changes: laid out in chapters for the app; the line numbers in the margin are removed."
+   }
+  },
+  {
+   "slug": "bustan-sadi",
+   "title": "The Bustan of Sadi",
+   "sub": "The Orchard",
+   "author": "Sa'di of Shiraz",
+   "translator": "A. Hart Edwards",
+   "cats": [
+    "manners"
+   ],
+   "desc": "Shaykh Sa'di's (d. 691 AH) book of stories and counsel on justice, kindness, love, humility, contentment, gratitude, repentance and prayer, translated from the Persian with an introduction by A. Hart Edwards in 1911.",
+   "year": 1911,
+   "publisher": "John Murray, London (Wisdom of the East)",
+   "hold": "The translator's dates could not be found, so it is not confirmed that the translation is out of copyright outside the US. Keep it as a draft until that is checked.",
+   "lang": "en",
+   "olang": "fa",
+   "orig": false,
+   "fmt": "text",
+   "chN": 12,
+   "size": 147249,
+   "src": "https://www.gutenberg.org/ebooks/60471",
+   "lic": {
+    "name": "Public domain in the US",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Public domain in the US (published 1911). Text from Project Gutenberg eBook #60471; the Project Gutenberg header and licence are removed. Not confirmed for other countries: the translator's dates are unknown."
+   }
+  },
+  {
+   "slug": "life-of-mohammad-dinet",
+   "title": "The Life of Mohammad, the Prophet of Allah",
+   "author": "E. Dinet (Nasreddine Dinet) and Sliman ben Ibrahim",
+   "cats": [
+    "seerah"
+   ],
+   "desc": "A biography of the Prophet ﷺ written by the French painter Nasreddine Dinet (d. 1929), who accepted Islam, and his Algerian friend Sliman ben Ibrahim (d. 1953), drawing on Ibn Hisham, Ibn Sa'd and al-Sira al-Halabiyya. English edition of 1918; Dinet's paintings and Mohammad Racim's ornamental pages are not included. Sayings of the Prophet ﷺ are quoted as the author gives them, without grading; see Hadith & Sunnah for graded narrations.",
+   "year": 1918,
+   "publisher": "The Paris Book Club, Paris",
+   "hold": "The English edition does not name its translator, so the translation's copyright can't be confirmed. Keep it as a draft until that is checked.",
+   "lang": "en",
+   "olang": "fr",
+   "orig": false,
+   "fmt": "text",
+   "chN": 11,
+   "size": 619052,
+   "src": "https://www.gutenberg.org/ebooks/39523",
+   "lic": {
+    "name": "Public domain in the US",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "The authors died in 1929 and 1953. Text from Project Gutenberg eBook #39523; the Project Gutenberg header and licence are removed. Not confirmed: the English translator is not named. Changes: the illustrations and their captions are left out."
+   }
+  },
+  {
+   "slug": "voyage-ambassadeur-marocain",
+   "title": "Voyage en Espagne d'un ambassadeur marocain (1690-1691)",
+   "sub": "Rihlat al-Wazir fi Iftikak al-Asir",
+   "author": "Muhammad ibn Abd al-Wahhab al-Ghassani",
+   "translator": "Henri Sauvaire",
+   "cats": [
+    "history"
+   ],
+   "desc": "The travel account of the Moroccan scholar and envoy Muhammad ibn Abd al-Wahhab al-Ghassani, sent by Sultan Mawlay Isma'il to Spain in 1690 to free Muslim captives and bring back Arabic manuscripts. He describes the cities, people and Muslim heritage of al-Andalus. French translation with notes by Henri Sauvaire (d. 1896), 1884; Sauvaire did not know the author's name, and later scholars identified him as al-Ghassani. The book prints the account as one continuous text; here it is split into parts for easier reading.",
+   "year": 1884,
+   "publisher": "Ernest Leroux, Paris",
+   "lang": "fr",
+   "olang": "ar",
+   "orig": false,
+   "fmt": "text",
+   "chN": 6,
+   "size": 262199,
+   "src": "https://www.gutenberg.org/ebooks/58063",
+   "lic": {
+    "name": "Public domain",
+    "holder": "",
+    "url": "",
+    "read": true,
+    "dl": true,
+    "copy": true,
+    "share": true,
+    "note": "Public domain: the author lived in the 17th century and the translator died in 1896. Text from Project Gutenberg eBook #58063; the Project Gutenberg header and licence are removed. Changes: the continuous text is split into parts of similar length for the app; the translator's notes are placed after the paragraphs they belong to."
    }
   }
  ]

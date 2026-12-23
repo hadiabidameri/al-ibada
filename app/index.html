@@ -1596,6 +1596,7 @@ html.rd-lock,html.rd-lock body{overflow:hidden;overscroll-behavior:none}
 .rd-main p,.rd-main h2,.rd-main h3,.rd-main blockquote{margin:0 0 .85em;overflow-wrap:break-word}
 .rd[data-al="justify"] .rd-main p{text-align:justify;hyphens:auto}
 .rd-main h2{font-size:1.25em;line-height:1.35;margin-top:1.1em}.rd-main h3{font-size:1.08em;margin-top:1em}
+.rd-main p.v{white-space:pre-line;padding-inline-start:12px}
 .rd-main blockquote{border-inline-start:3px solid var(--gold);padding-inline-start:14px;color:color-mix(in srgb,var(--rink) 85%,var(--rmute))}
 .rd-main p.li{padding-inline-start:1.2em;position:relative}.rd-main p.li::before{content:"•";position:absolute;inset-inline-start:.3em;color:var(--rmute)}
 .rd-main.nocopy{-webkit-touch-callout:none}
@@ -1650,6 +1651,8 @@ mark.rd-hl{color:inherit;border-radius:2px;padding:0;cursor:pointer}
 .lib-filt .lib-sbox input{padding:9px 0;font-size:14px}
 .rd .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 /* starter books (Library admin) */
+.st-hold{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#e0a100 14%,transparent);font-size:13px;line-height:1.45}
+.st-langs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.st-langs .chip small{opacity:.7;font-weight:600}
 .st-cat{margin:18px 4px 8px;font-size:15px}
 .st-row{display:flex;gap:12px;align-items:flex-start;padding:12px}
 .st-ck{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--gold)}
@@ -6143,7 +6146,7 @@ function rdAct(){if(RD)RD.last=Date.now()}
 /* ----- text books ----- */
 function rdBlockHTML(ci,c){const hls=Object.entries(LU.hl).filter(([,h])=>h.ed===RD.id&&h.ch===ci);const ns=Object.entries(LU.notes).filter(([,n])=>n.ed===RD.id&&n.ch===ci);
   return(c.b||[]).map((b,i)=>{const k=b[0],t=String(b[1]||"");const tag=k==="h2"||k==="h1"?"h2":k==="h3"?"h3":k==="q"?"blockquote":"p";
-    const mine=ns.filter(([,n])=>n.p===i);return'<'+tag+' data-p="'+i+'" dir="auto"'+(k==="li"?' class="li"':'')+'>'+rdInline(t,i,hls)+(mine.length?'<button class="rd-nb" data-x="1" contenteditable="false" data-act="rd-nopen" data-id="'+esc(mine[0][0])+'" aria-label="Open note">'+IC.note+'</button>':'')+'</'+tag+'>'}).join("")}
+    const mine=ns.filter(([,n])=>n.p===i);return'<'+tag+' data-p="'+i+'" dir="auto"'+(k==="li"?' class="li"':k==="v"?' class="v"':'')+'>'+rdInline(t,i,hls)+(mine.length?'<button class="rd-nb" data-x="1" contenteditable="false" data-act="rd-nopen" data-id="'+esc(mine[0][0])+'" aria-label="Open note">'+IC.note+'</button>':'')+'</'+tag+'>'}).join("")}
 function rdInline(t,pi,hls){const cuts=[];hls.forEach(([id,h])=>{if(pi<h.s[0]||pi>h.e[0])return;const a=pi===h.s[0]?h.s[1]:0,b=pi===h.e[0]?h.e[1]:t.length;if(b>a)cuts.push([a,b,id,h.c||"y"])});
   if(!cuts.length)return esc(t);const pts=new Set([0,t.length]);cuts.forEach(c=>{pts.add(Math.max(0,Math.min(t.length,c[0])));pts.add(Math.max(0,Math.min(t.length,c[1])))});const P=[...pts].sort((x,y)=>x-y);let out="";
   for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];const seg=esc(t.slice(a,b));const c=cuts.find(x=>x[0]<=a&&x[1]>=b);out+=c?'<mark class="rd-hl c-'+c[3]+'" data-hl="'+esc(c[2])+'">'+seg+'</mark>':seg}return out}
@@ -6164,7 +6167,7 @@ async function rdOpen(ci,p,f,flash){const toc=RD.e.toc||[];const main=$("#rd-mai
   if(RD.mode==="page"){main.innerHTML='<div class="rd-pw" id="rd-pw"><div class="rd-flow" id="rd-flow">'+rdChHTML(ci,c)+'<span class="rd-endm"></span></div></div>';
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;if(!RD)return;rdPaginate();RD.want={p:p||0,f:f||0};rdGoPos(p||0,f||0,true)}
   else{main.innerHTML=(ci>0?'<button class="btn rd-prevch" data-act="rd-prevch">Previous chapter: <span dir="auto">'+esc(rdChTitle(ci-1))+'</span></button>':'')+'<section class="rd-ch" data-ch="'+ci+'">'+rdChHTML(ci,c)+'</section><div class="rd-more" id="rd-moresent"></div>';
-    if(document.fonts&&document.fonts.ready)await document.fonts.ready;if(!RD)return;const el=rdPara(ci,p||0);main.scrollTop=el&&(p||f)?el.offsetTop+el.offsetHeight*(f||0)-8:rdSec(ci).offsetTop-8;RD.maxTop=main.scrollTop}
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;if(!RD)return;const el=rdPara(ci,p||0),sec=rdSec(ci);if(!el&&!sec)return;main.scrollTop=el&&(p||f||!sec)?el.offsetTop+el.offsetHeight*(f||0)-8:sec.offsetTop-8;RD.maxTop=main.scrollTop}
   if(flash){const el=rdPara(ci,p);if(el){el.classList.add("rd-flash");setTimeout(()=>el.classList.remove("rd-flash"),2200)}}
   rdFoot();rdSavePos()}
 /* continuous scrolling: the next chapter is added below as you read; the previous one is added above on request */
@@ -6895,6 +6898,7 @@ function laBookEd(id){if(state.laB&&state.laB.key===id&&$("#lb-title"))laCollect
     '<label class="lib-sw"><input type="checkbox" id="lb-rmeta"'+(rv.meta?" checked":"")+'> Title, author, translator and publisher match the book.</label>'+
     '<label class="lib-sw"><input type="checkbox" id="lb-rtext"'+(rv.text?" checked":"")+'> The text or file matches the source edition, with nothing missing or changed.</label>'+
     (!d.orig?'<label class="lib-sw"><input type="checkbox" id="lb-rtr"'+(rv.trans?" checked":"")+'> This translation is by the named translator and has been reviewed. It is not a machine or AI translation.</label>':'')+
+    (d.hold?'<p class="note st-hold" role="note">⚠ Not ready to publish yet: '+esc(d.hold)+' Once that is sorted out, tap Clear this note, then save.</p><button class="btn sm" data-act="la-unhold">Clear this note</button>':'')+
     (d.reviewedAt?'<p class="note">Last checked by '+esc(d.reviewedByName||"an admin")+' on '+new Date(d.reviewedAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})+'.</p>':'')+'</section>';
   h+='<div class="la-acts"><button class="btn" data-act="la-save" data-st="draft"'+(B.busy?" disabled":"")+'>Save draft</button><button class="btn" data-act="la-save" data-st="review"'+(B.busy?" disabled":"")+'>Save for review</button><button class="btn primary" data-act="la-save" data-st="published"'+(B.busy?" disabled":"")+'>'+(d.status==="published"?"Save and keep published":"Publish")+'</button>'+
     (d.status==="published"?'<button class="btn" data-act="la-save" data-st="hidden"'+(B.busy?" disabled":"")+'>Unpublish</button>':'')+(B.id?'<button class="btn lib-danger" data-act="la-del">Delete</button>':'')+'</div>';
@@ -7096,6 +7100,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^
   else if(a==="la-orig"&&B){laCollect();B.d.orig=b.dataset.v==="1";if(B.d.orig)B.d.work="";laRerender()}
   else if(a==="la-fmt"&&B){laCollect();B.d.fmt=b.dataset.v;laRerender()}
   else if(a==="la-covdel"&&B){laCollect();B.cov=null;laRerender()}
+  else if(a==="la-unhold"&&B){laCollect();B.d.hold="";laRerender()}
   else if(a==="la-pdfchk")laPdfCheck();
   else if(a==="la-save")laSave(b.dataset.st);
   else if(a==="la-del"){if(!libSure(b,"Tap again to delete this book for everyone"))return;laDelete()}
@@ -7125,7 +7130,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^
    copied from Arabic Wikisource, Project Gutenberg and Wikimedia Commons with their sources and licences).
    Adding a book creates a draft edition with its licence and source filled in and every review check unticked.
    Nothing becomes public until an admin checks the book in the editor and publishes it. ---------- */
-const ST={idx:null,err:"",busy:false,loading:false,sel:{},prog:"",msg:""};
+const ST={idx:null,err:"",busy:false,loading:false,sel:{},prog:"",msg:"",lang:""};
 const ST_URL=()=>LIB_SITE+"library/starter/";
 async function stLoad(){if(ST.idx||ST.loading)return;ST.loading=true;ST.err="";
   try{const r=await fetch(ST_URL()+"index.json",{cache:"no-cache"});if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();if(!j||!Array.isArray(j.books))throw new Error("the list is damaged");ST.idx=j}
@@ -7135,14 +7140,16 @@ const stHave=slug=>laAll().find(e=>e.starter===slug)||null;
 function stFmt(b){return b.fmt==="pdf"?"Scanned pages (PDF)"+(b.pages?", "+b.pages+" pages":"")+(b.size?", "+libFmtSize(b.size):""):"Text, "+b.chN+" chapter"+(b.chN===1?"":"s")+(b.size?", "+libFmtSize(b.size):"")}
 function laStarterHTML(){
   if(!ST.idx){if(!ST.loading&&!ST.err)stLoad();return ST.err?libEmpty("📚","Starter list not available",esc(ST.err),'<button class="btn" data-act="st-retry">Try again</button>'):'<div class="rload"><span class="spin"></span>Loading the list…</div>'}
-  const books=ST.idx.books;const left=books.filter(b=>!stHave(b.slug));const nSel=left.filter(b=>ST.sel[b.slug]).length;
-  let h='<div class="card la-sec"><h3>Starter books</h3><p class="note">'+books.length+' classic books that are free to share: public-domain works copied as they are from Arabic Wikisource, Project Gutenberg and scans on Wikimedia Commons. The source and licence of each book are filled in for you.</p>'+
+  const all=ST.idx.books;const langs=[...new Set(all.map(b=>b.lang))];if(ST.lang&&!langs.includes(ST.lang))ST.lang="";
+  const books=ST.lang?all.filter(b=>b.lang===ST.lang):all;const left=books.filter(b=>!stHave(b.slug));const nSel=all.filter(b=>ST.sel[b.slug]&&!stHave(b.slug)).length;
+  let h='<div class="card la-sec"><h3>Starter books</h3><p class="note">'+all.length+' classic books in '+langs.length+' language'+(langs.length===1?"":"s")+' that are free to share: public-domain works copied as they are from Arabic Wikisource, Project Gutenberg and scans on Wikimedia Commons. The source and licence of each book are filled in for you.</p>'+
     '<p class="note">Adding a book saves it as a <b>draft</b>. Readers can\'t see it until you open it, check the text, licence and details, tick the review checks and publish it. You can still change the title, description and cover.</p></div>';
   if(ST.msg)h+='<p class="note la-err" role="status">'+esc(ST.msg)+'</p>';
+  if(langs.length>1)h+='<div class="chips st-langs" role="group" aria-label="Language">'+[["",all.length]].concat(langs.map(c=>[c,all.filter(b=>b.lang===c).length])).map(([c,n])=>'<button class="chip'+(ST.lang===c?" on":"")+'" data-act="st-lang" data-v="'+esc(c)+'" aria-pressed="'+(ST.lang===c)+'">'+esc(c?libLang(c).name:"All languages")+' <small>'+n+'</small></button>').join("")+'</div>';
   h+='<div class="la-bar st-bar"><button class="btn" data-act="st-all"'+(ST.busy||!left.length?" disabled":"")+'>'+(left.length&&nSel===left.length?"Clear selection":"Select all")+'</button>'+
     '<button class="btn primary" data-act="st-add"'+(ST.busy||!nSel?" disabled":"")+'>'+LIB_IC.plus+' Add '+(nSel?nSel+" ":"")+'selected as draft'+(nSel===1?"":"s")+'</button></div>';
   h+='<div id="st-prog" role="status">'+(ST.busy?'<div class="rload sm"><span class="spin"></span>'+esc(ST.prog)+'</div>':'')+'</div>';
-  if(!left.length)h+='<p class="note">All starter books are added. Open each one from the Books tab to review and publish it.</p>';
+  if(!left.length)h+='<p class="note">All '+(ST.lang?libLang(ST.lang).name+" ":"")+'starter books are added. Open each one from the Books tab to review and publish it.</p>';
   const cats=libCats();const groups=cats.map(c=>({c,list:books.filter(b=>(b.cats||[])[0]===c.id)})).filter(g=>g.list.length);
   const rest=books.filter(b=>!cats.some(c=>c.id===(b.cats||[])[0]));if(rest.length)groups.push({c:{name:"Other"},list:rest});
   groups.forEach(g=>{h+='<h3 class="st-cat">'+esc((g.c.icon?g.c.icon+" ":"")+g.c.name)+'</h3>';
@@ -7153,6 +7160,7 @@ function laStarterHTML(){
         '<small>'+esc(L.native)+(L.native!==L.name?' · '+esc(L.name):'')+' · '+(b.orig?"Original":"Translation")+' · '+stFmt(b)+(b.year?' · '+b.year:'')+'</small>'+
         '<p class="st-desc"'+libLT(b.desc,b.lang)+'>'+esc(b.desc||"")+'</p>'+
         '<small>Licence: '+esc(lic.name||"")+(lic.holder?" ("+esc(lic.holder)+")":"")+' · <a href="'+esc(b.src)+'" target="_blank" rel="noopener">Source</a></small>'+
+        (b.hold?'<p class="st-hold">⚠ Keep as a draft for now. '+esc(b.hold)+'</p>':'')+
         (have?'<div class="st-done">'+laChip(have.status)+'<a class="btn sm" href="#libadmin/books/'+encodeURIComponent(have.id)+'">Open to review</a></div>':'')+'</div></div>'})});
   return h}
 function stPaint(){const el=$("#st-prog");if(el)el.innerHTML=ST.busy?'<div class="rload sm"><span class="spin"></span>'+esc(ST.prog)+'</div>':''}
@@ -7165,7 +7173,7 @@ async function stAddOne(b,step){const id="b"+rid();const now=laNowIso();let toc=
   const rec=Object.assign(laNewDoc(),{title:b.title,sub:b.sub||"",author:b.author||"",authorOrig:b.authorOrig||"",translator:b.translator||"",publisher:b.publisher||"",edition:b.edition||"",year:b.year||null,pages:b.pages||null,
     lang:b.lang,olang:b.olang||b.lang,orig:b.orig!==false,work:id,cats:(b.cats||[]).filter(c=>libCat(c)),desc:b.desc||"",toc,fmt:b.fmt==="pdf"?"pdf":"text",scan:!!b.scan,file:b.fmt==="pdf"?{url:b.file.url,type:"pdf"}:null,size,chN,
     lic:Object.assign({name:"",holder:"",url:"",note:"",read:true,dl:false,copy:false,share:false},b.lic||{}),src:b.src||"",status:"draft",review:{lic:false,meta:false,text:false,trans:false},
-    starter:b.slug,createdAt:now,createdBy:auth.uid,updatedAt:now,updatedBy:auth.uid});
+    starter:b.slug,hold:b.hold||"",createdAt:now,createdBy:auth.uid,updatedAt:now,updatedBy:auth.uid});
   step("saving the book details");await fsSet("lib_eds/"+id,rec);LIB.all=LIB.all||{};LIB.all[id]=rec;return id}
 async function stAdd(){if(ST.busy||!ST.idx)return;const want=ST.idx.books.filter(b=>ST.sel[b.slug]&&!stHave(b.slug));if(!want.length){toast("Choose at least one book");return}
   ST.busy=true;ST.msg="";let ok=0;laRerender();
@@ -7177,6 +7185,7 @@ async function stAdd(){if(ST.busy||!ST.idx)return;const want=ST.idx.books.filter
 document.addEventListener("change",e=>{const t=e.target;if(t.matches&&t.matches("input[data-st]")&&state.tab==="libadmin"){ST.sel[t.dataset.st]=t.checked;const y=scrollY;laRerender();scrollTo(0,y)}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='st-']");if(!b||state.tab!=="libadmin")return;const a=b.dataset.act;
   if(a==="st-retry"){ST.err="";ST.idx=null;stLoad();laRerender()}
+  else if(a==="st-lang"){ST.lang=b.dataset.v||"";laRerender()}
   else if(a==="st-all"&&ST.idx){const left=ST.idx.books.filter(x=>!stHave(x.slug));const all=left.length&&left.every(x=>ST.sel[x.slug]);left.forEach(x=>{ST.sel[x.slug]=!all});laRerender()}
   else if(a==="st-add")stAdd()});
 

@@ -30,7 +30,11 @@ by the Wikisource contributors (the works themselves are in the public domain). 
 2026-12-19; the changes are: laid out in chapters, Wikisource navigation, editors' notes and page
 headers removed, and for al-Arba'in al-Nawawiyya the commentary by an unnamed author left out. These
 files are shared under the same licence. Project Gutenberg texts are public domain; the Project
-Gutenberg header and licence were removed.
+Gutenberg header and licence were removed. The books added on 2026-12-23 (English and French) also
+had Project Gutenberg's `_italic_` marks and margin line numbers removed, footnotes placed after their
+paragraphs, and the parts that may still be under copyright left out (A. G. Widgery's introduction to the
+al-Ghazzali extracts; the illustrations of the Dinet book). Books whose translator could not be confirmed
+carry a `hold` note: the admin list and the editor say why they should stay drafts.
 
 | File | Book | Author | Format | Source | Licence |
 |---|---|---|---|---|---|
@@ -49,6 +53,12 @@ Gutenberg header and licence were removed.
 | `ajurrumiyya` | al-Ajurrumiyya | ابن آجروم | text, 1 chapter | [source](https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A2%D8%AC%D8%B1%D9%88%D9%85%D9%8A%D8%A9_%D9%81%D9%8A_%D9%82%D9%88%D8%A7%D8%B9%D8%AF_%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9) | CC BY-SA 4.0 (Wikisource contributors) |
 | `tuhfat-al-mawdud` | Tuhfat al-Mawdud bi Ahkam al-Mawlud | ابن قيم الجوزية | text, 18 chapters | [source](https://ar.wikisource.org/wiki/%D9%83%D8%AA%D8%A7%D8%A8_%D8%AA%D8%AD%D9%81%D8%A9_%D8%A7%D9%84%D9%85%D9%88%D8%AF%D9%88%D8%AF) | CC BY-SA 4.0 (Wikisource contributors) |
 | `confessions-ghazali` | al-Munqidh min al-Dalal | Abu Hamid al-Ghazali | text, 10 chapters | [source](https://www.gutenberg.org/ebooks/58977) | Public domain |
+| `kashf-al-mahjub` | The Kashf al-Mahjub | Ali ibn Uthman al-Hujwiri (Data Ganj Bakhsh), tr. Reynold A. Nicholson | en, text, 27 chapters | [source](https://www.gutenberg.org/ebooks/64786) | Public domain |
+| `ghazali-teachings` | Some Religious and Moral Teachings of al-Ghazzali | Abu Hamid al-Ghazali, tr. Syed Nawab Ali | en, text, 10 chapters | [source](https://www.gutenberg.org/ebooks/73140) | Public domain |
+| `secrets-of-the-self` | The Secrets of the Self | Muhammad Iqbal, tr. Reynold A. Nicholson | en, text, 20 chapters | [source](https://www.gutenberg.org/ebooks/57317) | Public domain |
+| `bustan-sadi` | The Bustan of Sadi | Sa'di of Shiraz, tr. A. Hart Edwards | en, text, 12 chapters | [source](https://www.gutenberg.org/ebooks/60471) | Public domain in the US (not yet confirmed outside the US; stays a draft) |
+| `life-of-mohammad-dinet` | The Life of Mohammad, the Prophet of Allah | E. Dinet (Nasreddine Dinet) and Sliman ben Ibrahim | en, text, 11 chapters | [source](https://www.gutenberg.org/ebooks/39523) | Public domain in the US (not yet confirmed outside the US; stays a draft) |
+| `voyage-ambassadeur-marocain` | Voyage en Espagne d'un ambassadeur marocain (1690-1691) | Muhammad ibn Abd al-Wahhab al-Ghassani, tr. Henri Sauvaire | fr, text, 6 chapters | [source](https://www.gutenberg.org/ebooks/58063) | Public domain |
 
 
 `vendor/pdfjs` is [PDF.js](https://github.com/mozilla/pdf.js) 6.5.438 legacy build (Apache-2.0), used
