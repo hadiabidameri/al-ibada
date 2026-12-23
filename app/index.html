@@ -984,6 +984,55 @@ html.mus-lock,html.mus-lock body{overflow:hidden;overscroll-behavior:none}
 .qa-tf p{margin:0 0 8px}
 .qa-src{margin:6px 2px 10px;line-height:1.5}
 .qay textarea{margin:4px 0 8px}
+/* ---------- Summary: one board (Hadi, 2026-12-23) ---------- */
+.sb-h{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 14px}
+.sb-h h2{margin:0;font:600 26px/1.15 var(--f-display)}
+.sb-h .seg{justify-self:end;width:100%;max-width:236px;padding:3px}.sb-h .seg button{padding:7px 2px;font-size:13.5px}
+.sb-h .daynav{grid-column:1/-1}.sb-h .daynav .t{min-width:0}
+.sb{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.sb .card{margin:0}
+.sb-say{font:600 23px/1.3 var(--f-display);word-spacing:.12em;margin:0;color:var(--ink)}.sb-say em{font-style:normal;white-space:nowrap;color:var(--t-ontime)}
+.sb-say .nb{white-space:nowrap}.sample a{color:inherit;font-weight:650}
+.sb-sub{margin:4px 0 0;font-size:14.5px;color:var(--muted)}.sb-sub a{color:var(--ink);font-weight:650;text-underline-offset:3px}
+.sb-b{padding:18px}.sb-b .sb-say{margin-bottom:14px}.sb-sub+.sb-g,.sb-sub+.sb-y{margin-top:0}.sb-say:has(+.sb-sub){margin-bottom:0}.sb-sub{margin-bottom:14px}
+.sb-g{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px}
+.sb-g th{font-weight:600;color:var(--muted);padding:0 0 6px;text-align:center;overflow:hidden}.sb-g th.now{color:var(--ink);font-weight:750}
+.sb-g .nm{width:61px;text-align:left;color:var(--ink);font-size:14px;font-weight:650;padding:0;white-space:nowrap}
+.sb-g td{padding:2.5px;text-align:center}
+.sb-c{position:relative;display:grid;place-items:center;height:39px;border-radius:11px;border:1.5px dashed var(--line)}
+.sb-c svg{width:27px;height:27px;max-width:86%}
+.sb-c.s-jamaah,.sb-c.s-ontime,.sb-c.s-late,.sb-c.s-missed,.sb-c.s-exc,.sb-c.s-none{border:0}
+.s-jamaah.sb-c,.sb-dy .s-jamaah,.sb-bar .s-jamaah,.sb-chip .s-jamaah{background:var(--g-jamaah)}.s-ontime.sb-c,.sb-dy .s-ontime,.sb-bar .s-ontime,.sb-chip .s-ontime{background:var(--g-ontime)}
+.s-late.sb-c,.sb-dy .s-late,.sb-bar .s-late,.sb-chip .s-late{background:var(--g-late)}.s-missed.sb-c,.sb-dy .s-missed,.sb-bar .s-missed,.sb-chip .s-missed{background:var(--g-missed)}
+.s-exc.sb-c,.sb-dy .s-exc,.sb-bar .s-exc{background:var(--g-exc)}.s-none.sb-c,.sb-dy .s-none,.sb-bar .s-none{background:var(--s-none)}
+.sb-c.s-none::after{content:"?";font-weight:700;color:var(--muted)}
+.sb-c b{position:absolute;left:4px;top:3px;font-size:10px;line-height:1;font-weight:800;color:var(--o-jamaah)}.sb-c.s-late b{color:var(--o-late)}.sb-c.s-ontime b{color:var(--o-ontime)}.sb-c.s-missed b{color:var(--o-missed)}
+.sb-g tfoot th,.sb-g tfoot td{padding:6px 0 0;font:700 17px/1.2 var(--f-display);color:var(--ink)}.sb-g tfoot .nm{font:600 13px/1.2 var(--f-body);color:var(--muted)}.sb-g tfoot .off{color:var(--muted)}
+/* month: a calendar, five small bars in every day */
+.sb-dy{display:grid;gap:5px;align-content:center;height:47px;padding:0 5px;border-radius:11px;background:color-mix(in srgb,var(--line) 38%,transparent);font-size:13px;line-height:1;font-weight:650;color:var(--ink)}
+.sb-dy.off{background:none;border:1.5px dashed var(--line);color:var(--muted);font-weight:500}.sb-dy.now{box-shadow:0 0 0 2px var(--gold)}
+.sb-dy span{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.sb-dy i{height:14px;border-radius:2.5px}.sb-dy i:not([class]){box-shadow:inset 0 0 0 1px var(--line)}
+/* year: one bar for each month */
+.sb-y{display:grid;gap:7px;margin:0;padding:0;list-style:none;font-size:14px}.sb-y li{display:grid;grid-template-columns:38px minmax(0,1fr) 74px;gap:10px;align-items:center}.sb-y b{font-weight:650}.sb-y .off{color:var(--muted)}.sb-y .num{text-align:right;font-weight:600}
+.sb-bar{display:flex;height:23px;border-radius:8px;overflow:hidden}.sb-bar i{height:100%}.sb-y .off .sb-bar{border:1.5px dashed var(--line)}
+.sb-key{margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.5}.sb-key b{color:var(--ink)}
+.sb-side{display:grid;gap:12px;align-content:start}
+.sb-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sb .sb-chip{padding:10px 3px 9px;text-align:center;font-size:12.5px;line-height:1.25;font-weight:550}.sb-chip i{display:block;width:34px;max-width:60%;height:7px;border-radius:9px;margin:0 auto 6px}.sb-chip b{display:block;font:700 23px/1.1 var(--f-display)}
+.sb-ln{display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.sb-ln:first-child{border-top:0;padding-top:0}.sb-ln:last-child{padding-bottom:0}
+.sb-ln>i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center}.sb-ln svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sb-ln b{display:block;font-size:16px;line-height:1.3}.sb-ln span{font-size:14px;color:var(--muted);line-height:1.4}.sb-ln u{margin-left:auto;text-decoration:none;font-size:22px;color:var(--muted)}
+.sb-ln .care{background:var(--fc-fast);color:var(--fc-fast-i)}.sb-ln .good{background:var(--fc-salah);color:var(--fc-salah-i)}.sb-ln .cmp{background:var(--fc-learn);color:var(--fc-learn-i)}.sb-ln .qd{background:var(--fc-cal);color:var(--fc-cal-i)}
+.sb-more{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:14px 18px;color:var(--ink);font-weight:650;font-size:15.5px}.sb-more small{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:1px}
+.sb-more svg{width:20px;height:20px;flex:none;color:var(--muted);transition:transform .25s}.sb-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sb-det{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.sb-det>*{min-width:0}
+@media (max-width:359px){.sb-h h2{font-size:22px}.sb-h .seg button{font-size:12.5px}.sb-b{padding:14px 11px}.sb-g .nm{width:54px;font-size:12.5px}.sb-g th{font-size:11.5px}.sb-g td{padding:2px}.sb-c{height:34px;border-radius:9px}.sb-dy{padding:0 3px}.sb-dy span{gap:1px}.sb .sb-chip{font-size:11px}.sb-say{font-size:21px}.sb-y li{grid-template-columns:32px minmax(0,1fr) 66px;gap:7px;font-size:13px}}
+@media (min-width:700px){.sb-h{grid-template-columns:1fr auto 1fr}.sb-h .daynav{grid-column:2;grid-row:1;gap:16px}.sb-h .daynav .t{min-width:210px}.sb-h .seg{grid-column:3}.sb-h h2{font-size:31px}
+  .sb-g{font-size:14.5px}.sb-g .nm{width:84px;font-size:15.5px}.sb-c{height:50px}.sb-c svg{width:32px;height:32px}.sb-dy{height:62px;gap:7px;font-size:14.5px;padding:0 14%}.sb-dy i{height:19px;border-radius:3px}.sb-bar{height:27px}.sb-y{font-size:15px}.sb-y li{grid-template-columns:48px minmax(0,1fr) 92px;gap:14px}.sb-say{font-size:29px}}
+@media (min-width:960px){.sb{gap:16px}.sb-m{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;align-items:stretch}.sb-b{padding:26px 30px}.sb-b .sb-say{font-size:34px;margin-bottom:20px}.sb-b .sb-say:has(+.sb-sub){margin-bottom:0}.sb-sub{font-size:16px;margin-bottom:20px}
+  .sb-side{gap:14px}.sb-side:has(.sb-ln:nth-child(3)){grid-template-rows:auto 1fr;align-content:stretch}.sb-chips{grid-template-columns:1fr 1fr;gap:14px}.sb .sb-chip{display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;padding:15px 8px}.sb-chip i{width:12px;height:30px;margin:0;max-width:none}.sb-chip b{font-size:27px}
+  .sb-lns{padding:22px 24px;display:flex;flex-direction:column;justify-content:space-evenly}.sb-det{display:block;columns:2;column-gap:16px}.sb .sb-det>*{break-inside:avoid;margin-bottom:16px}}
+@media (min-width:700px) and (max-width:959px){.sb-m{display:grid;gap:12px}}
+@media (max-width:699px){.sb-m{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}}
 /* ---------- Dashboard, feature pages, AI Islamic (2026-12-12) ---------- */
 :root{--fc-salah:#e6f3ec;--fc-salah-i:#23794d;--fc-quran:#e8f0e6;--fc-quran-i:#2f6b45;--fc-dhikr:#eef0fb;--fc-dhikr-i:#4b55a8;--fc-cal:#e5f0f7;--fc-cal-i:#256a93;
   --fc-fast:#fbeee3;--fc-fast-i:#a65a1d;--fc-zakat:#f6efdc;--fc-zakat-i:#94680c;--fc-charity:#fbe9ee;--fc-charity-i:#a63a5a;--fc-learn:#ece8f6;--fc-learn-i:#5b4597}
@@ -3216,7 +3265,7 @@ function animSegs(){const gs=document.querySelectorAll("#view .seg,#view .lseg,#
       const last=segMem.get(key);if(last&&!RM()&&(last.x!==x||last.w!==w)){ind.style.transition="none";ind.style.width=last.w+"px";ind.style.height=(tab?2:h)+"px";ind.style.transform="translate("+last.x+"px,"+y+"px)";void ind.offsetWidth;ind.style.transition=""}}
     ind.style.opacity="1";ind.style.width=w+"px";ind.style.height=(tab?2:h)+"px";ind.style.transform="translate("+x+"px,"+y+"px)";segMem.set(key,{x,w})})}
 function slideIn(){if(!slidePend)return;const d=slidePend;slidePend=0;if(RM())return;
-  document.querySelectorAll("#view .daynav .t,#view .daynav~*,#view .ptab-body").forEach(el=>{if(el.classList.contains("tabs"))return;el.classList.remove("sx-r","sx-l");void el.offsetWidth;el.classList.add(d>0?"sx-r":"sx-l");
+  document.querySelectorAll("#view .daynav .t,#view .daynav~*,#view .sb,#view .ptab-body").forEach(el=>{if(el.classList.contains("tabs"))return;el.classList.remove("sx-r","sx-l");void el.offsetWidth;el.classList.add(d>0?"sx-r":"sx-l");
     el.addEventListener("animationend",()=>el.classList.remove("sx-r","sx-l"),{once:true})})}
 let motT=0;const motRun=()=>{cancelAnimationFrame(motT);motT=requestAnimationFrame(()=>{slideIn();animSegs()})};
 new MutationObserver(motRun).observe(document.body,{childList:true,subtree:true});
@@ -3519,33 +3568,74 @@ function maybeCelebrateWeek(){const S=state.settings;if(!S.awardStart||ringing)r
     '<p style="color:var(--band-muted);max-width:320px;margin:4px 0 8px">'+(w.medal==="grow"?"A new week is a fresh start. You can do it, in sha Allah.":"Alhamdulillah! May Allah accept your prayers.")+'</p>'+
     '<button class="btn primary" data-act="weekok" style="background:var(--gold);color:var(--band);border-color:var(--gold);padding:12px 28px">Continue</button>';
   document.body.appendChild(el);if(w.medal==="gold"||w.medal==="silver")setTimeout(()=>{const m=el.querySelector("svg");celebrate("jamaah",m?m.getBoundingClientRect():null,true)},300)}
-function renderSummary(){
-  const sample=!hasReal()&&!Object.keys(effLogs()).length;const logs=sample?getSample():effLogs();
-  const{start,end}=periodRange(state.period,state.anchor);const st=computeStats(logs,start,end),t=st.tot;
-  const prev=periodRange(state.period,shiftAnchor(state.period,state.anchor,-1));const pt=computeStats(logs,prev.start,prev.end).tot;
-  const atEnd=end>=today0();const word={week:"week",month:"month",year:"year"}[state.period];
-  const good=t.jamaah+t.ontime,pgood=pt.jamaah+pt.ontime,delta=good-pgood;
-  let h='<div class="seg" role="tablist">'+["week","month","year"].map(p=>'<button data-act="period" data-v="'+p+'" class="'+(state.period===p?"on":"")+'">'+p[0].toUpperCase()+p.slice(1)+'</button>').join("")+'</div>';
-  h+='<div class="daynav"><button class="iconbtn" data-act="shift" data-n="-1" aria-label="Previous '+word+'">‹</button><div class="t"><b>'+esc(periodLabel())+'</b><small>'+(atEnd?"This "+word+" so far":"")+'</small></div>'+
-    '<button class="iconbtn" data-act="shift" data-n="1" aria-label="Next '+word+'" '+(atEnd?"disabled":"")+'>›</button></div>';
-  if(sample)h+='<div class="sample"><b>Sample</b><span>These charts show example data so you can see how they look. They switch to your own record as soon as you log your first prayer on the Today tab.</span></div>';
-  h+='<div class="card"><h3>'+(sample?"Example ":"")+word[0].toUpperCase()+word.slice(1)+' summary</h3><div class="headline">'+sentence(t)+'</div>'+
-    ((pgood||good)&&!(delta<0&&t.exc)?'<p class="note" style="margin:8px 0 0">'+(delta>=0?"▲ "+delta+" more":"▼ "+(-delta)+" fewer")+' on time or in Jamaah than the previous '+word+'.</p>':"")+'</div>';
-  const logged=t.jamaah+t.ontime+t.late+t.missed||1;
-  h+='<div class="tiles">'+STATUSES.map(s=>'<div class="tile s-'+s.k+'"><span class="n num">'+t[s.k]+'</span><span class="l">'+s.n+'</span><span class="p num">'+Math.round(100*t[s.k]/logged)+'%</span></div>').join("")+'</div>';
-  h+='<div class="card"><h3>Share of prayers</h3><div class="donutrow">'+donut(t)+'<div class="legend">'+
+/* ---------- Summary: one sentence, one board, four counts, three short lines; the charts wait under "More details" ---------- */
+const SB_I={fajr:'<path d="M3 18h18M6.5 14.5a5.5 5.5 0 0 1 11 0M12 3.5v2.7M4.8 7.3l1.8 1.7M19.2 7.3l-1.8 1.7"/>',
+  dhuhr:'<circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M18.4 5.6l-1.5 1.5M7.1 16.9l-1.5 1.5"/>',
+  asr:'<circle cx="14.5" cy="9.5" r="3.7"/><path d="M14.5 2.5v1.3M21.5 9.5h-1.3M19.5 4.5l-.9.9M9.5 4.5l.9.9M3 20.5h18M4 20.5l7-6.5"/>',
+  maghrib:'<path d="M3 17h18M7 20.5h10M7 13.5a5 5 0 0 1 10 0M12 3v4.5M9.7 5.5L12 7.8l2.3-2.3"/>',isha:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',
+  many:'<circle cx="12" cy="12" r="8.2"/><path d="M12 7.3V12l3.2 2"/>',ok:'<path d="M5 12.8l4.6 4.6L19.5 7.5"/>',up:'<path d="M4 17l5.5-5.5 4 4L20 9M14.5 8.5H20V14"/>',down:'<path d="M4 8l5.5 5.5 4-4L20 16M14.5 16.5H20V11"/>',same:'<path d="M5 9.5h14M5 14.5h14"/>',
+  qd:'<path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4L4.5 8.8M4.5 4.2v4.6h4.6"/>'};
+const sbPrayed=c=>c.jamaah+c.ontime+c.late,sbDue=c=>sbPrayed(c)+c.missed+c.none,sbNum=n=>n.toLocaleString();
+function sbWhen(end){const p=state.period;let n=0,a=today0();while(n<600&&periodRange(p,a).start>end){a=shiftAnchor(p,a,-1);n++}
+  return{n,rel:n===0?"This "+p:n===1?"Last "+p:n+" "+p+"s ago",on:n===0?"this "+p:n===1?"last "+p:p==="week"?"that week":p==="month"?"in "+end.toLocaleDateString(undefined,{month:"long"}):"in "+end.getFullYear()}}
+function sbSay(t,w){const p=sbPrayed(t),d=sbDue(t);const say=!d?(t.exc?"No prayers were due "+w.on+".":w.n?"No prayers recorded "+w.on+".":"Your "+state.period+" is just starting."):
+    "You prayed <em>"+(p===d&&d>1?"all "+sbNum(d):sbNum(p)+" of "+sbNum(d))+"</em> prayer"+(d===1?"":"s")+' <span class="nb">'+esc(w.on)+".</span>";
+  const sub=[];if(d&&p===d)sub.push("Alhamdulillah.");if(t.none)sub.push(sbNum(t.none)+" not logged yet. "+(w.n?"":'<a href="#today">Log now</a>'));if(t.exc)sub.push(sbNum(t.exc)+" excused.");
+  return'<p class="sb-say">'+say+'</p>'+(sub.length?'<p class="sb-sub">'+sub.join(" ")+'</p>':"")}
+function sbWeek(days){const wd=days.map(d=>d.date.toLocaleDateString(undefined,{weekday:"short"})),long=wd.some(x=>x.length>4),tk=keyOf(today0());
+  return'<table class="sb-g"><thead><tr><td class="nm"></td>'+days.map((d,i)=>'<th scope="col"'+(d.key===tk?' class="now"':"")+'>'+esc(long?d.date.toLocaleDateString(undefined,{weekday:"narrow"}):wd[i])+'</th>').join("")+'</tr></thead><tbody>'+
+    PRAYERS.map(p=>'<tr><th scope="row" class="nm">'+p.n+'</th>'+days.map(d=>{const s=d.s[p.k],jm=p.k==="dhuhr"&&d.jum&&s&&s!=="none"&&s!=="exc";const n=!s?"No record yet":s==="none"?"Not logged":jm?(JSTATUSES.find(x=>x.k===s)||{}).n:SNAME[s];
+      return'<td><div class="sb-c'+(s?" s-"+s:"")+'" title="'+esc((jm?JUMUAH.n:p.n)+", "+d.date.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})+": "+n)+'">'+(ICONS[s]||"").replace("<svg ",'<svg aria-hidden="true" ')+(jm?'<b aria-hidden="true">J</b>':"")+'<span class="sr">'+esc(n)+'</span></div></td>'}).join("")+'</tr>').join("")+
+    '</tbody><tfoot><tr><th scope="row" class="nm">Prayed</th>'+days.map(d=>sbDue(d.c)?'<td class="num">'+sbPrayed(d.c)+'</td>':'<td class="off">–</td>').join("")+'</tr></tfoot></table>'+
+    (days.some(d=>d.jum)?'<p class="sb-key"><b>J</b> marks Jumu\'ah.</p>':"")}
+function sbMonth(days){const ws=+state.settings.weekStart||0,lead=(days[0].date.getDay()-ws+7)%7,tk=keyOf(today0());const cells=Array(lead).fill("<td></td>").concat(days.map(d=>{const due=sbDue(d.c),off=d.future||!Object.keys(d.s).length;
+    return'<td><div class="sb-dy'+(off?" off":"")+(d.key===tk?" now":"")+'" title="'+esc(d.date.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})+(off?"":": "+(due?sbPrayed(d.c)+" of "+due+" prayed":"")+(d.c.exc?(due?", ":"")+d.c.exc+" excused":"")))+'">'+d.date.getDate()+(off?"":'<span aria-hidden="true">'+PRAYERS.map(p=>"<i"+(d.s[p.k]?' class="s-'+d.s[p.k]+'"':"")+"></i>").join("")+'</span><span class="sr">'+(due?sbPrayed(d.c)+" of "+due+" prayed":"excused")+'</span>')+'</div></td>'}));
+  while(cells.length%7)cells.push("<td></td>");let h='<table class="sb-g"><thead><tr>';for(let i=0;i<7;i++)h+='<th scope="col">'+esc(new Date(2024,0,7+(i+ws)%7).toLocaleDateString(undefined,{weekday:"narrow"}))+'</th>';h+='</tr></thead><tbody>';
+  for(let i=0;i<cells.length;i+=7)h+='<tr>'+cells.slice(i,i+7).join("")+'</tr>';return h+'</tbody></table><p class="sb-key">Each box is a day. Its five bars are the five prayers, from Fajr to Isha.</p>'}
+function sbYear(days){const M=Array.from({length:12},()=>blank());days.forEach(d=>{const c=M[d.date.getMonth()];for(const k in d.c)c[k]+=d.c[k]});const y=days[0].date.getFullYear();
+  const first=M.findIndex(c=>sbDue(c)+c.exc>0);if(first<0)return"";// months before the first record are left out
+  return'<ul class="sb-y">'+M.map((c,m)=>{if(m<first)return"";const due=sbDue(c),all=due+c.exc,n=new Date(y,m,1);return'<li'+(all?"":' class="off"')+'><b title="'+esc(n.toLocaleDateString(undefined,{month:"long"}))+'">'+esc(n.toLocaleDateString(undefined,{month:"short"}))+'</b><div class="sb-bar" aria-hidden="true">'+["jamaah","ontime","late","missed","none","exc"].map(k=>c[k]?'<i class="s-'+k+'" style="width:'+(100*c[k]/all).toFixed(2)+'%"></i>':"").join("")+'</div><span class="num">'+(due?sbPrayed(c)+' of '+due:all?"Excused":"–")+'</span></li>'}).join("")+'</ul><p class="sb-key">Each bar is a month. The numbers are the prayers you prayed.</p>'}
+/* an unfinished week, month or year is compared with the same days of the one before, and today only with the prayers already logged */
+function sbCompare(logs,start,end){const p=state.period,t0=today0(),cur=end>=t0;const ps=periodRange(p,shiftAnchor(p,start,-1));let ce=end,pe=ps.end;
+  if(cur){if(p==="week")pe=addDays(ps.start,Math.round((t0-start)/864e5));else pe=new Date(ps.start.getFullYear(),p==="month"?ps.start.getMonth():t0.getMonth(),t0.getDate());
+    ce=t0;if(p!=="week"&&pe.getDate()!==t0.getDate()){pe=addDays(pe,-pe.getDate());ce=new Date(t0.getFullYear(),t0.getMonth(),pe.getDate())}}
+  const A=computeStats(logs,start,ce),a=A.tot,B=computeStats(logs,ps.start,pe),b=B.tot;if(B.days.some(d=>d.future)||!(b.jamaah+b.ontime+b.late+b.missed)||!(a.jamaah+a.ontime+a.late+a.missed))return null;
+  let g=b.jamaah+b.ontime;if(cur&&keyOf(ce)===keyOf(t0)){const l=B.days[B.days.length-1].s,now=logs[keyOf(t0)]||{};PRAYERS.forEach(q=>{if(!now[q.k]&&(l[q.k]==="jamaah"||l[q.k]==="ontime"))g--})}
+  const d=a.jamaah+a.ontime-g,open=a.none-(cur?A.days[A.days.length-1].c.none:0);return(d<0&&(a.exc||open))||(d>0&&b.exc)?null:{d,cur}}
+function sbLines(st,logs,start,end,w,sample){const L=[],P=state.period;const ln=(ic,cl,b,s,href)=>L.push((href?'<a class="sb-ln" href="'+href+'">':'<div class="sb-ln">')+'<i class="'+cl+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+SB_I[ic]+'</svg></i><div><b>'+b+'</b><span>'+s+'</span></div>'+(href?'<u aria-hidden="true">›</u></a>':'</div>'));
+  const R=PRAYERS.map(p=>{const c=st.per[p.k];return{p,g:c.jamaah+c.ontime,n:sbPrayed(c)+c.missed}}).filter(x=>x.n);const tot=R.reduce((a,x)=>a+x.n,0);
+  if(tot>=5){const lo=Math.min(...R.map(x=>x.g/x.n)),low=R.filter(x=>x.g/x.n===lo);const of=x=>sbNum(x.g)+" of "+sbNum(x.n);
+    if(lo===1)ln("ok","good",st.tot.none?"Every logged prayer on time":"Every prayer on time",sbNum(tot)+" of "+sbNum(tot)+" on time or in Jamaah.");
+    else if(low.length===1)ln(low[0].p.k,"care",low[0].p.n+" needs the most care",of(low[0])+" on time.");
+    else ln("many","care",low.length===2?low[0].p.n+" and "+low[1].p.n+" need the most care":low.length===5?"Every prayer needs care":low.length+" prayers need the most care","On time: "+low.map(x=>x.p.n+" "+of(x)).join(", ")+".")}
+  const c=sbCompare(logs,start,end);if(c){const pv=c.cur?"last "+P:"the "+P+" before",n=sbNum(Math.abs(c.d)),same=c.cur?" (same days)":"";
+    ln(c.d>0?"up":c.d<0?"down":"same",c.d>0?"good":"cmp",c.d>0?"Better than "+pv:c.d<0?pv[0].toUpperCase()+pv.slice(1)+" was stronger":"Level with "+pv,c.d?n+(c.d>0?" more":" fewer")+" on time"+same+".":"The same number on time"+same+".")}
+  if(!sample){const Q=qadaCounts(),q=normQada(state.settings.qada),a=keyOf(start),b=keyOf(end);let made=0;for(const k in q.log)if(k>=a&&k<=b)made+=logTot(q.log[k]);
+    ln("qd","qd",Q.total?sbNum(Q.total)+" prayer"+(Q.total===1?"":"s")+" to make up":"Nothing to make up",made?sbNum(made)+" made up "+esc(w.on)+".":Q.total?"None made up "+esc(w.on)+(w.n?".":" yet."):"Alhamdulillah.","#qada")}
+  return L.length?'<div class="card sb-lns">'+L.join("")+'</div>':""}
+function sbDetails(st,start,end,word,sample){const t=st.tot,P=state.period,logged=t.jamaah+t.ontime+t.late+t.missed||1;
+  let h='<div class="card"><h3>Share of prayers</h3><div class="donutrow">'+donut(t)+'<div class="legend">'+
     [...STATUSES.slice().reverse(),{k:"none",n:"Not logged"}].concat(t.exc?[{k:"exc",n:"Excused"}]:[]).map(s=>'<div class="li"><i class="sw s-'+s.k+'"></i><span>'+s.n+'</span><b class="num">'+t[s.k]+'</b><span class="pc num">'+(s.k==="none"||s.k==="exc"?"":Math.round(100*t[s.k]/logged)+"%")+'</span></div>').join("")+'</div></div></div>';
-  h+='<div class="card"><h3>'+(state.period==="year"?"Month by month":"Day by day")+'</h3>'+stackBars(st.days)+keyRow(t.exc)+'</div>';
-  h+='<div class="card"><h3>'+(state.period==="year"?"Every day of the year":"Every prayer, every day")+'</h3><div class="scrollx">'+(state.period==="year"?heatmap(st.days):matrix(st.days))+'</div>'+
-    (state.period==="year"?'<p class="note" style="margin:8px 0 0">Each square is one day, coloured by the status you logged most that day.</p>':state.period==="week"&&st.days.some(d=>d.jum)?'<p class="note" style="margin:8px 0 0"><b>J</b> marks Jumu\'ah, logged in Friday\'s Dhuhr row.</p>':"")+'</div>';
+  h+='<div class="card"><h3>'+(P==="year"?"Month by month":"Day by day")+'</h3>'+stackBars(st.days)+keyRow(t.exc)+'</div>';
+  if(P!=="week")h+='<div class="card"><h3>'+(P==="year"?"Every day of the year":"Every prayer, every day")+'</h3><div class="scrollx">'+(P==="year"?heatmap(st.days):matrix(st.days))+'</div>'+(P==="year"?'<p class="note" style="margin:8px 0 0">Each square is one day, coloured by the status you logged most that day.</p>':"")+'</div>';
   h+='<div class="card"><h3>By prayer</h3><div class="byprayer">'+PRAYERS.map(p=>{const c=st.per[p.k];const tot=SKEYS.reduce((a,k)=>a+c[k],0)+c.none;const lg=SKEYS.reduce((a,k)=>a+c[k],0);
     return'<div><div class="bp-h"><span><b>'+p.n+'</b><span class="ar">'+p.ar+'</span></span><span class="pct num">'+(lg?Math.round(100*(c.jamaah+c.ontime)/lg):0)+'% on time or Jamaah</span></div>'+
       '<div class="stack">'+["jamaah","ontime","late","missed"].map(k=>c[k]?'<i class="s-'+k+'" style="width:'+(100*c[k]/(tot||1)).toFixed(2)+'%" title="'+SNAME[k]+': '+c[k]+'"></i>':"").join("")+'</div>'+
       '<div class="bp-c num">'+["jamaah","ontime","late","missed"].map(k=>'<span><i class="sw s-'+k+'"></i>'+c[k]+' '+SNAME[k].toLowerCase()+'</span>').join("")+(c.none?'<span><i class="sw s-none"></i>'+c.none+' not logged</span>':"")+(c.exc?'<span><i class="sw s-exc"></i>'+c.exc+' excused</span>':"")+'</div></div>'}).join("")+'</div></div>';
   if(!sample)h+=qadaPendingCard();
-  h+=qadaSummaryCard(start,end,word);
-  h+=trophyShelf();
-  $("#view").innerHTML=h}
+  return h+qadaSummaryCard(start,end,word)+trophyShelf()}
+function renderSummary(){
+  const sample=!hasReal()&&!Object.keys(effLogs()).length;const logs=sample?getSample():effLogs();const P=state.period,open=!!state.sumMore;
+  const{start,end}=periodRange(P,state.anchor);const st=computeStats(logs,start,end),t=st.tot;const atEnd=end>=today0(),w=sbWhen(end);
+  let h='<div class="sb-h"><h2>Summary</h2><div class="seg" role="group" aria-label="Show">'+["week","month","year"].map(p=>'<button data-act="period" data-v="'+p+'" class="'+(P===p?"on":"")+'" aria-pressed="'+(P===p)+'">'+p[0].toUpperCase()+p.slice(1)+'</button>').join("")+'</div>'+
+    '<div class="daynav"><button class="iconbtn" data-act="shift" data-n="-1" aria-label="Previous '+P+'">‹</button><div class="t"><b>'+esc(P==="week"?w.rel:periodLabel())+'</b><small>'+esc(P==="week"?periodLabel():w.rel)+'</small></div>'+
+    '<button class="iconbtn" data-act="shift" data-n="1" aria-label="Next '+P+'" '+(atEnd?"disabled":"")+'>›</button></div></div><div class="sb">';
+  if(sample)h+='<div class="sample"><b>Sample</b><span>This is example data, so you can see how the page looks. It switches to your own record as soon as you log your first prayer in the <a href="#today">Salah Tracker</a>.</span></div>';
+  h+='<div class="sb-m"><div class="card sb-b">'+sbSay(t,w)+(P==="week"?sbWeek(st.days):P==="month"?sbMonth(st.days):sbYear(st.days))+'</div><div class="sb-side"><div class="sb-chips">'+
+    STATUSES.slice().reverse().map(s=>'<div class="card sb-chip"><i class="s-'+s.k+'"></i><b class="num">'+sbNum(t[s.k])+'</b><span>'+s.n+'</span></div>').join("")+'</div>'+sbLines(st,logs,start,end,w,sample)+'</div></div>';
+  h+='<button class="card sb-more" data-act="summore" aria-expanded="'+open+'"><span>More details<small>All the charts, each prayer, medals</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>';
+  if(open)h+='<div class="sb-det">'+sbDetails(st,start,end,P,sample)+'</div>';
+  $("#view").innerHTML=h+'</div>'}
 
 const PALS=[["classic","Classic"],["emerald","Emerald"],["ocean","Ocean"],["plum","Plum"],["sand","Soft sand"],["contrast","High contrast"]];const PAL_SW={"classic": ["#0e1a2e", "#1b2d4a", "#e3b24a"], "emerald": ["#0b2a22", "#17614a", "#d9a93f"], "ocean": ["#0a2238", "#0f5f7c", "#3cc0d6"], "plum": ["#2a1336", "#5d2c72", "#ee9fbd"], "sand": ["#3b2a1a", "#7a5430", "#e2ab55"], "contrast": ["#000000", "#1a1a1a", "#9a6700"]};
 function applyLook(){const S=state.settings,R=document.documentElement;const pal=PAL_SW[S.palette]?S.palette:"classic";if(pal==="classic")delete R.dataset.palette;else R.dataset.palette=pal;
@@ -3601,7 +3691,7 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
 
 function render(){logRev++;setTimeout(maybeCelebrateWeek,600);applyLook();
   const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar","achievements","trophies","medal","league","medaladmin","users"].includes(T)?"profile":["today","excused","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","relief","reliefadmin","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
-  document.body.classList.toggle("no-band",!["today","summary"].includes(T));document.body.classList.toggle("on-dash",T==="home");document.body.classList.toggle("wide",T==="home"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["excused","alquran","dhikr","calendar","fasting","zakat","charity","relief","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin","achievements","trophies","medal","league","medaladmin","users"].includes(T));renderBand();
+  document.body.classList.toggle("no-band",T!=="today");document.body.classList.toggle("on-dash",T==="home");document.body.classList.toggle("wide",T==="home"||T==="summary"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["excused","alquran","dhikr","calendar","fasting","zakat","charity","relief","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin","achievements","trophies","medal","league","medaladmin","users"].includes(T));renderBand();
   if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin"].includes(T))slStop();if(T!=="qibla")compStop();if(T!=="lread")rdClose();if(T!=="tafsir"&&T!=="qtopic"&&typeof tfIO!=="undefined"&&tfIO){tfIO.disconnect();tfIO=null}if(T!=="arabic")try{arA.pause()}catch{}
   if(T==="summary")renderSummary();else if(T==="settings")renderPrefs();else if(T==="qada")renderQada(state.qAnim);else if(T==="profile")renderProfile();else if(T==="account")renderAccount();
   else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else if(T==="learn")renderLearnHub();else if(LXR[T])LXR[T]();else if(LBR[T])LBR[T]();else if(T==="home")renderDash();else if(T==="ai")renderAI();else if(T==="alquran")renderAlQuran();else if(T==="dhikr")renderDhikr();else if(T==="tasbih")renderTasbih();else if(T==="calendar")renderCalendar();else if(T==="fasting")renderFasting();else if(T==="zakat")renderZakat();else if(T==="quran")renderQuran();else if(T==="read")renderReader();else if(T==="salah")renderSalah();else if(T==="lesson")renderLesson();else if(T==="practice")renderPractice();else if(T==="compare")renderCompare();else if(T==="madhhab")renderMadhhab();else if(T==="admin")renderAdmin();else if(T==="avatar")renderAvatar();else if(T==="knowledge")renderLearnSoon(T);else renderToday();state.qAnim=false;updateDots();
@@ -3702,6 +3792,7 @@ document.addEventListener("click",async e=>{if(state.menu&&e.target.closest(".me
   else if(a==="bell"){const pk=b.dataset.p;const al=Object.assign({},state.settings.alarms);const on=!(state.settings.alarmsOn&&al[pk]);al[pk]=on;
     setSetting(on?{alarms:al,alarmsOn:true}:{alarms:al});renderToday();toast(pinfo(pk).n+" alarm "+(on?"on":"off"))}
   else if(a==="period"){state.period=b.dataset.v;state.anchor=today0();renderSummary()}
+  else if(a==="summore"){state.sumMore=!state.sumMore;renderSummary();const m=document.querySelector(".sb-more");if(m)m.focus({preventScroll:true})}
   else if(a==="shift"){const na=shiftAnchor(state.period,state.anchor,+b.dataset.n);if(periodRange(state.period,na).start>today0())return;state.anchor=na;renderSummary()}
   else if(a==="unlock"){unlockAudio();chime();toast("Alarm sound is on")}
   else if(a==="seen"){setSetting({setupSeen:true})}else if(a==="seenx"){setSetting({setupSeen:true});const bn=b.closest(".banner");if(bn)bn.remove()}
