@@ -994,24 +994,53 @@ html.mus-lock,html.mus-lock body{overflow:hidden;overscroll-behavior:none}
 body.wide .app{max-width:1120px}
 body.mid .app{max-width:760px}
 .dash{padding-top:4px}
-.dhead{background:radial-gradient(120% 120% at 90% 0%,var(--band2),var(--band) 70%);color:var(--band-ink);border-radius:20px;padding:14px 16px 14px;position:relative;overflow:hidden}
-.dhead::after{content:"";position:absolute;right:-50px;top:-70px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(227,178,74,.22);box-shadow:0 0 0 20px rgba(227,178,74,.05),0 0 0 40px rgba(227,178,74,.03);pointer-events:none}
+.dhead{--cdc:#4fd18b;background:radial-gradient(120% 120% at 90% 0%,var(--band2),var(--band) 70%);color:var(--band-ink);border-radius:20px;padding:14px 16px 16px;position:relative;overflow:hidden}
+.dhead.warn{--cdc:#ffa24c}.dhead.urgent{--cdc:#ff5a5f}
+:root:not([data-palette="contrast"]) .dhead{--band-muted:#b5c3d7}
+:root[data-palette="contrast"] .dhead{--gold:#ffd23f}
+:root[data-palette="sand"] .dhead{--band-muted:#c6cedb;--gold:#f2c684}
 .dh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
 .dh-brand{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-size:20px}
 .dh-brand b{font-weight:600}
 .dh-logo{color:var(--gold);font-size:22px;line-height:1}
-.dh-act{display:flex;align-items:center;gap:8px;min-width:0}
+.dh-act{display:flex;align-items:center;gap:8px;min-width:0;position:relative}
 .dh-act .sync{max-width:130px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* signed in: sync is a dot on the photo; a sync problem still shows its text on wide screens */
+.dh-act.in .sync{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--band2);display:grid;place-items:center;font-size:0;gap:0;z-index:1;pointer-events:none}
+@media (min-width:521px){.dh-act.in .sync.err{position:static;width:auto;height:auto;max-width:none;border-radius:0;background:none;display:flex;font-size:12px;gap:6px}}
 .dh-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--band-ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);position:relative;flex:none}
 .dh-ic svg{width:20px;height:20px}
 .dh-dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.dh-hi{margin-top:12px;font-family:var(--f-display);font-size:22px;font-weight:600;line-height:1.2;position:relative;z-index:1}
-.dh-sal{color:var(--band-muted);font-size:13px;margin-top:2px;position:relative;z-index:1}
-.dh-dates{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:8px;font-size:13px;position:relative;z-index:1}
-.dh-dates .dh-h{color:var(--gold)}
-.dh-next{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--band-ink);text-decoration:none;position:relative;z-index:1}
-.dh-next>span{display:flex;flex-direction:column}.dh-next small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--band-muted)}.dh-next b{font-family:var(--f-display);font-size:20px;font-weight:600}
-.dh-next .next{margin:0}.dh-next .next .cd{margin:0}.dh-next .next .cd .left{font-size:20px}.dh-next .next .cd .at{font-size:14px}
+.dh-hh{margin-top:12px;min-width:0}
+.dh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dh-hi{font-family:var(--f-display);font-size:19px;font-weight:600;line-height:1.2}
+.dh-dates{display:flex;flex-wrap:wrap;gap:0 10px;margin-top:3px;font-size:13px}
+.dh-dates .dh-h{color:var(--gold)}.dh-dates .dl{display:none}
+.dh-main{display:grid;grid-template-columns:144px minmax(0,1fr);gap:18px;align-items:center;margin-top:12px;color:inherit;text-decoration:none;border-radius:14px}
+.dh-main:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.dh-ring{position:relative;width:144px;height:144px}
+.dh-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.dh-ring circle{fill:none;stroke:#fff;stroke-opacity:.15;stroke-width:9}
+.dh-ring circle+circle{stroke:var(--cdc);stroke-opacity:1;stroke-linecap:round;transition:stroke-dashoffset .6s,stroke .4s}
+.dh-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.dh-in b{font-family:var(--f-display);font-size:18px;font-weight:600;line-height:1.1}.dh-in small{font-size:12.5px;line-height:1.2;color:var(--band-muted)}
+.dh-cd{font-family:var(--f-display);font-weight:700;font-size:27px;line-height:1;white-space:nowrap;color:var(--cdc);transition:color .4s}
+.dh-cd i{font-style:normal;font-size:.56em;font-weight:600;margin:0 .16em 0 .06em}.dh-cd i:last-child{margin-right:0}
+.dhead.urgent .dh-cd{animation:cdpulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.dhead.urgent .dh-cd{animation:none}.dh-ring circle+circle{transition:none}}
+.dh-five{display:grid;gap:1px;min-width:0}
+.dh-p{display:grid;grid-template-columns:minmax(0,1fr) auto 15px;align-items:center;gap:8px;padding:5px 8px 5px 10px;border-radius:9px;font-size:14px;font-weight:600;white-space:nowrap}
+.dh-p b{font-weight:600}.dh-p>i{height:15px}.dh-p svg{display:block;width:15px;height:15px}
+.dh-p.past{color:var(--band-muted)}
+.dh-p.on{background:rgba(255,255,255,.14)}
+@media (max-width:389px){.dh-main{grid-template-columns:120px minmax(0,1fr);gap:10px}.dh-ring{width:120px;height:120px}.dh-in{gap:3px}.dh-in b{font-size:16px}.dh-in small{font-size:11.5px}.dh-cd{font-size:22px}.dh-p{font-size:13px;gap:5px;padding:5px 4px 5px 7px}}
+@media (max-width:339px){.dh-main{grid-template-columns:104px minmax(0,1fr);gap:6px}.dh-ring{width:104px;height:104px}.dh-in b{font-size:14.5px}.dh-in small{font-size:10.5px}.dh-cd{font-size:19px}.dh-p{font-size:12px}}
+@media (min-width:640px){.dhead{padding:18px 22px 20px}.dh-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;margin-top:4px}
+  .dh-hh{margin:0;align-self:center}.dh-hi{font-size:26px}.dh-dates{display:grid;gap:4px;margin-top:10px;font-size:14px}.dh-dates .dl{display:inline}.dh-dates .ds{display:none}
+  .dh-main{grid-template-columns:144px 200px;margin:0}}
+@media (min-width:980px){.dh-body{gap:44px}.dh-hi{font-size:32px}.dh-dates{font-size:15px}
+  .dh-main{grid-template-columns:176px 330px;gap:44px}.dh-ring{width:176px;height:176px}.dh-in b{font-size:22px}.dh-in small{font-size:14px}.dh-cd{font-size:33px}
+  .dh-p{font-size:15.5px;padding:6px 12px}}
 .dsh-t{font-family:var(--f-display);font-size:17px;font-weight:600;margin:18px 2px 10px}
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (min-width:640px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
@@ -2284,7 +2313,7 @@ async function flush(){if(!coll||writing)return;
     const t0=Date.now();const body=id==="coach"?await coFlushBody():id==="awards"?await awFlushBody():id==="library"?await libFlushBody():id==="settings"?JSON.parse(JSON.stringify(state.settings)):id==="learn"?JSON.parse(JSON.stringify(state.learn)):{days:yearSlice(id.slice(1))};
     try{await coll.doc(id).set(body);setSync("ok");if(id==="learn"&&+lsGet("alibada.learnDirty",0)<=t0)lsSet("alibada.learnDirty",0)}catch(e){setSync("err");dirty.add(id);writing=null;setTimeout(flush,8000);return}}
   writing=null}
-function setSync(s){state.sync=s;const el=$("#sync");if(el)el.outerHTML=syncHTML()}
+function setSync(s){state.sync=s;document.querySelectorAll("#sync").forEach(el=>el.outerHTML=syncHTML())}
 function applyRemote(id,data,merge){let changed=false;
   if(id==="settings"){const merged=Object.assign({},state.settings,data);merged.alarms=Object.assign({},state.settings.alarms,data.alarms||{});merged.qada=normQada(data.qada||state.settings.qada);
     if(JSON.stringify(merged)!==JSON.stringify(state.settings)){state.settings=merged;timeCache.clear();changed=true}}
@@ -4621,6 +4650,19 @@ function fastKinds(g){const h=hParts(g);if(!h.y||noFast(h)||h.m===9)return[];con
 function fastS(){const s=state.settings;if(!s.fast||typeof s.fast!=="object")s.fast={};if(!s.fast.days||typeof s.fast.days!=="object")s.fast.days={};return s.fast}
 
 /* ---------- Dashboard ---------- */
+const DTICK='<svg viewBox="0 0 16 16" role="img" aria-label="Prayed"><circle cx="8" cy="8" r="7.2" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".55"/><path d="M4.8 8.3l2.2 2.2 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* clock ring: full just after a prayer starts, empty at the next one. Green above 30 min, orange to 15, red below (cdClass) */
+const DR=2*Math.PI*64;
+function dhPrev(np){for(let i=0;i<2;i++){const k=keyOf(addDays(today0(),-i)),T=prayerTimes(k);for(const p of PRAYERS.slice().reverse()){const at=atDate(k,T[p.k]).getTime();if(at<=Date.now())return at}}return np.at.getTime()-864e5}
+function dhLeft(np){const a=dhPrev(np),b=np.at.getTime();return Math.max(0,Math.min(1,(b-Date.now())/(b-a)))}
+function dhCd(np){const m=Math.max(0,Math.round((np.at-Date.now())/60000)),h=Math.floor(m/60);return h?h+"<i>h</i> "+pad(m%60)+"<i>m</i>":m+"<i>min</i>"}
+function dhTick(np){const el=$("#dh-cd");if(!el||!np)return;el.innerHTML=dhCd(np);el.closest(".dhead").className="dhead "+cdClass(np.at-Date.now());$("#dh-arc").style.strokeDashoffset=(DR*(1-dhLeft(np))).toFixed(1)}
+/* a tick only for prayers logged as prayed. Nothing marks a missed or excused one: others may see this screen */
+function dhMain(np,tk){const T=prayerTimes(tk),day=state.logs[tk]||{},tom=np.k!==tk;
+  return'<a class="dh-main" href="#today"><div class="dh-ring"><svg viewBox="0 0 144 144" aria-hidden="true"><circle cx="72" cy="72" r="64"/><circle id="dh-arc" cx="72" cy="72" r="64" style="stroke-dasharray:'+DR.toFixed(1)+';stroke-dashoffset:'+(DR*(1-dhLeft(np))).toFixed(1)+'"/></svg>'+
+    '<div class="dh-in"><b>'+esc(np.p.n)+'<span class="dh-sr"> in</span></b><div class="dh-cd num" id="dh-cd">'+dhCd(np)+'</div><small class="num">'+(tom?"tomorrow<br>":"at ")+esc(fmtH(prayerTimes(np.k)[np.p.k]))+'</small></div></div>'+
+    '<div class="dh-five">'+PRAYERS.map(p=>{const on=!tom&&np.p.k===p.k,ok=day[p.k]&&day[p.k]!=="missed"&&!excAt(tk,p.k);
+      return'<div class="dh-p'+(on?" on":passed(tk,p.k)?" past":"")+'"><b>'+esc(pAt(tk,p.k).n)+'</b><span class="num">'+esc(fmtH(T[p.k]))+'</span><i>'+(ok?DTICK:"")+'</i></div>'}).join("")+'</div></a>'}
 function renderDash(){const t=today0(),tk=keyOf(t),np=nextPrayer();const signed=FB_ON&&!!auth;const hr=new Date().getHours();
   const day=state.logs[tk]||{};const logged=PRAYERS.filter(p=>day[p.k]).length;const L=state.learn;
   const nf=(()=>{for(let i=0;i<60;i++){const g=addDays(t,i);const k=fastKinds(g);if(k.length)return{g,k}}return null})();
@@ -4629,13 +4671,12 @@ function renderDash(){const t=today0(),tk=keyOf(t),np=nextPrayer();const signed=
     quran:L.last?"Continue: "+sInfo(surahOf(L.last.a)).en:"",
     fast:nf?(nf.g.getTime()===t.getTime()?"Today: ":keyOf(nf.g)===keyOf(addDays(t,1))?"Tomorrow: ":nf.g.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})+": ")+FNAME[nf.k[0]]:"",
     dhikr:(()=>{const n=tbDayTotal(tk);return n?n.toLocaleString()+" dhikr counted today":""})(),lib:libDashMeta(),relief:rlDashMeta()};
-  let h='<div class="dhead"><div class="dh-top"><div class="dh-brand"><span class="dh-logo">☾</span><b>Al Ibada</b></div><div class="dh-act">'+syncHTML()+
+  let h='<div class="dhead'+(np?" "+cdClass(np.at-Date.now()):"")+'"><div class="dh-top"><div class="dh-brand"><span class="dh-logo">☾</span><b>Al Ibada</b></div><div class="dh-act'+(signed?" in":"")+'">'+syncHTML()+
     '<a class="dh-ic" href="#settings" data-act="tosound" aria-label="Notifications and prayer alarms">'+XI.bell+(state.settings.alarmsOn?'<i class="dh-dot"></i>':'')+'</a>'+
-    (FB_ON?(signed?'<a href="#profile" aria-label="Profile">'+avatarHTML(myName(),auth.uid,32)+'</a>':'<a class="loginchip" href="#account">Log in</a>'):'')+'</div></div>'+
-    '<div class="dh-hi">'+(hr<12?"Good morning":hr<17?"Good afternoon":"Good evening")+(signed?", "+esc(myName()):"")+'</div>'+
-    '<div class="dh-sal">Assalamu alaikum. Your worship, all in one place.</div>'+
-    '<div class="dh-dates"><span>'+esc(t.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+'</span><span class="dh-h">'+esc(hStr(t))+' · <span dir="rtl" lang="ar">'+esc(hStr(t,true))+'</span></span></div>'+
-    (np?'<a class="dh-next" href="#today"><span><small>Next prayer</small><b>'+esc(np.p.n)+'</b></span><div class="next">'+cdHTML(np)+'</div></a>':'')+'</div>';
+    (FB_ON?(signed?'<a href="#profile" aria-label="Profile">'+avatarHTML(myName(),auth.uid,36)+'</a>':'<a class="loginchip" href="#account">Log in</a>'):'')+'</div></div>'+
+    '<div class="dh-body"><div class="dh-hh"><div class="dh-hi">'+(hr<12?"Good morning":hr<17?"Good afternoon":"Good evening")+(signed?", "+esc(myName()):"")+'</div>'+
+    '<div class="dh-dates"><span class="dl">'+esc(t.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+'</span><span class="ds">'+esc(t.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}))+'</span><span class="dh-h">'+esc(hStr(t))+' · <span dir="rtl" lang="ar">'+esc(hStr(t,true))+'</span></span></div></div>'+
+    (np?dhMain(np,tk):'')+'</div></div>';
   h+=pnNudge()+'<h2 class="dsh-t">Features</h2><div class="dgrid">'+DASH.map(c=>'<a class="dcard dc-'+c.k+'" href="'+c.h+'"><span class="dc-ic">'+XI[c.k]+'</span><b>'+c.t+'</b><span class="dc-d">'+c.d+'</span>'+
     (meta[c.k]?'<small class="dc-m">'+esc(meta[c.k])+'</small>':'')+'<span class="dc-go" aria-hidden="true">'+XI.go+'</span></a>').join("")+'</div>';
   $("#view").innerHTML='<div class="dash">'+h+'</div>'}
@@ -4956,7 +4997,7 @@ function route(){if(mauto.on)mautoStop();document.documentElement.classList.remo
 window.addEventListener("hashchange",route);
 
 /* ---------- tick ---------- */
-setInterval(()=>{checkAlarms();const np=nextPrayer();const el=$("#countdown");if(el&&np)el.outerHTML=cdHTML(np);
+setInterval(()=>{checkAlarms();const np=nextPrayer();const el=$("#countdown");if(el&&np)el.outerHTML=cdHTML(np);dhTick(np);
   const nid=np?np.k+np.p.k:"";if(nid!==lastNp){lastNp=nid;if(state.tab==="today"&&!ringing){renderBand();renderToday()}else if(state.tab==="home"&&!ringing)renderDash()}
   if(keyOf(today0())!==lastDay){lastDay=keyOf(today0());state.dayKey=lastDay;render();rwSoon()}},10000);
 let lastDay=keyOf(today0());setInterval(()=>{if(document.visibilityState==="visible")loadCommunity()},60000);let lastNp=(()=>{const n=nextPrayer();return n?n.k+n.p.k:""})();
