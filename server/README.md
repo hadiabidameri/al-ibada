@@ -4,7 +4,7 @@ This folder holds the small server that handles real donations for **Al Ihsan Re
 It runs as one Firebase Cloud Function in the existing `al-ibada` Firebase project and uses **Razorpay** as the
 payment provider.
 
-**It is not switched on.** Until it is deployed *and* a Relief manager records every activation check and opens
+**It is not switched on.** Until it is deployed *and* a Relief manager finishes every step under "Steps to open donations" and opens
 donations in Relief admin, the app stays in preview mode and nobody can pay.
 
 ## What it does
@@ -21,7 +21,7 @@ donations in Relief admin, the app stays in preview mode and nobody can pay.
 Rules it keeps:
 
 - The app never marks a payment as paid. Only a verified signature plus Razorpay's own payment record, or a signed webhook, can.
-- A failed or pending payment is never shown or counted as a donation. A second payment, or an amount that does not match, is not counted and appears under **Payment issues** in Relief admin.
+- A failed or pending payment is never shown or counted as a donation. A second payment, or an amount that does not match, is not counted and appears as a payment problem in Relief admin (Home and Money).
 - Card and bank details never reach this server or Firestore: the donor types them on Razorpay's own checkout page.
 - Every change it makes is written to the Relief audit log (by "Payment server").
 - Receipt numbers are sequential per year (`AIR-R-2026-000001`).
@@ -34,7 +34,7 @@ the app no access to these five).
 
 These are decisions and paperwork for the team, not code:
 
-1. **Legal structure.** Al Ihsan Relief must not be called a registered charity, trust, foundation or NGO until it is one. Decide the legal form with a chartered accountant or lawyer, and record the registration in Relief admin → Overview → *Legal structure and registrations verified*.
+1. **Legal structure.** Al Ihsan Relief must not be called a registered charity, trust, foundation or NGO until it is one. Decide the legal form with a chartered accountant or lawyer, and record the registration in Relief admin → Home → *Get legal permission*.
 2. **Fundraising permissions.** Any permission needed to collect public donations where you operate. In India, money from abroad (or in foreign currency) needs registration under the Foreign Contribution (Regulation) Act, 2010 (FCRA). Until that is in place, keep the accepted currencies to **INR only** in Relief admin → Settings.
 3. **Razorpay approval.** Razorpay must approve the account for collecting donations, after its KYC, with the settlement bank account in the organisation's name.
 4. **Server tested.** Deploy with *test* keys first and check a payment, a failed payment and a refund (steps below).
@@ -59,20 +59,20 @@ You need a computer with Node.js 22 and the Firebase CLI (`npm install -g fireba
    ```
    When it asks for `RELIEF_ALLOWED_ORIGINS`, keep the default (`https://hadiabidameri.github.io,https://localhost,capacitor://localhost`) unless the website moves to another address.
    The deploy prints the function address, for example `https://asia-south1-al-ibada.cloudfunctions.net/reliefApi`.
-5. **Tell the app.** In Al Ibada → Relief admin → Overview → Settings, choose Razorpay as the payment provider and paste the address. Press **Check connection** in the *Payment server* card: it should say *Test keys* and *Webhook secret: Set*.
+5. **Tell the app.** In Al Ibada → Relief admin → Home → **Start** (or **Continue**), open the step *Connect the payment server*, paste the address and save it. Press **Check connection**: it should say *Test keys* and *Webhook secret: Set*.
 6. **Webhook.** Razorpay Dashboard (Test mode) → Account & Settings → Webhooks → Add new webhook:
    - URL: the address from step 4 followed by `/webhook/razorpay`
    - Secret: the same text as `RAZORPAY_WEBHOOK_SECRET`
    - Events: `payment.authorized`, `payment.captured`, `payment.failed`, `order.paid`, `refund.processed`, `refund.failed`
 7. **Security rules.** Publish the latest `firestore.rules` (Firebase console → Firestore → Rules).
-8. **Test.** While the server has test keys, only Relief managers can pay, and every payment is marked as a test, never counted and never shown on the supporters list. As a manager, open Relief → Donate → Review → *Make a test payment*. Use Razorpay's test cards or UPI to try a successful payment and a failed one. Then in Relief admin → Donations → *Test payments*, refund one. When all three work, record *Payment server deployed and tested*.
+8. **Test.** While the server has test keys, only Relief managers can pay, and every payment is marked as a test, never counted and never shown on the supporters list. As a manager, open Relief, choose an amount, press **Continue**, then *Make a test payment*. Use Razorpay's test cards or UPI to try a successful payment and a failed one. Then in Relief admin → Donations → *Test payments*, refund one. When all three work, record *Payment server deployed and tested*.
 
 ## Going live
 
 Only after the three paperwork checks above are really done:
 
 1. Generate **live** API keys in Razorpay (Live mode), set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` again with the live values, set up the same webhook in **Live mode**, and deploy again.
-2. In Relief admin → Overview: record each activation check with its evidence, check the connection says *Live keys*, then press **Open donations**. The security rules refuse "live" unless every check is recorded and the server address starts with `https://`.
+2. In Relief admin → Home → **Continue**: mark each step as done with its proof, check the connection says *Live keys*, then press **Open donations**. The security rules refuse "live" unless every check is recorded and the server address starts with `https://`.
 3. To stop donations at any time, press **Close donations**. Refunds still work while closed.
 
 ## Optional clean-up
