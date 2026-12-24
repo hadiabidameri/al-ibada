@@ -799,9 +799,14 @@ html.mus-lock .ltop{top:0}
 .sa-b .sl-tl{font-size:14px;margin:4px 0}
 .sa-b .sl-en{font-size:15.5px;line-height:1.6;margin:6px 0 0}
 .sa-b .ay-end{font-size:.8em}
-.sa-b.cl .sl-ar{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
-.sa-b.cl .sl-en{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.sa-b.cl>.sl-ar{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.sa-b.cl>.sl-en{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
 .sa-more{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:8px 0 0;cursor:pointer}
+.sa-ex{border-top:1px solid var(--line);margin-top:12px}
+.sa-ex summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:-10px;font-weight:600;font-size:14.5px;cursor:pointer;list-style:none}
+.sa-ex summary::-webkit-details-marker{display:none}
+.sa-ex[open] summary{margin-bottom:0}.sa-ex[open] .sa-chev{transform:rotate(90deg)}
+.sa-ex .sl-en{white-space:pre-line;margin:0 0 10px}
 .sa-ref{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
 .sa-ref a{color:var(--l-si);font-weight:600;text-decoration:none;padding:3px 0}
 .sa-ref a:hover{text-decoration:underline}
@@ -5200,7 +5205,7 @@ function renderSalah(){if(slGate("Salah Academy"))return;saPrep();const S=SLs();
         (on?'<div class="sa-rows">'+secs.map(n=>{const ls=saSec(n);if(!ls.length)return"";const dn=saDone(ls);return'<a class="sa-r" href="#salah/sec'+n+'"><b>'+esc(SL_SECS[n-1][1])+'</b>'+(dn===ls.length?'<span class="sa-okt" aria-label="Done">'+IC.check+'</span>':'<span class="sa-n">'+(dn?dn+" of "+ls.length:ls.length)+(dn||ls.length>1?" lessons":" lesson")+'</span>')+SAI.chev+'</a>'}).join("")+'</div>':'')+'</section>'}).join("")}
   const nb=Object.keys(S.bm).filter(i=>!(SL.lessons[i]||{}).mod).length;
   h+='<div class="sa-links"><a href="#salah/bm"><b>Saved</b><small>'+(nb?nb+(nb>1?" lessons":" lesson"):"No lessons yet")+'</small></a><a href="#madhhab"><b>My Madhhab</b><small>'+esc(mh?MHN[mh]:"Not chosen")+'</small></a></div>';
-  h+='<p class="sa-note">Every text is quoted from the Quran, the hadith collections or Hisn al-Muslim, with its reference. '+(Object.keys(SL.live).length?"":"No scholar has reviewed these lessons yet, and what each school rules will be added after that review. ")+'For your own situation, ask a scholar.</p>';
+  h+='<p class="sa-note">Every text is quoted from the Quran, the hadith collections or Hisn al-Muslim, with its reference. The explanations are from HadeethEnc.com. '+(Object.keys(SL.live).length?"":"No scholar has reviewed these lessons yet, and what each school rules will be added after that review. ")+'For your own situation, ask a scholar.</p>';
   h+='<div class="sa-foot">'+(slStaff()?'<div class="sl-staff"><span>Content team</span><label class="toggle"><span>Preview drafts</span><input type="checkbox" data-act="sl-prev"'+(state.slPrev?" checked":"")+'></label></div>':'')+(pg.d||nb?'<button class="sa-txt" data-act="sl-reset">Reset my Salah progress</button>':'')+'</div>';
   saRoot(h)}
 
@@ -5229,10 +5234,15 @@ function saBlock(b,ctx){slBid++;const P=state.learn.p,T=P.tr||"en";const k=b.k;
     const long=ay.reduce((n,x)=>n+x.en.length,0)>520;
     return'<section class="card sa-b'+(long?" cl":"")+'">'+hd+(ay[0]&&ay[0].bism?saAr(BISM):"")+saAr(ay.map(x=>esc(x.ar)+' <span class="ay-end">﴿'+arNum(x.a)+'﴾</span>').join(" "))+
       (P.tl&&b.tl!==0&&ctx&&ctx.rec?'<p class="sl-tl">'+ay.map(x=>esc(x.tl)).join(" ")+'</p>':'')+(T==="ml"?'':'<p class="sl-en">'+ay.map(x=>esc(x.en)).join(" ")+'</p>')+(T==="ml"||T==="both"?'<p class="sl-en sl-ml" lang="ml">'+ay.map(x=>esc(x.ml)).join(" ")+'</p>':'')+(long?SA_MORE:"")+rf+'</section>'}
-  const long=(b.en||"").length>460||(b.ar||"").length>520;
+  const e=saExOf(b),ml=(T==="ml"||T==="both")&&e&&e.hml||"",en=ml&&T==="ml"?"":b.en;const long=Math.max((en||"").length,ml.length)>460||(b.ar||"").length>520;
   const aud=k==="rec"&&b.audio?audCtl("a"+slBid+b.audio,'data-src="'+esc(b.audio)+'"'):"";const t=(b.t?esc(b.t):aud?"Listen and repeat":"")+(b.count?' <em>'+b.count+'×</em>':"");
-  const src=(k==="hd"?[b.ref]:b.refs||[]).map(saRef).join("")+(b.src&&k==="rec"?'<span>'+esc(b.src)+'</span>':"")+(b.g?'<span>'+esc(b.g)+'</span>':"");
-  return'<section class="card sa-b'+(long?" cl":"")+'">'+saHead(t,aud)+saAr(esc(b.ar||""))+(b.tl&&P.tl?'<p class="sl-tl">'+esc(b.tl)+'</p>':"")+(b.en?'<p class="sl-en">'+esc(b.en)+'</p>':"")+(long?SA_MORE:"")+(src?'<div class="sa-ref">'+src+'</div>':"")+'</section>'}
+  const src=(k==="hd"?[b.ref]:b.refs||[]).map(saRef).join("")+(b.src&&k==="rec"?'<span>'+esc(b.src)+'</span>':"")+(b.g?'<span>'+esc(b.g)+'</span>':"")+(ml?'<span>Malayalam: HadeethEnc.com</span>':"");
+  return'<section class="card sa-b'+(long?" cl":"")+'">'+saHead(t,aud)+saAr(esc(b.ar||""))+(b.tl&&P.tl?'<p class="sl-tl">'+esc(b.tl)+'</p>':"")+(en?'<p class="sl-en">'+esc(en)+'</p>':"")+(ml?'<p class="sl-en sl-ml" lang="ml">'+esc(ml.trim())+'</p>':"")+(long?SA_MORE:"")+(src?'<div class="sa-ref">'+src+'</div>':"")+saExp(b.x,T)+'</section>'}
+/* explanation from HadeethEnc.com, unchanged and credited as its terms ask */
+const saExOf=b=>b.x&&SLX.p&&(SLX.p.ex||{})[b.x]||null;
+function saExp(id,T){const e=saExOf({x:id});if(!e)return"";const ml=(T==="ml"||T==="both")&&e.ml;const P=(t,l)=>'<p class="sl-en'+(l?' sl-ml" lang="ml':'')+'">'+esc(String(t).trim())+'</p>';
+  return'<details class="sa-ex"><summary>Explanation'+SAI.chev+'</summary>'+(T!=="ml"||!ml?P(e.en):"")+(ml?P(e.ml,1):"")+
+    '<div class="sa-ref"><a href="https://hadeethenc.com/'+(ml?"ml":"en")+'/browse/hadith/'+encodeURIComponent(id)+'" target="_blank" rel="noopener">HadeethEnc.com, hadith '+esc(id)+'</a></div></details>'}
 const SA_MORE='<button class="sa-more" data-act="sa-more">Read all</button>';
 
 function renderLesson(){const id=state.arg;const l=SL.lessons[id];if(l&&l.mod)return renderLessonMod();if(slGate("Lesson"))return;saPrep();
@@ -5251,10 +5261,10 @@ function renderLesson(){const id=state.arg;const l=SL.lessons[id];if(l&&l.mod)re
     if(MH.filter(m=>slContent(id+"__"+m[0])).length>1)school+='<a class="btn sl-wide" href="#compare/'+esc(id)+'">Compare the four schools</a>'}
   if((X||[]).some(b=>b.k==="quiz"))body+='<p class="sa-note">Choose the words that complete each hadith.</p>';
   if(X)body+=X.map(b=>saBlock(b,{id,rec})).join("");
-  if((X||[]).some(b=>b.k==="quran")||slMlMissing||(v.common&&v.common.ml))h+=slTrSeg();
+  if((X||[]).some(b=>b.k==="quran"||(saExOf(b)||{}).ml)||slMlMissing||(v.common&&v.common.ml))h+=slTrSeg();
   if(!av)body+='<div class="sl-na">This lesson is waiting for a scholar\'s review.</div>';
   h+=body+school;
-  if((X||[]).some(b=>b.k!=="quiz"))h+='<p class="sa-note">Quoted word for word.'+esc(wait||" For a ruling, ask a scholar.")+(state.learn.p.tr==="ml"&&X.some(b=>b.en)?" The hadith are in English for now.":"")+'</p>';
+  if((X||[]).some(b=>b.k!=="quiz"))h+='<p class="sa-note">Quoted word for word.'+esc(wait||" For a ruling, ask a scholar.")+(state.learn.p.tr==="ml"&&X.some(b=>b.en&&!(saExOf(b)||{}).ml)?" Some texts are in English only for now.":"")+'</p>';
   if(av){const d=S.done[id];h+='<button class="btn primary sa-next" data-act="sa-next" data-id="'+esc(id)+'">'+(nx?(d?"Next: ":"Done, next: ")+esc(slTitle(nx)):d?"Back to the Academy":"Done")+'</button>';
     h+='<div class="sa-pv">'+(pv?'<a href="#lesson/'+esc(pv.id)+'">← '+esc(slTitle(pv))+'</a>':'<a href="#salah/sec'+n+'">← All lessons</a>')+(d?'<button class="sa-txt" data-act="sl-done" data-id="'+esc(id)+'">Mark as not done</button>':'')+'</div>'}
   saRoot(h,rec?"rec":"");slIcons()}
