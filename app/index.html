@@ -2155,6 +2155,10 @@ body.fx-still .rs-win{opacity:.9}body.fx-still .rs-lx{display:none}@media (prefe
 .rf-under{text-align:center;margin:10px 0 0}.rf-under svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
 .rf-gc>.rf-pv{margin:12px 0 0}.rf-gc a:not(.btn),.rf-pv a{color:var(--rf-txt);font-weight:700}
 .rf-nat{margin:0}
+/* the button to another charity's own website */
+.rf-ext>.rf-bigb{display:flex;align-items:center;justify-content:center;gap:9px}.rf-ext>.rf-bigb svg{flex:none}
+.rf-ext>p{margin:0 0 14px}.rf-ext>.rf-under{margin:8px 0 0}
+.rf-regs{margin:0 0 10px;padding-left:18px}.rf-regs li{margin:4px 0}
 .rf-oth[hidden]{display:none}
 .rf-oth input{font-size:20px!important;font-weight:700;padding:12px 14px!important}
 .rf-curs{margin-bottom:10px}
@@ -8060,6 +8064,8 @@ window.__coach=()=>({st:CO.st,err:CO.err,R:CO.R&&{live:CO.R.live,ended:CO.R.ende
    recorded and a payment server address is set. Card details never touch the app: payment runs on the provider's
    own checkout and a donation counts only after the payment server has confirmed it (signed webhook / API check).
    2026-12-24: made simple (amount and Donate first, two short steps, plain words, moving Relief scene).
+   2026-12-24: while our own donations are closed, the Relief page shows a button to another charity's own website
+   (RL_EXT). Only a plain link: no money, amount, name or account detail passes through the app.
    The old personal Sadaqah notes (settings.charity) are kept untouched and shown read-only at #relief/notes. */
 const RL_CATS=[
   {k:"food",t:"Food & Essential Supplies",d:"Supporting families with food and basic necessities.",
@@ -8088,6 +8094,12 @@ const RL_DEF={mode:"preview",act:{},provider:"",api:"",curs:[],sug:{},min:{},max
   operator:"Al Ihsan Relief is organised and run by the Al Ibada team, the people who build and look after the Al Ibada Islamic app. The team decides which relief projects to support, checks each one before it is published, and keeps a record of every contribution and every expense.",
   legal:"The legal registrations and permissions needed to collect donations are still being confirmed. Until they are verified, donations stay closed and no money can be given through the app.",
   use:"",contact:"",privacy:""};
+/* a separate charity people can give to until Al Ihsan Relief is registered. Shown only while our own donations are
+   closed. Set url to "" to take the button away. Register entries checked on 24 December 2026. */
+const RL_EXT={name:"MATW Project",url:"https://matwproject.org/",
+  regs:[["Australia: MATW International Ltd, ABN 60 610 666 325","https://abr.business.gov.au/ABN/View?id=60610666325"],
+    ["England and Wales: MATW Project, charity number 1201110","https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5206538"]]};
+const rlExt=()=>!rlLive()&&!!RL_EXT.url;
 const RL_LS="alibada.relief",RL_GLS="alibada.reliefg";
 let RL=Object.assign({at:0,cfg:null,projects:{},reports:[],docs:[],sup:[],err:"",all:null},lsGet(RL_LS,{}),{busy:null});
 let rlRole=lsGet("alibada.rrole",null),rlRoleAt=0,rlTry=0;
@@ -8122,6 +8134,7 @@ const RL_IC={
   people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.3c.5-.2 1-.3 1.5-.3 2.8 0 4.5 2.2 4.5 5"/></svg>',
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>',
   coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 15.8c-2.6-1.9-4-3.2-4-4.9a2.1 2.1 0 0 1 4-.9 2.1 2.1 0 0 1 4 .9c0 1.7-1.4 3-4 4.9z"/></svg>',
+  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'};
 function rlStar(x,y,r){let p="";for(let i=0;i<16;i++){const a=Math.PI*i/8,rr=i%2?r*.72:r;p+=(i?"L":"M")+(x+rr*Math.sin(a)).toFixed(1)+" "+(y-rr*Math.cos(a)).toFixed(1)}return p+"Z"}
 const RL_DEFS='<svg class="rf-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="rf-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--rf-art1)"/><stop offset="1" style="stop-color:var(--rf-art2)"/></linearGradient>'+
@@ -8218,6 +8231,12 @@ function rlNoteErr(){return RL.err&&RL.tried?'<p class="note rf-warn" role="stat
 const rlNice=(m,cur)=>rlMoney(m,cur).replace(/([.,])00(?=\D*$)/,"");
 function rlPreviewBar(){if(rlLive())return"";if(NATIVE)return'<p class="note rf-nat">This page is for information. No money is collected in the app.</p>';
   return'<div class="rf-pv" role="note"><span aria-hidden="true">'+RL_IC.lock+'</span><div><b>Donations are not open yet</b><span>You can try the steps. No money is taken.'+(rlMgr()?' <a href="#reliefadmin/open">See what is left to do</a>':'')+'</span></div></div>'}
+/* the card that sends people to the other charity's own website */
+function rlExtCard(){const n=esc(RL_EXT.name);
+  return'<section class="card rf-gc rf-ext"><h2>Help someone in need today</h2><p>Al Ihsan Relief cannot take donations yet. Until it can, you can give to <b>'+n+'</b>, a separate charity, on its own website.</p>'+
+    '<a class="btn primary rf-wide rf-bigb" id="rf-ext" href="'+esc(RL_EXT.url)+'" target="_blank" rel="noopener noreferrer">Donate to '+n+RL_IC.out+'<span class="sr">(opens its website)</span></a>'+
+    '<p class="note rf-under">Opens '+esc(new URL(RL_EXT.url).hostname.replace(/^www\./,""))+'</p>'+
+    '<div class="rf-pv" role="note"><span aria-hidden="true">'+RL_IC.shield+'</span><div><b>Your donation goes to '+n+', not to Al Ibada</b><span>We never receive or handle the money. '+n+' does not run or sponsor this app.</span></div></div></section>'}
 function rlHero(){return'<section class="rf-hero">'+(artOn()?'<div class="rf-sc rf-mv" aria-hidden="true">'+RL_SC+'</div>':'')+'<div class="rf-hero-in"><div class="rf-ar" lang="ar" dir="rtl">الإحسان</div><div class="rf-name">AL IHSAN RELIEF</div>'+
   '<div class="rf-cat">Humanitarian Initiative</div><div class="rf-tag">Compassion in Action.</div></div></section>'}
 /* where you are: 1 Amount, 2 Check, 3 Pay */
@@ -8253,23 +8272,23 @@ function renderRelief(){const a=rlArgs();if(NATIVE&&a[0]==="give"){a[0]="";histo
 
 const RL_PORD=["active","verifying","planned","paused","completed","cancelled"];
 const rlByStatus=L=>L.sort((a,b)=>(rlAccepting(b)-rlAccepting(a))||RL_PORD.indexOf(a.status)-RL_PORD.indexOf(b.status));
-function rlHome(){const C=rlCfg();const live=rlLive();const signed=FB_ON&&!!auth;const R=RL.reports.filter(r=>!r.withdrawn)[0];
+function rlHome(){const C=rlCfg();const live=rlLive();const ext=rlExt();const signed=FB_ON&&!!auth;const R=RL.reports.filter(r=>!r.withdrawn)[0];
   const adm=rlCanAdmin();
   let h=topbar("#home","<b>Al Ihsan Relief</b>",adm?'<a class="lback rf-admb" href="#reliefadmin" aria-label="Relief admin" title="Relief admin">'+RL_IC.gear+'</a>':'')+
-    '<div class="rf-top">'+rlHero()+(NATIVE?'<section class="card rf-gc"><h2>Help someone in need</h2>'+(live?'<p>Donations are made on the Al Ibada website.</p><a class="btn primary rf-wide" href="#relief/give">Donate on the website</a>':rlPreviewBar())+'</section>':rlGiveForm(rlG(""),true))+'</div>';
+    '<div class="rf-top">'+rlHero()+(ext?rlExtCard():NATIVE?'<section class="card rf-gc"><h2>Help someone in need</h2>'+(live?'<p>Donations are made on the Al Ibada website.</p><a class="btn primary rf-wide" href="#relief/give">Donate on the website</a>':rlPreviewBar())+'</section>':rlGiveForm(rlG(""),true))+'</div>';
   h+=rlNoteErr();
   const P=rlByStatus(rlPubPrj().filter(p=>!["completed","cancelled"].includes(p.status)));
   if(P.length)h+='<section class="rf-sec"><div class="rf-sh"><h2>'+(live&&P.some(rlAccepting)?"Projects you can help":"Our projects")+'</h2></div><div class="rf-pgrid">'+P.slice(0,6).map(rlPrjCard).join("")+'</div></section>';
-  h+='<section class="card rf-how"><h2>How it works</h2><ol class="rf-3">'+
+  if(!ext)h+='<section class="card rf-how"><h2>How it works</h2><ol class="rf-3">'+
     '<li><span class="rf-3i">'+RL_IC.coin+'</span><div><b>You choose an amount</b><span>Any amount, one time only.</span></div></li>'+
     '<li><span class="rf-3i">'+RL_IC.shield+'</span><div><b>You pay safely</b><span>On '+(RL_PROV[C.provider]?esc(RL_PROV[C.provider])+"'s":"the payment provider's")+' own page. We never see your card or bank details.</span></div></li>'+
     '<li><span class="rf-3i">'+RL_IC.chart+'</span><div><b>You see where it goes</b><span>We publish what was received and what was spent.</span></div></li></ol></section>';
   h+='<section class="rf-sec"><div class="rf-sh"><h2>What we help with</h2></div><div class="rf-acts">'+RL_CATS.map(rlActCard).join("")+'</div></section>';
-  /* where the money goes */
-  h+='<section class="rf-sec"><div class="rf-sh"><h2>Where the money goes</h2></div><div class="card rf-tr">';
+  /* where the money goes (our own donations only) */
+  if(R||!ext){h+='<section class="rf-sec"><div class="rf-sh"><h2>Where the money goes</h2></div><div class="card rf-tr">';
   if(R){const cur=rlRepCurs(R)[0];h+='<div class="rf-tr-h"><b>'+esc(R.title||"Financial report")+'</b><span class="note">All donations up to '+esc(rlDate(R.to))+'</span></div>'+(cur?rlTiles(R,cur,"all"):'<p class="note">'+RL_NOREP+'</p>')+'<a class="btn rf-wide" href="#relief/reports">See the full report</a>'}
   else h+='<div class="rf-line"><span aria-hidden="true">'+RL_IC.chart+'</span><p>'+RL_NOREP+'</p></div>';
-  h+='</div></section>';
+  h+='</div></section>'}
   if(RL.sup.length)h+='<section class="rf-sec"><div class="rf-sh"><h2>With thanks to our supporters</h2><p>Only names that donors chose to show. Never amounts.</p></div><div class="card"><ul class="rf-sup">'+
     RL.sup.slice(0,24).map(s=>'<li><b>'+(s.anon||!s.name?'<span class="muted">Anonymous supporter</span>':esc(s.name))+'</b><small>'+esc(s.ptitle||"General relief")+' · '+esc(rlDate(s.d))+'</small></li>').join("")+'</ul></div></section>';
   /* questions */
@@ -8277,10 +8296,11 @@ function rlHome(){const C=rlCfg();const live=rlLive();const signed=FB_ON&&!!auth
   h+='<section class="rf-sec"><div class="rf-sh"><h2>Questions</h2></div><div class="card rf-q">'+
     q("What is Al Ihsan Relief?",'<p>Al Ihsan Relief is a humanitarian initiative organised by the Al Ibada team. Through voluntary contributions, we aim to support people and families facing hardship by organising relief activities and providing essential assistance. Every contribution is handled with responsibility, transparency and care.</p>')+
     q("Who runs it?",'<p>'+esc(C.operator)+'</p>'+(C.contact?'<p>Contact: '+esc(C.contact)+'</p>':''))+
-    q(live?"What is its legal status?":"Why are donations not open yet?",'<p>'+esc(C.legal)+'</p>')+
-    q("How is my donation used?",'<p>It goes to the project you choose, or to general relief where the need is greatest. The team records every expense with its receipt, and publishes verified reports here.</p>'+(C.use?'<p>'+esc(C.use)+'</p>':''))+
-    q("Can I stay anonymous?",'<p>Yes. Your name is hidden unless you choose to show it. Amounts are never shown to anyone else. <a href="#relief/privacy">More about your privacy</a></p>')+'</div></section>';
-  h+='<div class="rf-links">'+(NATIVE&&!live?'':'<a class="ftile" href="#relief/mine"><span class="ft-e" aria-hidden="true">🧾</span><span class="ft-b"><b>My donations</b><small>'+(signed?"History and receipts":"Log in to see your history and receipts")+'</small></span></a>')+
+    (ext?q("Who is "+esc(RL_EXT.name)+"?",'<p>'+esc(RL_EXT.name)+' (Muslims Around The World) is a separate charity. It is listed on these official registers:</p><ul class="rf-regs">'+RL_EXT.regs.map(r=>'<li><a href="'+esc(r[1])+'" target="_blank" rel="noopener noreferrer">'+esc(r[0])+'</a></li>').join("")+'</ul><p>It is not part of Al Ibada, and we do not check how it uses donations. For a receipt, a refund or a question about your donation, please contact '+esc(RL_EXT.name)+'.</p>'):'')+
+    q(live?"What is its legal status?":"Why can Al Ihsan Relief not take donations yet?",'<p>'+esc(C.legal)+'</p>')+
+    (ext?'':q("How is my donation used?",'<p>It goes to the project you choose, or to general relief where the need is greatest. The team records every expense with its receipt, and publishes verified reports here.</p>'+(C.use?'<p>'+esc(C.use)+'</p>':'')))+
+    q("Can I stay anonymous?",ext?'<p>'+esc(RL_EXT.name)+' decides what it asks for on its own website, so please read its privacy notice there. Al Ibada does not send it your name, email or anything else about you, and does not know if you give.</p>':'<p>Yes. Your name is hidden unless you choose to show it. Amounts are never shown to anyone else. <a href="#relief/privacy">More about your privacy</a></p>')+'</div></section>';
+  h+='<div class="rf-links">'+(NATIVE&&!live?'':'<a class="ftile" href="#relief/mine"><span class="ft-e" aria-hidden="true">🧾</span><span class="ft-b"><b>My donations</b><small>'+(signed?ext?"Only donations to Al Ihsan Relief":"History and receipts":"Log in to see your history and receipts")+'</small></span></a>')+
     (R?'':'<a class="ftile" href="#relief/reports"><span class="ft-e" aria-hidden="true">📊</span><span class="ft-b"><b>Reports</b><small>Projects and money reports</small></span></a>')+
     (chS().recs.length?'<a class="ftile" href="#relief/notes"><span class="ft-e" aria-hidden="true">📒</span><span class="ft-b"><b>My earlier Sadaqah notes</b><small>'+chS().recs.length+' private notes from the old Charity Manager</small></span></a>':'')+
     (adm?'<a class="ftile" href="#reliefadmin"><span class="ft-e" aria-hidden="true">🛠️</span><span class="ft-b"><b>Relief admin</b><small>Projects, money and reports</small></span></a>':'')+'</div>';
