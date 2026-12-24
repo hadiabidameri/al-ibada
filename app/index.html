@@ -1187,10 +1187,23 @@ body.mid .app{max-width:760px}
 @media (min-width:640px){.dhead[data-sky]{padding-bottom:50px}.k-cl svg{opacity:.28}.k-cl.k2 svg{opacity:.18}.k-cl.k3 svg{opacity:.15}}
 @media (min-width:980px){.dhead[data-sky]{padding-bottom:44px;--ox:calc((100% - 192px)/2);--tx:var(--ox)}.dh-sky .k-town{left:-192px;width:calc(100% + 192px);height:141px}.k-sea2,.k-wave,.k-glint{height:22px}}
 @media (prefers-reduced-motion:reduce){.dh-sky *{animation:none!important}}
-.dsh-t{font-family:var(--f-display);font-size:17px;font-weight:600;margin:18px 2px 10px}
+.dsh-r{display:flex;align-items:center;gap:10px;margin:12px 2px 6px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 8px)}
+.dsh-t{flex:1;min-width:0;font-family:var(--f-display);font-size:17px;font-weight:600;margin:0}
+/* the small arrow that opens the other cards; the area to tap is larger than the circle */
+.dsh-x{position:relative;flex:none;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent}
+.dsh-x::after{content:"";position:absolute;inset:-7px}
+.dsh-x svg{width:20px;height:20px;transform:rotate(90deg);transition:transform .25s}
+.dsh-x[aria-expanded="true"] svg{transform:rotate(-90deg)}
+.dsh-x:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (min-width:640px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
-@media (min-width:980px){.dgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.dgrid[hidden]{display:none}
+.dgrid.more{margin-top:12px}
+.dgrid.more.in>.dcard{animation:dm-in .34s cubic-bezier(.2,.7,.3,1) backwards}
+.dgrid.more.in>.dcard:nth-child(2){animation-delay:.04s}.dgrid.more.in>.dcard:nth-child(3){animation-delay:.08s}.dgrid.more.in>.dcard:nth-child(4){animation-delay:.12s}.dgrid.more.in>.dcard:nth-child(5){animation-delay:.16s}.dgrid.more.in>.dcard:nth-child(6){animation-delay:.2s}
+@keyframes dm-in{from{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.dgrid.more.in>.dcard{animation:none}.dsh-x svg{transition:none}}
+@media (min-width:640px){.dgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.dgrid.more{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:980px){.dgrid,.dgrid.more{gap:16px}.dgrid.more{margin-top:16px}}
 .dcard{position:relative;display:flex;flex-direction:column;gap:4px;min-height:168px;padding:14px 14px 12px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .dcard:active{transform:scale(.98)}
 @media (hover:hover){.dcard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(14,26,46,.06),0 10px 24px rgba(14,26,46,.09)}}
@@ -1293,9 +1306,7 @@ body.mid .app{max-width:760px}
 @keyframes da-pin{0%,55%,100%{transform:translateY(0) scaleY(1)}62%{transform:translateY(0) scaleY(.9)}78%{transform:translateY(-.7em) scaleY(1.03)}92%{transform:translateY(0) scaleY(.95)}}
 .da-ping{opacity:0;animation:da-ping 3.2s ease-out infinite}
 @keyframes da-ping{0%{opacity:.9;transform:scale(.4)}60%,100%{opacity:0;transform:scale(1.6)}}
-/* the last cards fill the row, so there is no hole at the end */
-@media (min-width:640px) and (max-width:979px){.dgrid.arts>.dcard:last-child:nth-child(3n+1){grid-column:span 3}}
-@media (min-width:980px){.dc-art{font-size:11.5px;margin:-14px -14px 9px}.dcard.art{min-height:214px}.dcard.art .dc-go{top:113px;right:12px}.dgrid.arts>.dcard:nth-last-child(-n+2):nth-child(n+9){grid-column:span 2}}
+@media (min-width:980px){.dc-art{font-size:11.5px;margin:-14px -14px 9px}.dcard.art{min-height:214px}.dcard.art .dc-go{top:113px;right:12px}}
 @media (max-width:359px){.dc-art{margin:-12px -11px 7px;font-size:9.2px}.dcard.art{min-height:188px}.dcard.art .dc-go{top:90px;right:5px}}
 /* a soft background behind the dashboard: a star pattern that drifts and small lights that rise */
 .dfx{display:none}
@@ -4983,17 +4994,19 @@ const XI={
   bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
   go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
   ai:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M32 4l7.1 10.8 12.7-2.6-2.6 12.7L60 32l-10.8 7.1 2.6 12.7-12.7-2.6L32 60l-7.1-10.8-12.7 2.6 2.6-12.7L4 32l10.8-7.1-2.6-12.7 12.7 2.6z" stroke-width="2"/><circle cx="32" cy="32" r="12.5" stroke-width="1.4" opacity=".7"/><g stroke-width="1.4" stroke-linecap="round"><path d="M26 28.5l6-3.5 6 3.5v7l-6 3.5-6-3.5z"/><path d="M32 25v-5M38 28.5l4.3-2.5M38 35.5l4.3 2.5M32 39v5M26 35.5l-4.3 2.5M26 28.5l-4.3-2.5"/></g><g fill="currentColor" stroke="none"><circle cx="32" cy="20" r="1.8"/><circle cx="42.3" cy="26" r="1.8"/><circle cx="42.3" cy="38" r="1.8"/><circle cx="32" cy="44" r="1.8"/><circle cx="21.7" cy="38" r="1.8"/><circle cx="21.7" cy="26" r="1.8"/><circle cx="32" cy="32" r="2.4"/></g></svg>'};
+/* the four cards that always show (DASH_TOP) come first; the others open with the small arrow beside "Features" */
 const DASH=[
   {k:"salah",h:"#today",t:"Salah Tracker",d:"Manage daily prayers and worship progress."},
   {k:"quran",h:"#quran",t:"Al Quran",d:"Read, listen and understand the Holy Quran."},
   {k:"dhikr",h:"#dhikr",t:NATIVE?"Dhikr":"Dhikr & Dua",d:NATIVE?"Daily remembrance with a Tasbih counter.":"Daily remembrance, supplications and Tasbih."},
+  {k:"cal",h:"#calendar",t:"Islamic Calendar",d:"Explore Hijri dates and important Islamic occasions."},
   {k:"learn",h:"#learn",t:"Learn Islam",d:"Explore Islamic knowledge and educational resources."},
   {k:"lib",h:"#library",t:"Library",d:"Islamic books, Hadith and Tafsir in many languages."},
-  {k:"cal",h:"#calendar",t:"Islamic Calendar",d:"Explore Hijri dates and important Islamic occasions."},
   {k:"fast",h:"#fasting",t:"Fasting",d:"Sunnah fasting dates and your fasting tracker."},
   {k:"zakat",h:"#zakat",t:"Zakat Calculator",d:"Calculate and manage personal Zakat."},
   {k:"relief",h:"#relief",t:"Relief",d:"Together, we can make a difference."},
   {k:"find",h:"#find",t:"Find",d:"Qibla direction and nearby mosques."}];
+const DASH_TOP=4;let dashMore=false;/* open or closed is kept until the app is closed, so Back from a page finds the cards as they were */
 
 /* ---------- Hijri calendar helpers (Intl calendars; user method + day adjustment) ---------- */
 const HM=["Muharram","Safar","Rabi' al-Awwal","Rabi' al-Thani","Jumada al-Ula","Jumada al-Akhirah","Rajab","Sha'ban","Ramadan","Shawwal","Dhu al-Qa'dah","Dhu al-Hijjah"];
@@ -5093,9 +5106,14 @@ function renderDash(){const art=artOn();document.body.classList.toggle("fx-still
     '<div class="dh-body"><div class="dh-hh"><div class="dh-hi">'+(hr<12?"Good morning":hr<17?"Good afternoon":"Good evening")+(signed?", "+esc(myName()):"")+'</div>'+
     '<div class="dh-dates"><span class="dl">'+esc(t.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+'</span><span class="ds">'+esc(t.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}))+'</span><span class="dh-h">'+esc(hStr(t))+' · <span dir="rtl" lang="ar">'+esc(hStr(t,true))+'</span></span></div></div>'+
     (np?dhMain(np,tk):'')+'</div></div>';
-  h+=rpNudge()+pnNudge()+'<h2 class="dsh-t'+(art?' art':'')+'">Features</h2>'+(art?DDEFS:'')+'<div class="dgrid'+(art?' arts'+(artMoves()?'':' still'):'')+'">'+DASH.map(c=>'<a class="dcard dc-'+c.k+(art?' art':'')+'" href="'+c.h+'">'+(art?cardArt(c.k):'<span class="dc-ic">'+XI[c.k]+'</span>')+'<b>'+c.t+'</b><span class="dc-d">'+c.d+'</span>'+
-    (meta[c.k]?'<small class="dc-m">'+esc(meta[c.k])+'</small>':'')+'<span class="dc-go" aria-hidden="true">'+XI.go+'</span></a>').join("")+'</div>'+gaChip();
+  const card=c=>'<a class="dcard dc-'+c.k+(art?' art':'')+'" href="'+c.h+'">'+(art?cardArt(c.k):'<span class="dc-ic">'+XI[c.k]+'</span>')+'<b>'+c.t+'</b><span class="dc-d">'+c.d+'</span>'+
+    (meta[c.k]?'<small class="dc-m">'+esc(meta[c.k])+'</small>':'')+'<span class="dc-go" aria-hidden="true">'+XI.go+'</span></a>',gc='dgrid'+(art?' arts'+(artMoves()?'':' still'):'');
+  h+=rpNudge()+pnNudge()+'<div class="dsh-r"><h2 class="dsh-t'+(art?' art':'')+'">Features</h2><button class="dsh-x" data-act="dash-more" aria-controls="dash-more" aria-expanded="'+dashMore+'" aria-label="More features">'+XI.go+'</button></div>'+(art?DDEFS:'')+
+    '<div class="'+gc+'">'+DASH.slice(0,DASH_TOP).map(card).join("")+'</div><div class="'+gc+' more" id="dash-more"'+(dashMore?'':' hidden')+'>'+DASH.slice(DASH_TOP).map(card).join("")+'</div>'+gaChip();
   $("#view").innerHTML='<div class="dash">'+h+'</div>';dashWatch()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act='dash-more']");if(!b)return;const m=$("#dash-more");dashMore=!dashMore;b.setAttribute("aria-expanded",dashMore);m.hidden=!dashMore;m.classList.toggle("in",dashMore);
+  /* on a phone the other cards open below the edge of the screen: bring them into view */
+  if(dashMore&&m.getBoundingClientRect().top>innerHeight-220)b.parentNode.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
 
 /* ---------- shared page pieces ---------- */
 function fpHead(back,title,sub,ic){return topbar(back,'<b>'+title+'</b>')+(sub?'<div class="fp-intro"><span class="fp-ic dc-'+ic+'"><span class="dc-ic">'+XI[ic]+'</span></span><p>'+sub+'</p></div>':'')}
