@@ -826,6 +826,50 @@ html.mus-lock .ltop{top:0}
 .sa .sl-staff{margin:0;width:100%;box-sizing:border-box}
 @media (max-width:340px){.sa .sl-qo{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.sa-chev{transition:none}}
+/* Adhkar and duas */
+.ad>.fp-intro{margin-bottom:0}
+.ad [hidden]{display:none}
+#ad-hub,#ad-res{display:flex;flex-direction:column;gap:12px}
+#ad-res:empty{display:none}
+.ad #ad-hub>*{margin:0}
+.ad-e{flex:none;width:30px;font-size:21px;line-height:1;text-align:center}
+.ad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:600px){.ad-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ad-grid a{display:flex;align-items:center;gap:8px;min-height:58px;padding:8px 12px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
+.ad-grid b{min-width:0;font-size:14.5px;font-weight:600;line-height:1.3}
+.ad-bar{display:flex;gap:10px;align-items:stretch}
+.ad-bar .lseg{flex:1;min-width:0}
+.ad-tg{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:0 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ad-tg.on{color:var(--ink);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--surface))}
+.ad-c{scroll-margin-top:64px}
+.sa-b.ad-c .sl-ar{font-size:26px;line-height:2.05}
+.sa-b.ad-c.cl>.sl-ar{display:block;overflow:visible;-webkit-line-clamp:none}
+.sa-b.ad-c.cl>.sl-en:not(.sl-ml){display:block;overflow:visible;-webkit-line-clamp:none}
+.ad-c .sl-actl{display:flex;gap:6px;flex:none}
+.sa .ad-fav{width:40px;height:40px}
+.sa .ad-fav svg{width:21px;height:21px}
+.ad-fav.on{color:var(--gold)}.ad-fav.on path{fill:currentColor}
+.ad-qh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.ad-qh b{font-size:14.5px;font-weight:600;color:var(--muted)}
+.ad-cnt{position:relative;overflow:hidden;display:block;width:100%;min-height:50px;margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--chip);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ad-cnt::before{content:"";position:absolute;inset:0;width:var(--p);background:color-mix(in srgb,var(--gold) 38%,transparent);transition:width .18s ease-out}
+.ad-cnt>span{position:relative;display:flex;align-items:center;justify-content:center;gap:7px}
+.ad-cnt b{font-size:19px}
+.ad-cnt svg{width:18px;height:18px}
+.ad-cnt:active{transform:scale(.985)}
+.ad-cnt.ok{background:none;color:var(--l-read);border-color:color-mix(in srgb,var(--l-read) 45%,var(--line));cursor:default}
+.ad-cnt.ok::before{display:none}
+.ad-c .sa-ref span{flex-basis:auto}
+.ad-c .sa-ex h3{margin:6px 0 2px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--muted)}
+.ad-lk{display:flex;align-items:center;min-height:40px;margin-bottom:-8px;text-decoration:none;padding-top:4px}
+.ad-pr .sl-ar{line-height:2.3}
+.ad-w{font:inherit;line-height:1.5;border:0;border-radius:8px;padding:0 5px;margin:0;background:var(--chip);color:inherit;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--gold) 70%,transparent);cursor:pointer}
+.ad-w>span{visibility:hidden}
+.ad-w.on{background:color-mix(in srgb,var(--gold) 18%,transparent);box-shadow:none;cursor:auto}
+.ad-hint{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.ad-act{display:flex;gap:10px}.ad-act .btn{flex:1}
+.ad .sa-foot{flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.ad-cnt::before{transition:none}}
 /* admin */
 .sl-who{font-size:13px;color:var(--muted);margin:0 0 10px}
 .sl-adt{margin:0 0 12px;overflow-x:auto}
@@ -4156,7 +4200,7 @@ let tkFrom="";
 function render(){logRev++;setTimeout(maybeCelebrateWeek,600);applyLook();
   const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar","achievements","trophies","medal","league","medaladmin","users","deleteaccount","reports"].includes(T)?"profile":["today","excused","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","relief","reliefadmin","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin","getapp"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
   document.body.classList.toggle("no-band",T!=="today");document.body.classList.toggle("on-dash",T==="home");document.body.classList.toggle("on-relief",T==="relief"||T==="reliefadmin");document.body.classList.toggle("wide",T==="home"||T==="summary"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["excused","alquran","dhikr","calendar","fasting","zakat","charity","relief","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin","achievements","trophies","medal","league","medaladmin","users","reports"].includes(T));renderBand();
-  if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin"].includes(T))slStop();if(T!=="qibla")compStop();if(T!=="lread")rdClose();if(T!=="tafsir"&&T!=="qtopic"&&typeof tfIO!=="undefined"&&tfIO){tfIO.disconnect();tfIO=null}if(T!=="arabic")try{arA.pause()}catch{}
+  if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin","dhikr"].includes(T))slStop();if(T!=="qibla")compStop();if(T!=="lread")rdClose();if(T!=="tafsir"&&T!=="qtopic"&&typeof tfIO!=="undefined"&&tfIO){tfIO.disconnect();tfIO=null}if(T!=="arabic")try{arA.pause()}catch{}
   if(T==="summary")renderSummary();else if(T==="settings")renderPrefs();else if(T==="qada")renderQada(state.qAnim);else if(T==="profile")renderProfile();else if(T==="account")renderAccount();
   else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else if(T==="learn")renderLearnHub();else if(LXR[T])LXR[T]();else if(LBR[T])LBR[T]();else if(T==="home")renderDash();else if(T==="ai")renderAI();else if(T==="alquran")renderAlQuran();else if(T==="dhikr")renderDhikr();else if(T==="tasbih")renderTasbih();else if(T==="calendar")renderCalendar();else if(T==="fasting")renderFasting();else if(T==="zakat")renderZakat();else if(T==="quran")renderQuran();else if(T==="read")renderReader();else if(T==="salah")renderSalah();else if(T==="lesson")renderLesson();else if(T==="practice")renderPractice();else if(T==="compare")renderCompare();else if(T==="madhhab")renderMadhhab();else if(T==="admin")renderAdmin();else if(T==="avatar")renderAvatar();else if(T==="knowledge")renderLearnSoon(T);else{renderToday();if(tkFrom!=="today")tkOpen()}tkFrom=T;state.qAnim=false;updateDots();
   renderLayer()}
@@ -4451,7 +4495,7 @@ function renderLearn(){const L=state.learn;const read=totalRead();const sDone=Ar
   const card=(href,cls,ic,t,d,meta,badge)=>'<a class="lsec '+cls+'" href="'+href+'"><span class="lsec-ic">'+ic+'</span><span class="lsec-b">'+(badge?'<em class="lsoon">'+badge+'</em>':'')+'<b>'+t+'</b><span>'+d+'</span><small>'+meta+'</small></span></a>';
   h+='<div class="lsecs">'+card("#quran","q",IC.quran,"Quran","Read, listen, understand and memorise the complete Quran.","114 Surahs · Audio · Translation · Bookmarks · Juz'")+
     card("#salah","s",IC.salah,"Salah Academy","Learn to pray step by step, from the Quran and hadith.","Wudu · Prayer · Recitations · Quizzes")+
-    card("#knowledge","k",IC.know,"Islamic Knowledge","Daily Duas, Adhkar, short Surahs and Islamic teachings.","Daily learning · Memorisation · Good habits","Coming soon")+'</div>';
+    card("#knowledge","k",IC.know,"Islamic Knowledge","Short Surahs and Islamic teachings.","Daily learning · Memorisation · Good habits","Coming soon")+'</div>';
   const pq=Math.floor(read*1000/QTOTAL)/10;
   h+='<div class="card"><h2>My learning progress</h2><div class="lprog"><div class="lring" style="--p:'+Math.min(100,pq)+'"><b class="num">'+pq+'%</b><small>of the Quran</small></div>'+
     '<div class="lstats"><div><b class="num">'+read.toLocaleString()+'</b><span>ayahs read</span></div><div><b class="num">'+sDone+'<small>/114</small></b><span>surahs completed</span></div>'+
@@ -4465,9 +4509,9 @@ function histBars(){const h=state.learn.hist;const days=Array.from({length:14},(
   return days.map((d,i)=>'<div title="'+esc(d.toLocaleDateString(undefined,{day:"numeric",month:"short"}))+': '+vals[i]+'"><i style="height:'+(vals[i]?Math.max(8,vals[i]*100/mx):3)+'%"'+(vals[i]?' class="on"':'')+'></i><span>'+(i%2?"":d.getDate())+'</span></div>').join("")}
 function renderLearnSoon(kind){const S=kind==="salah";
   const items=S?["Wudu (ablution) step by step","Prayer preparation, Takbiratul Ihram, Qiyam, Ruku, Sujud, Jalsah, Tashahhud, Durood Ibrahim, Salam","Guides for 2, 3 and 4 rakat prayers","Arabic, transliteration, English and Malayalam meaning, with audio","Common mistakes during Salah","Lesson progress that continues where you stopped"]:
-    ["Daily Duas by occasion, with references","Morning & evening Adhkar with a Tasbeeh counter","Short Surahs memorisation centre","Islamic teachings by level","Daily habits tracker","99 Names of Allah"];
+    ["Short Surahs memorisation centre","Islamic teachings by level","Daily habits tracker","99 Names of Allah"];
   $("#view").innerHTML='<div class="learn">'+topbar("#learn",S?"Salah Academy":"Islamic Knowledge")+'<div class="card lsoonc"><div class="lsec-ic '+(S?"s":"k")+'" style="margin:0 auto 12px">'+(S?IC.salah:IC.know)+'</div>'+
-    '<h2 style="text-align:center">Being prepared</h2><p class="note" style="text-align:center;margin-top:0">This section is being built from verified sources only: Quran text from the Quran library and Duas and Adhkar with their Hadith references. Nothing is written by AI.</p>'+
+    '<h2 style="text-align:center">Being prepared</h2><p class="note" style="text-align:center;margin-top:0">This section is being built from verified sources only: Quran text from the Quran library and hadith with their references. Nothing is written by AI. The adhkar and duas are ready under <a href="#dhikr">Dhikr &amp; Dua</a>.</p>'+
     '<ul class="lsoonl">'+items.map(x=>'<li>'+x+'</li>').join("")+'</ul><a class="btn primary" style="display:block;text-align:center;margin-top:12px" href="#quran">Read the Quran meanwhile</a></div></div>'}
 
 /* ---------- Quran index: Surah / Juz' / Saved ---------- */
@@ -5472,7 +5516,7 @@ const XI={
 const DASH=[
   {k:"salah",h:"#today",t:"Salah Tracker",d:"Manage daily prayers and worship progress."},
   {k:"quran",h:"#quran",t:"Al Quran",d:"Read, listen and understand the Holy Quran."},
-  {k:"dhikr",h:"#dhikr",t:NATIVE?"Dhikr":"Dhikr & Dua",d:NATIVE?"Daily remembrance with a Tasbih counter.":"Daily remembrance, supplications and Tasbih."},
+  {k:"dhikr",h:"#dhikr",t:"Dhikr & Dua",d:"Morning and evening adhkar, duas and Tasbih."},
   {k:"cal",h:"#calendar",t:"Islamic Calendar",d:"Explore Hijri dates and important Islamic occasions."},
   {k:"learn",h:"#learn",t:"Learn Islam",d:"Explore Islamic knowledge and educational resources."},
   {k:"lib",h:"#library",t:"Library",d:"Islamic books, Hadith and Tafsir in many languages."},
@@ -5657,7 +5701,7 @@ function renderAlQuran(){const L=state.learn;const read=totalRead();const pq=Mat
 function renderLearnIslam(){const read=totalRead();const pq=Math.floor(read*1000/QTOTAL)/10;let sp=null;try{if(SL&&SL.lessons&&Object.keys(SL.lessons).length)sp=slProg()}catch{}
   let h=fpHead("#home","Learn Islam","Explore Islamic knowledge and educational resources. Everything here comes from verified sources with references.","learn");
   h+=fGroup("Learn",[{e:"🕌",t:"Salah Academy",d:"Learn to pray step by step, by Madhhab",h:"#salah"},{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#quran"},
-    {e:"🤲",t:"Dua memorisation",d:"Learn duas with audio and repetition",soon:1},{e:"📜",t:"Hadith learning",d:"Short hadith with references",soon:1},
+    {e:"🤲",t:"Dua memorisation",d:"Learn duas by heart, step by step",h:"#dhikr/learn"},{e:"📜",t:"Hadith learning",d:"Short hadith with references",soon:1},
     {e:"💡",t:"Islamic knowledge",d:"Teachings, good habits, 99 Names",h:"#knowledge"}],"Sections marked coming soon are being prepared from verified sources only. Nothing is written by AI.");
   h+='<div class="card"><h2>Learning progress</h2><div class="lpro2"><div><b class="num">'+pq+'%</b><span>of the Quran read</span></div><div><b class="num">'+(sp?sp.d+'<small>/'+sp.n+'</small>':'–')+'</b><span>Salah lessons done</span></div></div>'+
     (sp?'':'<p class="note" style="margin:8px 0 0">Open the Salah Academy once to load your lesson progress.</p>')+'</div>';
@@ -5679,14 +5723,6 @@ const tbAll=()=>TB_PRE.concat(tbS().custom);
 const tbGet=id=>tbAll().find(x=>x.id===id)||TB_PRE[0];
 function tbDayTotal(k){const d=((state.settings.tasbih||{}).log||{})[k]||{};let n=0;for(const i in d)n+=+d[i]||0;return n}
 let tbUndo=[];
-function renderDhikr(){const tk=keyOf(today0());const T=tbS();let mon=0;const pre=tk.slice(0,7);for(const k in T.log)if(k.startsWith(pre))mon+=tbDayTotal(k);
-  let h=fpHead("#home",NATIVE?"Dhikr":"Dhikr &amp; Dua",NATIVE?"Daily remembrance with a Tasbih counter and your own dhikr.":"Daily remembrance, supplications and Tasbih.","dhikr");
-  h+=fGroup("Digital Tasbih",[{e:"📿",t:"Tasbih counter",d:"Today "+tbDayTotal(tk).toLocaleString()+" · this month "+mon.toLocaleString(),h:"#tasbih"},{e:"🗂️",t:"My dhikr & collections",d:T.custom.length+" custom dhikr · "+T.cols.length+" collection"+(T.cols.length===1?"":"s"),h:"#tasbih/mine"}]);
-  h+=fGroup("Adhkar",[{e:"🌅",t:"Morning Adhkar",d:"Arabic, transliteration, meaning, audio",soon:1},{e:"🌇",t:"Evening Adhkar",d:"Arabic, transliteration, meaning, audio",soon:1},{e:"🕌",t:"After Salah Adhkar",d:"Remembrance after the obligatory prayer",soon:1}],
-    "The Adhkar will be taken from Hisn al-Muslim with each hadith reference, repetition count and audio. Malayalam meanings will be added only from a reviewed translation.");
-  h+=fGroup("Duas",[{e:"🤲",t:"Daily Duas",d:"Duas for daily occasions, with references",soon:1},{e:"⭐",t:"Favourite Duas",d:"Duas you save",soon:1},{e:"🧠",t:"Memorisation",d:"Learn duas by heart",soon:1},{e:"🔊",t:"Audio pronunciation",d:"Hear each dua",soon:1}]);
-  h+=fGroup("Reminders",[{e:"⏰",t:"Personal reminders",d:"Reminders for your daily dhikr",soon:1}]);
-  $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
 function renderTasbih(){const T=tbS();if(state.arg==="mine")return renderTbMine();const tk=keyOf(today0());const cur=tbGet(T.cur);
   const run=T.run&&T.cols.find(c=>c.id===T.run.c);const step=run?run.it[T.run.i]:null;const tgt=step?+step[1]:+T.tgt||0;
   let h=topbar("#dhikr","<b>Tasbih</b>",'<a class="lico" href="#tasbih/mine" aria-label="My dhikr and collections">🗂️</a>');
@@ -5724,6 +5760,155 @@ function tbTap(){const T=tbS();const tk=keyOf(today0());tbUndo.push([T.cur,T.n,T
     else toast("Target of "+tgt+" reached")}
   else{try{navigator.vibrate&&navigator.vibrate(8)}catch{}}
   xSave();renderTasbih()}
+
+/* ---------- Adhkar and duas (2026-12-25) ----------
+   seed/adhkar.json holds every dhikr and dua word for word from the Quran or a hadith, with its reference, grade, meaning,
+   recording and, where there is one, the explanation from HadeethEnc.com (built and checked by script against the hadith texts).
+   Quran passages are loaded from the Quran library. settings.adh keeps favourites, the learning list and today's counts. */
+const AD_URL=(NATIVE?"https://hadiabidameri.github.io/al-ibada/":"../")+"seed/adhkar.json",AD_AUD=(NATIVE?"https://hadiabidameri.github.io/al-ibada/":"../")+"audio/hisn/";
+const AD_LS="alibada.adhkar";let AD=lsGet(AD_LS,null)||{at:0,p:null},adBusy=false;
+const AD_DAY=["morning","evening","salah","sleep"];
+const AD_E={morning:"🌅",evening:"🌇",salah:"🕌",sleep:"🌙",wake:"☀️",home:"🏠",wudu:"💧",mosque:"📢",prayer:"🧎",food:"🍽️",fasting:"🌒",travel:"🧭",worry:"🌿",ill:"🩹",loss:"🤍",people:"🤝",family:"👪",rain:"🌧️",general:"🤲",praise:"✨",hajj:"🕋",quran:"📖"};
+const AD_EASY=["b-amut","w-ahyana","a-in2","a-out","t-in","h-out1","s-dhikrika","f-after1"];
+const AD_HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>';
+const AD_STEPS=["Read","Some words","First words","By heart"];
+async function adLoad(){if(adBusy||Date.now()-AD.at<5*60e3)return;adBusy=true;let ch=false;
+  try{const r=await fetch(AD_URL);if(!r.ok)throw new Error("HTTP "+r.status);const p=await r.json();if(!p||!p.items)throw new Error("empty");ch=JSON.stringify(p)!==JSON.stringify(AD.p);AD={at:Date.now(),p};if(ch)lsSet(AD_LS,AD)}
+  catch{ch=!AD.p;AD.at=Date.now()-4.5*60e3}
+  adBusy=false;if(ch){adIx=null;if(state.tab==="dhikr"&&document.activeElement?.id!=="f-adq")slRerender()}}
+function adS(){const s=state.settings;let A=s.adh;if(!A||typeof A!=="object")A=s.adh={};for(const k of["fav","mem"])if(!A[k]||typeof A[k]!=="object")A[k]={};
+  const d=keyOf(today0());if(!A.c||A.c.d!==d)A.c={d,s:{}};if(!A.c.s)A.c.s={};return A}
+const adIt=id=>AD.p&&AD.p.items[id]||null;
+const adSet=k=>AD.p&&AD.p.sets.find(s=>s.k===k)||null;
+/* the prayer whose time it is now: the adhkar after Salah start again with every prayer */
+const adNow=()=>({fajr:"isha",dhuhr:"fajr",asr:"dhuhr",maghrib:"asr",isha:"maghrib"})[(nextPrayer()||{p:{}}).p.k]||"fajr";
+const adKey=k=>k==="salah"?"salah."+adNow():k;
+const adCnt=(k,id)=>+((adS().c.s[adKey(k)]||{})[id])||0;
+const adDone=k=>{const s=adSet(k);return s?s.i.filter(i=>adCnt(k,i)>=(adIt(i).n||1)).length:0};
+const adHref=k=>"#dhikr/"+k;
+const adSay=k=>k==="salah"?"After "+pAt(keyOf(today0()),adNow()).n:adSet(k).t;
+function adGo(h){location.hash=h}
+
+function renderDhikr(){const a=state.arg||"";if(state.adPrev!==a){state.adPrev=a;slStop()}adLoad();
+  if(a==="fav")return renderAdFav();if(a==="learn")return renderAdLearn();if(a.startsWith("m."))return renderAdPractice(a.slice(2));if(a.startsWith("d."))return renderAdOne(a.slice(2));if(a)return renderAdSet(a);
+  const tk=keyOf(today0()),T=tbS(),A=adS();let h=fpHead("#home","Dhikr &amp; Dua","Morning and evening adhkar, duas for every occasion and your Tasbih.","dhikr");
+  if(!AD.p)h+=adWait();
+  else{const cur=adNow(),c={fajr:["morning","salah"],dhuhr:["salah"],asr:["evening","salah"],maghrib:["evening","salah"],isha:["sleep","salah"]}[cur],k=c.find(x=>adDone(x)<adSet(x).i.length)||c[0],s=adSet(k),dn=adDone(k),n=s.i.length;
+    h+='<a class="sa-hero" href="'+adHref(k)+'">'+SAI.arch+'<div class="sa-ht"><small>For this time</small><b>'+esc(adSay(k))+'</b><span>'+(dn>=n?"Done, may Allah accept it":dn?dn+" of "+n+" done":n+" adhkar")+'</span>'+pbar(Math.round(dn*100/n))+'</div><span class="sa-go">'+IC.play+'</span></a>'+
+    '<div class="lsearch">'+IC.search+'<input id="f-adq" type="search" placeholder="Search: travel, sleep, debt, forgive…" value="'+esc(state.adQ||"")+'" autocomplete="off" enterkeyhint="search" aria-label="Search duas"></div><div id="ad-res">'+adResults()+'</div>'}
+  h+='<div id="ad-hub"'+(state.adQ&&AD.p?" hidden":"")+'>'+(AD.p?adHub():"")+
+    '<h2 class="sa-sub">My lists and Tasbih</h2><div class="sa-links ad-links"><a href="#dhikr/fav"><b>Favourites</b><small>'+adN(Object.keys(A.fav).length,"dua","No duas yet")+'</small></a><a href="#dhikr/learn"><b>Learn by heart</b><small>'+adN(Object.keys(A.mem).length,"dua","Choose a dua")+'</small></a>'+
+    '<a href="#tasbih"><b>Tasbih counter</b><small>Today '+tbDayTotal(tk).toLocaleString()+'</small></a><a href="#tasbih/mine"><b>My dhikr</b><small>'+(T.custom.length?T.custom.length+" of my own":"Add your own")+'</small></a></div></div>';
+  h+='<p class="sa-note">Every dhikr and dua is quoted word for word from the Quran or a hadith, with its reference and grade. Meanings: Hisn al-Muslim, HadeethEnc.com and sunnah.com. Recordings: Hisn al-Muslim. No scholar has reviewed this selection yet. For your own situation, ask a scholar.</p>';
+  saRoot(h,"ad")}
+const adN=(n,w,z)=>n?n+" "+w+(n>1?"s":""):z;
+const adWait=()=>'<div class="card"><p class="sl-p" style="margin:0">'+(adBusy?"Loading the duas…":"The duas couldn't be loaded. Check your internet connection and open this page again.")+'</p></div>';
+function adHub(){const S=AD.p.sets,row=s=>{const day=AD_DAY.includes(s.k),n=s.i.length,dn=day?adDone(s.k):0;
+    return'<a class="sa-r" href="'+adHref(s.k)+'"><span class="ad-e" aria-hidden="true">'+(AD_E[s.k]||"🤲")+'</span><b>'+esc(s.t)+'</b>'+(day&&dn===n?'<span class="sa-okt" aria-label="Done">'+IC.check+'</span>':'<span class="sa-n">'+(dn?dn+" of "+n:n)+'</span>')+SAI.chev+'</a>'};
+  const every=S.filter(s=>AD_DAY.includes(s.k)||s.k==="wake"),rest=S.filter(s=>!every.includes(s));
+  return'<h2 class="sa-sub">Every day</h2><div class="sa-list">'+every.map(row).join("")+'</div><h2 class="sa-sub">Duas for every occasion</h2><div class="ad-grid">'+
+    rest.map(s=>'<a href="'+adHref(s.k)+'"><span class="ad-e" aria-hidden="true">'+(AD_E[s.k]||"🤲")+'</span><b>'+esc(s.t)+'</b></a>').join("")+'</div>'}
+
+/* search in the titles, the meaning, the pronunciation and the Arabic */
+let adIx=null;
+const adNorm=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u0640\u02be\u02bf'’‘`-]/g,"").toLowerCase().replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^a-z0-9\u0621-\u064a]+/g," ").trim();
+function adIndex(){if(adIx)return adIx;const seen={};AD.p.sets.forEach(s=>s.i.forEach(i=>{const o=adIt(i);(seen[i]=seen[i]||{id:i,o,s:s,t:"",x:""}).t+=" "+adNorm(o.t+" "+s.t+" "+s.d)}));
+  return adIx=Object.values(seen).map(e=>{e.x=e.t+" "+adNorm(e.o.en)+" "+adNorm(e.o.tl)+" "+adNorm(e.o.ar);return e})}
+function adResults(){const q=adNorm(state.adQ);if(!q||!AD.p)return"";const w=q.split(" "),R=[];
+  for(const e of adIndex()){if(!w.every(x=>e.x.includes(x)))continue;R.push([w.filter(x=>(" "+e.t).includes(" "+x)).length,e])}
+  R.sort((a,b)=>b[0]-a[0]);return R.length?'<div class="sa-list">'+R.slice(0,30).map(([,e])=>adRow(e.id,e.s.t)).join("")+'</div>':'<div class="card"><p class="sl-p" style="margin:0">Nothing found. Try one word, for example “travel” or “rain”.</p></div>'}
+const adRow=(id,sub,end)=>'<a class="sa-r" href="#dhikr/d.'+esc(id)+'"><b>'+esc(adIt(id).t)+(sub?'<br><small class="muted">'+esc(sub)+'</small>':'')+'</b>'+(end||"")+SAI.chev+'</a>';
+
+/* one page of adhkar or duas */
+const adBar=()=>'<div class="ad-bar">'+slTrSeg().replaceAll('data-act="sl-tr"','data-act="x-ad-tr"')+'<button class="ad-tg'+(state.learn.p.tl?" on":"")+'" data-act="x-ad-tl" aria-pressed="'+!!state.learn.p.tl+'">Pronunciation</button></div>';
+const adHasMl=i=>{const o=adIt(i);return o.q||o.he&&AD.p.he[o.he]&&AD.p.he[o.he].ml};
+const adMlNote=ids=>{if((state.learn.p.tr||"en")==="en")return"";const no=ids.some(i=>!adHasMl(i)),hd=ids.some(i=>adHasMl(i)&&!adIt(i).q);return no||hd?'<p class="sa-note ad-mln">'+[hd?"The Malayalam text is the whole hadith, from HadeethEnc.com.":"",no?(ids.length>1?"Some meanings are":"This meaning is")+" in English only for now.":""].filter(Boolean).join(" ")+'</p>':""};
+function renderAdSet(k){const s=adSet(k);if(!s){if(AD.p){adGo("#dhikr");return}saRoot(topbar("#dhikr","Dhikr &amp; Dua")+adWait(),"ad");return}
+  const day=AD_DAY.includes(k),n=s.i.length,dn=day?adDone(k):0;
+  saRoot(topbar("#dhikr","Dhikr &amp; Dua")+'<div class="sa-h"><h1>'+esc(s.t)+'</h1><small id="ad-dn">'+(day?adHead(k,dn,n):esc(s.d))+'</small>'+(day?'<div id="ad-pb">'+pbar(Math.round(dn*100/n))+'</div>':"")+'</div>'+adBar()+adMlNote(s.i)+s.i.map(i=>adCard(i,day?k:"")).join("")+
+    (day?'<div class="sa-foot"><button class="sa-txt" data-act="x-ad-reset" data-v="'+k+'">Start again</button></div>':""),"ad")}
+const adHead=(k,dn,n)=>(k==="salah"?adSay(k)+" · ":"")+(dn>=n?"All "+n+" done":dn+" of "+n+" done");
+function renderAdOne(id){const o=adIt(id);if(!o){saRoot(topbar("#dhikr","Dhikr &amp; Dua")+adWait(),"ad");return}
+  const s=AD.p.sets.filter(x=>x.i.includes(id));saRoot(topbar("#dhikr","Dhikr &amp; Dua")+adBar()+adMlNote([id])+adCard(id,"")+'<div class="sa-list">'+s.map(x=>'<a class="sa-r" href="'+adHref(x.k)+'"><span class="ad-e" aria-hidden="true">'+(AD_E[x.k]||"🤲")+'</span><b>'+esc(x.t)+'</b>'+SAI.chev+'</a>').join("")+'</div>',"ad")}
+function renderAdFav(){const A=adS(),ids=Object.keys(A.fav).filter(adIt).sort((a,b)=>A.fav[b]-A.fav[a]);
+  saRoot(topbar("#dhikr","Dhikr &amp; Dua")+'<div class="sa-h"><h1>Favourites</h1></div>'+(!AD.p?adWait():ids.length?adBar()+adMlNote(ids)+ids.map(i=>adCard(i,"")).join(""):'<div class="card"><p class="sl-p" style="margin:0">Tap the heart on any dua to keep it here.</p></div>'),"ad")}
+
+const adPlay=(key,attr)=>'<button class="lico sm sl-play" data-act="sl-play" data-key="'+esc(key)+'" '+attr+' aria-label="Play">'+IC.play+'</button>';
+function adQuran(q){const[s,a1,a2]=q,m=qMem.get("s"+s);return m?m.filter(x=>x.a>=a1&&x.a<=a2):saQ.get(s+":"+a1+":"+a2)}
+function adQ(q,id,many){const[s,a1,a2]=q,T=state.learn.p.tr||"en",info=sInfo(s),ay=adQuran(q);
+  const nm=esc(info.en)+" "+s+":"+a1+(a2>a1?"–"+a2:"");let h=many?'<div class="ad-qh"><b>'+esc(info.en)+'</b>'+adPlay("q"+s+":"+a1+":"+a2,'data-q="'+s+":"+a1+":"+a2+'"')+'</div>':"";
+  if(!ay){saAyat(s,a1,a2).then(()=>{const el=document.getElementById("ad-"+id);if(el&&adIt(id).q.every(adQuran)){const op=[...el.querySelectorAll("details")].some(d=>d.open);el.outerHTML=adCard(id,el.dataset.k||"");const n=document.getElementById("ad-"+id);if(op&&n)n.querySelectorAll("details").forEach(d=>d.open=true);slIcons()}})
+      .catch(()=>{const el=document.getElementById("ad-"+id);if(el)el.querySelectorAll(".sl-load").forEach(x=>x.textContent="Couldn't load the Quran text. Check your internet connection.")});
+    return h+'<p class="sl-load muted">Loading from the Quran library…</p>'}
+  return h+(ay[0].bism?saAr(BISM):"")+saAr(ay.map(x=>esc(x.ar)+' <span class="ay-end">﴿'+arNum(x.a)+'﴾</span>').join(" "))+(state.learn.p.tl?'<p class="sl-tl">'+ay.map(x=>esc(x.tl)).join(" ")+'</p>':"")+
+    (T==="ml"?"":'<p class="sl-en">'+ay.map(x=>esc(x.en)).join(" ")+'</p>')+(T!=="en"?'<p class="sl-en sl-ml" lang="ml">'+ay.map(x=>esc(x.ml)).join(" ")+'</p>':"")}
+const adHeG=h=>[h.at,h.g].filter(Boolean).join(" · ");
+const adGrade=o=>o.bk?"Source given in Hisn al-Muslim: "+o.bk+".":o.g?"Grade: "+o.g.join("; "):!o.r&&o.he&&AD.p.he[o.he]?adHeG(AD.p.he[o.he])+", according to HadeethEnc.com":"";
+function adCard(id,k){const o=adIt(id),P=state.learn.p,T=P.tr||"en",A=adS(),fav=A.fav[id],n=o.n||1,he=o.he&&AD.p.he[o.he]||null,one=o.q&&o.q.length===1;
+  const hml=T!=="en"&&!o.q&&he&&he.ml||"",play=o.a?adPlay("h"+o.a,'data-src="'+AD_AUD+o.a+'.mp3"'):one?adPlay("q"+o.q[0].join(":"),'data-q="'+o.q[0].join(":")+'"'):"";
+  const refs=(o.q||[]).map(([s,a1,a2])=>'<a href="#read/s'+s+'/'+(sInfo(s).first+a1-1)+'">Quran '+s+":"+a1+(a2>a1?"–"+a2:"")+'</a>').concat((o.r||[]).map(([c,m])=>saRef({c,n:m}))).join("");const g=adGrade(o);
+  return'<section class="card sa-b ad-c'+(hml.length>460?" cl":"")+(k&&adCnt(k,id)>=n?" ok":"")+'" id="ad-'+esc(id)+'" data-k="'+esc(k||"")+'"><div class="sa-bh"><h2>'+esc(o.t)+(!k&&n>1?' <em>'+n+'×</em>':"")+'</h2><span class="sl-actl">'+play+
+    '<button class="lico sm ad-fav'+(fav?" on":"")+'" data-act="x-ad-fav" data-v="'+esc(id)+'" aria-pressed="'+!!fav+'" aria-label="'+(fav?"Remove from favourites":"Add to favourites")+'">'+AD_HEART+'</button></span></div>'+
+    (o.q?o.q.map(q=>adQ(q,id,!one)).join(""):saAr(esc(o.ar))+(P.tl?'<p class="sl-tl">'+esc(o.tl)+'</p>':"")+(T==="ml"&&hml?"":'<p class="sl-en">'+esc(o.en)+'</p>')+(hml?'<p class="sl-en sl-ml" lang="ml">'+esc(hml)+'</p>':"")+(hml.length>460?SA_MORE:""))+
+    (k?adCount(id,k):"")+'<div class="sa-ref">'+refs+(g?'<span>'+esc(g)+'</span>':"")+'</div>'+adMore(id,o,he,T,hml)+(k?"":adLearnBtn(id))+'</section>'}
+const adLearnBtn=id=>{const m=adS().mem[id];return m==null?'<button class="sa-more ad-lk" data-act="x-ad-mem" data-v="'+esc(id)+'">Learn by heart</button>':'<a class="sa-more ad-lk" href="#dhikr/m.'+esc(id)+'">'+(m?"Known by heart":"In my learning list")+'</a>'};
+const adCount=(id,k)=>{const n=adIt(id).n||1,c=Math.min(n,adCnt(k,id)),ok=c>=n;
+  return'<button class="ad-cnt'+(ok?" ok":"")+'" data-act="x-ad-tap" data-v="'+esc(id)+'" data-k="'+k+'" style="--p:'+Math.round(c*100/n)+'%"><span>'+(ok?IC.check+(n>1?n+" times done":"Done"):n>1?(c?'<b class="num">'+c+'</b> of '+n:"Tap to count "+n+" times"):"Tap when you have said it")+'</span></button>'};
+/* the hadith, its explanation and where the words come from */
+function adMore(id,o,he,T,hml){const P=(t,l)=>'<p class="sl-en'+(l?' sl-ml" lang="ml':"")+'">'+esc(t)+'</p>',H=t=>'<h3>'+t+'</h3>';let h="",src=[];
+  if(he&&he.en&&(T!=="ml"||!(hml||he.ml)))h+=H("The hadith")+P(he.en);else if(o.q&&T==="ml"&&he&&he.ml)h+=H("The hadith")+P(he.ml,1);else if(o.hd)h+=H("The hadith")+P(o.hd.t);
+  if(he&&o.q&&T==="both"&&he.ml)h+=P(he.ml,1);
+  const xml=T!=="en"&&he&&he.xml;if(he&&he.xen)h+=H("Explanation")+(T==="ml"&&xml?"":P(he.xen))+(xml?P(he.xml,1):"");
+  if(he)src.push('<a href="https://hadeethenc.com/'+(T==="ml"&&he.ml?"ml":"en")+'/browse/hadith/'+encodeURIComponent(o.he)+'" target="_blank" rel="noopener">HadeethEnc.com, hadith '+esc(o.he)+'</a><span>'+esc(adHeG(he))+'</span>');
+  if(o.hd)src.push('<span>Hadith in English: sunnah.com</span>');
+  const es={h:"Hisn al-Muslim (hisnmuslim.com)",e:"HadeethEnc.com",s:"sunnah.com"};if(o.es&&o.es!=="a")src.push('<span>Meaning: '+[...o.es].map(x=>es[x]).join(" and ")+'</span>');
+  if(o.a)src.push('<span>Recording: Hisn al-Muslim'+(o.an==="d"?", with slightly different words":o.an==="x"?", with a few more words of the book":"")+'</span>');
+  if(o.rx)src.push('<a href="https://hadeethenc.com/en/browse/hadith/'+encodeURIComponent(o.rx[1])+'" target="_blank" rel="noopener">'+esc(o.rx[0])+'</a>');
+  return h||src.length?'<details class="sa-ex"><summary>'+(he&&he.xen?"Hadith and explanation":h?"The hadith":"Sources")+SAI.chev+'</summary>'+h+'<div class="sa-ref">'+src.join("")+'</div></details>':""}
+
+function adTap(b){const id=b.dataset.v,k=b.dataset.k,o=adIt(id),n=o.n||1,A=adS(),c=A.c.s[adKey(k)]||(A.c.s[adKey(k)]={});const was=adDone(k);if((+c[id]||0)>=n)return;
+  c[id]=(+c[id]||0)+1;xSave();const ok=c[id]>=n;try{navigator.vibrate&&navigator.vibrate(ok?[40,30,40]:8)}catch{}
+  const card=b.closest(".ad-c"),y=document.activeElement===b;b.outerHTML=adCount(id,k);if(y)card.querySelector(".ad-cnt").focus({preventScroll:true});if(!ok)return;
+  card.classList.add("ok");const s=adSet(k),t=s.i.length,dn=adDone(k);$("#ad-dn").textContent=adHead(k,dn,t);$("#ad-pb").innerHTML=pbar(Math.round(dn*100/t));
+  if(dn>=t&&was<t){toast(adSay(k)+": all done. May Allah accept it.");return}
+  const nx=s.i.slice(s.i.indexOf(id)+1).find(i=>adCnt(k,i)<(adIt(i).n||1)),el=nx&&document.getElementById("ad-"+nx);if(el)el.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"})}
+
+/* learn by heart: read it, then with more and more words covered; tapping a covered word shows it */
+function renderAdLearn(){const A=adS(),ids=Object.keys(A.mem).filter(adIt),kn=ids.filter(i=>A.mem[i]),ln=ids.filter(i=>!A.mem[i]);let h=topbar("#dhikr","Dhikr &amp; Dua")+'<div class="sa-h"><h1>Learn by heart</h1><small>'+(ids.length?kn.length+" of "+ids.length+" known":"Read a dua, then cover more and more of its words.")+'</small>'+(ids.length?pbar(Math.round(kn.length*100/ids.length)):"")+'</div>';
+  if(!AD.p){saRoot(h+adWait(),"ad");return}
+  const row=(i,x)=>'<a class="sa-r" href="#dhikr/m.'+esc(i)+'"><b>'+esc(adIt(i).t)+'</b>'+(x||"")+SAI.chev+'</a>';
+  if(ln.length)h+='<h2 class="sa-sub">Learning now</h2><div class="sa-list">'+ln.map(i=>row(i)).join("")+'</div>';
+  if(kn.length)h+='<h2 class="sa-sub">Known by heart</h2><div class="sa-list">'+kn.map(i=>row(i,'<span class="sa-okt" aria-label="Known">'+IC.check+'</span>')).join("")+'</div>';
+  const ez=AD_EASY.filter(i=>adIt(i)&&A.mem[i]==null);if(ez.length)h+='<h2 class="sa-sub">Short ones to start with</h2><div class="sa-list">'+ez.map(i=>row(i)).join("")+'</div>';
+  saRoot(h+'<p class="sa-note">For any other dua, open it and tap “Learn by heart”.</p>',"ad")}
+function renderAdPractice(id){const o=adIt(id);if(!o){saRoot(topbar("#dhikr/learn","Learn by heart")+adWait(),"ad");return}
+  if(!state.adP||state.adP.id!==id)state.adP={id,l:0,s:{}};const S=state.adP,T=state.learn.p.tr||"en",m=adS().mem[id];
+  let ph=[],en=o.en||"",ml="",tl=o.tl||"";
+  if(o.q){const ay=o.q.map(adQuran);if(!ay.every(Boolean)){Promise.all(o.q.map(q=>saAyat(...q))).then(()=>{if(state.arg==="m."+id)slRerender()}).catch(()=>{const e=$(".sl-load");if(e)e.textContent="Couldn't load the Quran text. Check your internet connection."});
+      saRoot(topbar("#dhikr/learn","Learn by heart")+'<div class="card"><p class="sl-load muted" style="margin:0">Loading from the Quran library…</p></div>',"ad");return}
+    const all=ay.flat();ph=all.map(x=>x.ar);en=all.map(x=>x.en).join(" ");ml=all.map(x=>x.ml).join(" ");tl=all.map(x=>x.tl).join(" ")}
+  else ph=o.ar.split(/(?<=[،.؛])\s+/);
+  let i=0;const words=ph.map(p=>p.split(/\s+/).filter(Boolean).map((w,j)=>{const x=i++,letters=/[\u0621-\u064a]/.test(w),hid=letters&&!S.s[x]&&(S.l===3||S.l===2&&j>0||S.l===1&&x%2===1);
+    return hid?'<button class="ad-w" data-act="x-ad-w" data-v="'+x+'" aria-label="Covered word, tap to show"><span aria-hidden="true">'+esc(w)+'</span></button>':S.l&&S.s[x]?'<span class="ad-w on">'+esc(w)+'</span>':esc(w)}).join(" ")).join(" ");
+  const play=o.a?audCtl("h"+o.a,'data-src="'+AD_AUD+o.a+'.mp3"'):o.q&&o.q.length===1?audCtl("q"+o.q[0].join(":"),'data-q="'+o.q[0].join(":")+'"'):"";
+  saRoot(topbar("#dhikr/learn","Learn by heart")+'<div class="sa-h"><h1>'+esc(o.t)+'</h1></div><div class="lseg sm" role="group" aria-label="How much is covered">'+AD_STEPS.map((t,j)=>'<button class="'+(S.l===j?"on":"")+'" data-act="x-ad-lv" data-v="'+j+'">'+t+'</button>').join("")+'</div>'+
+    '<section class="card sa-b ad-c ad-pr"><div class="sa-bh"><h2>'+["Listen and repeat","Say it, and fill the gaps","Go on from the first words","Say it by heart"][S.l]+'</h2>'+play+'</div><p class="sl-ar" dir="rtl" lang="ar">'+words+'</p>'+(S.l?"":'<p class="sl-tl">'+esc(tl)+'</p>')+
+    (T==="ml"&&ml?"":'<p class="sl-en">'+esc(en)+'</p>')+(T!=="en"&&ml?'<p class="sl-en sl-ml" lang="ml">'+esc(ml)+'</p>':"")+(S.l?'<p class="ad-hint">Tap a covered word to see it.</p>':"")+'</section>'+
+    '<div class="ad-act">'+(S.l<3?'<button class="btn primary" data-act="x-ad-lv" data-v="'+(S.l+1)+'">Next step</button>':'<button class="btn" data-act="x-ad-lv" data-v="3">Cover it again</button>')+(m?'<button class="btn" data-act="x-ad-know" data-v="0">Practise more</button>':'<button class="btn'+(S.l===3?" primary":"")+'" data-act="x-ad-know" data-v="1">I know it by heart</button>')+'</div>'+
+    '<div class="sa-foot"><a class="sa-txt" href="#dhikr/d.'+esc(id)+'">See its source</a>'+(m==null?"":'<button class="sa-txt" data-act="x-ad-forget">Take it off my list</button>')+'</div>',"ad rec")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='x-ad-']");if(!b)return;const a=b.dataset.act,v=b.dataset.v,A=adS();
+  if(a==="x-ad-tap")adTap(b);
+  else if(a==="x-ad-tr"){state.learn.p.tr=v;learnSave(true);slRerender()}
+  else if(a==="x-ad-tl"){state.learn.p.tl=!state.learn.p.tl;learnSave(true);slRerender()}
+  else if(a==="x-ad-fav"){if(A.fav[v])delete A.fav[v];else A.fav[v]=Date.now();xSave();const on=!!A.fav[v];toast(on?"Added to favourites":"Removed from favourites");
+    if(state.arg==="fav")slRerender();else{b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Remove from favourites":"Add to favourites")}}
+  else if(a==="x-ad-mem"){A.mem[v]=0;xSave();adGo("#dhikr/m."+v)}
+  else if(a==="x-ad-reset"){if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to clear the counts";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Start again"}},3000);return}delete A.c.s[adKey(v)];xSave();render();scrollTo(0,0)}
+  else if(a==="x-ad-lv"){state.adP.l=+v;state.adP.s={};if(A.mem[state.adP.id]==null){A.mem[state.adP.id]=0;xSave()}slRerender()}
+  else if(a==="x-ad-w"){state.adP.s[v]=1;slRerender()}
+  else if(a==="x-ad-know"){A.mem[state.adP.id]=+v;xSave();if(+v){toast("Well done. It is in your list of known duas.");adGo("#dhikr/learn")}else{state.adP.l=0;state.adP.s={};slRerender()}}
+  else if(a==="x-ad-forget"){delete A.mem[state.adP.id];xSave();adGo("#dhikr/learn")}});
+document.addEventListener("input",e=>{if(e.target.id!=="f-adq")return;state.adQ=e.target.value;const r=$("#ad-res"),h=$("#ad-hub");if(r)r.innerHTML=adResults();if(h)h.hidden=!!adNorm(state.adQ)});
 
 /* ---------- Islamic Calendar ---------- */
 function renderCalendar(){const c=calS();const t=today0();const th=hParts(t);
@@ -6233,10 +6418,10 @@ function renderLearnHub(){const read=totalRead();const pq=Math.floor(read*1000/Q
   if(FB_ON)slLoad();const X=LX();const qa=Object.values(X.qa);const qc=qa.filter(x=>x.ok).length;const pr=lxLessons("prophets");const prd=pr.filter(l=>SLs().done[l.id]).length;const ard=AR_L.filter(l=>X.ar[l.id]&&X.ar[l.id].on).length;
   let h=fpHead("#home","Learn Islam","Explore Islamic knowledge and educational resources."+(lnAny()?" Religious lessons appear only after a qualified scholar has reviewed them.":""),"learn");
   h+=fGroup("Worship",[{e:"🕌",t:"Salah Academy",d:"Learn to pray step by step, by Madhhab",h:"#salah"},{e:"🕊️",t:"Janazah Guide",d:"Funeral prayer and burial, in the Salah Academy",h:"#salah/sec13"},
-    (lnOpen("hajj")?{e:"🕋",t:"Hajj & Umrah Guide",d:"Step by step, with duas and checklists",h:"#hajj"}:{e:"🧳",t:"Hajj & Umrah checklists",d:"Tick off what to prepare and pack",h:"#hajj/check"}),{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#quran"}]);
+    (lnOpen("hajj")?{e:"🕋",t:"Hajj & Umrah Guide",d:"Step by step, with duas and checklists",h:"#hajj"}:{e:"🧳",t:"Hajj & Umrah checklists",d:"Tick off what to prepare and pack",h:"#hajj/check"}),{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#quran"},{e:"🤲",t:"Dua memorisation",d:"Learn duas by heart, step by step",h:"#dhikr/learn"}]);
   h+=fGroup("Knowledge",[{e:"❓",t:"Islamic Knowledge Quiz",d:"Six categories, three levels, daily challenge",h:"#quiz"},{e:"📚",t:"Stories of the Prophets",d:"From the Quran, with lessons",h:"#prophets"},
     {e:"ﺍ",t:"Arabic Learning",d:"Alphabet to Quranic words and grammar",h:"#arabic"},{e:"💡",t:"Islamic knowledge",d:"Teachings, good habits, 99 Names",h:"#knowledge"}]);
-  h+=fGroup("Coming soon",[{e:"🤲",t:"Dua memorisation",d:"Learn duas with audio and repetition",soon:1},{e:"📜",t:"Hadith learning",d:"Short hadith with references",soon:1}],"Sections marked coming soon are being prepared from verified sources only.");
+  h+=fGroup("Coming soon",[{e:"📜",t:"Hadith learning",d:"Short hadith with references",soon:1}],"Sections marked coming soon are being prepared from verified sources only.");
   h+='<div class="card"><h2>Learning progress</h2><div class="lpro2 lx-pro"><div><b class="num">'+pq+'%</b><span>of the Quran read</span></div>'+(lnOpen("salah")?'<div><b class="num">'+(sp?sp.d+'<small>/'+sp.n+'</small>':'–')+'</b><span>Salah lessons done</span></div>':"")+
     (lnOpen("quiz")?'<div><b class="num">'+qa.length+'</b><span>quiz answers'+(qa.length?' · '+Math.round(qc*100/qa.length)+'% right':'')+'</span></div>':"")+(lnOpen("prophets")?'<div><b class="num">'+prd+(pr.length?'<small>/'+pr.length+'</small>':'')+'</b><span>Prophets\' stories read</span></div>':"")+
     '<div><b class="num">'+ard+'<small>/'+AR_L.length+'</small></b><span>Arabic lessons</span></div></div>'+
