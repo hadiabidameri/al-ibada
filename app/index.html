@@ -2936,6 +2936,58 @@ html[data-lite] .rw-float.vis,html[data-lite] .mx.vis>.mx-sh::before,html[data-l
 .ga-b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;text-decoration:none;margin-top:12px}
 a.btn.primary.ga-b{color:var(--band-ink)}
 .ga-steps{margin:10px 0 0;padding-left:22px;display:grid;gap:8px;font-size:14px}
+/* decorations, ads and notices */
+/* A decoration takes its own strip above the page, so it never covers words. Every piece that moves is a whole element */
+.deco{pointer-events:none;overflow:hidden}.deco[hidden],.deco-bg[hidden]{display:none}
+.dk{position:relative;height:98px;margin:0 0 -6px}
+.dk-in{position:absolute;inset:0}.dk i{position:absolute;display:block;font-style:normal}.dk svg{display:block;width:100%;height:auto;overflow:visible}
+.dk .dk-cord{position:absolute;inset:0;width:100%;height:90px}.dk-cord path{fill:none;stroke:color-mix(in srgb,var(--gold) 82%,#7a5a1a);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.dk-h{top:0;width:var(--w);margin-left:calc(var(--w)/-2);padding-top:var(--l);transform-origin:50% 0;animation:dk-sw calc(4.2s + var(--n)*.35s) ease-in-out calc(var(--n)*-1.1s) infinite alternate}
+.dk-h::before{content:"";position:absolute;top:0;left:50%;width:1.2px;margin-left:-.6px;height:calc(var(--l) + 2px);background:color-mix(in srgb,var(--gold) 80%,#7a5a1a)}
+.dk-h.dk-gl::after{content:"";position:absolute;left:50%;top:calc(var(--l) + 10%);width:240%;aspect-ratio:1;transform:translateX(-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,#ffc45a 46%,transparent),transparent)}
+@keyframes dk-sw{from{transform:rotate(-4.5deg)}to{transform:rotate(4.5deg)}}
+.dk-b{width:9px;height:12px;margin-left:-4.5px;border-radius:50% 50% 50% 50%/38% 38% 62% 62%;background:radial-gradient(circle at 36% 40%,#fff,var(--c) 34%,color-mix(in srgb,var(--c) 78%,#7a3a00));box-shadow:0 0 9px 2px color-mix(in srgb,var(--c) 65%,transparent);animation:dk-tw calc(1.8s + var(--n)*.3s) ease-in-out calc(var(--n)*-.7s) infinite alternate}
+.dk-b::before{content:"";position:absolute;left:2.5px;top:-3px;width:4px;height:4px;border-radius:1px;background:#8a6a2a}
+@keyframes dk-tw{from{opacity:1}to{opacity:.35}}
+.dk-f{width:26px;margin-left:-13px;transform-origin:50% 0;animation:dk-fl calc(2.6s + var(--n)*.3s) ease-in-out calc(var(--n)*-.8s) infinite alternate}@keyframes dk-fl{from{transform:rotate(-5deg) scaleY(1)}to{transform:rotate(5deg) scaleY(.94)}}
+.dk-lamps .dk-in,.dk-moon .dk-in{z-index:0}
+.dk-gr{position:absolute;left:50%;top:38px;transform:translateX(-50%);margin:0;padding:7px 18px 8px;border-radius:99px;font-family:var(--f-display);font-weight:600;font-size:18px;line-height:1.25;white-space:nowrap;max-width:62%;overflow:hidden;text-overflow:ellipsis;color:var(--ink);background:linear-gradient(var(--surface),var(--surface)),var(--bg);border:1.5px solid var(--gold);box-shadow:0 6px 18px -8px rgba(14,26,46,.4)}
+.dk.dk-has .dk-h.dk-c{display:none}.dk-flags .dk-gr,.dk-lights .dk-gr{top:52px}
+.dk-own{height:auto;margin:4px 0 8px}.dk-own .dk-in{position:static;text-align:center}.dk-own img{display:block;margin:0 auto;max-width:100%;width:auto;height:auto;object-fit:contain;max-height:112px}.dk-own.z-s img{max-height:68px}.dk-own.z-l img{max-height:190px}.dk-own .dk-gr{position:static;transform:none;width:fit-content;max-width:100%;margin:6px auto 0}
+.dk-only{height:auto;margin:10px 0 6px}.dk-only .dk-gr{position:static;transform:none;width:fit-content;max-width:100%;margin:0 auto}
+.dk.still *{animation:none!important}
+.deco-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.deco-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16}
+@media (max-width:639px){.dk.dk-has .dk-h.dk-m,.dk-f.dk-od{display:none}.dk-gr{font-size:17px}}
+@media (min-width:640px){.dk{height:112px}.dk-h{width:calc(var(--w)*1.18);margin-left:calc(var(--w)*-.59)}.dk-gr{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.dk *{animation:none!important}}
+body.cme-on .dk-gr{pointer-events:auto}
+/* ads and notices: a card in the middle of the screen when the app opens */
+.pm{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top,0px)) 18px max(18px,env(safe-area-inset-bottom,0px))}
+.pm-s{position:absolute;inset:0;background:rgba(6,11,20,.62);animation:fadein .2s}
+.pm-c{position:relative;width:100%;max-width:400px;max-height:calc(100dvh - 48px);display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:linear-gradient(var(--surface),var(--surface)),var(--bg);color:var(--ink);box-shadow:0 26px 70px -18px rgba(0,0,0,.6);outline:none;text-align:center}
+.pm-sc{overflow:auto;overscroll-behavior:contain;min-height:0}.pm .pm-c{animation:pm-in .32s cubic-bezier(.2,.9,.3,1.1)}@keyframes pm-in{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.pm-pic{display:block;background:var(--chip)}.pm-pic img{display:block;width:100%;height:auto;max-height:58dvh;object-fit:contain}
+.pm-a{display:block}.pm-b{padding:20px 22px 22px;display:flex;flex-direction:column;align-items:center;gap:10px}.pm-b h2{margin:0;font-size:21px;line-height:1.28;overflow-wrap:anywhere}.pm-b p{margin:0;font-size:15.5px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;color:var(--ink)}
+.pm-b .btn{margin-top:8px;min-height:48px;min-width:150px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.pm-b a.btn.primary{color:var(--band-ink)}.pm-b.only{padding:12px 16px 16px}.pm-b.only:empty{display:none}.pm-b.only .btn{margin:0}
+.pm-x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(10,16,28,.66);color:#fff}.pm-x svg{width:20px;height:20px}
+.pm-c:not(:has(.pm-pic)) .pm-x{background:var(--chip);color:var(--ink)}.pm-c:not(:has(.pm-pic)) .pm-b{padding-top:34px}
+.pm-lb{position:absolute;top:12px;left:12px;z-index:2;font-size:12px;font-weight:700;line-height:1;padding:6px 9px;border-radius:99px;background:rgba(10,16,28,.66);color:#fff}
+.pm-ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 24%,var(--surface));color:var(--ink)}.pm-ic svg{width:27px;height:27px}
+.pm.still .pm-c,.pm.still .pm-s{animation:none}
+.dh-n{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:700;line-height:1;background:#d5352f;color:#fff}
+.pm-page{display:flex;flex-direction:column;gap:12px}.pm-page>*{margin:0}.pmn{padding:0;overflow:hidden}.pmn-t{padding:16px}.pmn-t small{color:var(--muted);font-size:13px}.pmn-t h2{margin:3px 0 6px;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.pmn-t p{margin:0;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}.pmn-t .btn{margin-top:12px;display:inline-flex;text-decoration:none;color:var(--ink)}
+.pm-nw{display:inline-block;margin-inline-start:6px;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;background:#d5352f}
+.lk-bar{grid-template-columns:1fr auto}.lk-bar b{font-size:14.5px}
+/* their forms */
+.lk-r>a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;align-self:stretch}.lk-r>a b{flex:1;min-width:0}.lk-r .toggle{border:0;padding:0;flex:none;min-height:44px}.lk-on{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s-ontime);margin-inline-end:6px;vertical-align:1px}
+.lk-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}.lk-tiles button{display:flex;flex-direction:column;gap:8px;padding:0 0 10px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;overflow:hidden;text-align:center;align-items:stretch}.lk-tiles button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}.lk-tiles b{font-size:13.5px;line-height:1.3;padding:0 8px;font-weight:600}
+.lk-th{display:block;height:84px;overflow:hidden;background:var(--bg);position:relative}.lk-th .dk{display:block;width:300px;height:98px;transform:scale(.62);transform-origin:0 0;margin:0;width:162%}.lk-th .dk-in{display:block}.lk-own{display:grid;place-items:center;height:100%;font-size:34px}
+.lk-pv{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--bg);overflow:hidden;padding:0 14px 14px;max-width:390px;margin:0 auto;width:100%;box-sizing:border-box}.lk-pvd{height:150px;border-radius:18px;background:linear-gradient(160deg,var(--band2),var(--band));position:relative}.lk-pvb{position:absolute;inset:0}.lk-pvb img{width:100%;height:100%;object-fit:cover;opacity:.16}.lk-pv.back{padding-top:20px}
+.lk-pvo{border-radius:20px;background:rgba(6,11,20,.62);padding:22px 18px;display:grid;place-items:center}.lk-pvo .pm-c{max-height:none}
+:root[data-palette=contrast] :is(.pm-c,.lk-tiles button){border:2px solid var(--ink)}:root[data-palette=contrast] :is(.pm-x,.pm-lb){background:#000;color:#fff}
+.lk-tiles button:last-child{grid-column:1/-1}.lk-tiles button:last-child .lk-th{height:56px}.lk-tiles button:last-child .lk-own{font-size:26px}
+.cm .la-2{margin-bottom:14px}.cm .toggle input:not(:checked){background:color-mix(in srgb,var(--muted) 38%,var(--surface))}
+.cm .cf-tog+.field{margin-top:16px}
 .rp-row{border-top:1px solid var(--line);padding:12px 0}.rp-row:first-of-type{border-top:0}.rp-row p{margin:4px 0}
 </style>
 
@@ -2945,6 +2997,8 @@ a.btn.primary.ga-b{color:var(--band-ink)}
   <header class="band"><div class="tk-sky" id="tk-sky" aria-hidden="true"></div><div class="wrap" id="band"></div></header>
   <div class="dfx" aria-hidden="true"><i class="p"></i><i class="l"></i><i class="l l2"></i></div>
   <div class="rfx" id="rfx" aria-hidden="true"></div>
+  <div class="deco-bg" id="deco-bg" aria-hidden="true" hidden></div>
+  <div class="wrap deco" id="deco" hidden></div>
   <main class="wrap" id="view"></main>
 </div>
 <nav class="tabs" aria-label="Sections"><div class="in">
@@ -3652,10 +3706,10 @@ const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
    changes on top of it: cms_live/{area}.i {item id: JSON}. Every visitor reads them, they win over the app's own content,
    and removing a change brings the original back. Each save also writes a cms_log entry (who, when, before, after), which
    the rules demand and which History uses for "Undo". Uploaded files are in cms_files, cut into parts of 900 KB.
-   Areas: text (words on any page), dash, dua, duaset, lesson, event, fast, check, arabic. */
-const CM_AREAS=["text","dash","dua","duaset","lesson","event","fast","check","arabic"];
+   Areas: text (words on any page), dash, dua, duaset, lesson, event, fast, check, arabic, deco (decorations), promo (ads, notices). */
+const CM_AREAS=["text","dash","dua","duaset","lesson","event","fast","check","arabic","deco","promo"];
 const CM_LS="alibada.cms",CM_C="lib-cms-v1",CM_KEY="https://al-ibada.local/cms/";
-const CM_FAST=["text","dash"];/* kept in localStorage too, so the first screen is right from the start */
+const CM_FAST=["text","dash","deco"];/* kept in localStorage too, so the first screen is right from the start */
 let CM={at:0,v:{},i:{},err:""},cmBusy=null,cmRev=0;
 {const o=lsGet(CM_LS,null);if(o&&o.i)CM={at:0,v:o.v||{},i:o.i,err:""}}
 const cmItems=a=>CM.i[a]||{};
@@ -3689,7 +3743,7 @@ const cmShown=()=>["home","dhikr","salah","lesson","learn","hajj","prophets","qu
 
 /* uploaded files. ref = cms:<id>.<parts>.<ending> */
 const cmFile=r=>{const m=/^cms:([a-z0-9]+)\.(\d+)\.([a-z0-9]+)$/.exec(String(r||""));return m?{id:m[1],n:+m[2],x:m[3]}:null};
-const CM_MIME={mp3:"audio/mpeg",m4a:"audio/mp4",ogg:"audio/ogg",wav:"audio/wav",jpg:"image/jpeg",png:"image/png",webp:"image/webp",pdf:"application/pdf"};
+const CM_MIME={mp3:"audio/mpeg",m4a:"audio/mp4",ogg:"audio/ogg",wav:"audio/wav",jpg:"image/jpeg",png:"image/png",webp:"image/webp",gif:"image/gif",pdf:"application/pdf"};
 const cmUrls=new Map();
 function cmBytes(s){const b=atob(String(s).replace(/-/g,"+").replace(/_/g,"/")),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 async function cmBlob(f,prog){const key=CM_KEY+"file/"+f.id;let c=null;try{c=await caches.open(CM_C);const r=await c.match(key);if(r)return await r.blob()}catch{}
@@ -3706,7 +3760,7 @@ let cmtMap=new Map(),cmtPart=[],cmtOn=false;/* cmtPart = words that stand inside
 const CM_HTML=[...document.body.children].filter(x=>!/^(SCRIPT|STYLE)$/.test(x.tagName)).map(x=>x.outerHTML).join("\n");
 const cmtWas=new WeakMap(),cmtNorm=s=>String(s).replace(/\s+/g," ").trim();
 const cmtKey=(p,o)=>p+"|"+o;
-const CMT_NO="textarea,script,style,noscript,svg,[contenteditable],.msgs,.cm-ui,.sl-ar,.sl-en,.sl-ml,.sl-tl,.sa-ex,.hd-ar,.ar-c,.rd,.mus,#mushaf,blockquote";
+const CMT_NO="textarea,script,style,noscript,svg,[contenteditable],.msgs,.cm-ui,.sl-ar,.sl-en,.sl-ml,.sl-tl,.sa-ex,.hd-ar,.ar-c,.rd,.mus,#mushaf,blockquote,[data-lk]";
 function cmtBuild(){cmtMap=new Map();cmtPart=[];const T=cmItems("text");for(const k in T){const x=T[k];if(x&&x.o&&x.n!=null){cmtMap.set(cmtKey(x.p||"*",x.o),x.n);if(x.c)cmtPart.push(x)}}cmtOn=cmtOn||cmtMap.size>0}
 const cmtNew=k=>{const a=cmtMap.get(cmtKey(state.tab,k));return a!=null?a:cmtMap.get(cmtKey("*",k))};
 /* texts that people read (Quran, hadith, books, lessons) are never changed in the middle of a line */
@@ -4291,11 +4345,12 @@ function lookCard(){const S=state.settings;const pal=PAL_SW[S.palette]?S.palette
     '<label class="toggle"><span>Glass effect'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-glass"'+(S.glass!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
     '<label class="toggle"><span>Moving sky on the Dashboard'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-sky"'+(S.sky!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
     '<label class="toggle"><span>Moving pictures on the Dashboard cards'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-art"'+(S.art!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
+    '<label class="toggle"><span>Decorations for Ramadan and Eid'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-deco"'+(S.deco!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
     '<label class="toggle"><span>Moving background on the Salah Tracker'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-trk"'+(S.trk!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
     '<p class="note" style="margin:6px 0 0">Prayer status colours stay the same in every theme. The moving sky changes with each prayer time. High contrast makes text and borders easiest to read.</p></div>'}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='look-']");if(!b)return;const a=b.dataset.act;
-  if(a==="look-pal")setSetting({palette:b.dataset.v});else if(a==="look-glass")setSetting({glass:b.checked});else if(a==="look-sky")setSetting({sky:b.checked});else if(a==="look-trk")setSetting({trk:b.checked});else if(a==="look-art")setSetting({art:b.checked});else if(a==="look-mode"){state.learn.p.theme=b.dataset.v;applyTheme();learnSave(true)}
-  applyLook();const c=document.getElementById("look");if(c)c.outerHTML=lookCard()});
+  if(a==="look-pal")setSetting({palette:b.dataset.v});else if(a==="look-glass")setSetting({glass:b.checked});else if(a==="look-sky")setSetting({sky:b.checked});else if(a==="look-trk")setSetting({trk:b.checked});else if(a==="look-deco")setSetting({deco:b.checked});else if(a==="look-art")setSetting({art:b.checked});else if(a==="look-mode"){state.learn.p.theme=b.dataset.v;applyTheme();learnSave(true)}
+  applyLook();lkPaint();const c=document.getElementById("look");if(c)c.outerHTML=lookCard()});
 function jmCard(){const j=state.settings.jumuah||{};const t=jmTimes();
   return'<div class="card" id="jm-set"><h2>'+JIC.replace('class="jic"','class="jic" style="width:20px;height:20px;vertical-align:-3px;margin-right:6px"')+'Jumu\'ah (Friday Prayer)</h2>'+
     '<p class="note" style="margin:0 0 10px">On Fridays the Dhuhr card shows Jumu\'ah. Enter your mosque\'s Jumu\'ah time if you know it. If you leave it empty, Friday shows only the calculated time when Dhuhr begins, as a reference.</p>'+
@@ -4337,12 +4392,12 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
 
 let tkFrom="";
 function render(){logRev++;setTimeout(maybeCelebrateWeek,600);applyLook();
-  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar","achievements","trophies","medal","league","medaladmin","users","deleteaccount","reports"].includes(T)?"profile":["today","excused","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","relief","reliefadmin","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin","getapp"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
-  document.body.classList.toggle("no-band",T!=="today");document.body.classList.toggle("on-dash",T==="home");document.body.classList.toggle("on-relief",T==="relief"||T==="reliefadmin");document.body.classList.toggle("wide",T==="home"||T==="summary"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["excused","alquran","dhikr","calendar","fasting","zakat","charity","relief","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin","achievements","trophies","medal","league","medaladmin","users","reports","admin"].includes(T));renderBand();
+  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar","achievements","trophies","medal","league","medaladmin","users","deleteaccount","reports"].includes(T)?"profile":["today","excused","alquran","dhikr","tasbih","notices","calendar","fasting","zakat","charity","relief","reliefadmin","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin","getapp"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
+  document.body.classList.toggle("no-band",T!=="today");document.body.classList.toggle("on-dash",T==="home");document.body.classList.toggle("on-relief",T==="relief"||T==="reliefadmin");document.body.classList.toggle("wide",T==="home"||T==="summary"||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["notices","excused","alquran","dhikr","calendar","fasting","zakat","charity","relief","learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin","achievements","trophies","medal","league","medaladmin","users","reports","admin"].includes(T));renderBand();
   if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin","dhikr"].includes(T))slStop();if(T!=="qibla")compStop();if(T!=="lread")rdClose();if(T!=="tafsir"&&T!=="qtopic"&&typeof tfIO!=="undefined"&&tfIO){tfIO.disconnect();tfIO=null}if(T!=="arabic")try{arA.pause()}catch{}
   if(T==="summary")renderSummary();else if(T==="settings")renderPrefs();else if(T==="qada")renderQada(state.qAnim);else if(T==="profile")renderProfile();else if(T==="account")renderAccount();
   else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else if(T==="learn")renderLearnHub();else if(LXR[T])LXR[T]();else if(LBR[T])LBR[T]();else if(T==="home")renderDash();else if(T==="ai")renderAI();else if(T==="alquran")renderAlQuran();else if(T==="dhikr")renderDhikr();else if(T==="tasbih")renderTasbih();else if(T==="calendar")renderCalendar();else if(T==="fasting")renderFasting();else if(T==="zakat")renderZakat();else if(T==="quran")renderQuran();else if(T==="read")renderReader();else if(T==="salah")renderSalah();else if(T==="lesson")renderLesson();else if(T==="practice")renderPractice();else if(T==="compare")renderCompare();else if(T==="madhhab")renderMadhhab();else if(T==="admin")renderAdmin();else if(T==="avatar")renderAvatar();else if(T==="knowledge")renderLearnSoon(T);else{renderToday();if(tkFrom!=="today")tkOpen()}tkFrom=T;state.qAnim=false;updateDots();
-  renderLayer()}
+  renderLayer();lkAfter()}
 
 /* ---------- sheet & alarm layer ---------- */
 let ringing=null;
@@ -5497,7 +5552,7 @@ async function cmSave(title,ch,act,exp){const areas=Object.keys(ch).filter(a=>Ob
   writes.forEach(([a],n)=>{CM.i[a]=cur[a];const u=((j.writeResults||[])[n+1]||{}).updateTime;if(u)CM.v[a]=u;else delete CM.v[a]});CM.err="";cmKeep();cmApply();cmLogs=null;return true}
 
 /* uploads: a file is cut into parts of 900 KB in the database */
-const CM_PART=900000,CM_ACC={audio:"audio/*,.mp3,.m4a,.ogg,.wav",image:"image/jpeg,image/png,image/webp"};
+const CM_PART=900000,CM_ACC={audio:"audio/*,.mp3,.m4a,.ogg,.wav",image:"image/jpeg,image/png,image/webp",art:"image/jpeg,image/png,image/webp,image/gif"};
 const cmB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=()=>no(new Error("The file can't be read"));r.readAsDataURL(b)});
 async function cmUpload(blob,name,ext,prog){const id=rid()+rid(),n=Math.max(1,Math.ceil(blob.size/CM_PART));
   await fsSet("cms_files/"+id,{name:String(name).slice(0,120),mime:CM_MIME[ext]||blob.type||"",size:blob.size,n,by:auth.uid,byName:String(myName()).slice(0,80),at:new Date()},null,true);
@@ -5544,7 +5599,7 @@ const cf={
     return'<div class="cf-qv"><select data-cf="'+p+"."+K[0]+'" data-ct="num" data-re="1" aria-label="Surah">'+Array.from({length:114},(_,i)=>'<option value="'+(i+1)+'"'+(i+1===s?" selected":"")+'>'+(i+1)+". "+esc(sInfo(i+1).en)+'</option>').join("")+'</select>'+num(K[1],"From verse")+num(K[2],"To verse")+(o.del?'<button type="button" class="lico sm" data-act="cf-del" data-p="'+o.del+'" data-i="'+o.i+'" aria-label="Remove these verses">✕</button>':"")+'</div>'},
   file:(p,label,kind,o)=>{o=o||{};const v=cfGet(p),up=CF.up&&CF.up.p===p?CF.up:null,k="pv"+p;let cur="";
     if(up)cur='<div class="cf-up"><span class="spin"></span><span>Uploading '+Math.round(up.n*100)+'%</span></div>';else if(v)cur='<div class="cf-file">'+(kind==="audio"?adPlay(k+v,'data-src="'+esc(v)+'"')+'<span>'+(cmFile(v)?"Your recording":"Recording from a link")+'</span>':cmImg({src:v}))+'<button type="button" class="btn sm" data-act="cf-clear" data-p="'+p+'">Remove</button></div>';
-    return cfWrap(p,label,(o.cur&&!v?o.cur:"")+cur+(up?"":'<label class="btn cf-pick">'+(v||o.cur?"Replace it":kind==="audio"?"Upload a recording":"Choose a picture")+'<input type="file" data-cfile="'+p+'" data-kind="'+kind+'" accept="'+CM_ACC[kind]+'"></label>'),o)},
+    return cfWrap(p,label,(o.cur&&!v?o.cur:"")+cur+(up?"":'<label class="btn cf-pick">'+(v||o.cur?"Replace it":kind==="audio"?"Upload a recording":kind==="art"?"Choose a picture or animation":"Choose a picture")+'<input type="file" data-cfile="'+p+'" data-kind="'+kind+'" accept="'+CM_ACC[kind]+'"></label>'),o)},
   /* a list of things that open and close */
   items:(p,o)=>{const v=cfGet(p)||[],n=v.length;return'<div class="cf-items">'+v.map((x,i)=>{const q=p+"."+i,open=CF.fold[q]===true||CF.fold[q]!==false&&!!o.open;const mv=o.move!==false&&n>1;
       return'<section class="cf-it'+(open?" open":"")+'"><button type="button" class="cf-ih" data-act="cf-fold" data-p="'+q+'" aria-expanded="'+open+'"><span class="cf-n">'+(o.icon?o.icon(x,i):i+1)+'</span><span class="cf-t"><b>'+esc(o.head(x,i)||"Empty")+'</b>'+(o.sub&&o.sub(x,i)?'<small>'+esc(o.sub(x,i))+'</small>':"")+'</span>'+SAI.chev+'</button>'+
@@ -5605,7 +5660,7 @@ function cfPage(o){const F=CF;F.title=o.title;const pv=o.preview;let h="";
   if(pv)h+='<div class="lseg cf-tabs">'+[["edit","Edit"],["view","See how it looks"]].map(([k,t])=>'<button type="button" class="'+(F.tab===k?"on":"")+'" data-act="cf-tab" data-v="'+k+'">'+t+'</button>').join("")+'</div>';
   if(F.tab==="view"&&pv)h+='<div class="sa cm-pv">'+pv()+'</div>';else h+=o.body();
   if(F.err)h+='<p class="cm-err" role="alert">'+esc(F.err)+'</p>';
-  h+='<div class="cf-bar"><button type="button" class="btn primary" data-act="cf-save"'+(F.busy||F.up?" disabled":"")+'>'+(F.busy?'<span class="spin"></span> Saving':o.saveLabel||"Save")+'</button><span id="cf-st" role="status">'+(F.saved?"Saved. It is in the app now.":F.dirty?"Not saved yet":"")+'</span>'+(o.see&&!F.isNew?'<a class="btn" href="'+o.see+'">Open in the app</a>':"")+'</div>';
+  h+='<div class="cf-bar"><button type="button" class="btn primary" data-act="cf-save"'+(F.busy||F.up?" disabled":"")+'>'+(F.busy?'<span class="spin"></span> Saving':o.saveLabel||"Save")+'</button><span id="cf-st" role="status">'+(F.saved?cfSavedT(F):F.dirty?"Not saved yet":"")+'</span>'+(o.see&&!F.isNew?'<a class="btn" href="'+o.see+'">Open in the app</a>':"")+'</div>';
   if(o.after)h+=o.after;cmWrap(o.back,'<b>'+esc(o.title)+'</b>',h)}
 function cfDraw(){if(state.tab!=="admin")return;const a=document.activeElement,id=a&&a.id,p=a&&a.dataset&&a.dataset.cf,y=scrollY;renderAdmin();scrollTo(0,y);const n=id&&document.getElementById(id)||p&&document.querySelector('[data-cf="'+p+'"]');if(n&&n!==document.activeElement)try{n.focus({preventScroll:true})}catch{}}
 /* a form that is saved with cmSave: the item itself, or null when it is the same as the original */
@@ -5616,7 +5671,7 @@ async function cfSave(force){const F=CF;if(!F||F.busy)return;F.err="";let P;try{
   if(P.need&&P.need.length){F.err="Please add "+P.need.join(", ")+".";cfDraw();const e=$(".cm-err");if(e)e.scrollIntoView({block:"center"});return}
   F.busy=true;cfDraw();
   try{if(P.run)await P.run();else{const ok=await cmSave(P.title,P.ch,P.act,F.exp);if(!ok)toast("Nothing was changed")}
-    cfDrop(F.key);F.busy=false;F.dirty=false;F.restored=0;F.saved=true;F.isNew=false;toast(P.done||"Saved. It is in the app now.");
+    cfDrop(F.key);F.busy=false;F.dirty=false;F.restored=0;F.saved=true;F.isNew=false;toast(P.done||cfSavedT(F));
     if(P.go){CF=null;location.hash=P.go}else{F.was=cmCopy(F.o);if(F.expect)F.exp=F.expect();cfDraw()}}
   catch(e){F.busy=false;if(e.conflict)F.exp[e.conflict.a][e.conflict.id]=e.conflict.v;F.err=cmMsg(e);cfDraw();const x=$(".cm-err");if(x)x.scrollIntoView({block:"center"})}}
 
@@ -5633,7 +5688,7 @@ document.addEventListener("input",e=>{const el=e.target;if(!CF||el.dataset.cf==n
 document.addEventListener("change",async e=>{const el=e.target;if(!CF||state.tab!=="admin")return;const F=CF;
   if(el.dataset.cf!=null&&(el.type==="checkbox"||el.tagName==="SELECT")){const p=el.dataset.cf,ct=el.dataset.ct;cfSet(p,ct==="on"?(el.checked?1:undefined):ct==="off"?(el.checked?undefined:1):ct==="num"?+el.value:el.value);if(el.dataset.re)cfDraw();return}
   if(el.dataset.cfile&&el.files[0]){const p=el.dataset.cfile,f=el.files[0];F.err="";F.up={p,n:0};cfDraw();let t=0;
-    try{const ref=await(el.dataset.kind==="audio"?cmPickAudio:cmPickImage)(f,n=>{F.up={p,n};const s=$(".cf-up span:last-child");if(s&&Date.now()-t>150){t=Date.now();s.textContent="Uploading "+Math.round(n*100)+"%"}});F.up=null;if(CF===F){cfSet(p,ref);toast("Uploaded. Tap Save to keep it.")}}catch(er){F.up=null;F.err="The file wasn't uploaded. "+cmMsg(er)}if(CF===F)cfDraw()}
+    try{const ref=await({audio:cmPickAudio,art:cmPickArt}[el.dataset.kind]||cmPickImage)(f,n=>{F.up={p,n};const s=$(".cf-up span:last-child");if(s&&Date.now()-t>150){t=Date.now();s.textContent="Uploading "+Math.round(n*100)+"%"}});F.up=null;if(CF===F){if(ref.z){cfSet(p,ref.ref);cfSet(p+"z",ref.z)}else cfSet(p,ref);toast("Uploaded. Tap Save to keep it.")}}catch(er){F.up=null;F.err="The file wasn't uploaded. "+cmMsg(er)}if(CF===F)cfDraw()}
   else if(el.dataset.cqs&&el.files[0]){const p=el.dataset.cqs;try{const q=cmQuizRows(await cmTable(el.files[0]));cfSet(p,(cfGet(p)||[]).filter(x=>txt(x.q)).concat(q));toast(cmPlural(q.length,"question")+" added. Check them, then tap Save.")}catch(er){F.err=er.message}cfDraw()}});
 document.addEventListener("toggle",e=>{const d=e.target;if(CF&&d.dataset&&d.dataset.more)(CF.more=CF.more||{})[d.dataset.more]=d.open},true);
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^='cf-']");if(!b||!CF||state.tab!=="admin")return;e.preventDefault();const F=CF,a=b.dataset.act,p=b.dataset.p,i=+b.dataset.i;
@@ -5650,6 +5705,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act^
   else if(a==="cf-ans"){cfSet(p,+b.dataset.v);cfDraw()}
   else if(a==="cf-clear"){if(!cmSure(b,"Tap again"))return;cfSet(p,undefined);cfDraw()}
   else if(a==="cf-ml"){F.ml=!F.ml;cfDraw()}
+  else if(a==="cf-set"){cfSet(p,b.dataset.v);cfDraw()}
   else if(a==="cf-kind"){if(b.dataset.v==="q")cfSet("q",F.q0||[[1,1,7]]);else{F.q0=cfGet("q");cfSet("q",undefined)}cfDraw()}
   else if(a==="cf-see"){const v=cfGet(p)||{},c=Array.isArray(v)?v[0]:v.c,n=Array.isArray(v)?v[1]:v.n;if(!c||!n){toast("Type the hadith number first");return}window.open("https://sunnah.com/"+encodeURIComponent(c)+":"+encodeURIComponent(n),"_blank","noopener")}
   else if(a==="cf-get"){const v=cfGet(p+".ref")||{};b.disabled=true;b.textContent="Looking it up…";try{const h=await cfGetHadith(v.c,String(v.n||""));if(CF!==F)return;const en=b.dataset.k==="hadith"?p+".ref.en":p+".en";cfSet(p+".ar",h.ar);if(h.en)cfSet(en,h.en);cfDraw();toast("Here are the words. Check that it is the right hadith.",4000)}catch(er){toast(er.message,5000);b.disabled=false;b.textContent="Get the words of this hadith"}}
@@ -5701,7 +5757,7 @@ function renderAdmin(){const card=(t,h)=>cmWrap("#profile","<b>"+t+"</b>",'<div 
   if(!slStaff())return card("Content admin",slAd.busy||!state.adAsked&&(state.adAsked=1)?'<p class="sl-p" style="margin:0">Checking your access…</p>':
       '<h2>No content-team access</h2><p class="sl-p">This account isn\'t an admin or reviewer. An admin can add you under People.</p><p class="sl-p">Project owner setting up for the first time? Create the owner\'s admin role. This only works for the owner\'s account.</p><button class="btn primary sl-wide" data-act="ad-boot">Set up owner admin</button>'+(slAd.msg?'<p class="note">'+esc(slAd.msg)+'</p>':""));
   const a=cmArgs(),p=a[0]||"";if(p.includes("__"))return renderAdVersion(p);const staff={"":cmHome,queue:cmQueue,register:cmRegister,lessons:cmLessons,lesson:cmLesson};
-  const f=slAdmin()?Object.assign({dua:cmDua,duaset:cmDuaSet,arabic:cmArabic,event:cmEvent,fast:cmFast,check:cmCheck,dash:cmDash,words:cmWords,log:cmLog,people:cmPeople,"import":cmImport,add:cmAdd},staff)[p]:staff[p]&&p!=="lesson"?staff[p]:null;(f||cmHome)(a.slice(1))}
+  const f=slAdmin()?Object.assign({dua:cmDua,duaset:cmDuaSet,arabic:cmArabic,event:cmEvent,fast:cmFast,check:cmCheck,dash:cmDash,deco:cmDeco,promo:cmPromo,words:cmWords,log:cmLog,people:cmPeople,"import":cmImport,add:cmAdd},staff)[p]:staff[p]&&p!=="lesson"?staff[p]:null;(f||cmHome)(a.slice(1))}
 
 /* what each page can open in the admin: the pencil at the top of a page */
 function cmPenFor(){const T=state.tab,a=state.arg||"";if(T==="dhikr")return a.startsWith("d.")||a.startsWith("m.")?"dua/"+a.slice(2):a&&a!=="fav"&&a!=="learn"?"duaset/"+a:"dua";if(T==="lesson")return"lesson/"+a;if(T==="salah")return"lessons/salah";if(T==="calendar")return"event";if(T==="fasting")return"fast";
@@ -5721,6 +5777,7 @@ function cmHome(){if(!slAdmin())return cmReviewer();const nd=Object.keys(adAll.i
   const dr=cfDrafts(),pd=cmCount("pending"),ap=cmCount("approved"),cg=cmCount("changes"),bd=B.filter(b=>(b.status||"draft")==="review").length,need=[];
   dr.slice(0,4).forEach(d=>need.push(cmRow(d.h,"📝",d.title||"Unsaved text","Not saved yet, from "+cmDate(d.t))));if(ap)need.push(cmRow("#admin/queue","🎓",cmPlural(ap,"lesson")+" ready to publish","A scholar has approved "+(ap>1?"them":"it")));if(cg)need.push(cmRow("#admin/queue","↩️",cmPlural(cg,"lesson")+" to correct","A scholar asked for changes"));if(pd)need.push(cmRow("#admin/queue","⏳",cmPlural(pd,"lesson")+" with a scholar","Waiting for the review"));if(bd)need.push(cmRow("#libadmin/books","📖",cmPlural(bd,"book")+" to review"));
   if(need.length)h+='<h2 class="sa-sub">Needs you</h2><div class="sa-list">'+need.join("")+'</div>';
+  {const D=lkOn("deco"),P=lkOn("promo"),a=P.filter(x=>x[1].kd!=="note").length,n=P.length-a;h+='<h2 class="sa-sub">Look and messages</h2><div class="sa-list">'+cmRow("#admin/deco","🏮","Decorations",D.length?D.map(x=>x[1].t).join(", ")+(D.length>1?" show now":" shows now"):"Ramadan, Eid, your own pictures and animations")+cmRow("#admin/promo","📣","Ads and notices",P.length?[a?cmPlural(a,"ad"):"",n?cmPlural(n,"notice"):""].filter(Boolean).join(" and ")+(P.length>1?" show":" shows")+" now":"Shown when someone opens the app")+'</div>'}
   h+='<h2 class="sa-sub">Content</h2><div class="sa-list">'+cmRow("#admin/dua","🤲","Duas and adhkar",nd?cmPlural(nd,"dua")+" in "+cmPlural(adAll.sets.length,"list"):"")+["salah","hajj","prophets","quiz"].map(m=>cmRow("#admin/lessons/"+m,CM_MOD[m][0],CM_MOD[m][1],L(m)?m==="quiz"?cmPlural(cmQn(),"question")+" in "+cmPlural(L(m),"category").replace("categorys","categories"):cmPlural(L(m),"lesson"):"")).join("")+
     cmRow("#admin/arabic","ع","Arabic course",cmPlural(AR_L.length,"lesson"))+cmRow("#libadmin/books","📖","Books",B.length?cmPlural(B.length,"book"):"PDF, Word, EPUB or text")+cmRow("#admin/event","📅","Islamic dates",cmPlural(EVT.length,"day"))+cmRow("#admin/fast","🌙","Sunnah fasting",cmPlural(FOCC.length,"text"))+cmRow("#admin/check","✅","Hajj and travel checklists",cmPlural(Object.keys(HJ_CHK).length,"list"))+
     cmRow("#admin/dash","🏠","Cards on the home page",cmPlural(DASH.length,"card"))+cmRow("#admin/words","✏️","Words on any page",cmtMap.size?cmPlural(cmtMap.size,"change"):"Buttons, headings and texts of the app")+'</div>';
@@ -5731,7 +5788,7 @@ const cmQn=()=>cmVersQ().length;
 const cmVersQ=()=>Object.entries(SV.list).filter(([v])=>(slAll[VID_L(v)]||{}).mod==="quiz").flatMap(([v,x])=>(x.c.blocks||[]).flatMap((b,bi)=>b.k==="mcq"?(b.items||[]).map((q,i)=>({v,q,p:"c.blocks."+bi,i})):[]));
 function cmAdd(){const T=(h,e,t,d)=>'<a class="ftile" href="'+h+'"><span class="ft-e">'+e+'</span><span class="ft-b"><b>'+t+'</b><small>'+d+'</small></span><span class="ft-go">'+XI.go+'</span></a>';
   cmWrap("#admin","<b>Add or upload</b>",'<div class="fgrp"><h3>Upload a file</h3><div class="fgrid">'+T("#libadmin/books/new","📖","A book","PDF, Word, EPUB or a text file")+T("#admin/dua/upload","📄","Many duas at once","From an Excel or CSV file")+T("#admin/lessons/quiz","❓","Many quiz questions","From an Excel or CSV file: open a category first")+'</div></div>'+
-    '<div class="fgrp"><h3>Write something new</h3><div class="fgrid">'+T("#admin/dua/new","🤲","A dua","With its source and a recording")+T("#admin/duaset/new","🗂️","A list of duas","For an occasion")+T("#admin/lesson/new/salah","🕌","A Salah lesson","From hadith, Quran verses, duas and pictures")+T("#admin/lesson/new/hajj","🕋","A Hajj or Umrah lesson","A scholar checks it before it shows")+T("#admin/lesson/new/prophets","📚","A story of a Prophet","A scholar checks it before it shows")+T("#admin/arabic/new","ع","An Arabic lesson","Text, tables and practice questions")+T("#admin/event/new","📅","An Islamic date","Shown in the calendar")+T("#admin/fast/new","🌙","A Sunnah fast","With its hadith")+T("#admin/check/new","✅","A checklist","Lines to tick off")+'</div></div>')}
+    '<div class="fgrp"><h3>Write something new</h3><div class="fgrid">'+T("#admin/promo/new/note","🔔","A notice","A message to everyone who uses the app")+T("#admin/promo/new/ad","📣","An ad","Your own picture or text, when the app opens")+T("#admin/deco/new","🏮","A decoration","For Ramadan, Eid or any days you choose")+T("#admin/dua/new","🤲","A dua","With its source and a recording")+T("#admin/duaset/new","🗂️","A list of duas","For an occasion")+T("#admin/lesson/new/salah","🕌","A Salah lesson","From hadith, Quran verses, duas and pictures")+T("#admin/lesson/new/hajj","🕋","A Hajj or Umrah lesson","A scholar checks it before it shows")+T("#admin/lesson/new/prophets","📚","A story of a Prophet","A scholar checks it before it shows")+T("#admin/arabic/new","ع","An Arabic lesson","Text, tables and practice questions")+T("#admin/event/new","📅","An Islamic date","Shown in the calendar")+T("#admin/fast/new","🌙","A Sunnah fast","With its hadith")+T("#admin/check/new","✅","A checklist","Lines to tick off")+'</div></div>')}
 
 /* find anything */
 const cmHit=(w,s)=>{const n=" "+adNorm(s);return w.every(x=>n.includes(x))};
@@ -5745,6 +5802,7 @@ function cmFindHTML(){const q=adNorm(state.cmQ);if(q.length<2)return"";const w=q
   add("Books",rank(laAll(),b=>[b.title||"",b.sub||"",b.author||"",b.desc||""]).map(b=>cmRow("#libadmin/books/"+encodeURIComponent(b.id),"📖",b.title,b.author)));
   add("Dates and fasting",rank(EVT,e=>[e[2],e[3]]).map(e=>cmRow("#admin/event/"+e[4],"📅",e[2],e[3])).concat(rank(FOCC,o=>[o.t,o.w,o.q||""]).map(o=>cmRow("#admin/fast/"+o.id,"🌙",o.t,o.w))));
   add("Checklists",rank(Object.entries(HJ_CHK).flatMap(([k,l])=>l.items.map(x=>({k,l,x}))),y=>[y.x.x,y.l.t]).map(y=>cmRow("#admin/check/"+y.k,"✅",cmCut(y.x.x,90),y.l.t)));
+  add("Decorations, ads and notices",rank(cmList("deco",cmBase.deco(),true).map(x=>["deco",...x]).concat(cmList("promo",[],true).map(x=>["promo",...x])),([,,o])=>[o.t||"",[o.gr,o.tx].join(" ")]).map(([a,id,o])=>cmRow("#admin/"+a+"/"+id,a==="deco"?LK_E[o.dz]||"✨":o.kd==="note"?"🔔":"📣",o.t,lkSt(a,o)[0])));
   if(cmSrcT)add("Words on the pages",cmWordRows(q));else cmWordsLoad().then(cmFindDraw).catch(()=>{});
   return G.join("")||'<div class="card"><p class="sl-p" style="margin:0">'+(cmSrcT?"Nothing found. Try one or two words, or use “Edit on the page” and tap what you want to change.":"Looking…")+'</p></div>'}
 function cmFindDraw(){const r=$("#cm-res"),h=$("#cm-hub");if(r)r.innerHTML=cmFindHTML();if(h)h.hidden=adNorm(state.cmQ||"").length>1}
@@ -5857,11 +5915,11 @@ function cmArabicEd(id,all){const nw=id==="new",l=all.find(x=>x.id===id),base=(c
 
 /* ---------- small lists: dates, fasting, checklists, cards of the home page ---------- */
 function cmSimple(S,a){const base=cmBase[S.area](),all=cmList(S.area,base,true),id=a[0];
-  if(!id)return cmWrap("#admin","<b>"+S.title+"</b>",(S.note?'<p class="note">'+S.note+'</p>':"")+(S.add?'<div class="btnrow cm-acts"><a class="btn primary" href="#admin/'+S.area+'/new">+ '+S.add+'</a></div>':"")+'<div class="sa-list">'+(S.sort?all.slice().sort(S.sort):all).map(([k,o])=>cmRow("#admin/"+S.area+"/"+k,S.icon?S.icon(o,k):"",o.t,S.sub(o),cmFlags(S.area,k,o))).join("")+'</div>'+(S.after?S.after(all):""));
+  if(!id&&S.list)return cmWrap("#admin","<b>"+S.title+"</b>",S.list(all));if(!id)return cmWrap("#admin","<b>"+S.title+"</b>",(S.note?'<p class="note">'+S.note+'</p>':"")+(S.add?'<div class="btnrow cm-acts"><a class="btn primary" href="#admin/'+S.area+'/new">+ '+S.add+'</a></div>':"")+'<div class="sa-list">'+(S.sort?all.slice().sort(S.sort):all).map(([k,o])=>cmRow("#admin/"+S.area+"/"+k,S.icon?S.icon(o,k):"",o.t,S.sub(o),cmFlags(S.area,k,o))).join("")+'</div>'+(S.after?S.after(all):""));
   const nw=id==="new"&&S.add,cur=(all.find(x=>x[0]===id)||[])[1],b=(base.find(x=>x[0]===id)||[])[1];if(!nw&&!cur)return cmGone("#admin/"+S.area,S.title);
   const F=cfOpen(S.area+"/"+id,()=>{const X={o:nw?S.one():cmCopy(cur),isNew:nw};X.expect=()=>({[S.area]:nw?{}:{[id]:JSON.stringify(cmGet(S.area,id))}});X.exp=X.expect();return X}),o=F.o;F.orig=()=>({[S.area]:{[id]:null}});F.gone=F.orig;
   F.plan=()=>{const c=cmClean(o),need=S.need(c,b);const nid=nw?cmNewId(c.t,x=>all.some(y=>y[0]===x)||x==="new","x-"):id;return{need,title:S.one1+": "+(c.t||""),act:nw?"new":"edit",ch:{[S.area]:{[nid]:b?cmDiff(b,c):c}},go:nw?"#admin/"+S.area+"/"+nid:""}};
-  cfPage({back:"#admin/"+S.area,title:nw?S.add.replace(/^Add/,"New").replace(/^New an? /,"New "):cur.t,see:S.see,top:cfHidden(),body:()=>'<div class="card">'+S.form(o,b)+'</div>',after:cfFoot(S.area,id,{base:b,hide:!S.nohide||!b,go:"#admin/"+S.area})})}
+  cfPage({back:"#admin/"+S.area,title:nw?S.newT||S.add.replace(/^Add/,"New").replace(/^New an? /,"New "):cur.t,see:S.see,top:S.nohide===2?"":cfHidden(),preview:S.preview&&(()=>S.preview(o)),body:()=>'<div class="card">'+S.form(o,b)+'</div>',after:cfFoot(S.area,id,{base:b,hide:S.nohide!==2&&(!S.nohide||!b),go:"#admin/"+S.area})})}
 const cmEvent=a=>cmSimple({area:"event",title:"Islamic dates",one1:"Date",add:"Add a date",see:"#calendar",note:"These days are marked in the Islamic Calendar.",sort:(x,y)=>x[1].m-y[1].m||x[1].d-y[1].d,sub:o=>o.d+" "+HM[o.m-1]+(o.s?" · "+o.s:""),one:()=>({m:1,d:1,t:"",s:""}),
   need:c=>[c.t?"":"a name",c.d>=1&&c.d<=30?"":"a day from 1 to 30"].filter(Boolean),form:()=>cf.text("t","Name of the day",{req:1})+'<div class="la-2">'+cf.text("d","Day",{num:1,min:1,max:30})+cf.sel("m","Month",HM.map((m,i)=>[i+1,m]),{num:1})+'</div>'+cf.text("s","Short note",{ph:"For example: 10 Muharram, Sunnah fast"})},a);
 const cmFast=a=>cmSimple({area:"fast",title:"Sunnah fasting",one1:"Fasting",add:"Add a Sunnah fast",see:"#fasting",note:"Each fast with its hadith, as shown on the Fasting page.",sub:o=>o.w,icon:o=>o.no?"🚫":"🌙",one:()=>({t:"",w:"",q:"",r:"",u:""}),
@@ -5871,6 +5929,54 @@ const cmCheck=a=>cmSimple({area:"check",title:"Checklists",one1:"Checklist",add:
   need:c=>{c.items=(c.items||[]).filter(x=>String(x.x||"").trim());return[c.t?"":"a name",c.items.length?"":"at least one line"].filter(Boolean)},form:()=>cf.text("t","Name of the list",{req:1})+'<div class="field"><label>Lines</label>'+cf.rows("items",{label:"Line",k:"x",tpl:"ck",add:"Add a line",move:1,long:1})+'</div>'},a);
 const cmDash=a=>cmSimple({area:"dash",title:"Cards on the home page",one1:"Home page card",see:"#home",note:"The first four cards always show. The others open with the arrow.",sub:o=>o.d,one:()=>({}),need:c=>c.t?[]:["a name"],form:()=>cf.text("t","Name",{req:1})+cf.area("d","One line about it",{rows:2}),
   after:all=>{const o=state.cmOrd||all.map(x=>x[0]),by=Object.fromEntries(all),ch=!!state.cmOrd;return'<h2 class="sa-sub">Order</h2><div class="card"><div class="cf-rows">'+o.map((k,i)=>'<div class="cf-row cm-sr"><span>'+(i+1)+". "+esc(by[k].t)+'</span><button type="button" class="lico sm" data-act="cm-ord" data-i="'+i+'" data-v="-1"'+(i?"":" disabled")+' aria-label="Move up">↑</button><button type="button" class="lico sm" data-act="cm-ord" data-i="'+i+'" data-v="1"'+(i<o.length-1?"":" disabled")+' aria-label="Move down">↓</button></div>').join("")+'</div>'+(ch?'<div class="btnrow"><button type="button" class="btn primary" data-act="cm-ordsave">Save the order</button><button type="button" class="btn" data-act="cm-ordno">Cancel</button></div>':"")+'</div>'}},a);
+
+/* ---------- decorations, ads and notices: the forms ---------- */
+const LK_PAGES=[["#quran","Al Quran"],["#today","Salah Tracker"],["#dhikr","Dhikr & Dua"],["#calendar","Islamic Calendar"],["#fasting","Fasting"],["#zakat","Zakat"],["#salah","Salah Academy"],["#library","Library"],["#find","Find: Qibla and mosques"],["#relief","Relief"],["#community","Community"],["#getapp","Get the app"]];
+const LK_WN=()=>[["always","Always, until I switch it off"],["dates","Between two dates"]].concat(Object.entries(LK_SE).map(([k,s])=>[k,"Every year: "+s[0]]));
+/* names of the choices, for History */
+let lkVn=null;const LK_VN=()=>lkVn=lkVn||{dz:Object.assign({own:"My own picture"},Object.fromEntries(Object.entries(LK_DZ).map(([k,d])=>[k,d[0]]))),wn:Object.fromEntries(LK_WN()),pg:{home:"Dashboard",all:"All main pages"},pl:{top:"Across the top",back:"Behind the page"},sz:{s:"Small",m:"Medium",l:"Large"},kd:{ad:"Ad",note:"Notice"},fq:{once:"Only once",day:"Once a day"},go:Object.assign({web:"A website"},Object.fromEntries(LK_PAGES)),lb:{1:"yes"},only:{1:"yes"}};
+const lkD=d=>d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+/* what the lists say about it: [text, is it on now] */
+function lkSt(a,o){const w=lkWhen(o),t=today0();if(o.off)return["Off"+(LK_SE[o.wn]&&w.a?" · next: "+lkD(w.a)+" to "+lkD(w.b):""),0];if(w.no)return["On",0];if(w.b&&w.b<t)return["Ended "+lkD(w.b),0];if(w.a&&w.a>t)return["Starts "+lkD(w.a)+(w.b?", until "+lkD(w.b):""),0];return["Showing now"+(w.b?", until "+lkD(w.b):""),1]}
+const lkRow=(a,id,o,ic,sub)=>{const s=lkSt(a,o);return'<div class="sa-r cm-r lk-r"><a href="#admin/'+a+"/"+esc(id)+'"><span class="cm-e" aria-hidden="true">'+ic+'</span><b>'+esc(o.t)+'<small>'+(s[1]?'<i class="lk-on"></i>':"")+esc(s[0]+(sub?" · "+sub:""))+'</small></b></a><label class="toggle"><input type="checkbox" role="switch" data-lksw="'+a+"/"+esc(id)+'"'+(o.off?"":" checked")+' aria-label="Show “'+esc(o.t)+'”"></label></div>'};
+const cfSavedT=F=>{const m=/^(deco|promo)\//.exec(F.key||""),s=m&&lkSt(m[1],F.o);return!s||s[1]||s[0]==="On"?"Saved. It is in the app now.":F.o.off?"Saved. It is switched off.":"Saved. "+s[0]+"."};
+const LK_E={lamps:"🏮",lights:"💡",moon:"🌙",flags:"🎏",own:"🖼️"};
+const lkOn=a=>cmList(a,cmBase[a]()).filter(([,o])=>lkIn(o)&&(a!=="deco"||lkOk(o)));
+/* switch on or off straight from the list */
+document.addEventListener("change",async e=>{const el=e.target;if(!el.dataset||!el.dataset.lksw||!slAdmin())return;const[a,...r]=el.dataset.lksw.split("/"),id=r.join("/"),b=(cmBase[a]().find(x=>x[0]===id)||[])[1],cur=cmCopy(cmOver(b,cmGet(a,id))||{});if(el.checked)delete cur.off;else cur.off=1;el.disabled=true;
+  try{if(el.checked&&a==="deco"&&!lkOk(cur))throw new Error("Choose a picture first");const c=cmClean(cur);await cmSave((el.checked?"Switched on: ":"Switched off: ")+cur.t,{[a]:{[id]:b?cmDiff(b,c):c}},"edit");cfDrop(a+"/"+id);toast(el.checked?lkSt(a,cur)[1]?"On. It is in the app now.":"On. "+lkSt(a,cur)[0]+".":"Off")}catch(er){toast(cmMsg(er),5000)}if(state.tab==="admin")renderAdmin()});
+cf.date=(p,label,o)=>cfWrap(p,label,'<input id="'+cfId(p)+'" data-cf="'+p+'" type="date" value="'+esc(cfGet(p)||"")+'">',o);
+/* a few large choices, each with a small picture of it */
+cf.tiles=(p,label,opts)=>{const v=cfGet(p);return'<div class="field"><label>'+label+'</label><div class="lk-tiles">'+opts.map(([k,t,h])=>'<button type="button" class="'+(v===k?"on":"")+'" data-act="cf-set" data-p="'+p+'" data-v="'+k+'" aria-pressed="'+(v===k)+'"><span class="lk-th" aria-hidden="true">'+h+'</span><b>'+t+'</b></button>').join("")+'</div></div>'};
+const lkWhenForm=o=>cf.sel("wn","When it shows",LK_WN(),{re:1})+(o.wn==="dates"?'<div class="la-2">'+cf.date("fr","First day")+cf.date("to","Last day")+'</div>':LK_SE[o.wn]?'<p class="note">'+esc((()=>{const w=lkWhen(o);return w.a?(lkIn(o)?"Now, until "+lkD(w.b):"Next: "+lkD(w.a)+" to "+lkD(w.b))+". ":""})())+'The days follow the Islamic calendar that each person has chosen in the app.</p>':"");
+const lkNeedWhen=c=>c.wn==="dates"?[c.fr||c.to?"":"the first or the last day",c.fr&&c.to&&c.fr>c.to?"a last day that is not before the first day":""]:[];
+const lkTryB=a=>'<div class="btnrow"><button type="button" class="btn" data-act="lk-try" data-a="'+a+'">Try it in the app (only you see it)</button></div>';
+const cmDeco=a=>cmSimple({area:"deco",title:"Decorations",one1:"Decoration",add:"Add a decoration",see:"#home",nohide:2,one:()=>({t:"",dz:"lamps",wn:"dates",fr:keyOf(today0()),pg:"home"}),
+  list:all=>'<p class="note">Decorate the app for Ramadan, Eid or any other time. Switch one on, and it comes and goes by itself on the right days.</p><div class="btnrow cm-acts"><a class="btn primary" href="#admin/deco/new">+ Add a decoration</a></div><div class="sa-list">'+all.map(([id,o])=>lkRow("deco",id,o,LK_E[o.dz]||"✨")).join("")+'</div><p class="note">If two are on for the same days, the one for the shorter time shows. People can switch decorations off for themselves under Settings, Appearance.</p>',
+  need:c=>{if(c.dz!=="own"){delete c.pic;delete c.picz;delete c.pl;delete c.sz}if(!c.pic)delete c.picz;if(c.wn!=="dates"){delete c.fr;delete c.to}return[c.t?"":"a name",c.dz==="own"&&!c.pic?"your picture or animation":""].concat(lkNeedWhen(c)).filter(Boolean)},
+  preview:o=>'<p class="note">On a phone it looks like this.</p><div class="lk-pv'+(o.dz==="own"&&o.pl==="back"?" back":"")+'">'+(lkOk(o)?o.dz==="own"&&o.pl==="back"?'<div class="lk-pvb">'+lkImg(o,"",1)+'</div>'+(o.gr?'<div class="dk dk-only"><p class="dk-gr">'+esc(o.gr)+'</p></div>':""):lkStrip(o):'<p class="note">Choose a picture first.</p>')+'<div class="lk-pvd"></div></div>'+lkTryB("deco"),
+  form:o=>cf.tog("off","Show it in the app",{inv:1})+cf.text("t","Name",{req:1,ph:"For example: Ramadan"})+cf.tiles("dz","Decoration",Object.entries(LK_DZ).map(([k,d])=>[k,d[0],'<span class="dk dk-'+k+' still"><span class="dk-in">'+d[1]()+'</span></span>']).concat([["own","My own picture or animation",'<span class="lk-own">🖼️</span>']]))+
+    (o.dz==="own"?cf.file("pic","Your picture or animation","art",{hint:"JPEG, PNG, WebP or GIF. A moving picture may be up to 5 MB. A PNG or GIF without a background looks best."})+cf.sel("pl","Where on the page",[["top","Across the top"],["back","Behind the whole page, very light"]],{re:1})+(o.pl==="back"?"":cf.sel("sz","Size",[["m","Medium"],["s","Small"],["l","Large"]])):"")+
+    cf.text("gr","Greeting (optional)",{ph:"For example: Ramadan Mubarak"})+'</div><div class="card">'+lkWhenForm(o)+cf.sel("pg","On which pages",[["home","Only on the Dashboard"],["all","On all main pages"]],{hint:"Never in the Quran reader, in books or in lessons."})},a);
+const cmPromo=a=>cmSimple({area:"promo",title:"Ads and notices",one1:a[0]==="new"?a[1]==="note"?"Notice":"Ad":((cmGet("promo",a[0])||{}).kd==="note"?"Notice":"Ad"),add:"Add",newT:a[1]==="note"?"New notice":"New ad",see:"#home",nohide:2,
+  one:()=>Object.assign({kd:a[1]==="note"?"note":"ad",t:"",tx:"",wn:"always",dt:keyOf(today0())},a[1]==="note"?{fq:"once"}:{fq:"day",lb:1}),
+  list:all=>{const G=(k,t,none)=>{const L=all.filter(([,o])=>(o.kd==="note")===(k==="note")).reverse();return'<h2 class="sa-sub">'+t+'</h2>'+(L.length?'<div class="sa-list">'+L.map(([id,o])=>lkRow("promo",id,o,k==="note"?"🔔":"📣")).join("")+'</div>':'<p class="note">'+none+'</p>')};
+    return'<div class="cm-big"><a href="#admin/promo/new/ad"><span aria-hidden="true">📣</span><b>New ad</b><small>A picture or a text of your own</small></a><a href="#admin/promo/new/note"><span aria-hidden="true">🔔</span><b>New notice</b><small>A message to everyone who uses the app</small></a></div>'+'<p class="note">They show when someone opens the app or the website: one at a time, notices first, and people can close them with one tap.</p>'+G("ad","Ads","No ads yet.")+G("note","Notices","No notices yet.")+'<p class="note">In the UAE, asking for donations needs a permit, also in an ad or a notice.</p>'},
+  need:c=>{const N=c.kd==="note";if(!c.pic){delete c.picz;delete c.only}if(N){delete c.lb;delete c.only}c.fq=c.fq||"once";if(c.go!=="web")delete c.url;if(!c.go)delete c.bt;if(c.wn!=="dates"){delete c.fr;delete c.to}
+    return[c.t?"":"a title",N&&!c.tx?"the message":"",!N&&!c.pic&&!c.tx?"a picture or a text":"",c.go==="web"&&!pmLink(c)?"a web address that starts with https://":""].concat(lkNeedWhen(c)).filter(Boolean)},
+  preview:o=>{const c=Object.assign({},o,{t:o.t||"Title"}),h=(t,x)=>'<h2 class="sa-sub">'+t+'</h2>'+x;return h("When the app opens",'<div class="lk-pvo"><div class="pm-c '+(c.kd==="note"?"note":"ad")+'">'+pmInner(c,1)+'</div></div>')+(c.kd==="note"?h("Behind the bell",pmNote("~",c,1)):"")+lkTryB("promo")},
+  form:o=>{const N=o.kd==="note";return cf.tog("off","Show it in the app",{inv:1})+cf.text("t","Title",{req:1,ph:N?"For example: Eid prayer times":"For example: Our new book"})+cf.area("tx",N?"Message":"Text",{rows:N?4:3,req:N})+cf.file("pic",N?"Picture (optional)":"Picture","art",{hint:"JPEG, PNG, WebP or GIF. A moving picture may be up to 5 MB."})+(!N&&o.pic?cf.tog("only","Show only the picture",{hint:"When the words are already in the picture."}):"")+
+      '</div><div class="card"><h3>Button</h3>'+cf.sel("go","It opens",[["","Nothing, no button"],["web","A website"]].concat(LK_PAGES.map(([h,t])=>[h,"In the app: "+t])),{re:1})+(o.go==="web"?cf.text("url","Web address",{req:1,ph:"https://"}):"")+(o.go?cf.text("bt","Words on the button",{ph:o.go==="web"?"Open the website":"Open"}):"")+
+      '</div><div class="card">'+lkWhenForm(o)+cf.sel("fq","How often each person sees it",[["once","Only once"],["day","Once a day"]],{hint:N?"It opens with the app. After that, people find it behind the bell on the Dashboard.":"It opens with the app, and people can close it with one tap."})+(N?"":cf.tog("lb","Show the small word “Ad” on it"))}},a);
+/* try it in the real app before it is saved */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act='lk-try'],[data-act='lk-back']");if(!b)return;if(b.dataset.act==="lk-back"){const t=lkTry;lkTry=null;pmClose();lkKey="";lkBar();location.hash=t.back;/* the form is as it was left */setTimeout(()=>{if(CF){CF.restored=0;CF.tab="view";cfDraw()}},60);return}
+  if(!CF)return;const a=b.dataset.a,o=cmCopy(CF.o);o.t=o.t||"Title";if(a==="deco"&&!lkOk(o)){toast("Choose a picture first");return}lkTry={a,o,back:location.hash};lkKey="";location.hash="#home";if(a==="promo")setTimeout(()=>{if(lkTry)pmOpen("~",o)},500)});
+/* pictures that move, or that have no background, stay as they are. Others are made smaller */
+async function cmPickArt(f,prog){const x=/^image\/(jpeg|png|webp|gif)$/.exec(f.type);if(!x)throw new Error("Choose a JPEG, PNG, WebP or GIF picture");const h=new Uint8Array(await f.slice(0,65536).arrayBuffer()),has=s=>{const w=[...s].map(c=>c.charCodeAt(0));for(let i=0;i<h.length-3;i++)if(h[i]===w[0]&&h[i+1]===w[1]&&h[i+2]===w[2]&&h[i+3]===w[3])return true;return false};
+  const mv=x[1]==="gif"||x[1]==="webp"&&has("ANIM")||x[1]==="png"&&has("acTL"),url=URL.createObjectURL(f);if(mv&&f.size>5e6)throw new Error("This moving picture is over 5 MB, which is too heavy for phones. Make it shorter or smaller and try again.");
+  try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("This picture can't be opened"));i.src=url}),W=im.naturalWidth||1,H=im.naturalHeight||1;if(mv)return{ref:await cmUpload(f,f.name,x[1],prog),z:[W,H]};
+    const s=Math.min(1,1400/Math.max(W,H)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(W*s));c.height=Math.max(1,Math.round(H*s));const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,c.width,c.height);let clear=false;if(x[1]!=="jpeg"){const d=g.getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i]<250){clear=true;break}}
+    const out=(t,q)=>new Promise(r=>c.toBlob(r,t,q));let b,e;if(clear){b=await out("image/webp",.9);e="webp";if(!b||b.type!=="image/webp"){b=await out("image/png");e="png"}}else{b=await out("image/jpeg",.86);e="jpg"}return{ref:await cmUpload(b,f.name,e,prog),z:[c.width,c.height]}}finally{URL.revokeObjectURL(url)}}
 
 /* ---------- words on any page ---------- */
 const CM_WX=/[{}=;`\\|]|&&|\)[+:?.]|\+[a-z"(]|[a-z]\(|\(\)|[\w\])]\.[a-z]+\b[([.)]|[?:]"|\bfunction\b|^[.#\/]|\bpx\b|--|https?:|^\s*[a-z]+$|\b(rgba?|var|data)\b[-(]|^[\w-]+\.[a-z]{2,4}$/;
@@ -5887,9 +5993,9 @@ function cmWords(){const T=Object.entries(cmItems("text"));const list=()=>{const
   cmWrap("#admin","<b>Words on any page</b>",'<div class="btnrow cm-acts"><button type="button" class="btn primary" data-act="cm-edit-on">Edit on the page</button></div><p class="note">Change any heading, button or text of the app. Or search for the words here.</p>'+cmListSearch("Type words you see in the app",list))}
 
 /* ---------- history ---------- */
-const CM_AN={text:"Words",dash:"Home page",dua:"Dua",duaset:"List of duas",lesson:"Lesson",event:"Date",fast:"Fasting",check:"Checklist",arabic:"Arabic course"},CM_FN={t:"Name",ar:"Arabic",tl:"Pronunciation",en:"English",ml:"Malayalam",n:"Times",d:"About",s:"Note",q:"Text or verses",r:"Reference",sr:"Source",su:"Link",g:"Grade",au:"Recording",off:"Hidden",i:"Order and duas",m:"Title and place",b:"Parts",e:"Picture",w:"When",u:"Link",items:"Lines",lv:"Level",qz:"Questions",hd:"Hadith",o:"Order"};
+const CM_AN={text:"Words",dash:"Home page",dua:"Dua",duaset:"List of duas",lesson:"Lesson",event:"Date",fast:"Fasting",check:"Checklist",arabic:"Arabic course",deco:"Decoration",promo:"Ad or notice"},CM_FN={dz:"Decoration",pic:"Picture",pl:"Place",sz:"Size",wn:"When",fr:"First day",to:"Last day",gr:"Greeting",pg:"Pages",tx:"Text",kd:"Kind",go:"Opens",url:"Web address",bt:"Button",fq:"How often",lb:"The word “Ad”",only:"Only the picture",t:"Name",ar:"Arabic",tl:"Pronunciation",en:"English",ml:"Malayalam",n:"Times",d:"About",s:"Note",q:"Text or verses",r:"Reference",sr:"Source",su:"Link",g:"Grade",au:"Recording",off:"Hidden",i:"Order and duas",m:"Title and place",b:"Parts",e:"Picture",w:"When",u:"Link",items:"Lines",lv:"Level",qz:"Questions",hd:"Hadith",o:"Order"};
 async function cmLogLoad(ref){const k=ref||"";if(cmLogs&&cmLogs.k===k)return;cmLogs={k,busy:true};try{const L=ref?await fsQuery("","cms_log",flt("ids","ARRAY_CONTAINS",ref),null,100):await fsQuery("","cms_log",null,["at","DESCENDING"],60);cmLogs={k,L:L.sort((a,b)=>String(b.data.at).localeCompare(String(a.data.at)))}}catch(e){cmLogs={k,err:cmMsg(e)}}if(state.tab==="admin"&&cmArgs()[0]==="log")renderAdmin()}
-const cmVal=(k,v)=>v==null?"(nothing)":k==="off"?"yes":typeof v==="string"?v:typeof v==="number"?String(v):Array.isArray(v)?cmPlural(v.length,"item"):txt(v)||(v.t?v.t:v.title?txt(v.title):v.section?"changed":JSON.stringify(v).slice(0,120));
+const cmVal=(k,v)=>v==null?"(nothing)":LK_VN()[k]&&LK_VN()[k][v]||(k==="off"?"yes":k==="pic"?"a picture":typeof v==="string"?v:typeof v==="number"?String(v):Array.isArray(v)?cmPlural(v.length,"item"):txt(v)||(v.t?v.t:v.title?txt(v.title):v.section?"changed":JSON.stringify(v).slice(0,120)));
 /* the app's own version of an item, to show what a first change replaced */
 function cmOwn(a,id){if(cmBase[a])return(cmBase[a]().find(x=>x[0]===id)||[])[1]||{};if(a==="dua")return adRaw&&adRaw.items[id]||{};if(a==="duaset")return adRaw&&adRaw.sets.find(s=>s.k===id)||{};if(a==="lesson")return{b:SLX.p&&SLX.p.lessons[id]||[],m:Object.assign({},slSrv[id])};return{}}
 /* one entry of a list as a line of text */
@@ -5898,7 +6004,7 @@ function cmDiffLines(was,now){const w=was.map(x=>JSON.stringify(x)),n=now.map(x=
   return del.slice(0,6).map(x=>'<p><del>'+esc(cmCut(cmLine(x),160))+'</del></p>').join("")+ins.slice(0,6).map(x=>'<p><ins>'+esc(cmCut(cmLine(x),200))+'</ins></p>').join("")+(del.length>6||ins.length>6?'<p>and more</p>':"")}
 function cmDiffHTML(D){const B=JSON.parse(D.before||"{}"),A=JSON.parse(D.after||"{}");let h="",n=0;for(const a in A)for(const id in A[a]){if(n++>11)break;const b=B[a]&&B[a][id],x=A[a][id],own=a==="text"?{}:cmOwn(a,id),nm=id==="_order"?"":((x||b||{}).t&&txt((x||b).t))||own.t||(own.m&&slTitle(own.m))||id;h+='<div class="cm-df"><small>'+esc(CM_AN[a]||a)+(a==="text"||!nm?"":" · "+esc(nm))+'</small>';
     if(a==="text")h+='<p><del>'+esc(cmCut(b?b.n:(x||{}).o,300))+'</del></p><p><ins>'+esc(x?cmCut(x.n,300)||"(hidden)":"The original words")+'</ins></p>';
-    else{const was=cmOver(own,b),now=cmOver(own,x),ks=[...new Set(Object.keys(x||{}).concat(Object.keys(b||{})))].filter(k=>k!=="es"&&k!=="rm"&&!cmSame(was[k],now[k])).slice(0,8);if(!x)h+='<p>'+(Object.keys(own).length?"Back to the original":"Deleted")+'</p>';
+    else{const was=cmOver(own,b),now=cmOver(own,x),ks=[...new Set(Object.keys(x||{}).concat(Object.keys(b||{})))].filter(k=>!["es","rm","picz","dt"].includes(k)&&!cmSame(was[k],now[k])).slice(0,8);if(!x)h+='<p>'+(Object.keys(own).length?"Back to the original":"Deleted")+'</p>';
       if(x||Object.keys(own).length)h+=ks.map(k=>{const p=was[k],q=now[k];if(Array.isArray(p||q)&&k!=="r"&&k!=="g")return'<p><b>'+esc(CM_FN[k]||k)+'</b></p>'+cmDiffLines(p||[],q||[]);const V=v=>Array.isArray(v)?v.map(y=>Array.isArray(y)?(HB[y[0]]||y[0])+" "+y[1]:y).join(", "):cmVal(k,v);return'<p><b>'+esc(CM_FN[k]||k)+'</b>: '+(p!=null?'<del>'+esc(cmCut(V(p),160))+'</del> ':"")+'<ins>'+esc(cmCut(V(q),220))+'</ins></p>'}).join("")}h+='</div>'}return h}
 function cmLog(a){const ref=a.length>1?a.join("/"):"";cmLogLoad(ref);const S=cmLogs||{};let h="";if(S.busy)h='<p class="note">Loading…</p>';else if(S.err)h='<p class="cm-err">'+esc(S.err)+'</p>';else if(!(S.L||[]).length)h='<div class="card"><p class="sl-p" style="margin:0">No changes yet. Everything you save shows here, and you can undo it.</p></div>';
   else h='<p class="note">Tap a change to see it. Undo brings back what was there before it.</p><div class="cm-log">'+S.L.map(({id,data:d})=>'<details><summary><span><b>'+esc(d.t)+'</b><small>'+esc(d.byName||"")+' · '+esc(cmDate(d.at))+'</small></span>'+SAI.chev+'</summary>'+cmDiffHTML(d)+'<button type="button" class="btn sm" data-act="cm-undo" data-v="'+esc(id)+'">Undo this change</button></details>').join("")+'</div>';
@@ -6174,7 +6280,7 @@ function renderDash(){const art=artOn();document.body.classList.toggle("fx-still
     fast:nf?(nf.g.getTime()===t.getTime()?"Today: ":keyOf(nf.g)===keyOf(addDays(t,1))?"Tomorrow: ":nf.g.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})+": ")+FNAME[nf.k[0]]:"",
     dhikr:(()=>{const n=tbDayTotal(tk);return n?n.toLocaleString()+" dhikr counted today":""})(),lib:libDashMeta(),relief:rlDashMeta()};
   let h='<div class="dhead'+(np?" "+cdClass(np.at-Date.now()):"")+'"'+(skyOn()?' data-sky="'+dhScene()+'">'+dhSky():'>')+'<div class="dh-top"><div class="dh-brand"><span class="dh-logo">☾</span><b>Al Ibada</b></div><div class="dh-act'+(signed?" in":"")+'">'+syncHTML()+
-    '<a class="dh-ic" href="#settings" data-act="tosound" aria-label="Notifications and prayer alarms">'+XI.bell+(state.settings.alarmsOn?'<i class="dh-dot"></i>':'')+'</a>'+
+    pmBell()+
     (FB_ON?(signed?'<a href="#profile" aria-label="Profile">'+avatarHTML(myName(),auth.uid,36)+'</a>':'<a class="loginchip" href="#account">Log in</a>'):'')+'</div></div>'+
     '<div class="dh-body"><div class="dh-hh"><div class="dh-hi">'+(hr<12?"Good morning":hr<17?"Good afternoon":"Good evening")+(signed?", "+esc(myName()):"")+'</div>'+
     '<div class="dh-dates"><span class="dl">'+esc(t.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+'</span><span class="ds">'+esc(t.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}))+'</span><span class="dh-h">'+esc(hStr(t))+' · <span dir="rtl" lang="ar">'+esc(hStr(t,true))+'</span></span></div></div>'+
@@ -6645,7 +6751,7 @@ document.addEventListener("submit",e=>{const f=e.target.closest("form[data-form]
   else if(k==="fs-add"){const d=g("d");if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;const h=hParts(parseKey(d));if(noFast(h)){toast("Fasting is not allowed on that day");return}fastS().days[d]=1;xSave();renderFasting();toast("Fast recorded")}
   else if(k==="z-pay"){const amt=xn(g("amt"));const d=g("d");if(!amt||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;zS().pay.push({id:xid(),amt,cur:g("cur"),d,to:g("to"),note:g("note")});xSave();renderZakat();toast("Payment saved")}});
 
-const PAGES=["add","home","ai","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","today","summary","profile","settings","account","qada","community","friend","chat","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","admin","avatar","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"];const DEPTH={library:1,books:2,hadith:2,tafsir:2,mylib:2,libsearch:2,libadmin:2,qtopic:3,book:3,lread:4,find:1,qibla:2,mosques:2,mosque:3,hajj:2,prophets:2,quiz:2,arabic:2,home:0,ai:0,today:1,alquran:1,dhikr:1,tasbih:2,calendar:1,fasting:1,zakat:1,charity:1,summary:0,learn:1,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2,quran:2,salah:2,knowledge:2,read:3,lesson:3,practice:4,compare:4,madhhab:3,admin:2,avatar:2};
+const PAGES=["add","home","notices","ai","alquran","dhikr","tasbih","calendar","fasting","zakat","charity","today","summary","profile","settings","account","qada","community","friend","chat","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","admin","avatar","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin"];const DEPTH={notices:1,library:1,books:2,hadith:2,tafsir:2,mylib:2,libsearch:2,libadmin:2,qtopic:3,book:3,lread:4,find:1,qibla:2,mosques:2,mosque:3,hajj:2,prophets:2,quiz:2,arabic:2,home:0,ai:0,today:1,alquran:1,dhikr:1,tasbih:2,calendar:1,fasting:1,zakat:1,charity:1,summary:0,learn:1,profile:0,qada:1,settings:1,account:1,community:1,friend:2,chat:2,quran:2,salah:2,knowledge:2,read:3,lesson:3,practice:4,compare:4,madhhab:3,admin:2,avatar:2};
 function route(){if(mauto.on)mautoStop();state.sf=null;document.documentElement.classList.remove("mus-lock");if(state.tab==="read"&&qPosT){clearTimeout(qPosT);qPosT=null;qTrack()}state.qNav=(state.qNav||0)+1;state.qCont=null;state.qAy=null;state.mp=null;let[h,arg]=decodeURIComponent(location.hash.replace("#","")).split("/");if(h==="prefs")h="settings";if(h==="alquran"){history.replaceState(null,"","#quran");h="quran"}if(h==="charity"){history.replaceState(null,"","#relief");h="relief"}
   if(NATIVE&&h==="knowledge")h="learn";if(h==="add"){state.addQ=arg?"@"+arg:"";state.found=null;lsSet("alibada.addq",state.addQ);history.replaceState(null,"","#community");h="community"}
   if(h==="community"&&FB_ON&&auth){const q=lsGet("alibada.addq","");if(q){state.addQ=q;lsSet("alibada.addq","");setTimeout(()=>{const i=$("#f-fr-q");if(i){i.value=q;findFriend()}},300)}}
@@ -11094,6 +11200,99 @@ const fastOff=k=>{const c=cmGet("fast",k);return!!(c&&c.off)};
 cmHooks.push(()=>{for(const k in HJ_CHK)delete HJ_CHK[k];cmList("check",cmBase.check()).forEach(([k,o])=>{HJ_CHK[k]={t:o.t,items:o.items||[]}})});
 cmHooks.push(()=>cmPut(AR_L,cmList("arabic",cmBase.arabic()).map(([id,o])=>Object.assign({id},o,{lv:+o.lv||1})).map((l,i)=>[l,i]).sort((a,b)=>a[0].lv-b[0].lv||a[1]-b[1]).map(x=>x[0])));
 cmHooks.push(()=>slxMerge(),()=>{adMerge();adIx=null});
+/* ---------- decorations, ads and notices (2026-12-25) ----------
+   Made in Content admin, so they change without a new version of the app. cms_live/deco = what decorates the pages in a season
+   or between two dates. cms_live/promo = the owner's own ads (kd "ad") and notices to users (kd "note"). They show only when the
+   app opens (Hadi, 2026-12-25: this app is a service, not a way to make money): one at a time, notices first, an ad at most once a
+   day, closed with one tap. A notice can be read again behind the bell. No ad network, no counting of who saw what. A prayer alarm
+   always lies on top of them. */
+/* seasons by the Hijri calendar: name, month, first day, last day (0 = the end of the month), which one wins when two are on */
+const LK_SE={ramadan:["Ramadan",9,1,0,1],last10:["The last ten days of Ramadan",9,21,0,3],fitr:["Eid al-Fitr (3 days)",10,1,3,3],dh10:["The first nine days of Dhu al-Hijjah",12,1,9,2],adha:["Eid al-Adha (4 days)",12,10,13,3]};
+/* the pages that a decoration for "all main pages" shows on */
+const LK_ALL=["home","today","summary","profile","settings","ai","learn","dhikr","tasbih","calendar","fasting","zakat","salah","hajj","prophets","find","library","notices"];
+cmBase.deco=()=>[["ramadan",{t:"Ramadan",dz:"lamps",wn:"ramadan",gr:"Ramadan Mubarak",off:1}],["last-ten",{t:"Last ten days of Ramadan",dz:"moon",wn:"last10",off:1}],["eid-fitr",{t:"Eid al-Fitr",dz:"lights",wn:"fitr",gr:"Eid Mubarak",off:1}],
+  ["dhul-hijjah",{t:"First days of Dhu al-Hijjah",dz:"moon",wn:"dh10",off:1}],["eid-adha",{t:"Eid al-Adha",dz:"flags",wn:"adha",gr:"Eid Mubarak",off:1}]];
+cmBase.promo=()=>[];
+/* when something shows: {a: first day, b: last day}, null = open. A season gives this year's days, or the next ones */
+function lkWhen(o){const D=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||"")?parseKey(x):null,S=LK_SE[o.wn];if(!S)return o.wn==="dates"?{a:D(o.fr),b:D(o.to)}:{a:null,b:null};
+  const[,m,d1,d2]=S,t=today0(),y0=hParts(t).y;for(let y=y0;y<y0+2;y++){const a=hToG(y,m,d1),z=d2?hToG(y,m,d2):m===12?hToG(y+1,1,1):hToG(y,m+1,1);if(!a||!z)continue;const b=d2?z:addDays(z,-1);if(b>=t)return{a,b}}return{no:1}}
+const lkIn=o=>{const w=lkWhen(o),t=today0();return!w.no&&(!w.a||w.a<=t)&&(!w.b||w.b>=t)};
+let lkTry=null;/* what an admin tries out before saving: {a: area, o: item, back: address of the form} */
+const lkStill=()=>state.settings.art===false||RM();
+
+/* the ready-made decorations. Drawn as small pieces that hang from the top edge; only whole pieces move, never the inside of a drawing */
+const LK_LAMP=(g,l)=>'<svg viewBox="0 0 40 90"><circle cx="20" cy="4" r="3" fill="none" stroke="#c9973a" stroke-width="1.600"/><path d="M20 7c1 5 9 7 11 13H9c2-6 10-8 11-13z" fill="#e0ad4c"/><path d="M7 20h26l2 5H5z" fill="#b97f26"/><path d="M7 25h26l3 15-6 17H10L4 40z" fill="'+g+'"/><path d="M14 25h12l1.500 15L25 57H15l-2.500-17z" fill="'+l+'"/><path d="M14 25l-1.500 15L15 57M26 25l1.500 15L25 57M4 40h32M20 25v32" fill="none" stroke="#b97f26" stroke-width="1.300"/><path d="M20 33l2 4.500 4.500 2.500-4.500 2.500L20 47l-2-4.500-4.500-2.500 4.500-2.500z" fill="#fff6dc"/><path d="M9 57h22l-3 6H12z" fill="#e0ad4c"/><path d="M14 63h12l-3 5h-6z" fill="#b97f26"/><path d="M20 68v7" stroke="#c9973a" stroke-width="1.400"/><path d="M17.500 74h5l-.8 13h-3.400z" fill="#e0ad4c"/></svg>';
+const LK_STAR='<svg viewBox="-12 -12 24 24"><path d="M0-11L2.700-3.700 10.500-3.400 4.400 1.400 6.500 8.900 0 4.600-6.500 8.900-4.400 1.400-10.500-3.400-2.700-3.700z" fill="#f0c258"/><path d="M0-11L2.700-3.700 0 0-2.700-3.700zM10.500-3.400L4.400 1.400 0 0 2.700-3.700zM6.500 8.900L0 4.600 0 0 4.400 1.400zM-6.500 8.900L-4.400 1.400 0 0 0 4.600zM-10.500-3.400L-2.700-3.700 0 0-4.400 1.400z" fill="#d69a2d" opacity=".55"/></svg>';
+const LK_MOON='<svg viewBox="0 0 64 64"><path d="M40 3a29 29 0 1 0 21 38A24 24 0 0 1 40 3z" fill="#f0c258"/><path d="M40 3a29 29 0 0 0-31 44A31 31 0 0 1 40 3z" fill="#ffe3a0"/><path d="M44 18l2.600 6.600 7.100.4-5.500 4.500 1.800 6.900-6-3.800-6 3.800 1.800-6.900-5.500-4.500 7.100-.4z" fill="#f0c258"/></svg>';
+const LK_FLAG=c=>'<svg viewBox="0 0 30 38"><path d="M0 0h30L15 37z" fill="'+c+'"/><path d="M0 0h30l-1.800 4.400H1.800z" fill="#000" opacity=".14"/><path d="M15 8l1.700 3.400 3.600-1.200-1.200 3.600 3.400 1.700-3.400 1.700 1.200 3.600-3.600-1.200L15 23l-1.700-3.400-3.600 1.200 1.200-3.600-3.400-1.700 3.400-1.700-1.200-3.600 3.600 1.200z" fill="#fff" opacity=".88"/></svg>';
+/* a piece at x percent, on a thread of l pixels, w pixels wide */
+const lkHang=(x,l,w,svg,i,c)=>'<i class="dk-h'+(Math.abs(x-50)<15?" dk-c":Math.abs(x-50)<27?" dk-m":"")+(c?" "+c:"")+'" style="left:'+x+'%;--l:'+l+'px;--w:'+w+'px;--n:'+i+'">'+svg+'</i>';
+/* a cord in swags: sag pixels deep, n of them. y(x) is where a piece on it hangs */
+const lkCord=(n,sag)=>'<svg class="dk-cord" viewBox="0 0 '+n*100+' 90" preserveAspectRatio="none"><path d="M0 1'+Array.from({length:n},(_,i)=>"Q"+(i*100+50)+" "+(1+sag*2)+" "+(i+1)*100+" 1").join("")+'"/></svg>';
+const lkY=(x,n,sag)=>{const t=x*n/100%1;return 1+4*sag*t*(1-t)};
+const LK_DZ={
+  lamps:["Lanterns",()=>lkCord(5,9)+[[7,8,30,0],[19,26,22,1],[31,6,19,0],[41,20,25,1],[50,4,21,0],[59,20,25,1],[69,6,19,0],[81,26,22,1],[93,8,30,0]].map(([x,l,w,g],i)=>lkHang(x,Math.round(lkY(x,5,9)+l),w,g?LK_LAMP("#1f8a6a","#8fe0bf"):LK_LAMP("#e59a2f","#ffe2a1"),i,"dk-gl")).join("")+[[13,30],[25,14],[75,14],[87,30]].map(([x,l],i)=>lkHang(x,l,11,LK_STAR,i+3)).join("")],
+  lights:["String of lights",()=>[[4,20,0],[3,40,1]].map(([n,s,k])=>lkCord(n,s)+Array.from({length:n*6-1},(_,i)=>{const x=(i+1)*100/(n*6);return(i+1)%6===0?"":'<i class="dk-b" style="left:'+x.toFixed(2)+'%;top:'+lkY(x,n,s).toFixed(1)+'px;--c:'+["#ffc94d","#54d3a5","#ffe9b8","#ff9d5c"][(i+k)%4]+';--n:'+(i*5+k*3)%7+'"></i>'}).join("")).join("")],
+  moon:["Crescent and stars",()=>[[6,34,17],[14,10,12],[22,46,20],[31,18,13],[40,38,15],[60,38,15],[69,18,13],[78,46,20],[86,10,12],[94,34,17]].map(([x,l,w],i)=>lkHang(x,l,w,LK_STAR,i)).join("")+lkHang(50,8,56,LK_MOON,2,"dk-gl")],
+  flags:["Festive flags",()=>lkCord(3,24)+Array.from({length:23},(_,i)=>{const x=(i+1)*100/24;return'<i class="dk-f'+(i%2?" dk-od":"")+'" style="left:'+x.toFixed(2)+'%;top:'+lkY(x,3,24).toFixed(1)+'px;--n:'+i%5+'">'+LK_FLAG(["#17614a","#e0a93f","#c8643c","#1c4f7c"][(i>>1)%2+(i%2)*2])+'</i>'}).join("")]};
+const lkImg=(o,alt,eager)=>'<img data-cms="'+esc(o.pic)+'" data-mv alt="'+esc(alt||"")+'"'+(eager?"":' loading="lazy"')+(o.picz?' width="'+(+o.picz[0]||1)+'" height="'+(+o.picz[1]||1)+'"':"")+'>';
+const lkOk=o=>!!(LK_DZ[o.dz]||o.dz==="own"&&cmFile(o.pic));
+const lkStrip=o=>'<div class="dk dk-'+(LK_DZ[o.dz]?o.dz:"own")+(o.gr?" dk-has":"")+(lkStill()?" still":"")+(o.dz==="own"?" z-"+({s:"s",l:"l"}[o.sz]||"m"):"")+'"><div class="dk-in" aria-hidden="true">'+(LK_DZ[o.dz]?LK_DZ[o.dz][1]():lkImg(o,"",1))+'</div>'+(o.gr?'<p class="dk-gr">'+esc(o.gr)+'</p>':"")+'</div>';
+let lkKey="";
+function lkNow(){const S=state.settings,T=state.tab;if(S.palette==="contrast"||!state.tab)return[];if(lkTry&&lkTry.a==="deco")return T==="home"||lkTry.o.pg==="all"&&LK_ALL.includes(T)?[["",lkTry.o]]:[];if(S.deco===false)return[];
+  const w=o=>o.wn==="dates"?4:(LK_SE[o.wn]||[])[4]||0;return cmList("deco",cmBase.deco()).filter(([,o])=>(T==="home"||o.pg==="all"&&LK_ALL.includes(T))&&lkOk(o)&&lkIn(o)).sort((a,b)=>w(b[1])-w(a[1]))}
+/* one decoration along the top and one behind the page */
+function lkPaint(){const el=$("#deco"),bg=$("#deco-bg");if(!el||!bg)return;const L=lkNow(),top=L.find(x=>x[1].dz!=="own"||x[1].pl!=="back"),back=L.find(x=>x[1].dz==="own"&&x[1].pl==="back"),k=JSON.stringify([top,back,lkStill()]);if(k===lkKey)return;lkKey=k;
+  el.hidden=!top;el.innerHTML=top?lkStrip(top[1]):"";if(top&&top[0])el.dataset.lk="deco/"+top[0];else delete el.dataset.lk;bg.hidden=!back;bg.innerHTML=back?"<span>"+lkImg(back[1],"",1)+"</span>":"";
+  if(back&&back[1].gr&&!top){el.hidden=false;el.dataset.lk="deco/"+back[0];el.innerHTML='<div class="dk dk-only"><p class="dk-gr">'+esc(back[1].gr)+'</p></div>'}}
+/* a moving picture stands still for people who asked for less motion */
+document.addEventListener("load",e=>{const im=e.target;if(!im||im.tagName!=="IMG"||im.dataset.mv==null)return;delete im.dataset.mv;if(!lkStill()||!im.naturalWidth)return;try{const c=document.createElement("canvas"),s=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);im.src=c.toDataURL()}catch{}},true);
+
+/* ads and notices. What a person has seen or closed is kept on their device: {id: {v: version, d: day it opened, n: time, r: read}} */
+const PM_LS="alibada.promo";let pmSeen=lsGet(PM_LS,{})||{},pmDone=false,pmAway=0,pmT=0,pmBack=null;
+const pmVer=o=>qzHash(JSON.stringify([o.t,o.tx,o.pic,o.go,o.url])).toString(36);
+const pmS=(id,o)=>{const s=pmSeen[id],v=pmVer(o);return s&&s.v===v?s:{v}};
+function pmMark(id,o,x){if(id==="~")return;pmSeen[id]=Object.assign({},pmS(id,o),x);if(CM.at&&!CM.err){const T=cmItems("promo");for(const k in pmSeen)if(!T[k])delete pmSeen[k]}lsSet(PM_LS,pmSeen)}
+const pmDay=o=>o.wn==="dates"&&o.fr>(o.dt||"")?o.fr:o.dt||"";
+const pmLive=()=>lkTry&&lkTry.a==="promo"?[["~",lkTry.o]]:cmList("promo",[]).filter(([,o])=>o.t&&(cmFile(o.pic)||!o.only)&&lkIn(o)).map((x,i)=>[x,i]).sort((a,b)=>pmDay(b[0][1])<pmDay(a[0][1])?-1:pmDay(b[0][1])>pmDay(a[0][1])?1:b[1]-a[1]).map(x=>x[0]);
+const pmNotes=()=>pmLive().filter(([,o])=>o.kd==="note"),pmNew=()=>pmNotes().filter(([id,o])=>!pmS(id,o).r).length;
+/* where an ad or notice leads: a page of the app, or a safe web address */
+const pmLink=o=>o.go==="web"?/^https:\/\/[^\s"'<>\\]+$/.test(o.url||"")?{h:o.url,x:' target="_blank" rel="noopener noreferrer"',web:1}:null:/^#[a-z][\w./-]*$/i.test(o.go||"")?{h:o.go,x:""}:null;
+const pmBt=o=>esc(o.bt||(o.go==="web"?"Open the website":"Open"));
+const pmPic=o=>cmFile(o.pic)?'<span class="pm-pic">'+lkImg(o,o.only?o.t:"",1)+'</span>':"";
+const PM_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',PM_BELL='<span class="pm-ic" aria-hidden="true">'+XI.bell+'</span>';
+const pmLb=o=>o.lb&&o.kd!=="note"?'<span class="pm-lb">Ad</span>':"";
+/* when the app opens: one at a time, notices first, then the ad that was shown longest ago */
+const pmDue=()=>{const k=keyOf(today0());return pmLive().filter(([id,o])=>{const s=pmS(id,o);return o.fq==="day"?s.d!==k:!s.d}).sort((a,b)=>(b[1].kd==="note")-(a[1].kd==="note")||(pmS(...a).n||0)-(pmS(...b).n||0))};
+const pmSoon=ms=>{clearTimeout(pmT);pmT=setTimeout(pmTry,ms)};
+const pmBusy=()=>ringing||state.menu||state.sheet||state.sf||state.xs||cme||document.hidden||!!$(".rwc,.rws,.pm");
+async function pmTry(){if(pmDone||state.tab!=="home")return;if(!CM.at&&performance.now()<7000||pmBusy())return pmSoon(document.hidden?1500:900);const x=pmDue()[0];pmDone=!!x||!!CM.at;if(x)await pmOpen(...x)}
+const pmInner=(o,pv)=>{const L=pmLink(o),pic=pmPic(o),only=o.only&&pic,A=(c,h)=>'<a class="'+c+'" href="'+esc(L.h)+'"'+L.x+' data-act="pm-go">'+h+'</a>';
+  return pmLb(o)+(pv?"":'<button type="button" class="pm-x" data-act="pm-x" aria-label="Close">'+PM_X+'</button>')+'<div class="pm-sc">'+(only&&L?A("pm-a",pic):pic)+'<div class="pm-b'+(only?" only":"")+'">'+(only?"":(o.kd==="note"&&!pic?PM_BELL:"")+'<h2 id="pm-t">'+esc(o.t)+'</h2>'+(o.tx?'<p>'+esc(o.tx)+'</p>':""))+(L?A("btn primary",pmBt(o)):only?"":pv?'<span class="btn primary">OK</span>':'<button type="button" class="btn primary" data-act="pm-x">OK</button>')+'</div></div>'};
+async function pmOpen(id,o){if(cmFile(o.pic)){try{const u=await cmUrl(o.pic),i=new Image();i.src=u;await i.decode()}catch{if(o.only)return;o=Object.assign({},o,{pic:""})}if(state.tab!=="home"||pmBusy()){if(!lkTry){pmDone=false;pmSoon(1500);return}}}
+  pmClose();pmBack=document.activeElement;const d=document.createElement("div");d.className="pm"+(RM()?" still":"");d.innerHTML='<div class="pm-s" data-back data-act="pm-x"></div><div class="pm-c '+(o.kd==="note"?"note":"ad")+'" role="dialog" aria-modal="true" tabindex="-1" '+(o.only&&cmFile(o.pic)?'aria-label="'+esc(o.t)+'"':'aria-labelledby="pm-t"')+(id==="~"?"":' data-lk="promo/'+esc(id)+'"')+'>'+pmInner(o)+'</div>';
+  document.body.appendChild(d);$(".pm-c").focus({preventScroll:true});pmMark(id,o,{d:keyOf(today0()),n:Date.now(),r:1});if(o.kd==="note")pmBadge()}
+function pmClose(){const d=$(".pm");if(!d)return false;d.remove();if(pmBack&&pmBack.isConnected)try{pmBack.focus({preventScroll:true})}catch{}pmBack=null;return true}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='pm-']");if(!b)return;const a=b.dataset.act;if(a==="pm-x")pmClose();else if(a==="pm-go")setTimeout(pmClose,0);});
+document.addEventListener("keydown",e=>{const d=$(".pm-c");if(!d||ringing)return;if(e.key==="Escape"){e.preventDefault();pmClose()}else if(e.key==="Tab"){const f=[...d.querySelectorAll("a[href],button")],i=f.indexOf(document.activeElement);if(!f.length)return;if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+window.addEventListener("hashchange",()=>pmClose());
+/* back in the app after half an hour counts as opening it again */
+document.addEventListener("visibilitychange",()=>{if(document.hidden){pmAway=Date.now();return}if(pmAway&&Date.now()-pmAway>30*60e3){pmDone=false;cmLoad();if(state.tab==="home")pmSoon(1500)}});
+/* the bell of the Dashboard: notices when there are any, otherwise the prayer alarms as before */
+function pmBell(){const L=pmNotes().length,n=L?pmNew():0;return L?'<a class="dh-ic" href="#notices" aria-label="Notices'+(n?", "+n+" new":"")+'">'+XI.bell+(n?'<i class="dh-n num">'+(n>9?"9+":n)+'</i>':"")+'</a>':'<a class="dh-ic" href="#settings" data-act="tosound" aria-label="Notifications and prayer alarms">'+XI.bell+(state.settings.alarmsOn?'<i class="dh-dot"></i>':'')+'</a>'}
+function pmBadge(){const b=$(".dh-act>.dh-ic");if(b)b.outerHTML=pmBell()}
+const pmDate=o=>{const d=pmDay(o);return d?parseKey(d).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}):""};
+const pmNote=(id,o,nw)=>{const L=pmLink(o);return'<article class="card pmn"'+(id==="~"?"":' data-lk="promo/'+esc(id)+'"')+'>'+pmPic(o)+'<div class="pmn-t"><small>'+esc(pmDate(o))+(nw?' <span class="pm-nw">New</span>':"")+'</small><h2>'+esc(o.t)+'</h2>'+(o.tx?'<p>'+esc(o.tx)+'</p>':"")+(L?'<a class="btn sm" href="'+esc(L.h)+'"'+L.x+'>'+pmBt(o)+'</a>':"")+'</div></article>'};
+function renderNotices(){const L=pmNotes(),nw=new Set(L.filter(([id,o])=>!pmS(id,o).r).map(x=>x[0]));if(state.pmNw)state.pmNw.forEach(x=>nw.add(x));state.pmNw=nw;
+  $("#view").innerHTML='<div class="learn pm-page">'+topbar("#home","<b>Notices</b>")+(L.length?L.map(([id,o])=>pmNote(id,o,nw.has(id))).join(""):'<div class="card"><p class="sl-p" style="margin:0">There are no notices right now.</p></div>')+
+    '<a class="ftile" href="#settings" data-act="tosound"><span class="ft-e">🔔</span><span class="ft-b"><b>Prayer alarms and sounds</b><small>Choose when the app reminds you</small></span><span class="ft-go">'+XI.go+'</span></a></div>';
+  L.forEach(([id,o])=>{if(!pmS(id,o).r)pmMark(id,o,{r:1,d:keyOf(today0())})})}
+LXR.notices=()=>renderNotices();
+window.addEventListener("hashchange",()=>{if(state.tab!=="notices")state.pmNw=null});
+cmHooks.push(()=>{lkKey="";if(state.tab){lkPaint();if(state.tab==="home"&&!pmDone)pmSoon(600)}});
+/* after every page: the decoration, and on the Dashboard the ad or notice of this opening */
+function lkAfter(){lkPaint();if(state.tab==="home"&&!pmDone)pmSoon(900);lkBar()}
+function lkBar(){let b=$(".lk-bar");if(!lkTry){if(b)b.remove();return}if(b)return;b=document.createElement("div");b.className="cme-bar lk-bar cm-ui";b.innerHTML='<b>Only you see this</b><button type="button" class="btn sm" data-act="lk-back">Back to the form</button>';document.body.appendChild(b)}
 window.addEventListener("hashchange",()=>cmLoad());
 window.__cm=()=>({CM,cmtMap});
 
@@ -11110,7 +11309,7 @@ new MutationObserver(()=>{if(cme&&cme.on){clearTimeout(cmeT);cmeT=setTimeout(cme
 /* the form a part of a page belongs to: {h: its address, n: its name, d: its text} */
 function cmeFrom(el,k){let r=null;const set=(h,n,d,f)=>{r={h,n,d:cmtNorm(typeof d==="string"?d:JSON.stringify(d||"")).replace(/\\n/g," ").replace(/\\"/g,'"').replace(/ +/g," "),f}},x=el.closest("[data-cme]");
   if(x){const[a,...i]=x.dataset.cme.split("/"),id=i.join("/");const o={event:()=>EVT.find(e=>e[4]===id),fast:()=>FOCC.find(o=>o.id===id),check:()=>HJ_CHK[id]}[a]();set("#admin/"+x.dataset.cme,{event:"this date",fast:"this fast",check:"this checklist"}[a],o)}
-  else if(x!==null);else{const c=el.closest(".ad-c"),b=el.closest(".sa-b"),d=el.closest(".dcard"),a=el.closest("a[href^='#']"),h=a?decodeURIComponent(a.getAttribute("href")):"",T=state.tab,ar=state.arg||"";let m;
+  else if(x!==null);else if(el.closest("[data-lk]")){const i=el.closest("[data-lk]").dataset.lk,[a,...q]=i.split("/"),id=q.join("/");set("#admin/"+i,a==="deco"?"this decoration":cmItems(a)[id]&&cmItems(a)[id].kd==="note"?"this notice":"this ad",(cmList(a,cmBase[a](),true).find(z=>z[0]===id)||[])[1])}else{const c=el.closest(".ad-c"),b=el.closest(".sa-b"),d=el.closest(".dcard"),a=el.closest("a[href^='#']"),h=a?decodeURIComponent(a.getAttribute("href")):"",T=state.tab,ar=state.arg||"";let m;
     if(c&&adIt(c.id.slice(3)))set("#admin/dua/"+c.id.slice(3),"this dua",adIt(c.id.slice(3)));
     else if(b&&T==="lesson"){const i=[...document.querySelectorAll("#view .sa-b")].indexOf(b);set("#admin/lesson/"+ar,"this lesson",(slx(ar)||[])[i],"b."+i)}
     else if(d&&(m=/dc-(\w+)/.exec(d.className)))set("#admin/dash/"+m[1],"this card",DASH.find(c=>c.k===m[1]));
