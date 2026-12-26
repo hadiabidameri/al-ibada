@@ -2409,6 +2409,104 @@ mark.rd-hl{color:inherit;border-radius:2px;padding:0;cursor:pointer}
 .rr-still *,.rr-still *::before,.rr-still *::after{animation:none!important}
 .rr-still .rr-let{opacity:.9;transform:translate(-50%,-4.5em)}
 @media (prefers-reduced-motion:reduce){.rr *,.rr *::before,.rr *::after,.rr-list *,.rr-cv::after,.rr-band *,.rr-fx i{animation:none!important}.rr-sp,.lib-cov,.rr-door{transition:none}}
+/* ================= 2026-12-26: Dhikr & Dua, the tasbih and the pictures of the adhkar ================= */
+.tz{position:relative;isolation:isolate;overflow:hidden;font-size:10px;border-radius:26px;color:#fff;background:var(--k2);box-shadow:0 14px 34px rgba(10,20,34,.28);--k1:#0d4f86;--k2:#19618f;--k3:#3f93bd;--k4:#d8f1f0;--h1:#5fae8a;--h2:#2f8465;--h3:#17543f;--w1:#cfe3df;--w2:#a3c4c1;--w3:#2f9c8a;--w4:#3b6f86;--cl:.8}
+.tz[data-s=fajr]{--k1:#0a1233;--k2:#262a5e;--k3:#5a4682;--k4:#d98a86;--h1:#4b3d6d;--h2:#2f2a55;--h3:#1a1a3b;--w1:#3b3562;--w2:#2a264d;--w3:#6a4a7c;--w4:#ffd98a;--cl:.14}
+.tz[data-s=morning]{--k1:#0f4f7d;--k2:#1b638c;--k3:#4c97b2;--k4:#ffdca2;--h1:#6fb286;--h2:#36886a;--h3:#175843;--w1:#f6e6c4;--w2:#d3b98a;--w3:#1f9d86;--w4:#8a5a28}
+.tz[data-s=asr]{--k1:#274f75;--k2:#415f79;--k3:#a98a5f;--k4:#ffce80;--h1:#a07a45;--h2:#6d5a35;--h3:#3d3a26;--w1:#c99a5e;--w2:#a1753f;--w3:#7a4d2c;--w4:#ffe7a3;--cl:.6}
+.tz[data-s=maghrib]{--k1:#1d1143;--k2:#532559;--k3:#a8426c;--k4:#ff9a4e;--h1:#6b2858;--h2:#431b4a;--h3:#260f33;--w1:#4a1f50;--w2:#36153f;--w3:#2a1033;--w4:#ffd98a;--cl:.3}
+.tz[data-s=isha]{--k1:#040918;--k2:#0c1d42;--k3:#1b3a72;--k4:#3a5f9f;--h1:#1a3a63;--h2:#10294a;--h3:#081730;--w1:#14305a;--w2:#0e2447;--w3:#1d4377;--w4:#ffd98a;--cl:.12}
+.tz-pic{position:absolute;inset:0 0 64px;z-index:-1;overflow:hidden;background:linear-gradient(180deg,var(--k1),var(--k2) 50%,var(--k3) 76%,var(--k4) 94%)}
+.tz-pic i,.az i{position:absolute;display:block;font-style:normal}.tz-pic svg,.az svg{display:block;width:100%;height:auto;overflow:visible}.tz-pic .hc-st{inset:0 0 12em}
+.tz-pic .hc-land,.az .hc-land{position:absolute;right:0;bottom:0;width:max(100%,90em);height:14em;max-width:none;overflow:hidden}
+.tz-rays{left:calc(50% - 22em);bottom:-8em;width:44em;height:44em;border-radius:50%;opacity:.2;background:repeating-conic-gradient(rgba(255,236,176,.55) 0 6deg,transparent 6deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 12%,transparent);mask:radial-gradient(closest-side,#000 12%,transparent);animation:rr-turn 90s linear infinite}
+.tz-moon{right:2.2em;top:7em;width:4.2em;height:4.2em;filter:drop-shadow(0 0 .9em rgba(255,238,190,.55));animation:rr-float 11s ease-in-out infinite}
+.tz-sun{right:2.4em;top:6.8em;width:3.8em;height:3.8em;border-radius:50%;background:radial-gradient(circle at 42% 40%,#fffbe0,#ffe07e 60%,#ffc64b);box-shadow:0 0 2.6em 1em rgba(255,228,140,.45);animation:rr-float 13s ease-in-out infinite}
+[data-s=asr] .tz-sun{top:12em}[data-s=maghrib] .tz-sun{top:auto;bottom:12.5em;right:4em;width:5em;height:5em;background:radial-gradient(circle at 45% 40%,#fff0b4,#ffb155 60%,#ff8440)}
+.tz-cl{left:-9em;top:14em;width:7em;opacity:var(--cl);animation:tz-cl 70s linear infinite}.tz-cl.c2{top:21em;width:5em;animation-duration:95s;animation-delay:-50s}.tz-cl.c3{top:6.5em;width:4.2em;animation-duration:120s;animation-delay:-84s}.tz-cl svg{fill:#fff}@keyframes tz-cl{to{transform:translateX(120em)}}
+.tz-lamp{left:2em;top:-1em;width:2.6em;padding-top:6.6em;transform-origin:50% 0;animation:rr-hang 6s ease-in-out infinite}.tz-lamp::before{content:"";position:absolute;left:calc(50% - .06em);top:0;height:6.6em;width:.12em;background:#d9ab5b}.tz-lamp::after{content:"";position:absolute;left:-3em;right:-3em;top:4.8em;height:9em;background:radial-gradient(closest-side,rgba(255,226,150,.42),transparent)}.tz-lamp svg{position:relative;z-index:1}
+.tz-town{right:3%;bottom:7.2em;width:12.5em}.tz-palm{left:-.6em;bottom:5.6em;width:7.5em;transform-origin:50% 100%;animation:hc-sy 6s ease-in-out infinite alternate}
+.tz-gd{left:0;right:0;bottom:0;height:10em}.tz-f{transform:translateX(-50%)}.tz-f>i{position:absolute;left:0;bottom:0;width:100%;transform-origin:50% 100%}.tz-f .bu{left:16%;width:68%;animation:hc-sy 4.2s ease-in-out var(--d) infinite alternate}
+.tz-f .fl{animation:hc-sy 4.8s ease-in-out var(--d) infinite alternate;scale:0;filter:drop-shadow(0 .2em .3em rgba(0,20,10,.25))}.tz-f.on .fl{scale:1}.tz-f.on .bu{scale:0}.tz-f>i{transition:scale .3s}.tz-f.nw .fl{transition:scale .9s cubic-bezier(.2,1.7,.4,1) .15s}
+.tz .rr-mo i{bottom:6em}
+.tz-cs{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:14px 14px 6px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 22px),transparent);mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 22px),transparent)}.tz-cs::-webkit-scrollbar{display:none}
+.tz-c{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.34);background:color-mix(in srgb,var(--k1) 78%,#02060f);color:#fff;font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.tz-c.on{background:linear-gradient(180deg,#ffeab4,#f2bd52);border-color:#ffe9ae;color:#2a1a03}
+.tz button:focus-visible,.tz a:focus-visible,.tz-sw:focus-visible{outline:3px solid #ffe39a;outline-offset:-3px}
+.tz-tap{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:39em;border:0;padding:0;margin:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tz-w{display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;box-sizing:border-box;padding:6px 60px 0;text-align:center;text-shadow:0 1px 10px rgba(0,12,28,.55)}
+.tz-ar{font-family:var(--f-quran);font-size:33px;line-height:1.75}.tz-ar.sm{font-size:26px}.tz-ar.xs{font-size:19px;line-height:1.95;margin:0 -6px}.tz-tl{font-size:13.5px;font-weight:600;line-height:1.35}.tz-tl i{font-style:normal;font-weight:400}
+.tz-nn{display:flex;flex-direction:column;align-items:center;margin-top:6px;text-shadow:0 2px 14px rgba(0,12,28,.5)}.tz-n{font-family:var(--f-display);font-size:72px;font-weight:600;line-height:1}.tz-of{font-size:13.5px;font-weight:600}
+.tz-pr{width:96px;height:4px;margin-top:8px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}.tz-pr i{display:block;height:100%;border-radius:9px;background:#ffd772;transform-origin:0 50%;transition:transform .25s ease-out}
+.tz-str{position:absolute;left:0;right:0;top:9.5em;bottom:10.2em;pointer-events:none;--d:28px}.tz-cord{position:absolute;inset:0;overflow:visible}.tz-cord path{fill:none;stroke:#f1d28d;stroke-width:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+[data-b]{--b1:#ffd884;--b2:#dd8a22;--b3:#6d3206}[data-b=emerald]{--b1:#8df0c2;--b2:#159064;--b3:#04392a}[data-b=pearl]{--b1:#fff;--b2:#ece4d4;--b3:#a08f76}[data-b=lapis]{--b1:#9bbcff;--b2:#2c55c4;--b3:#0b1b57}[data-b=rose]{--b1:#ffdbe3;--b2:#dc7992;--b3:#6e2039}[data-b=wood]{--b1:#dda873;--b2:#8d5227;--b3:#381908}
+.tz-b{position:absolute;left:0;top:0;width:calc(var(--d) - 1px);height:calc(var(--d) - 1px);margin:calc(var(--d)/-2);border-radius:50%;will-change:transform}
+.tz-b,.tz-sw i,.tz-wk .on b{background:radial-gradient(circle at 33% 27%,#fff 0 5%,rgba(255,255,255,.55) 11%,transparent 24%),radial-gradient(circle at 68% 80%,rgba(255,255,255,.32),transparent 32%),radial-gradient(circle at 38% 32%,var(--b1),var(--b2) 50%,var(--b3) 100%)}
+.tz-b{box-shadow:0 5px 8px rgba(0,12,28,.32)}
+.tz-b.dv,.tz-b.im{background:radial-gradient(circle at 33% 27%,#fff 0 6%,rgba(255,255,255,.5) 13%,transparent 26%),repeating-linear-gradient(90deg,rgba(120,66,8,.38) 0 1.5px,transparent 1.5px 5px),radial-gradient(circle at 38% 32%,#fff0ba,#e8b144 52%,#8a5410)}
+.tz-tas{position:absolute;left:0;top:0;width:calc(var(--d)*.95);margin:calc(var(--d)*.3) 0 0 calc(var(--d)*-.475);filter:drop-shadow(0 3px 3px rgba(0,12,28,.3))}.tz-tas svg{display:block;width:100%;height:auto;transform-origin:50% 0;animation:rr-hang 3.6s ease-in-out infinite}
+.tz-ps{position:absolute;left:calc(50% - var(--d)*.8);top:calc(var(--ly) - var(--d)*.8);width:calc(var(--d)*1.6);height:calc(var(--d)*1.6);border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,190,.8),rgba(255,226,150,.2) 60%,transparent);animation:tz-ps 2.4s ease-in-out infinite}@keyframes tz-ps{0%,100%{transform:scale(.8);opacity:.5}50%{transform:scale(1.25);opacity:1}}
+.tz-day{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:6px 14px;border-radius:99px;background:rgba(6,20,30,.76);font-size:13px;font-weight:500;white-space:nowrap}
+.tz-fx{z-index:2;bottom:64px;height:auto;font-size:10px}.tz-fx .tz-li,.tz-fx .tz-ri{position:absolute;animation:none;opacity:1;transition:none}.tz-fx .tz-li{width:18px;height:18px;margin:-9px;color:#ffefb8;filter:drop-shadow(0 0 6px rgba(255,226,140,.95))}.tz-fx .tz-ri{width:36px;height:36px;margin:-18px;border-radius:50%;border:2px solid #ffe9ae;box-sizing:border-box}
+.tz-bar{display:flex;align-items:center;gap:8px;height:64px;box-sizing:border-box;padding:0 12px;background:linear-gradient(var(--surface),var(--surface)),var(--bg);color:var(--ink);font-size:10px}.tz-bar .lseg{flex:1;min-width:0;max-width:460px;margin:0 auto}.tz-bar .lseg button{min-height:36px}
+.tz-ib{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.tz-ib svg{width:21px;height:21px;display:block}.tz-ib:disabled{opacity:.38;cursor:default}.tz-ib:active:not(:disabled){transform:scale(.94)}
+.tz-run{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:12px}.tz-run span{display:flex;flex-direction:column;line-height:1.3}.tz-run b{font-size:14px}.tz-run small{font-size:12.5px;color:var(--muted)}
+.tz.full .tz-tap{height:43em}.tz.full .tz-str{top:10.5em}
+@media (min-width:700px){.tz{font-size:11px}.tz-tap{height:37em}.tz-n{font-size:84px}.tz-ar{font-size:38px}.tz-ar.xs{font-size:24px}.tz-w{padding-inline:15%}.tz-tl{font-size:15px}.tz-cs{justify-content:safe center;padding-top:16px}.tz-str{top:8em}.tz-town{right:7%}.tz-palm{left:4%}.tz-moon,.tz-sun{right:7%}.tz-lamp{left:7%}.tz-cl{animation-duration:110s}}
+@media (max-width:350px){.tz-w{padding-inline:46px}.tz-ar{font-size:28px}.tz-n{font-size:62px}.tz-bar{gap:6px;padding:0 8px}.tz-ib{width:40px}}
+
+.tz-wk{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);margin:0 0 12px}.sa .tz-wk{margin:0}.tz-wk span{position:relative;display:flex;gap:5px}.tz-wk span::before{content:"";position:absolute;left:4px;right:4px;top:11px;height:2px;background:color-mix(in srgb,var(--gold) 60%,var(--line))}.tz-wk i{position:relative;font-style:normal;text-align:center;width:23px}.tz-wk b{display:block;width:21px;height:21px;margin:1px;border-radius:50%;background:var(--chip);box-shadow:inset 0 0 0 1.5px var(--line),0 0 0 2px var(--surf)}.tz-wk .on b{box-shadow:0 2px 4px rgba(0,0,0,.25),0 0 0 2px var(--surf)}.tz-wk em{display:block;margin-top:3px;font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}.tz-wk .now em{color:var(--ink)}.tz-wk small{flex:1;font-size:13px;line-height:1.35;color:var(--ink)}
+.tb-opt{display:flex;flex-direction:column;gap:4px}.tb-bd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tb-bd>b{font-weight:500}.tb-bd>span{display:flex;gap:2px;margin-right:-6px}.tz-sw{width:40px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;border-radius:12px;cursor:pointer}.tz-sw i{display:block;width:27px;height:27px;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .2s}.tz-sw.on i{box-shadow:0 0 0 2.5px var(--surf),0 0 0 5px var(--gold)}.tz-sw:active i{transform:scale(1.15)}.tb-opt .toggle{border:0;padding-bottom:0}
+.tb-lk{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}.tb-lk span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.tb-lk small{font-size:13px;color:var(--muted)}.tb-lk .sa-chev{width:18px;height:18px}
+
+.tb-hist{grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}.tb-hist span{white-space:nowrap}#tb-pl .tb-ctl .btn{flex:1 1 0;min-width:0;padding-inline:6px}
+
+/* the pictures of the adhkar */
+.az{position:relative;display:block;overflow:hidden;font-size:7px;height:14em;--sx:50%;color:#fff}.az.big{font-size:10px;height:15em;--sx:64%}.az .hc-land{width:max(100%,64em);height:10em;overflow:visible}.az .hc-st{inset:0 0 5em}
+.az-cl{left:-8em;top:1.8em;width:6em;opacity:.75;animation:tz-cl 60s linear infinite}.az-cl.c2{top:4.6em;width:4em;animation-duration:84s;animation-delay:-40s}.az-cl svg{fill:#fff}
+.az-tw{right:8%;bottom:2.4em;width:8em}.az-pm{left:5%;bottom:1.4em;width:5.5em;transform-origin:50% 100%;animation:hc-sy 6s ease-in-out infinite alternate}
+.az-morning{background:linear-gradient(180deg,#232a5c,#7a4d7c 45%,#f0a07e 80%)}.az-day{inset:0;opacity:var(--pr);transition:opacity 1.2s;background:linear-gradient(180deg,#3d93c4,#a5d8ea 55%,#ffeebf 85%)}
+.az-sun{left:var(--sx);bottom:1.2em;width:0;height:0;transform:translateY(calc(var(--pr)*-6.8em));transition:transform 1.4s cubic-bezier(.3,.9,.3,1.1)}.az-sun b{position:absolute;left:-1.9em;top:-1.9em;width:3.8em;height:3.8em;border-radius:50%;background:radial-gradient(circle at 42% 40%,#fffbe0,#ffdf7a 60%,#ffb93f);box-shadow:0 0 2.4em .9em rgba(255,222,130,.65)}
+.az-ry,.az-wr{left:-9em;top:-9em;width:18em;height:18em;border-radius:50%;background:repeating-conic-gradient(rgba(255,240,186,.5) 0 8deg,transparent 8deg 22.5deg);-webkit-mask:radial-gradient(closest-side,#000 18%,transparent);mask:radial-gradient(closest-side,#000 18%,transparent);animation:rr-turn 50s linear infinite}
+.az-evening{background:linear-gradient(180deg,#241650,#8c3568 52%,#ff9a4e 88%)}.az-low{left:18%;bottom:2em;width:12em;height:9em;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,140,.95),rgba(255,170,84,.4) 45%,transparent)}
+.az svg.az-cd{position:absolute;left:0;top:0;width:100%;height:5em}.az-cd path{fill:none;stroke:#e3bb70;stroke-width:1.5px}
+.az .az-l{top:calc(var(--y)*2.5em - .3em);width:1.7em;margin-left:-.85em;padding-top:calc(var(--l)*1.1em);transform-origin:50% 0;animation:rr-hang 4.4s ease-in-out var(--d) infinite;--g:#5b4763;--li:#8c7a96}.az-l svg path{transition:fill .5s}.az-l::before{content:"";position:absolute;left:calc(50% - .05em);top:0;width:.1em;height:calc(var(--l)*1.1em + .3em);background:#e3bb70}.az-l::after{content:"";position:absolute;left:-1.6em;right:-1.6em;bottom:-1.2em;height:6em;background:radial-gradient(closest-side,rgba(255,206,110,.8),transparent);opacity:0;transition:opacity .6s}
+.az .az-l.on{--g:#e59a2f;--li:#fff0b8}.az-l.on::after{opacity:1}.az-l svg{position:relative;z-index:1}
+.az-salah{background:radial-gradient(120% 130% at 50% 20%,#1d6a63,#0c3b42 60%,#072a32)}.az-fz{left:0;right:0;top:0;height:1.9em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='15' fill='none' stroke='%23ffd98c' stroke-width='1.1'%3E%3Cpath d='M0 1h30M0 14h30M0 7.5l7.5-6 7.5 6 7.5-6 7.5 6M0 7.5l7.5 6 7.5-6 7.5 6 7.5-6'/%3E%3C/svg%3E") 50% 0/3.8em 1.9em repeat-x,#0a3138;opacity:.85}
+.az-ar{left:2.5%;right:2.5%;bottom:1.7em;height:10em;display:flex!important}.az .az-a{position:relative;flex:1;height:100%}.az .az-a>svg{position:absolute;inset:0;height:100%}.az-a .o{fill:#06232b}.az-a .l{fill:url(#az-g);opacity:0;transition:opacity .8s}.az-a.on .l{opacity:1}.az-a .n{fill:none;stroke:#e5b65c;stroke-width:1.5px}
+.az-a::before{content:"";position:absolute;inset:-6% -14% -4%;background:radial-gradient(closest-side,rgba(255,214,120,.75),transparent);opacity:0;transition:opacity .7s}.az-a.on::before{opacity:1}.az-a b{position:absolute;left:50%;top:26%;width:1.3em;margin-left:-.65em;transform-origin:50% -1em;animation:rr-hang 5s ease-in-out infinite;opacity:.5;z-index:1}.az-a b::before{content:"";position:absolute;left:calc(50% - .04em);bottom:98%;width:.08em;height:2em;background:#c9973a}.az-a.on b{opacity:1}.az.big .az-a b{width:1.2em;margin-left:-.6em}
+.az-fl{left:0;right:0;bottom:0;height:1.7em;background:repeating-linear-gradient(90deg,transparent 0 1.7em,rgba(255,226,160,.5) 1.7em 1.8em),linear-gradient(180deg,#e0b25c 0 .18em,#8c2f3e .18em)}
+.az-sleep{background:linear-gradient(180deg,#050a1f,#11265a 60%,#2a4a8c)}.az-mo{right:7%;top:1.2em;width:3.4em;height:3.4em;filter:drop-shadow(0 0 .8em rgba(255,238,190,.6))}.az-morning .az-tw{right:auto;left:24%;bottom:3.7em;width:6.5em}.az-sleep .az-tw{right:auto;left:9%;bottom:1.5em;width:7em}.az-sleep .az-cl{opacity:.13}
+.az .az-s{width:calc(1.3em*var(--z));color:rgba(214,226,255,.26);margin-left:-.65em;transition:color .5s}.az .az-s.on{color:#ffe39a;filter:drop-shadow(0 0 .5em rgba(255,220,130,.95));animation:az-tw 3.2s ease-in-out var(--d) infinite}@keyframes az-tw{50%{transform:scale(.72) rotate(25deg);opacity:.75}}
+.az-wake{background:linear-gradient(180deg,#4d9fcb,#ffd9b0 58%,#ffbe86 78%)}.az-wr{left:calc(var(--sx) - 9em);top:auto;bottom:-4.9em}.az-ws{left:calc(var(--sx) - 2.6em);bottom:1.7em;width:5.2em;height:5.2em;border-radius:50%;background:radial-gradient(circle at 45% 40%,#fffbe0,#ffe07e 60%,#ffc24b);box-shadow:0 0 2.4em .8em rgba(255,226,140,.6);animation:az-up 7s ease-in-out infinite alternate}@keyframes az-up{to{transform:translateY(-.7em)}}
+.az .az-low.lw{left:calc(var(--sx) - 11em);width:22em;height:11em;bottom:0}.az-gl{left:calc(var(--sx) - 2.8em);bottom:.3em;width:5.6em;height:3.6em;background:repeating-linear-gradient(180deg,rgba(255,240,180,.85) 0 .22em,transparent .22em .62em);-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);animation:tz-ps 4s ease-in-out infinite}
+.az .rr-pat{inset:0}
+
+/* for this time, every day, every occasion */
+.sa-hero.az-hero{flex-wrap:wrap;gap:0;padding:0;border-radius:24px;box-shadow:0 10px 26px rgba(10,20,34,.2)}.az-hero .az{flex:1 0 100%}.az-hero .sa-ht{padding:14px 0 16px 18px}.az-hero .sa-go{margin:0 18px}
+.az-hero .sa-go::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--gold);animation:az-go 2.8s ease-out infinite}@keyframes az-go{to{transform:scale(1.65);opacity:0}}
+.az-ds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.az-d{grid-column:span 2;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:linear-gradient(var(--surface),var(--surface)),var(--bg);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:transform .2s}.az-d.w{grid-column:span 3}.az-d.w .az{font-size:8.5px;height:12.5em}.az-d:not(.w) .az{height:12em}
+.az-d>b{padding:10px 12px 0;font-family:var(--f-display);font-size:16px;font-weight:600;line-height:1.2}.az-d:not(.w)>b{font-size:14.5px}.az-d em{font-style:normal}.az-d>small{display:flex;align-items:center;gap:5px;padding:3px 12px 12px;font-size:12.5px;color:var(--muted)}.az-d .sa-okt,.az-d .sa-okt svg{width:15px;height:15px}.az-d:active,.az-grid a:active{transform:scale(.97)}
+.az-grid a{padding:9px 10px;gap:11px;transition:transform .2s;background:linear-gradient(var(--surface),var(--surface)),var(--bg)}
+.az-i{flex:none;display:grid;place-items:center;width:42px;height:48px;border-radius:21px 21px 9px 9px;color:#ffe9b4;background:radial-gradient(90% 70% at 40% 20%,var(--a),transparent),linear-gradient(160deg,var(--b),var(--c));box-shadow:inset 0 0 0 1.5px rgba(255,222,150,.6),0 3px 7px rgba(14,26,46,.25)}.az-i .rr-e{width:25px;margin-top:5px}.az-i em{font-style:normal;font-size:21px;line-height:1;margin-top:4px}
+[data-in=azd]>*,[data-in=azg]>*{animation:rr-in .55s cubic-bezier(.3,.8,.4,1) calc(var(--i)*50ms) both}
+.rr-cats :is(.m-drop,.m-fly,.m-lk,.m-rock2,.m-ndl,.m-rain){transform-box:view-box;animation-delay:calc(var(--i)*-.6s)!important}
+.rr-cats .m-drop{transform-origin:24px 30px;animation:az-drop 3s ease-in-out infinite}@keyframes az-drop{0%,100%{transform:translateY(-1.5px)}50%{transform:translateY(3px) scale(1.04,.96)}}.rr-cats .m-fly{transform-origin:24px 24px;animation:az-fly 5s ease-in-out infinite}@keyframes az-fly{0%,100%{transform:translate(-2px,2px)}50%{transform:translate(3px,-3px) rotate(5deg)}}
+.rr-cats .m-lk{animation:az-lk 5.5s ease-in-out infinite}@keyframes az-lk{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(3px)}}.rr-cats .m-rock2{transform-origin:24px 29px;animation:rr-tilt 5s ease-in-out infinite}.rr-cats .m-ndl{transform-origin:24px 24px;animation:az-ndl 7s ease-in-out infinite}@keyframes az-ndl{0%,100%{transform:rotate(-34deg)}30%{transform:rotate(22deg)}55%{transform:rotate(-10deg)}75%{transform:rotate(8deg)}}
+.rr-cats .m-rain{animation:az-rain 1.4s linear infinite}@keyframes az-rain{0%{transform:translate(1.5px,-4px);opacity:0}35%{opacity:1}100%{transform:translate(-1.5px,4px);opacity:0}}
+
+/* the head of a list */
+.az-h{overflow:hidden;border-radius:24px;border:1px solid var(--line);background:linear-gradient(var(--surface),var(--surface)),var(--bg);box-shadow:var(--shadow)}.az-ht{display:flex;flex-direction:column;gap:5px;padding:14px 18px 17px}.az-ht h1{margin:0;font-family:var(--f-display);font-size:25px;line-height:1.2}.az-ht h1 em{font-style:normal}.az-ht small{font-size:13.5px;color:var(--muted)}.az-ht .lbar{margin-top:5px}
+.az-o{font-size:10px;height:12em;background:radial-gradient(90% 130% at 50% 30%,var(--a),var(--b) 45%,var(--c))}.az-o .az-i{position:absolute;left:50%;top:1.4em;width:8.2em;height:9.4em;margin-left:-4.1em;border-radius:4.1em 4.1em 1.4em 1.4em;box-shadow:inset 0 0 0 .22em rgba(255,222,150,.75),inset 0 0 0 .5em rgba(0,0,0,.12),0 .6em 1.6em rgba(0,0,0,.3)}.az .az-o .rr-e,.az-o .az-i .rr-e{width:4.9em;margin-top:.9em}.az-o .az-i em{font-size:3.8em}
+.az-ow{left:calc(50% - 13em);top:-7em;width:26em;height:26em;border-radius:50%;background:repeating-conic-gradient(rgba(255,236,176,.3) 0 7deg,transparent 7deg 22.5deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent);mask:radial-gradient(closest-side,#000 20%,transparent);animation:rr-turn 60s linear infinite}.az .az-tk{color:#fff1c2;animation:az-tw 3.4s ease-in-out var(--d) infinite}
+.az-mini{position:relative;display:grid;place-items:center;width:38px;height:38px;flex:none}.az-mini svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.az-mini circle{fill:none;stroke:var(--line);stroke-width:3.5}.az-mini .on{stroke:var(--gold);stroke-linecap:round;transition:stroke-dasharray .4s}.az-mini b{position:relative;font-size:13px;font-weight:700}.az-mini.ok .on{stroke:var(--l-read)}.az-mini.ok b{color:var(--l-read)}.az-mini b svg{position:static;width:17px;height:17px;transform:none;display:block}
+.ad-c>.rr-fx{font-size:10px;overflow:visible}.azp .ad-c{position:relative}
+@media (min-width:700px){.sa.azp.hub{max-width:1000px}.az-ds{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.az-d,.az-d.w{grid-column:auto}.az-d .az,.az-d.w .az,.az-d:not(.w) .az{font-size:9px;height:13em}.az-d>b,.az-d:not(.w)>b{font-size:17px}.az-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sa-hero.az-hero{flex-wrap:nowrap}.az-hero .az{flex:0 0 52%}.az-hero .sa-ht{padding-left:28px}.az-hero .sa-ht b{font-size:28px}.az-hero .sa-go{margin:0 28px;width:54px;height:54px}.hub .ad-links{grid-template-columns:repeat(4,minmax(0,1fr))}.az-ht{padding:18px 24px 20px}.az-ht h1{font-size:30px}.fpage .tz.full .tz-tap{height:40em}}
+@media (min-width:900px){.az-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:350px){.az-d:not(.w)>b{font-size:13px}.az-d:not(.w)>b,.az-d:not(.w) small{padding-inline:8px}.az-grid a{padding:8px;gap:8px}.az-grid b{font-size:13.5px}.az-i{width:36px;height:42px}}
+@media (hover:hover){.az-d:hover,.az-grid a:hover{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.tz *,.tz *::before,.tz *::after,.az *,.az *::before,.az *::after,.az-h *,.az-hero *::before,.az-ds>*,.az-grid>*,.az-grid *{animation:none!important;transition:none!important}}
+.rr-still .tz-f>i,.rr-still .az-sun,.rr-still .az-day,.rr-still .az-x,.rr-still .az-x *{transition:none!important}
 /* starter books (Library admin) */
 .st-hold{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#e0a100 14%,transparent);font-size:13px;line-height:1.45}
 .st-langs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.st-langs .chip small{opacity:.7;font-weight:600}
@@ -4020,7 +4118,7 @@ let cmtMap=new Map(),cmtPart=[],cmtOn=false;/* cmtPart = words that stand inside
 const CM_HTML=[...document.body.children].filter(x=>!/^(SCRIPT|STYLE)$/.test(x.tagName)).map(x=>x.outerHTML).join("\n");
 const cmtWas=new WeakMap(),cmtNorm=s=>String(s).replace(/\s+/g," ").trim();
 const cmtKey=(p,o)=>p+"|"+o;
-const CMT_NO="textarea,script,style,noscript,svg,[contenteditable],.msgs,.cm-ui,.sl-ar,.sl-en,.sl-ml,.sl-tl,.sa-ex,.hd-ar,.ar-c,.rd,.mus,#mushaf,blockquote,.rr-q q,[data-lk]";
+const CMT_NO="textarea,script,style,noscript,svg,[contenteditable],.msgs,.cm-ui,.sl-ar,.sl-en,.sl-ml,.sl-tl,.sa-ex,.hd-ar,.ar-c,.rd,.mus,#mushaf,blockquote,.rr-q q,.tz-ar,[data-lk]";
 function cmtBuild(){cmtMap=new Map();cmtPart=[];const T=cmItems("text");for(const k in T){const x=T[k];if(x&&x.o&&x.n!=null){cmtMap.set(cmtKey(x.p||"*",x.o),x.n);if(x.c)cmtPart.push(x)}}cmtOn=cmtOn||cmtMap.size>0}
 const cmtNew=k=>{const a=cmtMap.get(cmtKey(state.tab,k));return a!=null?a:cmtMap.get(cmtKey("*",k))};
 /* texts that people read (Quran, hadith, books, lessons) are never changed in the middle of a line */
@@ -4604,7 +4702,7 @@ function lookCard(){const S=state.settings;const pal=PAL_SW[S.palette]?S.palette
     '<div class="field"><label>Mode</label><div class="lseg sm">'+[["","Auto"],["light","Light"],["dark","Dark"]].map(([v,t])=>'<button class="'+(T===v?"on":"")+'" data-act="look-mode" data-v="'+v+'">'+t+'</button>').join("")+'</div></div>'+
     '<label class="toggle"><span>Glass effect'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-glass"'+(S.glass!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
     '<label class="toggle"><span>Moving sky on the Dashboard'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-sky"'+(S.sky!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
-    '<label class="toggle"><span>Moving pictures on the Dashboard cards, in the Islamic Calendar and in the Library'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-art"'+(S.art!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
+    '<label class="toggle"><span>Moving pictures on the Dashboard cards, in the Islamic Calendar, in the Library and in Dhikr &amp; Dua'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-art"'+(S.art!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
     '<label class="toggle"><span>Decorations for Ramadan and Eid'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-deco"'+(S.deco!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
     '<label class="toggle"><span>Moving background on the Salah Tracker'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-trk"'+(S.trk!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
     '<p class="note" style="margin:6px 0 0">Prayer status colours stay the same in every theme. The moving sky changes with each prayer time. High contrast makes text and borders easiest to read.</p></div>'}
@@ -6621,46 +6719,55 @@ const TB_PRE=[{id:"sub",t:"SubhanAllah",ar:"سُبْحَانَ اللَّهِ",m
 function tbS(){const s=state.settings;let T=s.tasbih;if(!T||typeof T!=="object")T=s.tasbih={};if(!Array.isArray(T.custom))T.custom=[];if(!Array.isArray(T.cols))T.cols=[];if(!T.log||typeof T.log!=="object")T.log={};
   if(T.tgt==null)T.tgt=33;if(!T.cur)T.cur="sub";T.n=+T.n||0;return T}
 const tbAll=()=>TB_PRE.concat(tbS().custom);
-const tbGet=id=>tbAll().find(x=>x.id===id)||TB_PRE[0];
+const tbGet=id=>tbAll().concat(TB_X).find(x=>x.id===id)||TB_PRE[0];
 function tbDayTotal(k){const d=((state.settings.tasbih||{}).log||{})[k]||{};let n=0;for(const i in d)n+=+d[i]||0;return n}
 let tbUndo=[];
-function renderTasbih(){const T=tbS();if(state.arg==="mine")return renderTbMine();const tk=keyOf(today0());const cur=tbGet(T.cur);
-  const run=T.run&&T.cols.find(c=>c.id===T.run.c);const step=run?run.it[T.run.i]:null;const tgt=step?+step[1]:+T.tgt||0;
-  let h=topbar("#dhikr","<b>Tasbih</b>",'<a class="lico" href="#tasbih/mine" aria-label="My dhikr and collections">🗂️</a>');
-  h+='<div class="tb-sel"><label class="field" style="margin:0"><span class="sr">Dhikr</span><select data-x="tb-cur" aria-label="Dhikr">'+tbAll().map(x=>'<option value="'+esc(x.id)+'"'+(x.id===cur.id?" selected":"")+'>'+esc(x.t)+'</option>').join("")+'</select></label></div>';
+/* the plain counter: for High contrast */
+function tbPlain(){const T=tbS(),cur=tbGet(T.cur),run=tbRun(),tgt=tbTgt(),pct=tgt?Math.min(100,T.n*100/tgt):0;
+  let h='<div id="tb-pl"><div class="tb-sel"><label class="field" style="margin:0"><span class="sr">Dhikr</span><select data-x="tb-cur" aria-label="Dhikr">'+tbAll().concat(run&&T.cur==="cmp"?TB_X:[]).map(x=>'<option value="'+esc(x.id)+'"'+(x.id===cur.id?" selected":"")+'>'+esc(x.t)+'</option>').join("")+'</select></label></div>';
   if(run)h+='<div class="tb-run"><span>Collection: <b>'+esc(run.n)+'</b> · step '+(T.run.i+1)+' of '+run.it.length+'</span><button class="btn sm" data-act="x-tb-stop">Stop</button></div>';
-  const pct=tgt?Math.min(100,T.n*100/tgt):0;
   h+='<div class="tb-main"><button class="tb-tap" data-act="x-tb-tap" aria-label="Count. Current count '+T.n+'"><svg class="tb-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="100"/><circle class="on" cx="50" cy="50" r="46" pathLength="100" style="stroke-dasharray:'+pct.toFixed(2)+' 100"/></svg>'+
-    '<span class="tb-ar" dir="rtl" lang="ar">'+esc(cur.ar||"")+'</span><span class="tb-n num" id="tb-n">'+T.n.toLocaleString()+'</span><span class="tb-of">'+(tgt?"of "+tgt.toLocaleString():"no target")+'</span><span class="tb-tl">'+esc(cur.t)+(cur.m?' · '+esc(cur.m):'')+'</span></button></div>';
-  h+='<div class="tb-ctl"><button class="btn" data-act="x-tb-undo"'+(T.n?"":" disabled")+'>↶ Undo</button><button class="btn" data-act="x-tb-reset"'+(T.n?"":" disabled")+'>Reset</button></div>';
+    '<span class="tb-ar" dir="rtl" lang="ar"'+((cur.ar||"").length>60?' style="font-size:15px"':"")+'>'+esc(cur.ar||"")+'</span><span class="tb-n num" id="tb-n">'+T.n.toLocaleString()+'</span><span class="tb-of">'+(tgt?"of "+tgt.toLocaleString():"no target")+'</span><span class="tb-tl">'+esc(cur.t)+(cur.m?' · '+esc(cur.m):'')+'</span></button></div>';
+  h+='<div class="tb-ctl"><button class="btn" data-act="x-tb-undo"'+(T.n||tbUndo.length?"":" disabled")+'>↶ Undo</button><button class="btn" data-act="x-tb-reset"'+(T.n||run?"":" disabled")+'>Reset</button>'+(run?"":'<button class="btn" data-act="x-tb-sal">After Salah</button>')+'</div>';
   if(!run)h+='<div class="tb-tg"><span class="muted">Target</span><div class="lseg sm">'+[0,33,100,500,1000].map(v=>'<button class="'+(+T.tgt===v?"on":"")+'" data-act="x-tb-tgt" data-v="'+v+'">'+(v?v:"None")+'</button>').join("")+'</div></div>';
-  h+='<p class="note" style="text-align:center;margin:4px 0 14px">Your count saves automatically'+(FB_ON&&auth?" to your account":" on this device")+'. Tap the circle, or press the space bar.</p>';
-  /* statistics */
-  const days=Array.from({length:30},(_,i)=>addDays(today0(),i-29));const vals=days.map(d=>tbDayTotal(keyOf(d)));const mx=Math.max(1,...vals);
+  return h+'</div>'}
+/* beads and sound */
+function tbOpt(){const T=tbS(),b=tzBead();return'<div class="card tb-opt" id="tb-opt">'+(rrOn()?'<div class="tb-bd" role="group" aria-label="Beads"><b>Beads</b><span>'+TZ_B.map(([k,n])=>'<button class="tz-sw'+(k===b?" on":"")+'" data-act="x-tb-bead" data-v="'+k+'" data-b="'+k+'" aria-label="'+n+'" aria-pressed="'+(k===b)+'"><i></i></button>').join("")+'</span></div>':"")+
+  '<label class="toggle"><span>Sound of the beads</span><input type="checkbox" data-act="x-tb-snd"'+(T.snd?" checked":"")+'></label></div>'}
+function tbStat(){const T=tbS(),tk=keyOf(today0()),days=Array.from({length:30},(_,i)=>addDays(today0(),i-29));const vals=days.map(d=>tbDayTotal(keyOf(d)));const mx=Math.max(1,...vals);
   let mon=0,all=0;const per={};const pre=tk.slice(0,7);for(const k in T.log){const n=tbDayTotal(k);all+=n;if(k.startsWith(pre)){mon+=n;for(const i in T.log[k])per[i]=(per[i]||0)+(+T.log[k][i]||0)}}
-  h+='<div class="card"><h2>Statistics</h2><div class="lpro2"><div><b class="num">'+tbDayTotal(tk).toLocaleString()+'</b><span>today</span></div><div><b class="num">'+mon.toLocaleString()+'</b><span>this month</span></div><div><b class="num">'+all.toLocaleString()+'</b><span>all time</span></div></div>'+
+  return'<div class="card" id="tb-stat"><h2>Statistics</h2><div class="lpro2"><div><b class="num">'+tbDayTotal(tk).toLocaleString()+'</b><span>today</span></div><div><b class="num">'+mon.toLocaleString()+'</b><span>this month</span></div><div><b class="num">'+all.toLocaleString()+'</b><span>all time</span></div></div>'+
     '<div class="lhist tb-hist">'+days.map((d,i)=>'<div title="'+esc(d.toLocaleDateString(undefined,{day:"numeric",month:"short"}))+': '+vals[i]+'"><i style="height:'+(vals[i]?Math.max(8,vals[i]*100/mx):3)+'%"'+(vals[i]?' class="on"':'')+'></i><span>'+(i%5?"":d.getDate())+'</span></div>').join("")+'</div>'+
     '<p class="note" style="margin:6px 0 10px">Dhikr counted each day, last 30 days.</p>'+
-    (Object.keys(per).length?'<h3 class="fsub">This month by dhikr</h3><div class="tb-per">'+Object.keys(per).sort((a,b)=>per[b]-per[a]).map(i=>'<div><span>'+esc(tbGet(i).t)+'</span><b class="num">'+per[i].toLocaleString()+'</b></div>').join("")+'</div>':'')+'</div>';
-  $("#view").innerHTML='<div class="learn fpage tbp">'+h+'</div>'}
+    (Object.keys(per).length?'<h3 class="fsub">This month by dhikr</h3><div class="tb-per">'+Object.keys(per).sort((a,b)=>per[b]-per[a]).map(i=>'<div><span>'+esc(tbGet(i).t)+'</span><b class="num">'+per[i].toLocaleString()+'</b></div>').join("")+'</div>':'')+'</div>'}
+function renderTasbih(){const T=tbS(),art=rrOn();if(state.arg==="mine")return renderTbMine();
+  let h=topbar("#dhikr","<b>Tasbih</b>",'<a class="lico" href="#tasbih/mine" aria-label="My dhikr and collections">🗂️</a>');
+  h+=(art?tzBox(1):tbPlain())+'<p class="note" style="text-align:center;margin:10px 0 14px">Your count saves automatically'+(FB_ON&&auth?" to your account":" on this device")+'. Tap the '+(art?"picture":"circle")+', or press the space bar.'+(art?" A flower opens for every 33 you count in a day.":"")+'</p>'+
+    (art?tzWeek():"")+tbOpt()+
+    '<a class="card tb-lk" href="#tasbih/mine"><span><b>My dhikr and collections</b><small>'+(T.cols.length?T.cols.map(c=>esc(c.n)).join(" · "):"Add your own dhikr, or count several one after another")+'</small></span>'+SAI.chev+'</a>'+tbStat();
+  $("#view").innerHTML='<div class="learn fpage tbp">'+h+'</div>';if(art){tzStart();rrStart()}}
 function renderTbMine(){const T=tbS();let h=topbar("#tasbih","<b>My dhikr &amp; collections</b>");
   h+='<div class="card"><h2>My dhikr</h2>'+(T.custom.length?'<div class="xlist">'+T.custom.map(x=>'<div class="xrow"><div><b>'+esc(x.t)+'</b>'+(x.ar?'<span class="tb-ar2" dir="rtl" lang="ar">'+esc(x.ar)+'</span>':'')+(x.m?'<small class="muted">'+esc(x.m)+'</small>':'')+'</div><button class="btn sm" data-act="x-tb-del" data-v="'+x.id+'">Delete</button></div>').join("")+'</div>':'<p class="note">No custom dhikr yet.</p>')+
     '<form class="xform" data-form="tb-add"><div class="field"><label>Name</label><input name="t" maxlength="60" required placeholder="e.g. SubhanAllahi wa bihamdihi"></div><div class="field"><label>Arabic (optional)</label><input name="ar" dir="rtl" lang="ar" maxlength="200"></div><div class="field"><label>Meaning or note (optional)</label><input name="m" maxlength="120"></div><button class="btn primary" type="submit">Add dhikr</button></form>'+
     '<p class="note">Please copy any Arabic text from a trusted source. It stays private to you.</p></div>';
   h+='<div class="card"><h2>Collections</h2><p class="note" style="margin-top:0">A collection runs several dhikr one after another, each with its own count. The counter moves to the next one when a count is reached.</p>'+
-    (T.cols.length?'<div class="xlist">'+T.cols.map(c=>'<div class="xrow"><div><b>'+esc(c.n)+'</b><small class="muted">'+c.it.map(i=>esc(tbGet(i[0]).t)+" ×"+i[1]).join(" · ")+'</small></div><div class="xbtns"><button class="btn sm primary" data-act="x-tb-run" data-v="'+c.id+'">Start</button><button class="btn sm" data-act="x-tb-cdel" data-v="'+c.id+'">Delete</button></div></div>').join("")+'</div>':'')+
+    '<div class="xlist"><div class="xrow"><div><b>After Salah</b><small class="muted">'+TB_SAL.it.map(i=>esc(tbGet(i[0]).t)+" ×"+i[1]).join(" · ")+' (Sahih Muslim 597)</small></div><div class="xbtns"><button class="btn sm primary" data-act="x-tb-run" data-v="salah">Start</button></div></div>'+T.cols.map(c=>'<div class="xrow"><div><b>'+esc(c.n)+'</b><small class="muted">'+c.it.map(i=>esc(tbGet(i[0]).t)+" ×"+i[1]).join(" · ")+'</small></div><div class="xbtns"><button class="btn sm primary" data-act="x-tb-run" data-v="'+c.id+'">Start</button><button class="btn sm" data-act="x-tb-cdel" data-v="'+c.id+'">Delete</button></div></div>').join("")+'</div>'+
     '<form class="xform" data-form="tb-col"><div class="field"><label>Collection name</label><input name="n" maxlength="50" required placeholder="e.g. My evening dhikr"></div>'+
     [0,1,2,3].map(i=>'<div class="xgrid2"><div class="field"><label>Dhikr '+(i+1)+(i?" (optional)":"")+'</label><select name="d'+i+'"><option value="">–</option>'+tbAll().filter(x=>x.id!=="free").map(x=>'<option value="'+esc(x.id)+'">'+esc(x.t)+'</option>').join("")+'</select></div><div class="field"><label>Count</label><input name="c'+i+'" type="number" inputmode="numeric" min="1" max="100000" value="33"></div></div>').join("")+
     '<button class="btn primary" type="submit">Save collection</button></form></div>';
   $("#view").innerHTML='<div class="learn fpage">'+h+'</div>'}
 function tbTap(){const T=tbS();const tk=keyOf(today0());tbUndo.push([T.cur,T.n,T.run?Object.assign({},T.run):null]);if(tbUndo.length>200)tbUndo.shift();
-  T.n++;const d=T.log[tk]||(T.log[tk]={});d[T.cur]=(+d[T.cur]||0)+1;
-  const run=T.run&&T.cols.find(c=>c.id===T.run.c);const tgt=run?+run.it[T.run.i][1]:+T.tgt||0;
-  if(tgt&&T.n===tgt){try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch{}
-    if(run){if(T.run.i+1<run.it.length){T.run.i++;T.cur=run.it[T.run.i][0];T.n=0;toast("Next: "+tbGet(T.cur).t)}else{T.run=null;T.n=0;toast("Collection complete. May Allah accept it.")}}
+  T.n++;tzAt=Date.now();const d=T.log[tk]||(T.log[tk]={});d[T.cur]=(+d[T.cur]||0)+1;
+  const run=tbRun(),tgt=tbTgt(),hit=tgt&&T.n===tgt,fl=tzFlowers(),was=Math.min(TZ_F.length,Math.floor((tbDayTotal(tk)-1)/33));let ch=false,end=!run;
+  if(hit){try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch{}
+    if(run){ch=true;if(run.ad)tbToList(run.ad[T.run.i],tgt);if(T.run.i+1<run.it.length){T.run.i++;T.cur=run.it[T.run.i][0];T.n=0;toast("Next: "+tbGet(T.cur).t)}else{end=true;T.run=null;T.n=0;if(T.cur==="cmp")T.cur=run.it[0][0];tbUndo=[];toast(run.id==="salah"?"The dhikr after Salah is complete. May Allah accept it.":"Collection complete. May Allah accept it.",3200)}}
     else toast("Target of "+tgt+" reached")}
   else{try{navigator.vibrate&&navigator.vibrate(8)}catch{}}
-  xSave();renderTasbih()}
+  xSave();tzUp();tzKnock(hit);tbPaint(ch);
+  const n=$("#tz .tz-n");if(n&&!rrStill()&&n.animate)n.animate([{transform:"scale(1)"},{transform:"scale("+(hit?1.35:1.1)+")",offset:.3},{transform:"scale(1)"}],{duration:hit?620:200,easing:"ease-out"});
+  if($("#tz")&&(hit||fl>was)){const h=$("#tz-fx"),W=h.clientWidth,H=h.clientHeight;if(hit)azBurst(h,W/2,H*.52,end?26:16);else{const f=TZ_F[fl-1];azBurst(h,W*f[0]/100,H-90,9)}}}
+/* the dhikr after Salah that was counted with the beads is also done in the list "After Salah" */
+function tbToList(id,n){const A=adS(),k=adKey("salah"),c=A.c.s[k]||(A.c.s[k]={});if((+c[id]||0)>=n)return;c[id]=n;if(AD.p)azSync("salah")}
 
 /* ---------- Adhkar and duas (2026-12-25) ----------
    seed/adhkar.json holds every dhikr and dua word for word from the Quran or a hadith, with its reference, grade, meaning,
@@ -6702,21 +6809,22 @@ function adGo(h){location.hash=h}
 
 function renderDhikr(){const a=state.arg||"";if(state.adPrev!==a){state.adPrev=a;slStop()}adLoad();
   if(a==="fav")return renderAdFav();if(a==="learn")return renderAdLearn();if(a.startsWith("m."))return renderAdPractice(a.slice(2));if(a.startsWith("d."))return renderAdOne(a.slice(2));if(a)return renderAdSet(a);
-  const tk=keyOf(today0()),T=tbS(),A=adS();let h=fpHead("#home","Dhikr &amp; Dua","Morning and evening adhkar, duas for every occasion and your Tasbih.","dhikr");
+  const tk=keyOf(today0()),T=tbS(),A=adS(),art=rrOn();let h=topbar("#home","<b>Dhikr &amp; Dua</b>")+(art?tzBox():'<div class="card">'+tbPlain()+'</div>');
   if(!AD.p)h+=adWait();
   else{const cur=adNow(),c={fajr:["morning","salah"],dhuhr:["salah"],asr:["evening","salah"],maghrib:["evening","salah"],isha:["sleep","salah"]}[cur],k=c.find(x=>adDone(x)<adSet(x).i.length)||c[0],s=adSet(k),dn=adDone(k),n=s.i.length;
-    h+='<a class="sa-hero" href="'+adHref(k)+'">'+SAI.arch+'<div class="sa-ht"><small>For this time</small><b>'+esc(adSay(k))+'</b><span>'+(dn>=n?"Done, may Allah accept it":dn?dn+" of "+n+" done":n+" adhkar")+'</span>'+pbar(Math.round(dn*100/n))+'</div><span class="sa-go">'+IC.play+'</span></a>'+
+    h+='<a class="sa-hero'+(art?" az-hero":"")+'" href="'+adHref(k)+'">'+(art?azPic(k,dn,n,1):SAI.arch)+'<div class="sa-ht"><small>For this time</small><b>'+esc(adSay(k))+'</b><span>'+(dn>=n?"Done, may Allah accept it":dn?dn+" of "+n+" done":n+" adhkar")+'</span>'+pbar(Math.round(dn*100/n))+'</div><span class="sa-go">'+IC.play+'</span></a>'+
     '<div class="lsearch">'+IC.search+'<input id="f-adq" type="search" placeholder="Search: travel, sleep, debt, forgive…" value="'+esc(state.adQ||"")+'" autocomplete="off" enterkeyhint="search" aria-label="Search duas"></div><div id="ad-res">'+adResults()+'</div>'}
   h+='<div id="ad-hub"'+(state.adQ&&AD.p?" hidden":"")+'>'+(AD.p?adHub():"")+
-    '<h2 class="sa-sub">My lists and Tasbih</h2><div class="sa-links ad-links"><a href="#dhikr/fav"><b>Favourites</b><small>'+adN(Object.keys(A.fav).length,"dua","No duas yet")+'</small></a><a href="#dhikr/learn"><b>Learn by heart</b><small>'+adN(Object.keys(A.mem).length,"dua","Choose a dua")+'</small></a>'+
-    '<a href="#tasbih"><b>Tasbih counter</b><small>Today '+tbDayTotal(tk).toLocaleString()+'</small></a><a href="#tasbih/mine"><b>My dhikr</b><small>'+(T.custom.length?T.custom.length+" of my own":"Add your own")+'</small></a></div></div>';
+    '<h2 class="sa-sub">My lists and Tasbih</h2>'+(art?tzWeek():"")+'<div class="sa-links ad-links"><a href="#dhikr/fav"><b>Favourites</b><small>'+adN(Object.keys(A.fav).length,"dua","No duas yet")+'</small></a><a href="#dhikr/learn"><b>Learn by heart</b><small>'+adN(Object.keys(A.mem).length,"dua","Choose a dua")+'</small></a>'+
+    '<a href="#tasbih"><b>Tasbih and statistics</b><small>'+(tbDayTotal(tk)?"Today "+tbDayTotal(tk).toLocaleString():"Beads, sound, targets")+'</small></a><a href="#tasbih/mine"><b>My dhikr</b><small>'+(T.custom.length?T.custom.length+" of my own":"Add your own")+'</small></a></div></div>';
   h+='<p class="sa-note">Every dhikr and dua is quoted word for word from the Quran or a hadith, with its reference and grade. Meanings: Hisn al-Muslim, HadeethEnc.com and sunnah.com. Recordings: Hisn al-Muslim. No scholar has reviewed this selection yet. For your own situation, ask a scholar.</p>';
-  saRoot(h,"ad")}
+  saRoot(h,"ad"+(art?" azp hub"+(rrStill()?" rr-still":""):""));if(art){tzStart();rrStart()}}
 const adN=(n,w,z)=>n?n+" "+w+(n>1?"s":""):z;
 const adWait=()=>'<div class="card"><p class="sl-p" style="margin:0">'+(adBusy?"Loading the duas…":"The duas couldn't be loaded. Check your internet connection and open this page again.")+'</p></div>';
 function adHub(){const S=AD.p.sets,row=s=>{const day=AD_DAY.includes(s.k),n=s.i.length,dn=day?adDone(s.k):0;
     return'<a class="sa-r" href="'+adHref(s.k)+'"><span class="ad-e" aria-hidden="true">'+adEv(s)+'</span><b>'+esc(s.t)+'</b>'+(day&&dn===n?'<span class="sa-okt" aria-label="Done">'+IC.check+'</span>':'<span class="sa-n">'+(dn?dn+" of "+n:n)+'</span>')+SAI.chev+'</a>'};
   const every=S.filter(s=>AD_KEEP.includes(s.k)),rest=S.filter(s=>!every.includes(s));
+  if(rrOn())return'<h2 class="sa-sub">Every day</h2><div class="az-ds" data-in="azd">'+every.map(azDoor).join("")+'</div>'+azQuote()+'<h2 class="sa-sub">Duas for every occasion</h2><div class="ad-grid az-grid rr-cats rr-m" data-in="azg">'+rest.map(azTile).join("")+'</div>';
   return'<h2 class="sa-sub">Every day</h2><div class="sa-list">'+every.map(row).join("")+'</div><h2 class="sa-sub">Duas for every occasion</h2><div class="ad-grid">'+
     rest.map(s=>'<a href="'+adHref(s.k)+'"><span class="ad-e" aria-hidden="true">'+adEv(s)+'</span><b>'+esc(s.t)+'</b></a>').join("")+'</div>'}
 
@@ -6735,9 +6843,9 @@ const adBar=()=>'<div class="ad-bar">'+slTrSeg().replaceAll('data-act="sl-tr"','
 const adHasMl=i=>{const o=adIt(i);return o.q||o.ml||o.he&&AD.p.he[o.he]&&AD.p.he[o.he].ml};
 const adMlNote=ids=>{if((state.learn.p.tr||"en")==="en")return"";const no=ids.some(i=>!adHasMl(i)),hd=ids.some(i=>adHasMl(i)&&!adIt(i).q&&!adIt(i).ml);return no||hd?'<p class="sa-note ad-mln">'+[hd?"The Malayalam text is the whole hadith, from HadeethEnc.com.":"",no?(ids.length>1?"Some meanings are":"This meaning is")+" in English only for now.":""].filter(Boolean).join(" ")+'</p>':""};
 function renderAdSet(k){const s=adSet(k);if(!s){if(AD.p){adGo("#dhikr");return}saRoot(topbar("#dhikr","Dhikr &amp; Dua")+adWait(),"ad");return}
-  const day=AD_DAY.includes(k),n=s.i.length,dn=day?adDone(k):0;
-  saRoot(topbar("#dhikr","Dhikr &amp; Dua")+'<div class="sa-h"><h1>'+esc(s.t)+'</h1><small id="ad-dn">'+(day?adHead(k,dn,n):esc(s.d))+'</small>'+(day?'<div id="ad-pb">'+pbar(Math.round(dn*100/n))+'</div>':"")+'</div>'+adBar()+adMlNote(s.i)+s.i.map(i=>adCard(i,day?k:"")).join("")+
-    (day?'<div class="sa-foot"><button class="sa-txt" data-act="x-ad-reset" data-v="'+k+'">Start again</button></div>':""),"ad")}
+  const day=AD_DAY.includes(k),n=s.i.length,dn=day?adDone(k):0,art=rrOn();
+  saRoot(topbar("#dhikr","Dhikr &amp; Dua",art&&day?azMini(k,dn,n):"")+(art?azHead(s,day):'<div class="sa-h"><h1>'+esc(s.t)+'</h1><small id="ad-dn">'+(day?adHead(k,dn,n):esc(s.d))+'</small>'+(day?'<div id="ad-pb">'+pbar(Math.round(dn*100/n))+'</div>':"")+'</div>')+adBar()+adMlNote(s.i)+s.i.map(i=>adCard(i,day?k:"")).join("")+
+    (day?'<div class="sa-foot"><button class="sa-txt" data-act="x-ad-reset" data-v="'+k+'">Start again</button></div>':""),"ad"+(art?" azp":""));if(art)rrStart()}
 const adHead=(k,dn,n)=>(k==="salah"?adSay(k)+" · ":"")+(dn>=n?"All "+n+" done":dn+" of "+n+" done");
 function renderAdOne(id){const o=adIt(id);if(!o){saRoot(topbar("#dhikr","Dhikr &amp; Dua")+adWait(),"ad");return}
   const s=AD.p.sets.filter(x=>x.i.includes(id));saRoot(topbar("#dhikr","Dhikr &amp; Dua")+adBar()+adMlNote([id])+adCard(id,"")+'<div class="sa-list">'+s.map(x=>'<a class="sa-r" href="'+adHref(x.k)+'"><span class="ad-e" aria-hidden="true">'+adEv(x)+'</span><b>'+esc(x.t)+'</b>'+SAI.chev+'</a>').join("")+'</div>',"ad")}
@@ -6779,10 +6887,11 @@ function adMore(id,o,he,T,hml){const P=(t,l)=>'<p class="sl-en'+(l?' sl-ml" lang
 
 function adTap(b){const id=b.dataset.v,k=b.dataset.k,o=adIt(id),n=o.n||1,A=adS(),c=A.c.s[adKey(k)]||(A.c.s[adKey(k)]={});const was=adDone(k);if((+c[id]||0)>=n)return;
   c[id]=(+c[id]||0)+1;xSave();const ok=c[id]>=n;try{navigator.vibrate&&navigator.vibrate(ok?[40,30,40]:8)}catch{}
-  const card=b.closest(".ad-c"),y=document.activeElement===b;b.outerHTML=adCount(id,k);if(y)card.querySelector(".ad-cnt").focus({preventScroll:true});if(!ok)return;
+  const card=b.closest(".ad-c"),y=document.activeElement===b;b.outerHTML=adCount(id,k);if(y)card.querySelector(".ad-cnt").focus({preventScroll:true});const mv=rrOn()&&!rrStill(),nb=card.querySelector(".ad-cnt b");if(mv&&nb&&nb.animate)nb.animate([{transform:"scale(1.45)"},{transform:"none"}],{duration:220,easing:"ease-out"});if(!ok)return;
+  if(rrOn())azSync(k);if(mv){const q=card.getBoundingClientRect(),r=card.querySelector(".ad-cnt").getBoundingClientRect();azBurst(card,r.left+r.width/2-q.left,r.top+r.height/2-q.top,14)}
   card.classList.add("ok");const s=adSet(k),t=s.i.length,dn=adDone(k);$("#ad-dn").textContent=adHead(k,dn,t);$("#ad-pb").innerHTML=pbar(Math.round(dn*100/t));
-  if(dn>=t&&was<t){toast(adSay(k)+": all done. May Allah accept it.");return}
-  const nx=s.i.slice(s.i.indexOf(id)+1).find(i=>adCnt(k,i)<(adIt(i).n||1)),el=nx&&document.getElementById("ad-"+nx);if(el)el.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"})}
+  if(dn>=t&&was<t){toast(adSay(k)+": all done. May Allah accept it.",3200);const H=$(".az-h");if(H)setTimeout(()=>{if(!H.isConnected)return;scrollTo({top:0,behavior:mv?"smooth":"auto"});setTimeout(()=>{const p=H.querySelector(".az");if(p&&mv)[.25,.5,.75].forEach((x,i)=>setTimeout(()=>azBurst(p,p.clientWidth*x,p.clientHeight*.72,16),i*230))},mv?750:0)},mv?700:0);return}
+  const nx=s.i.slice(s.i.indexOf(id)+1).find(i=>adCnt(k,i)<(adIt(i).n||1)),el=nx&&document.getElementById("ad-"+nx);if(el)setTimeout(()=>{if(el.isConnected)el.scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"})},mv?420:0)}
 
 /* learn by heart: read it, then with more and more words covered; tapping a covered word shows it */
 function renderAdLearn(){const A=adS(),ids=Object.keys(A.mem).filter(adIt),kn=ids.filter(i=>A.mem[i]),ln=ids.filter(i=>!A.mem[i]);let h=topbar("#dhikr","Dhikr &amp; Dua")+'<div class="sa-h"><h1>Learn by heart</h1><small>'+(ids.length?kn.length+" of "+ids.length+" known":"Read a dua, then cover more and more of its words.")+'</small>'+(ids.length?pbar(Math.round(kn.length*100/ids.length)):"")+'</div>';
@@ -7147,12 +7256,17 @@ function chS(){const s=state.settings;let c=s.charity;if(!c||typeof c!=="object"
 /* ---------- events for the new pages ---------- */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='x-']");if(!b)return;const a=b.dataset.act,v=b.dataset.v;
   if(a==="x-tb-tap"){tbTap();return}
-  if(a==="x-tb-undo"){const T=tbS();const u=tbUndo.pop();const tk=keyOf(today0());const d=T.log[tk]||{};
-    if(u){const id=T.cur;if(d[id]>0){d[id]--;if(!d[id])delete d[id]}T.cur=u[0];T.n=u[1];T.run=u[2]}else if(T.n>0){T.n--;if(d[T.cur]>0){d[T.cur]--;if(!d[T.cur])delete d[T.cur]}}xSave();renderTasbih();return}
-  if(a==="x-tb-reset"){if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to reset";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Reset"}},3000);return}const T=tbS();T.n=0;tbUndo=[];xSave();renderTasbih();toast("Counter reset. Today's total is kept.");return}
-  if(a==="x-tb-tgt"){const T=tbS();T.tgt=+v;xSave();renderTasbih();return}
-  if(a==="x-tb-stop"){const T=tbS();T.run=null;T.n=0;xSave();renderTasbih();return}
-  if(a==="x-tb-run"){const T=tbS();const c=T.cols.find(x=>x.id===v);if(!c)return;T.run={c:c.id,i:0};T.cur=c.it[0][0];T.n=0;tbUndo=[];xSave();location.hash="#tasbih";return}
+  if(a==="x-tb-undo"){const T=tbS();const u=tbUndo.pop();const tk=keyOf(today0());const d=T.log[tk]||{};const c0=T.cur;
+    if(u){const id=u[0];if(d[id]>0){d[id]--;if(!d[id])delete d[id]}T.cur=u[0];T.n=u[1];T.run=u[2]}else if(T.n>0){T.n--;if(d[T.cur]>0){d[T.cur]--;if(!d[T.cur])delete d[T.cur]}}xSave();tbPaint(c0!==T.cur);return}
+  if(a==="x-tb-reset"){const ic=b.classList.contains("tz-ib");if(!b.dataset.sure){const o=b.innerHTML;b.dataset.sure="1";b.textContent=ic?"Sure?":"Tap again to reset";setTimeout(()=>{if(b.isConnected&&b.dataset.sure){delete b.dataset.sure;b.innerHTML=o}},3000);return}
+    const T=tbS();T.n=0;if(T.run){T.run=null;if(T.cur==="cmp")T.cur="sub"}tbUndo=[];xSave();const B=$("#tz-bar");if(B)B.dataset.h="";tbPaint(1);toast("Counter reset. Today's total is kept.");return}
+  if(a==="x-tb-tgt"){const T=tbS();T.tgt=+v;xSave();tbPaint();return}
+  if(a==="x-tb-stop"){const T=tbS();T.run=null;T.n=0;if(T.cur==="cmp")T.cur="sub";tbUndo=[];xSave();tbPaint(1);return}
+  if(a==="x-tb-cur"){const T=tbS();if(T.cur===v&&!T.run)return;T.cur=v;T.n=0;T.run=null;tbUndo=[];xSave();tbPaint(1);return}
+  if(a==="x-tb-sal"){const T=tbS();if(T.run&&T.run.c==="salah")return;T.run={c:"salah",i:0};T.cur=TB_SAL.it[0][0];T.n=0;tbUndo=[];xSave();tbPaint(1);toast("33 SubhanAllah, 33 Alhamdulillah, 33 Allahu Akbar, then the words that complete the hundred",4200);return}
+  if(a==="x-tb-bead"){tbS().bead=v;xSave();document.querySelectorAll("#tz,#tz-wk").forEach(x=>x.dataset.b=v);document.querySelectorAll(".tz-sw").forEach(x=>{const on=x.dataset.v===v;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});return}
+  if(a==="x-tb-snd"){tbS().snd=b.checked;xSave();tzKnock();return}
+  if(a==="x-tb-run"){const T=tbS();const c=tbCol(v);if(!c)return;T.run={c:c.id,i:0};T.cur=c.it[0][0];T.n=0;tbUndo=[];xSave();location.hash="#tasbih";return}
   if(a==="x-tb-del"){const T=tbS();T.custom=T.custom.filter(x=>x.id!==v);if(T.cur===v)T.cur="sub";T.cols.forEach(c=>c.it=c.it.filter(i=>i[0]!==v));T.cols=T.cols.filter(c=>c.it.length);xSave();renderTbMine();return}
   if(a==="x-tb-cdel"){const T=tbS();T.cols=T.cols.filter(x=>x.id!==v);if(T.run&&T.run.c===v)T.run=null;xSave();renderTbMine();return}
   if(a==="x-qtab"){state.qTab=v;lsSet("alibada.qtab",v);location.hash="#quran";return}
@@ -7174,7 +7288,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='x-']
     if(a==="x-ch-del"){const C=chS();C.recs=C.recs.filter(r=>r.id!==v);xSave();render()}else{const z=zS();const k=a==="x-z-sdel"?"saved":"pay";z[k]=z[k].filter(r=>r.id!==v);xSave();renderZakat()}toast("Deleted");return}});
 document.addEventListener("keydown",e=>{if(state.tab==="tasbih"&&state.arg!=="mine"&&(e.code==="Space"||e.key===" ")&&!e.target.closest("input,select,textarea,button,a")){e.preventDefault();tbTap()}});
 document.addEventListener("change",e=>{const el=e.target;if(!el.closest||!el.closest("#view"))return;const x=el.dataset.x;
-  if(x==="tb-cur"){const T=tbS();T.cur=el.value;T.n=0;T.run=null;tbUndo=[];xSave();renderTasbih()}
+  if(x==="tb-cur"){const T=tbS();T.cur=el.value;T.n=0;T.run=null;tbUndo=[];xSave();tbPaint(1)}
   else if(x==="cal-m"){calS().m=el.value;hMemo.clear();state.calV=null;xSave();renderCalendar()}
   else if(x==="cal-b"){state.calB=el.value;$("#hc-age").innerHTML=(d=>{d.innerHTML=calAgeHTML();return d.querySelector("#hc-age").innerHTML})(document.createElement("div"))}
   else if(x==="cal-conf"){const c=calS();const h=hParts(today0());const k=h.y+"-"+h.m;if(el.checked)c.conf[k]=1;else delete c.conf[k];xSave();renderCalendar()}
@@ -8116,6 +8230,147 @@ const rrQuote=()=>{const d=today0(),q=RR_Q[Math.round(Date.UTC(d.getFullYear(),d
 /* seven lamps: one for each of the last seven days. A day with some reading is lit */
 const rrLamps=()=>{const t=today0();let lit=0;const h=Array.from({length:7},(_,i)=>{const d=addDays(t,i-6),x=libDay(keyOf(d)),on=x.s>=60||x.pg>0;if(on)lit++;return'<i class="'+(on?"on":"")+(i===6?" now":"")+'" style="--d:-'+(i*.7).toFixed(1)+'s">'+LK_LAMP(on?"#e59a2f":"#77818f",on?"#fff0b8":"#a7b0bd")+'<em>'+d.toLocaleDateString("en",{weekday:"narrow"})+'</em></i>'}).join("");
   return'<span class="rr-7"><span class="rr-7l" aria-hidden="true">'+h+'</span><small>'+(lit?lit+" of the last 7 days with reading":"Read a little today to light your first lamp")+'</small></span>'};
+
+/* ---------- Dhikr & Dua: the tasbih and the moving pictures (2026-12-26) ----------
+   Own drawings; no people, animals or writing from the Quran in the pictures. tz = the tasbih, az = the pictures of the adhkar.
+   Still with "Moving pictures" off or less motion; High contrast keeps the plain counter and lists */
+/* the dhikr after the obligatory prayer (Sahih Muslim 597): 33 of each, then the words that complete the hundred */
+const TB_X=[{id:"cmp",t:"Completing the hundred",ar:"لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",m:"Say it once"}];
+const TB_SAL={id:"salah",n:"After Salah",it:[["sub",33],["ham",33],["akb",33],["cmp",1]],ad:["s-33a","s-33b","s-33c","s-100"]};
+const tbCol=id=>id==="salah"?TB_SAL:tbS().cols.find(c=>c.id===id);
+const tbRun=()=>{const T=tbS();return T.run&&tbCol(T.run.c)||null};
+const tbTgt=()=>{const T=tbS(),r=tbRun();return r?+r.it[T.run.i][1]:+T.tgt||0};
+/* how far the string has moved: a collection goes on along the same beads */
+const tbPos=()=>{const T=tbS(),r=tbRun();return(r?r.it.slice(0,T.run.i).reduce((a,x)=>a+ +x[1],0):0)+T.n};
+const TZ_B=[["amber","Amber"],["emerald","Emerald"],["pearl","Pearl"],["lapis","Lapis"],["rose","Rose"],["wood","Wood"]];
+const tzBead=()=>{const b=tbS().bead;return TZ_B.some(x=>x[0]===b)?b:"amber"};
+const TZ_I={undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11H9"/></svg>',
+  zero:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5"/></svg>',
+  open:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>'};
+/* a flower opens for every 33 counted on a day: place in % from the left, height above the ground, width, colours, height of the drawing */
+const TZ_F=[[13,3.4,3.3,"#ff8fa8","#ffd45c",66],[87,3.3,3.2,"#ffd45c","#ff9d5c",64],[23,2.3,2.8,"#fff3f0","#ffb84d",56],[77,2.4,2.8,"#b48cf2","#ffe07a",58],[4.5,2.5,2.7,"#ffb84d","#c9612c",56],[95.5,2.4,2.7,"#ff8fa8","#fff0c4",54],
+  [32,1.2,2.4,"#8fd0ff","#ffe07a",50],[68,1.3,2.4,"#fff3f0","#ff9d5c",50],[18,.5,2.5,"#b48cf2","#fff0c4",46],[82,.5,2.5,"#ff8fa8","#ffd45c",46],[8.5,.2,2.3,"#8fd0ff","#ffd45c",44],[91,.2,2.3,"#ffd45c","#fff0c4",44]];
+const TZ_BUD='<svg viewBox="0 0 30 40"><path d="M15 40Q14 26 15 15" stroke="#2c7a45" stroke-width="2.2" fill="none"/><path d="M15 32Q6 29 4 21Q13 23 15 32zM15 28Q24 25 26 17Q17 19 15 28z" fill="#3b9a59"/><path d="M15 3c4.5 4 5 9 0 14-5-5-4.5-10 0-14z" fill="#58b36f"/></svg>';
+const TZ_TAS='<svg viewBox="0 0 30 74"><path d="M15 0v9" stroke="#f6dc9a" stroke-width="2"/><path d="M9 9h12l2.5 7L20 23H10l-3.5-7z" fill="url(#rr-g)"/><path d="M9.5 24h11l5 44q-10.5 5-21 0z" fill="var(--b2)"/><path d="M9.5 24h11l5 44q-5 2.4-10.5 2.5z" fill="#000" opacity=".16"/><path d="M12 25L8 69M15 25v46M18 25l4 44" stroke="#fff" stroke-opacity=".34" stroke-width="1.1" fill="none"/><path d="M9 23.5h12v3.6H9z" fill="#ffe9ae"/></svg>';
+const tzFlowers=()=>Math.min(TZ_F.length,Math.floor(tbDayTotal(keyOf(today0()))/33));
+const tzDayTx=()=>{const n=tbDayTotal(keyOf(today0())),f=tzFlowers();return'<b class="num">'+n.toLocaleString()+'</b> today'+(f?" · "+f+(f===1?" flower":" flowers"):"")};
+const tzOf=()=>{const T=tbS(),g=tbTgt();return!g?"No target":T.n>g?"Target of "+g.toLocaleString()+" reached":"of "+g.toLocaleString()};
+function tzWord(){const c=tbGet(tbS().cur),n=(c.ar||"").length;return(c.ar?'<span class="tz-ar'+(n>60?" xs":n>30?" sm":"")+'" dir="rtl" lang="ar">'+esc(c.ar)+'</span>':"")+'<span class="tz-tl">'+esc(c.t)+(c.m?'<i> · '+esc(c.m)+'</i>':"")+'</span>'}
+function tzChips(){const T=tbS(),r=tbRun();return'<button class="tz-c'+(r&&r.id==="salah"?" on":"")+'" data-act="x-tb-sal" aria-pressed="'+!!(r&&r.id==="salah")+'">After Salah</button>'+
+  tbAll().map(x=>'<button class="tz-c'+(!r&&x.id===T.cur?" on":"")+'" data-act="x-tb-cur" data-v="'+esc(x.id)+'" aria-pressed="'+(!r&&x.id===T.cur)+'">'+esc(x.t)+'</button>').join("")+'<a class="tz-c" href="#tasbih/mine" aria-label="Add your own dhikr">+ Add</a>'}
+const tzSeg=L=>{const g=+tbS().tgt||0;return'<div class="lseg sm" role="group" aria-label="Target">'+L.map(v=>'<button class="'+(g===v?"on":"")+'" data-act="x-tb-tgt" data-v="'+v+'" aria-pressed="'+(g===v)+'">'+(v?v:"No limit")+'</button>').join("")+'</div>'};
+function tzBar(full){const T=tbS(),r=tbRun(),g=+T.tgt||0;
+  return'<button class="tz-ib" data-act="x-tb-undo" aria-label="Undo"'+(T.n||tbUndo.length?"":" disabled")+'>'+TZ_I.undo+'</button><button class="tz-ib" data-act="x-tb-reset" aria-label="Reset the counter"'+(T.n||r?"":" disabled")+'>'+TZ_I.zero+'</button>'+
+    (r?'<div class="tz-run"><span><b>'+esc(r.n)+'</b><small>'+(T.run.i+1)+' of '+r.it.length+'</small></span><button class="btn sm" data-act="x-tb-stop">Stop</button></div>':tzSeg(full?[33,100,500,1000,0]:[33,100].concat([33,100,0].includes(g)?[]:g,0)))+
+    (full?"":'<a class="tz-ib" href="#tasbih" aria-label="Open the Tasbih page, with beads, sound and statistics">'+TZ_I.open+'</a>')}
+function tzPic(){const s=dhScene(),nt=s==="isha"||s==="fajr"||s==="maghrib",f=tzFlowers();
+  return'<div class="tz-pic" aria-hidden="true">'+(nt?'<i class="hc-st"></i><i class="hc-st st-b"></i>':"")+'<i class="tz-rays"></i>'+(s==="isha"||s==="fajr"?'<i class="tz-moon">'+dhMoon()+'</i>':'<i class="tz-sun"></i>')+
+    '<i class="tz-cl">'+HC_CL+'</i><i class="tz-cl c2">'+HC_CL+'</i><i class="tz-cl c3">'+HC_CL+'</i><i class="tz-lamp">'+LK_LAMP("#1f8a6a","#c4f5dc")+'</i>'+
+    '<i class="tz-town">'+hcMosque("var(--w1)","var(--w2)","var(--w3)","var(--w4)")+'</i>'+HC_HILL("var(--h1)","var(--h2)","var(--h3)")+'<i class="tz-palm">'+HC_PALM("var(--h3)","var(--h2)")+'</i>'+
+    '<i class="tz-gd">'+TZ_F.map(([x,y,w,a,b,h],i)=>'<i class="tz-f'+(i<f?" on":"")+'" style="left:'+x+'%;bottom:'+y+'em;width:'+w+'em;--d:-'+(i*.8).toFixed(1)+'s"><i class="bu">'+TZ_BUD+'</i><i class="fl">'+hcFlow(a,b,h)+'</i></i>').join("")+'</i>'+rrMote(10)+'</div>'}
+function tzBox(full){const T=tbS(),g=tbTgt();
+  return RR_DEFS+AZ_DEFS+'<section class="tz rr-m'+(full?" full":"")+(rrStill()?" rr-still":"")+'" id="tz" data-s="'+dhScene()+'" data-b="'+tzBead()+'" aria-label="Tasbih counter">'+tzPic()+
+    '<div class="tz-cs" id="tz-cs" role="group" aria-label="Choose a dhikr">'+tzChips()+'</div>'+
+    '<button class="tz-tap" id="tz-tap" data-act="x-tb-tap" aria-label="'+tzAria()+'"><span class="tz-w" id="tz-w">'+tzWord()+'</span><span class="tz-nn"><span class="tz-n num" id="tb-n">'+T.n.toLocaleString()+'</span><span class="tz-of" id="tz-of">'+tzOf()+'</span><span class="tz-pr"><i id="tz-pr" style="transform:scaleX('+(g?Math.min(1,T.n/g):0)+')"></i></span></span>'+
+      '<span class="tz-str" id="tz-str" aria-hidden="true"><i class="tz-ps"></i></span><span class="tz-day" id="tz-day">'+tzDayTx()+'</span></button><div class="rr-fx tz-fx" id="tz-fx"></div><div class="tz-bar" id="tz-bar">'+tzBar(full)+'</div></section>'}
+const tzAria=()=>{const T=tbS(),g=tbTgt();return esc("Count "+tbGet(T.cur).t+". "+T.n+(g?" of "+g:""))};
+
+/* the beads hang on a string that sags like a real one. Bead j sits left of the gap when it has been counted */
+let tzP=null,tzR=0,tzG=null;
+function tzFit(){const s=$("#tz-str");if(!s){tzG=null;return}const W=s.clientWidth,H=s.clientHeight;if(!W)return;const d=W<520?28:W<800?33:38,low=H-d*.5-2,sag=low-d*.1,k=sag/(W/2)/(W/2),gap=d*2.1;
+  const L=[0],X=W/2+d*1.5;for(let x=1;x<=X;x++){const y=2*k*(x-.5);L.push(L[x-1]+Math.sqrt(1+y*y))}
+  const m=Math.ceil(L[L.length-1]/d)+1,N=2*m+2;s.style.setProperty("--d",d+"px");s.style.setProperty("--ly",low+"px");
+  s.querySelectorAll("svg,.tz-b,.tz-tas").forEach(x=>x.remove());const y0=low-k*X*X;
+  s.insertAdjacentHTML("afterbegin",'<svg class="tz-cord" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'"><path d="M'+(W/2-X)+' '+y0+'Q'+W/2+' '+(2*low-y0)+' '+(W/2+X)+' '+y0+'"/></svg>');
+  s.insertAdjacentHTML("beforeend",'<i class="tz-tas">'+TZ_TAS+'</i>'+'<i class="tz-b"></i>'.repeat(N));
+  tzG={s,W,H,d,low,k,gap,L,m,N,b:[...s.querySelectorAll(".tz-b")],t:s.querySelector(".tz-tas"),k0:[]};if(tzP===null)tzP=tbPos();tzDraw()}
+function tzDraw(){const G=tzG;if(!G||!G.s.isConnected)return;const p=tzP,f=Math.floor(p),mod=(a,b)=>((a%b)+b)%b;let tas=0;
+  for(let j=f-G.m;j<=f+G.m+1;j++){const el=G.b[mod(j,G.N)];if(!el)continue;const u=j-p,t=Math.max(0,Math.min(1,u)),e=t*t*(3-2*t),l=(u-.5)*G.d+(e*2-1)*(G.gap-G.d)/2,a=Math.abs(l);
+    let i=0,hi=G.L.length-1;while(i<hi){const q=(i+hi)>>1;if(G.L[q]<a)i=q+1;else hi=q}const x0=i?i-1+(a-G.L[i-1])/((G.L[i]-G.L[i-1])||1):0,x=l<0?-x0:x0,y=G.low-G.k*x*x,c=mod(j,99)===0?2:mod(j,33)===0?1:0;
+    if(G.k0[mod(j,G.N)]!==c){G.k0[mod(j,G.N)]=c;el.className="tz-b"+(c===2?" im":c?" dv":"")}
+    el.style.transform="translate("+(G.W/2+x).toFixed(2)+"px,"+y.toFixed(2)+"px) rotate("+(Math.atan(-2*G.k*x)*57.3).toFixed(1)+"deg)";
+    if(c===2){tas=1;G.t.style.transform="translate("+(G.W/2+x).toFixed(2)+"px,"+y.toFixed(2)+"px)"}}
+  G.t.style.visibility=tas?"visible":"hidden"}
+function tzMove(){const g=tbPos();if(tzP===null||rrStill()){tzP=g;tzDraw();return}if(Math.abs(g-tzP)>30)tzP=g+30*Math.sign(tzP-g);if(tzR)return;let t0=0;
+  const f=t=>{tzR=0;if(!tzG||!tzG.s.isConnected)return;const g=tbPos(),dt=t0?Math.min(50,t-t0):16;t0=t;tzP+=(g-tzP)*(1-Math.exp(-dt/62));if(Math.abs(g-tzP)<.004)tzP=g;tzDraw();if(tzP!==g)tzR=requestAnimationFrame(f)};tzR=requestAnimationFrame(f)}
+
+/* small lights: one goes up from the bead that was counted; many at a target */
+function tzUp(){const h=$("#tz-fx"),G=tzG;if(!h||!G||rrStill()||h.childElementCount>40||!h.animate)return;const r=G.s.getBoundingClientRect(),q=h.getBoundingClientRect(),x=r.left+G.W/2-q.left,y=r.top+G.low-q.top;
+  const i=document.createElement("i");i.className="tz-li";i.innerHTML=HC_ST4;i.style.left=x+"px";i.style.top=y+"px";h.appendChild(i);const dx=(Math.random()-.5)*G.W*.5,up=-(y-30)*(.72+Math.random()*.25);
+  i.animate([{transform:"translate(0,0) scale(.3)",opacity:0},{transform:"translate("+dx*.15+"px,"+up*.2+"px) scale(1)",opacity:1,offset:.18},{transform:"translate("+dx+"px,"+up+"px) scale(.45) rotate(120deg)",opacity:0}],{duration:1500,easing:"cubic-bezier(.3,.5,.5,1)"}).onfinish=()=>i.remove();
+  const o=document.createElement("i");o.className="tz-ri";o.style.left=x+"px";o.style.top=y+"px";h.appendChild(o);o.animate([{transform:"scale(.4)",opacity:.9},{transform:"scale(2.6)",opacity:0}],{duration:620,easing:"ease-out"}).onfinish=()=>o.remove()}
+function azBurst(host,x,y,n){if(!host||rrStill())return;const f=document.createElement("div");f.className="rr-fx";f.setAttribute("aria-hidden","true");const c=["#ffe39a","#ff9db3","#fff4cf","#a6f0cf","#ffc68a","#c9b0ff"];
+  f.innerHTML=Array.from({length:n},(_,i)=>{const a=-Math.PI*(-.05+1.1*i/(n-1)),d=6+i*7%8;return'<i style="left:'+x+'px;top:'+y+'px;--tx:'+(Math.cos(a)*d*1.7).toFixed(1)+'em;--ty:'+(Math.sin(a)*d*1.4).toFixed(1)+'em;--r:'+(i*53%280-140)+'deg;--s:'+(1+i%3*.45)+'em;--d:'+(i%5*35)+'ms;color:'+c[i%6]+'">'+(i%2?'<svg viewBox="-10 -10 20 20"><path d="M0-10C6-5 6 4 0 10C-6 4-6-5 0-10z" fill="currentColor"/></svg>':HC_ST4)+'</i>'}).join("");host.appendChild(f);setTimeout(()=>f.remove(),1700)}
+function tzFlower(){const f=tzFlowers();document.querySelectorAll("#tz .tz-f").forEach((x,i)=>{const on=i<f;if(on!==x.classList.contains("on")){x.classList.toggle("on",on);x.classList.toggle("nw",on)}})}
+/* a short knock of wood when a bead moves, only when it is switched on */
+function tzKnock(end){if(!tbS().snd)return;try{unlockAudio();if(!audioCtx)return;fxV=(state.settings.volFx??70)/100;const t=audioCtx.currentTime+.005;if(end){tone(783.99,t,.7,.16);tone(1174.66,t+.12,.9,.14)}else{tone(1250+Math.random()*120,t,.05,.2,"triangle");tone(520,t,.07,.16)}}catch{}}
+
+/* the page stays as it is while counting; only the numbers, the beads and the flowers change */
+let tzT=0,tzAt=0;
+function tbPaint(ch){const z=$("#tz"),T=tbS();
+  if(!z){if(state.tab==="tasbih"){renderTasbih();return}const p=$("#tb-pl");if(p){const f=p.contains(document.activeElement)&&document.activeElement.dataset.act,v=document.activeElement&&document.activeElement.dataset.v;p.outerHTML=tbPlain();if(f){const b=[...document.querySelectorAll('#tb-pl [data-act="'+f+'"]')].find(x=>v==null||x.dataset.v===v);if(b)b.focus({preventScroll:true})}}return}
+  const g=tbTgt(),a=document.activeElement,fa=z.contains(a)&&a.dataset.act,fv=fa&&a.dataset.v;$("#tb-n").textContent=T.n.toLocaleString();$("#tz-of").textContent=tzOf();$("#tz-pr").style.transform="scaleX("+(g?Math.min(1,T.n/g):0)+")";$("#tz-day").innerHTML=tzDayTx();$("#tz-tap").setAttribute("aria-label",tzAria());
+  const w=tzWord();if($("#tz-w").dataset.v!==T.cur){$("#tz-w").dataset.v=T.cur;$("#tz-w").innerHTML=w;if(ch&&!rrStill()&&z.animate)$("#tz-w").animate([{transform:"translateY(14px)",opacity:0},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.2,.8,.3,1)"})}
+  const b=tzBar(z.classList.contains("full")),B=$("#tz-bar");if(B.dataset.h!==b){B.dataset.h=b;B.innerHTML=b}
+  if(ch){const C=$("#tz-cs"),x=C.scrollLeft;C.innerHTML=tzChips();C.scrollLeft=x;tzChip()}
+  if(fa&&!z.contains(document.activeElement)){const n=[...z.querySelectorAll('[data-act="'+fa+'"]')].find(x=>x.dataset.v===fv||fv==null);if(n&&!n.disabled)n.focus({preventScroll:true});else $("#tz-tap").focus({preventScroll:true})}
+  tzFlower();tzMove();clearTimeout(tzT);tzT=setTimeout(()=>{const s=$("#tb-stat");if(s)s.outerHTML=tbStat();const w=$("#tz-wk");if(w)w.outerHTML=tzWeek();const o=$("#tb-opt");if(o&&!o.contains(document.activeElement))o.outerHTML=tbOpt()},350)}
+function tzChip(){const C=$("#tz-cs"),o=C&&C.querySelector(".on");if(o)C.scrollTo({left:o.offsetLeft-(C.clientWidth-o.offsetWidth)/2,behavior:"auto"})}
+/* the last seven days on a short string: a day with dhikr has a bead of light */
+function tzWeek(){const t=today0();let n=0;const h=Array.from({length:7},(_,i)=>{const d=addDays(t,i-6),v=tbDayTotal(keyOf(d));if(v)n++;return'<i class="'+(v?"on":"")+(i===6?" now":"")+'"><b></b><em>'+d.toLocaleDateString("en",{weekday:"narrow"})+'</em></i>'}).join("");
+  return'<div class="tz-wk" id="tz-wk" data-b="'+tzBead()+'"><span aria-hidden="true">'+h+'</span><small>'+(n?"Dhikr on "+n+" of the last 7 days":"Count a little today to light your first bead")+'</small></div>'}
+function tzStart(){tzP=null;tzFit();tzChip();const w=$("#tz-w");if(w)w.dataset.v=tbS().cur;const b=$("#tz-bar");if(b)b.dataset.h=tzBar($("#tz").classList.contains("full"))}
+let tzRz=0;window.addEventListener("resize",()=>{if(!$("#tz-str"))return;clearTimeout(tzRz);tzRz=setTimeout(tzFit,120)});
+
+/* ---------- pictures of the adhkar: they grow with what has been said ----------
+   morning: the sun comes up · evening: the lanterns are lit · after Salah: the arches fill with light · before sleep: the stars come out */
+const AZ_DEFS='<svg class="da-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="az-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a93c"/><stop offset=".38" stop-color="#ffeeb0"/><stop offset=".75" stop-color="#f7c65f"/><stop offset="1" stop-color="#d98d2b"/></linearGradient></defs></svg>';
+const AZ_N={morning:0,evening:7,salah:5,sleep:8,wake:0};
+const azOn=(L,n,dn)=>n?Math.round(dn*L/n):0;
+function azPic(k,dn,n,big){const L=AZ_N[k]?(big?n:AZ_N[k]):0,on=L===n?dn:dn>=n?L:Math.min(L-1,azOn(L,n,dn)),pr=n?dn/n:0;let h="";
+  if(k==="morning")h='<i class="hc-st"></i><i class="az-day"></i><i class="az-sun"><i class="az-ry"></i><b></b></i><i class="az-cl">'+HC_CL+'</i><i class="az-cl c2">'+HC_CL+'</i><i class="az-tw">'+hcMosque("#c98a5e","#a5663f","#7f3f3a","#ffe7a3")+'</i>'+HC_HILL("#7fb48a","#3f8a68","#1d5f4c")+'<i class="az-pm">'+HC_PALM("#174a3c","#1f6a51")+'</i>';
+  else if(k==="evening")h='<i class="hc-st"></i><i class="az-low"></i><i class="az-tw">'+hcMosque("#5a2458","#431745","#2f0f38","#ffc56b")+'</i>'+HC_DUNE("#7c2f62","#51204f","#2c1138")+'<i class="az-pm">'+HC_PALM("#220c30","#2c1138")+'</i><svg class="az-cd" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 0Q50 22 100 0" vector-effect="non-scaling-stroke"/></svg>'+
+    Array.from({length:L},(_,i)=>{const x=(i+.5)/L;return'<i class="az-x az-l'+(i<on?" on":"")+'" style="left:'+(x*100).toFixed(2)+'%;--y:'+(4*x*(1-x)*1.1).toFixed(3)+';--l:'+(i%2)+';--d:-'+(i*.7).toFixed(1)+'s">'+LK_LAMP("var(--g)","var(--li)")+'</i>'}).join("");
+  else if(k==="salah")h='<i class="rr-pat"></i><i class="az-fz"></i><i class="az-ar">'+Array.from({length:L},(_,i)=>'<i class="az-x az-a'+(i<on?" on":"")+'"><svg viewBox="0 0 40 92" preserveAspectRatio="none"><path class="o" d="M3 92V36C3 20 14 14 20 3C26 14 37 20 37 36V92z"/><path class="l" d="M3 92V36C3 20 14 14 20 3C26 14 37 20 37 36V92z"/><path class="n" d="M3 92V36C3 20 14 14 20 3C26 14 37 20 37 36V92" vector-effect="non-scaling-stroke"/></svg><b>'+LK_LAMP("#c98d35","#fff0b8")+'</b></i>').join("")+'</i><i class="az-fl"></i>';
+  else if(k==="sleep")h='<i class="hc-st"></i><i class="hc-st st-b"></i><i class="az-mo">'+dhMoon()+'</i>'+Array.from({length:L},(_,i)=>'<i class="az-x az-s'+(i<on?" on":"")+'" style="left:'+(5+(i*38.3+4)%62).toFixed(1)+'%;top:'+(7+(i*37+i*i*5)%36)+'%;--z:'+(1+i%3*.24).toFixed(2)+';--d:-'+(i*.63).toFixed(2)+'s">'+HC_ST4+'</i>').join("")+'<i class="az-cl">'+HC_CL+'</i>'+HC_HILL("#223a7a","#152858","#0a1738")+'<i class="az-tw">'+hcMosque("#1b2f68","#142452","#0f1c44","#ffd98a")+'</i>';
+  else h='<i class="az-low lw"></i><i class="az-wr"></i><i class="az-ws"></i><i class="az-cl">'+HC_CL+'</i><i class="az-cl c2">'+HC_CL+'</i>'+hcLand('<path d="M0 62Q120 46 250 58T520 56T900 60V80H0z" fill="#d9788a"/><path d="M0 76H900V140H0z" fill="#2c86a6"/><path d="M0 76H900" stroke="#fff3d0" stroke-width="2" opacity=".7"/>')+'<i class="az-gl"></i>';
+  return'<span class="az az-'+k+' rr-m'+(big?" big":"")+'" data-az="'+k+'" data-g="'+(big?1:0)+'" style="--pr:'+pr.toFixed(3)+'" aria-hidden="true">'+h+'</span>'}
+/* after a dhikr has been said: the same picture, one step further */
+function azSync(k){const s=adSet(k);if(!s)return;const n=s.i.length,dn=adDone(k);document.querySelectorAll('[data-az="'+k+'"]').forEach(p=>{p.style.setProperty("--pr",(dn/n).toFixed(3));const X=p.querySelectorAll(".az-x"),L=X.length,on=L===n?dn:dn>=n?L:Math.min(L-1,azOn(L,n,dn));X.forEach((x,i)=>x.classList.toggle("on",i<on))});
+  document.querySelectorAll('[data-azn="'+k+'"]').forEach(e=>e.innerHTML=azNum(dn,n));const m=$("#az-mini");if(m&&m.dataset.k===k)m.outerHTML=azMini(k,dn,n)}
+const azNum=(dn,n)=>dn>=n?'<span class="sa-okt" aria-hidden="true">'+IC.check+'</span>Done':dn?dn+" of "+n:n+" adhkar";
+const azMini=(k,dn,n)=>'<span class="az-mini'+(dn>=n?" ok":"")+'" id="az-mini" data-k="'+k+'" role="img" aria-label="'+dn+" of "+n+' done"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" pathLength="100"/><circle class="on" cx="18" cy="18" r="15.5" pathLength="100" style="stroke-dasharray:'+(dn*100/n).toFixed(1)+' 100"/></svg><b>'+(dn>=n?IC.check:dn)+'</b></span>';
+/* signs of the lists of duas. A list with its own sign from Content admin keeps that one */
+const AZ_S={home:["history",'<path d="M5 23L24 7l19 16M10 19v23h28V19"/><path class="f m-glow" d="M18.5 42V31.5c0-4 3.5-5 5.5-7.5 2 2.5 5.5 3.5 5.5 7.5V42z"/>'],
+  wudu:["prophets",'<g class="m-drop"><path d="M24 4c6.5 8 10 12 10 17.5a10 10 0 0 1-20 0C14 16 17.5 12 24 4z"/><path d="M19 21.5a5 5 0 0 0 5 5"/></g><path class="m-pulse" d="M8 38q8-4.5 16 0t16 0M14 44q5-2.5 10 0t10 0"/>'],
+  mosque:["aqeedah",'<path d="M7 42V28h25v14M4 42h40M19.5 6v5M19.5 11c5 5 11.5 7.5 11.5 13.5 0 1.5-.3 2.5-.8 3.5H8.8c-.5-1-.8-2-.8-3.5C8 18.5 14.5 16 19.5 11zM38.5 42V17M35.5 17h6M38.5 17c-2.2-2.2-2.2-4.5 0-8 2.2 3.5 2.2 5.8 0 8"/><path class="f m-glow" d="M15.5 42v-5c0-3 2.5-3.8 4-6 1.5 2.2 4 3 4 6v5z"/>'],
+  prayer:["hadith",'<path d="M12 7h24v34H12zM12 41v4M18 41v4M24 41v4M30 41v4M36 41v4M12 7V3M18 7V3M24 7V3M30 7V3M36 7V3"/><path d="M17.5 36V21c0-5 4.5-6 6.5-9.5 2 3.5 6.5 4.5 6.5 9.5v15z"/><path class="f m-pulse" d="M24 20l2.6 4-2.6 4-2.6-4z"/>'],
+  food:["arabic",'<path d="M5 24h38c0 9-6 16-13 16H18C11 40 5 33 5 24zM16 44h16"/><path class="m-pulse" d="M17 18c-3-4 2.5-6 0-11M24 18c-3-4 2.5-6 0-11M31 18c-3-4 2.5-6 0-11"/>'],
+  fasting:["duas",'<g class="m-tilt"><path d="M28 6a18.5 18.5 0 1 0 14 25A15.5 15.5 0 0 1 28 6z"/></g><path class="f m-pulse" d="M37 7l1.8 4.7L43.5 13.5l-4.7 1.8L37 20l-1.8-4.7-4.7-1.8 4.7-1.8z"/>'],
+  travel:["fiqh",'<g class="m-fly"><path d="M42 6c-2-1.5-5-.6-7 1.4L28.5 14 10 9.5 6 13.5l15 8.5-7 7-6-1-3 3 8 4 4 8 3-3-1-6 7-7 8.5 15 4-4L34 19.5 40.6 13c2-2 2.9-5 1.4-7z"/></g>'],
+  worry:["tafsir",'<path class="m-pulse" d="M17 5v4.5M4.5 17.5H9M8 8.5l3.3 3.3M26 8.5l-3.3 3.3M10.5 21a7.5 7.5 0 1 1 13.5-6"/><g class="m-lk"><path d="M15 41a8.5 8.5 0 0 1-.5-17 11.5 11.5 0 0 1 21.8-1.2A9.2 9.2 0 0 1 36 41z"/></g>'],
+  ill:["manners",'<g class="m-beat"><path d="M24 42C10 33 5 26 5 18A9.7 9.7 0 0 1 24 13.5 9.7 9.7 0 0 1 43 18c0 8-5 15-19 24z"/><path d="M24 19v12M18 25h12"/></g>'],
+  loss:["general",'<g class="m-sway"><path d="M25 38C13 35 8 25 12 8c15 2 24 11 21 23-1 4-4 6.5-8 7zM12 8c5 12 9 20 13 30"/></g><path d="M10 44h28"/>'],
+  people:["family",'<path d="M4 7h26v17H16.5L10 30v-6H4z"/><path class="m-pulse" d="M36 16h8v17h-5v7l-7.5-7H20v-3"/><path d="M11 13h12M11 18h8"/>'],
+  family:["seerah",'<g class="m-rock2"><circle cx="17" cy="29" r="12.5"/><circle cx="31" cy="29" r="12.5"/></g><path class="f m-pulse" d="M24 3l3 4.5-3 4.5-3-4.5z"/>'],
+  rain:["prophets",'<g class="m-lk"><path d="M13.5 27a8.5 8.5 0 0 1 0-17 11.5 11.5 0 0 1 21.8-1A9.2 9.2 0 0 1 35 27z"/></g><path class="m-rain" d="M15 33l-2.5 7M24 33l-2.5 7M33 33l-2.5 7"/>'],
+  general:["quran-studies",'<circle cx="24" cy="24" r="19"/><path d="M24 5v4M24 39v4M5 24h4M39 24h4"/><g class="m-ndl"><path class="f" d="M24 11l5 13-5 13-5-13z"/></g>'],
+  praise:["duas",'<g class="m-bead"><circle cx="24" cy="20" r="14" stroke-width="5" stroke-dasharray="0 7.33" stroke-linecap="round"/></g><circle cx="24" cy="20" r="14" stroke-width=".8" opacity=".6"/><path class="f" d="M22 36h4l2 8h-8z"/>'],
+  hajj:["general",'<path d="M7 14l17-7 17 7v23l-17 7-17-7zM7 14l17 7 17-7M24 21v23"/><path class="m-pulse" d="M7 21l17 7 17-7"/>'],quran:["quran-studies",0]};
+const azOwn=s=>s.e&&s.e!==AD_E[s.k];
+const azVar=k=>rrVar(AZ_S[k]?AZ_S[k][0]:RR_K[rrHash(k)%RR_K.length]);
+const azSign=s=>azOwn(s)||!AZ_S[s.k]?'<em aria-hidden="true">'+adEv(s)+'</em>':'<svg class="rr-e" viewBox="0 0 48 48" aria-hidden="true">'+(AZ_S[s.k][1]||RR_E["quran-studies"])+'</svg>';
+const azTile=(s,i)=>'<a href="'+adHref(s.k)+'" style="--i:'+i+";"+azVar(s.k)+'"><span class="az-i" aria-hidden="true">'+azSign(s)+'</span><b>'+esc(s.t)+'</b></a>';
+const azDoor=(s,i)=>{const day=AD_DAY.includes(s.k),n=s.i.length,dn=day?adDone(s.k):0;return'<a class="az-d'+(i<2?" w":"")+'" href="'+adHref(s.k)+'" style="--i:'+i+'">'+azPic(s.k,dn,n)+'<b>'+(azOwn(s)?'<em aria-hidden="true">'+esc(s.e)+'</em> ':"")+esc(s.t)+'</b><small'+(day?' data-azn="'+s.k+'"':"")+'>'+(day?azNum(dn,n):n+" adhkar")+'</small></a>'};
+/* the head of a list */
+function azHead(s,day){const k=s.k,n=s.i.length,dn=day?adDone(k):0,own=AD_KEEP.includes(k);
+  return RR_DEFS+AZ_DEFS+'<div class="az-h'+(rrStill()?" rr-still":"")+'">'+(own?azPic(k,dn,n,1):'<span class="az az-o rr-m rr-cats" style="--i:0;'+azVar(k)+'" aria-hidden="true"><i class="rr-pat"></i><i class="az-ow"></i><span class="az-i">'+azSign(s)+'</span>'+[[16,60,.9],[27,24,.7],[73,22,.8],[84,58,1]].map(([x,y,w],i)=>'<i class="az-tk" style="left:'+x+'%;top:'+y+'%;width:'+w+'em;--d:-'+(i*1.1+.3).toFixed(1)+'s">'+HC_ST4+'</i>').join("")+'</span>')+
+    '<div class="az-ht"><h1>'+(own&&azOwn(s)?'<em aria-hidden="true">'+esc(s.e)+'</em> ':"")+esc(s.t)+'</h1><small id="ad-dn">'+(day?adHead(k,dn,n):esc(s.d))+'</small>'+(day?'<div id="ad-pb">'+pbar(Math.round(dn*100/n))+'</div>':"")+'</div></div>'}
+/* what the Prophet ﷺ said about dhikr, word for word from the English translations in the Library, one a day */
+const AZ_Q=[["Let not your tongue cease to be moist with the remembrance of Allah.","tirmidhi","3375","Jami' at-Tirmidhi 3375"],["Whoever says, 'Subhan Allah wa bihamdihi,' one hundred times a day, will be forgiven all his sins even if they were as much as the foam of the sea.","bukhari","6405","Sahih al-Bukhari 6405"],
+  ["The example of the one who celebrates the Praises of his Lord (Allah) in comparison to the one who does not celebrate the Praises of his Lord, is that of a living creature compared to a dead one.","bukhari","6407","Sahih al-Bukhari 6407"],
+  ["Whoever says: ‘Glory is to Allah, the Magnificent, and with His Praise (Subḥān Allāhil-Aẓīm, wa biḥamdih)’ a date-palm tree is planted for him in Paradise.","tirmidhi","3464","Jami' at-Tirmidhi 3464"]];
+const azQuote=()=>{const d=today0(),q=AZ_Q[Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%AZ_Q.length];return'<a class="rr-q" href="#hadith/'+q[1]+'/n'+q[2]+'"><small>The Prophet ﷺ said</small><q>'+esc(q[0])+'</q><span>'+esc(q[3])+'</span></a>'};
 
 /* ---------- Library home ---------- */
 const LIB_SEARCH_LS="alibada.libSearches";
@@ -11286,7 +11541,7 @@ function rwProfileCard(){const T=rwTotals();const rec=rwRecent().slice(0,4),nx=r
 
 /* ---------- unlock celebration ---------- */
 let rwShowT=null;const rwPend=()=>Object.keys(AW.a).filter(id=>{const a=AW.a[id];return!a.s&&rwFind(id)&&(!rwUid()||a.ok||RWL.on===false)});
-const rwHold=()=>ringing||state.sheet||state.xs||state.menu||document.hidden||$(".weekaward")||$(".rwc")||$(".rws")||document.querySelector("body>canvas")||["read","lread","coach","tasbih","chat"].includes(state.tab)||(state.tab==="quiz"&&state.arg)||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+const rwHold=()=>ringing||state.sheet||state.xs||state.menu||document.hidden||$(".weekaward")||$(".rwc")||$(".rws")||document.querySelector("body>canvas")||["read","lread","coach","tasbih","chat"].includes(state.tab)||(state.tab==="dhikr"&&Date.now()-tzAt<8e3)||(state.tab==="quiz"&&state.arg)||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
 function rwShow(){clearTimeout(rwShowT);const ids=rwPend();if(!ids.length)return;if(rwHold()){rwShowT=setTimeout(rwShow,1500);return}
   ids.sort((a,b)=>RW.LEVELS[rwFind(a).lvl].o-RW.LEVELS[rwFind(b).lvl].o);const many=ids.length>3;const now=many?ids:[ids[0]];now.forEach(id=>AW.a[id].s=1);awSave();many?rwMany(now):rwCelebrate(rwFind(ids[0]))}
 let rwFocus=null;function rwOverlay(cls,label,html){const el=document.createElement("div");el.className=cls;el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",label);el.innerHTML=html;rwFocus=document.activeElement;document.body.appendChild(el);document.documentElement.classList.add("rw-lock");
