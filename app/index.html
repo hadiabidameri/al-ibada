@@ -7788,7 +7788,7 @@ const fvHM=ms=>{const m=Math.max(0,Math.round(ms/6e4)),h=Math.floor(m/60);return
 function fvDay(g){const h=hParts(g);return{g,h,k:keyOf(g),ram:h.m===9,fest:noFast(h)?h.m===10?"Eid al-Fitr":h.d===10?"Eid al-Adha":"Days of Tashriq":"",tf:fastKinds(g),on:!!fastS().days[keyOf(g)]}}
 function fvNext(t){for(let i=1;i<60;i++){const g=addDays(t,i);if(hParts(g).m===9)return{i,n:"Ramadan"};const k=fastKinds(g);if(k.length)return{i,n:fvNames(k)}}return null}
 function fvWords(N){const t=today0(),D=fvDay(t),T=fvDay(addDays(t,1)),nx=D.ram?null:fvNext(t),fasts=d=>d.ram||d.on||d.tf.length>0;
-  const head=D.ram?"Ramadan, day "+D.h.d:D.fest?"Fasting is not allowed today":D.tf.length?fvNames(D.tf):"No Sunnah fast marked today";
+  const head=D.ram?"Ramadan, day "+D.h.d:D.fest?"Fasting is not allowed today":D.tf.length?fvNames(D.tf):D.on?"Your fast today":"No Sunnah fast marked today";
   const sub=D.fest||(D.on?N.ph==="eve"?"You fasted today. Alhamdulillah.":"You are fasting today.":D.ram?"The obligatory fast of Ramadan.":D.tf.length&&N.ph!=="eve"?"A Sunnah fast.":nx?"Next: "+nx.n+", "+fvIn(nx.i):"You can record any voluntary fast.");
   return{D,head,sub,lab:N.ph==="day"?D.on||D.ram?"Iftar in":"Maghrib in":fasts(N.ph==="pre"?D:T)&&!(N.ph==="pre"?D:T).fest?"Suhoor ends in":"Fajr in",cov:N.ph==="day"&&!D.fest&&(D.on||D.ram)}}
 function fvBar(D,N){if(D.fest){const q=FREF[D.fest==="Days of Tashriq"?"tash":"eid"]||{};return q.q?'<div class="fv-fq"><blockquote>'+esc(q.q)+'</blockquote>'+fvRef(q)+'</div>':""}
@@ -7803,13 +7803,13 @@ function fvArt(D){const f=D.fest,eid=f&&f!=="Days of Tashriq",lamp=(c,L)=>'<i cl
 function fvHero(first){const N=fvNow(),W=fvWords(N),D=W.D,art=artOn(),A=art?fvArt(D):{sky:"",gd:""},tm=fvTimes(N);
   return'<section class="fv'+(art?" hc-mv":" plain")+(hcStill()?" still":"")+(first?" go":"")+(D.fest?" fest":"")+(D.ram?" ram":"")+(D.on?" on":"")+(W.cov?" cov":"")+'" id="fv" data-s="'+dhScene()+'" data-ph="'+N.ph+'" data-d="'+D.k+'" aria-label="Today">'+A.sky+
     (D.fest?"":'<div class="fv-arc" aria-hidden="true"><svg viewBox="-150 -150 300 152"><path d="M-145 0A145 145 0 0 1 145 0" class="a-t"/><path d="M-145 0A145 145 0 0 1 145 0" class="a-o" pathLength="100" style="stroke-dasharray:'+(N.p*100).toFixed(2)+' 200"/></svg><i class="fv-wh" style="--a:'+(N.p*180).toFixed(2)+'deg"><i class="fv-orb"><i class="o-sun"></i><i class="o-moon">'+hcMoon(D.h.d)+'</i></i></i></div>')+A.gd+
-    '<div class="fv-w"><span class="fv-ch"><b>Today</b>'+esc(hStr(D.g))+'</span><h2'+(W.head.length>23?' class="sm"':"")+'>'+esc(W.head)+'</h2><p id="fv-sub">'+esc(W.sub)+'</p></div>'+
+    '<div class="fv-w"><span class="fv-ch"><b>Today</b>'+esc(hStr(D.g))+'</span><h2 id="fv-hd"'+(W.head.length>23?' class="sm"':"")+'>'+esc(W.head)+'</h2><p id="fv-sub">'+esc(W.sub)+'</p></div>'+
     (D.fest?"":'<div class="fv-c"><small id="fv-lab">'+W.lab+'</small><b class="num" id="fv-cd">'+(N.ok?dhCd({at:N.b}):"--")+'</b></div><span class="fv-tm t1">'+tm[0]+'</span><span class="fv-tm t2">'+tm[1]+'</span>')+
     (art?'<button type="button" class="fv-tap" data-act="x-fv-tap" aria-label="'+(W.cov?"Look under the cover":"Take a date")+'"></button>':"")+'<span class="fv-say" id="fv-say" role="status"></span><div class="hc-fx" aria-hidden="true"></div><div class="fv-bar" id="fv-bar">'+fvBar(D,N)+'</div></section>'}
 /* the clock moves on, or the day was marked: only the words, the sun and the cover change */
 function fvSet(){const el=$("#fv");if(!el)return;const N=fvNow(),W=fvWords(N),D=W.D;if(el.dataset.d!==D.k){renderFasting();return}
   const was=el.dataset.ph,tx=(id,h)=>{const e=$(id);if(e&&e.innerHTML!==h)e.innerHTML=h};el.dataset.s=dhScene();el.dataset.ph=N.ph;el.classList.toggle("on",D.on);el.classList.toggle("cov",W.cov);el.classList.remove("go");
-  tx("#fv-sub",esc(W.sub));tx("#fv-lab",W.lab);tx("#fv-cd",N.ok?dhCd({at:N.b}):"--");tx("#fv-bar",fvBar(D,N));const b=el.querySelector(".fv-tap");if(b)b.setAttribute("aria-label",W.cov?"Look under the cover":"Take a date");
+  tx("#fv-hd",esc(W.head));$("#fv-hd").classList.toggle("sm",W.head.length>23);tx("#fv-sub",esc(W.sub));tx("#fv-lab",W.lab);tx("#fv-cd",N.ok?dhCd({at:N.b}):"--");tx("#fv-bar",fvBar(D,N));const b=el.querySelector(".fv-tap");if(b)b.setAttribute("aria-label",W.cov?"Look under the cover":"Take a date");
   const o=el.querySelector(".a-o"),w=el.querySelector(".fv-wh");if(o){o.style.strokeDasharray=(N.p*100).toFixed(2)+" 200";w.style.setProperty("--a",(N.p*180).toFixed(2)+"deg")}
   if(was!==N.ph){const tm=fvTimes(N);el.querySelectorAll(".fv-tm").forEach((e,i)=>e.innerHTML=tm[i]);if(was==="day"&&(D.on||D.ram))fvParty(26)}fvDua(N,D)}
 const fvAt=()=>{const f=$(".fv").getBoundingClientRect(),b=$(".fv-tb").getBoundingClientRect();return[b.left-f.left+b.width/2,b.top-f.top+b.height*.45]};
