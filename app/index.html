@@ -1201,55 +1201,76 @@ html.mus-lock,html.mus-lock body{overflow:hidden;overscroll-behavior:none}
 .qa-tf p{margin:0 0 8px}
 .qa-src{margin:6px 2px 10px;line-height:1.5}
 .qay textarea{margin:4px 0 8px}
-/* ---------- Summary: one board (Hadi, 2026-12-23) ---------- */
+/* ---------- Summary: a clean page (2026-12-26) ---------- */
 .sb-h{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 14px}
 .sb-h h2{margin:0;font:600 26px/1.15 var(--f-display)}
 .sb-h .seg{justify-self:end;width:100%;max-width:236px;padding:3px}.sb-h .seg button{padding:7px 2px;font-size:13.5px}
 .sb-h .daynav{grid-column:1/-1}.sb-h .daynav .t{min-width:0}
 .sb{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.sb .card{margin:0}
-.sb-say{font:600 23px/1.3 var(--f-display);word-spacing:.12em;margin:0;color:var(--ink)}.sb-say em{font-style:normal;white-space:nowrap;color:var(--t-ontime)}
+.sb-m,.sb-side{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-content:start}
+.sb .sb-t{margin:0 0 14px;font:600 17px/1.3 var(--f-body);letter-spacing:0;text-transform:none;color:var(--ink)}
+.sb-say{font:600 22px/1.3 var(--f-display);word-spacing:.12em;margin:0;color:var(--ink)}.sb-say em{font-style:normal;white-space:nowrap;color:color-mix(in srgb,var(--t-ontime) 76%,var(--ink))}
 .sb-say .nb{white-space:nowrap}.sample a{color:inherit;font-weight:650}
 .sb-sub{margin:4px 0 0;font-size:14.5px;color:var(--muted)}.sb-sub a{color:var(--ink);font-weight:650;text-underline-offset:3px}
-.sb-b{padding:18px}.sb-b .sb-say{margin-bottom:14px}.sb-sub+.sb-g,.sb-sub+.sb-y{margin-top:0}.sb-say:has(+.sb-sub){margin-bottom:0}.sb-sub{margin-bottom:14px}
+.sb-key{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.5;text-wrap:pretty}.sb-key b{color:var(--ink)}
+.sb ul,.sb-sh ul{list-style:none;margin:0;padding:0}
+/* the ring and the four counts */
+.sb-top{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px 24px;align-items:center;padding:18px}.sb-hd{grid-column:1/-1}
+.sb-ring{position:relative;width:100%;aspect-ratio:1}.sb-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}.sb-ring circle{fill:none;stroke-width:11}.sb-ring .tr{stroke:var(--sb-tr)}.sb-ring .dr{stroke:#fff;stroke-width:14;stroke-dasharray:100 100}
+.sb-ring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.sb-ring b{font:600 32px/1.05 var(--f-display);color:var(--ink)}.sb-ring span{font-size:13px;color:var(--muted)}
+.sb,.sb-sh{--sb-tr:color-mix(in srgb,var(--line) 80%,transparent)}:root[data-palette="contrast"] :is(.sb,.sb-sh){--sb-tr:color-mix(in srgb,var(--line) 30%,var(--surface))}
+.a-jamaah{stroke:var(--s-jamaah)}.a-ontime{stroke:var(--s-ontime)}.a-late{stroke:var(--s-late)}.a-missed{stroke:var(--s-missed)}.a-exc{stroke:var(--s-exc)}
+.sb-lg li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:15px}.sb-lg li+li{border-top:1px solid var(--line)}.sb-lg b{font-weight:700;font-size:16.5px}
+/* one sign for each kind, never the colour alone */
+.sb-c{position:relative;display:grid;place-items:center;width:30px;height:30px;margin:0 auto;border-radius:50%;font-style:normal;color:var(--o-jamaah)}.sb-c svg{width:66%;height:66%;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.sb-lg .sb-c{width:22px;height:22px}
+.sb-c:not([class*=" s-"])::before{content:"";width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--muted) 38%,transparent)}
+.sb-c.s-jamaah,.sb-bar .s-jamaah{background:var(--s-jamaah)}.sb-c.s-ontime,.sb-bar .s-ontime{background:var(--s-ontime)}.sb-c.s-late,.sb-bar .s-late{background:var(--s-late)}.sb-c.s-missed,.sb-bar .s-missed{background:var(--s-missed)}.sb-c.s-exc,.sb-bar .s-exc{background:var(--s-exc)}.sb-c.s-none,.sb-bar .s-none{background:var(--s-none)}
+.sb-c.s-ontime{color:var(--o-ontime)}.sb-c.s-late{color:var(--o-late)}.sb-c.s-missed{color:var(--o-missed)}.sb-c.s-exc{color:var(--o-exc)}.sb-c.s-none{color:var(--ink)}
+.sb-c b{position:absolute;right:-5px;top:-4px;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--ink);color:var(--surface);font-size:9.5px;line-height:1;font-weight:800}
+/* week */
+.sb-b{padding:18px}
 .sb-g{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px}
-.sb-g th{font-weight:600;color:var(--muted);padding:0 0 6px;text-align:center;overflow:hidden}.sb-g th.now{color:var(--ink);font-weight:750}
-.sb-g .nm{width:61px;text-align:left;color:var(--ink);font-size:14px;font-weight:650;padding:0;white-space:nowrap}
-.sb-g td{padding:2.5px;text-align:center}
-.sb-c{position:relative;display:grid;place-items:center;height:39px;border-radius:11px;border:1.5px dashed var(--line)}
-.sb-c svg{width:27px;height:27px;max-width:86%}
-.sb-c.s-jamaah,.sb-c.s-ontime,.sb-c.s-late,.sb-c.s-missed,.sb-c.s-exc,.sb-c.s-none{border:0}
-.s-jamaah.sb-c,.sb-dy .s-jamaah,.sb-bar .s-jamaah,.sb-chip .s-jamaah{background:var(--g-jamaah)}.s-ontime.sb-c,.sb-dy .s-ontime,.sb-bar .s-ontime,.sb-chip .s-ontime{background:var(--g-ontime)}
-.s-late.sb-c,.sb-dy .s-late,.sb-bar .s-late,.sb-chip .s-late{background:var(--g-late)}.s-missed.sb-c,.sb-dy .s-missed,.sb-bar .s-missed,.sb-chip .s-missed{background:var(--g-missed)}
-.s-exc.sb-c,.sb-dy .s-exc,.sb-bar .s-exc{background:var(--g-exc)}.s-none.sb-c,.sb-dy .s-none,.sb-bar .s-none{background:var(--s-none)}
-.sb-c.s-none::after{content:"?";font-weight:700;color:var(--muted)}
-.sb-c b{position:absolute;left:4px;top:3px;font-size:10px;line-height:1;font-weight:800;color:var(--o-jamaah)}.sb-c.s-late b{color:var(--o-late)}.sb-c.s-ontime b{color:var(--o-ontime)}.sb-c.s-missed b{color:var(--o-missed)}
-.sb-g tfoot th,.sb-g tfoot td{padding:6px 0 0;font:700 17px/1.2 var(--f-display);color:var(--ink)}.sb-g tfoot .nm{font:600 13px/1.2 var(--f-body);color:var(--muted)}.sb-g tfoot .off{color:var(--muted)}
-/* month: a calendar, five small bars in every day */
-.sb-dy{display:grid;gap:5px;align-content:center;height:47px;padding:0 5px;border-radius:11px;background:color-mix(in srgb,var(--line) 38%,transparent);font-size:13px;line-height:1;font-weight:650;color:var(--ink)}
-.sb-dy.off{background:none;border:1.5px dashed var(--line);color:var(--muted);font-weight:500}.sb-dy.now{box-shadow:0 0 0 2px var(--gold)}
-.sb-dy span{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.sb-dy i{height:14px;border-radius:2.5px}.sb-dy i:not([class]){box-shadow:inset 0 0 0 1px var(--line)}
+.sb-g th{font-weight:600;color:color-mix(in srgb,var(--muted) 82%,var(--ink));padding:0;text-align:center}.sb-g thead th{height:30px}.sb-g th button{display:block;width:100%;height:30px;padding:0;border:0;background:none;font:inherit;color:inherit}
+.sb-g .nm{width:62px;text-align:left;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}
+.sb-g td{padding:5px 0;text-align:center}.sb-g td[data-act]{cursor:pointer}
+.sb-g .now{background:color-mix(in srgb,var(--gold) 15%,transparent)}.sb-g th.now{border-radius:11px 11px 0 0;color:var(--ink);font-weight:750}.sb-g tfoot .now{border-radius:0 0 11px 11px}
+.sb-g tfoot th,.sb-g tfoot td{padding:6px 0 8px;font-size:15px;font-weight:700;color:var(--ink)}.sb-g tfoot .nm{font-size:13px;font-weight:500;color:var(--muted)}.sb-g tfoot .off{color:var(--muted);font-weight:500}
+/* month: a calendar, every day a small ring of its five prayers */
+.sb-gm td{padding:3px 0}.sb-dy{position:relative;display:grid;place-items:center;width:100%;max-width:58px;aspect-ratio:1;max-height:58px;margin:0 auto;padding:0;border:0;background:none;color:var(--ink);font-size:13.5px;border-radius:50%}
+.sb-dy b{position:relative;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font-weight:600}.sb-dy.off{color:var(--muted)}.sb-dy.off b{font-weight:500}.sb-gm .sb-dy.now{background:none}.sb-dy.now b{background:var(--gold);color:#1d1503;font-weight:750}
+.sb-o{fill:none;stroke:var(--sb-tr);stroke-width:4;transform:rotate(-90deg)}.sb-dy .sb-o{position:absolute;inset:4%;width:92%;height:92%}
 /* year: one bar for each month */
-.sb-y{display:grid;gap:7px;margin:0;padding:0;list-style:none;font-size:14px}.sb-y li{display:grid;grid-template-columns:38px minmax(0,1fr) 74px;gap:10px;align-items:center}.sb-y b{font-weight:650}.sb-y .off{color:var(--muted)}.sb-y .num{text-align:right;font-weight:600}
-.sb-bar{display:flex;height:23px;border-radius:8px;overflow:hidden}.sb-bar i{height:100%}.sb-y .off .sb-bar{border:1.5px dashed var(--line)}
-.sb-key{margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.5}.sb-key b{color:var(--ink)}
-.sb-side{display:grid;gap:12px;align-content:start}
-.sb-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.sb .sb-chip{padding:10px 3px 9px;text-align:center;font-size:12.5px;line-height:1.25;font-weight:550}.sb-chip i{display:block;width:34px;max-width:60%;height:7px;border-radius:9px;margin:0 auto 6px}.sb-chip b{display:block;font:700 23px/1.1 var(--f-display)}
-.sb-ln{display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.sb-ln:first-child{border-top:0;padding-top:0}.sb-ln:last-child{padding-bottom:0}
-.sb-ln>i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center}.sb-ln svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.sb-ln b{display:block;font-size:16px;line-height:1.3}.sb-ln span{font-size:14px;color:var(--muted);line-height:1.4}.sb-ln u{margin-left:auto;text-decoration:none;font-size:22px;color:var(--muted)}
-.sb-ln .care{background:var(--fc-fast);color:var(--fc-fast-i)}.sb-ln .good{background:var(--fc-salah);color:var(--fc-salah-i)}.sb-ln .cmp{background:var(--fc-learn);color:var(--fc-learn-i)}.sb-ln .qd{background:var(--fc-cal);color:var(--fc-cal-i)}
-.sb-more{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:14px 18px;color:var(--ink);font-weight:650;font-size:15.5px}.sb-more small{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:1px}
+.sb-y{font-size:14px}.sb-y li>*{display:grid;grid-template-columns:34px minmax(0,1fr) 78px 8px;gap:11px;align-items:center;width:100%;min-height:36px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left}.sb-y b{font-weight:600}.sb-y .off>*{color:var(--muted)}.sb-y .num{text-align:right;font-weight:600}.sb-y u{text-decoration:none;color:color-mix(in srgb,var(--muted) 82%,var(--ink));font-size:17px;line-height:1}
+.sb-bar{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden}.sb-bar i{min-width:2px}.sb-y .off .sb-bar{background:var(--sb-tr)}
+/* the five prayers, the comparison and the Qada: thin bars */
+.sb-5{padding:18px}.sb-5 li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;font-size:14.5px}.sb-5 li b{font-weight:500}.sb-5 li .num{min-width:56px;text-align:right;color:var(--muted)}.sb-5 .low b,.sb-5 .low .num{font-weight:750;color:var(--ink)}.sb-5 .sb-key{margin-top:8px}
+.sb-ba{display:block;height:8px;border-radius:4px;background:var(--sb-tr);overflow:hidden}.sb-ba i{display:block;height:100%;width:calc(var(--w)*100%);border-radius:4px;background:var(--s-ontime)}.sb-ba.was i{background:color-mix(in srgb,var(--muted) 62%,transparent)}
+.sb-lns{padding:18px}.sb-ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;color:var(--ink);text-decoration:none}.sb-ln+.sb-ln{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.sb-ln>div:first-child b{display:block;font-size:16.5px;font-weight:600;line-height:1.3}.sb-ln>div:first-child span{font-size:14px;color:var(--muted);line-height:1.4}.sb-ln u{text-decoration:none;font-size:20px;color:var(--muted)}
+.sb-br{grid-column:1/-1;display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px;padding-top:9px}.sb-br>span:first-child{color:var(--muted)}.sb-br .num{min-width:24px;text-align:right;font-weight:600}
+/* one day */
+.sb-sh{animation:sb-sh .3s cubic-bezier(.2,.8,.2,1)}.sb-sd{display:flex;align-items:center;gap:14px;margin:6px 0 10px}.sb-sd .sb-o{flex:none;width:56px;height:56px;stroke-width:5}.sb-sd h2{margin:0;font:600 20px/1.25 var(--f-display);outline:none}.sb-sd p{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.sb-sh li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:13px;padding:9px 0;border-top:1px solid var(--line);font-size:15.5px}.sb-sh li>span:last-child{color:var(--muted)}.sb-sh .actions{display:flex;gap:8px;margin-top:12px}.sb-sh .actions .btn{min-height:48px}
+/* more details */
+.sb-more{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:14px 18px;color:var(--ink);font-weight:600;font-size:15.5px}.sb-more small{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:1px}
 .sb-more svg{width:20px;height:20px;flex:none;color:var(--muted);transition:transform .25s}.sb-more[aria-expanded="true"] svg{transform:rotate(180deg)}
 .sb-det{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.sb-det>*{min-width:0}
-@media (max-width:359px){.sb-h h2{font-size:22px}.sb-h .seg button{font-size:12.5px}.sb-b{padding:14px 11px}.sb-g .nm{width:54px;font-size:12.5px}.sb-g th{font-size:11.5px}.sb-g td{padding:2px}.sb-c{height:34px;border-radius:9px}.sb-dy{padding:0 3px}.sb-dy span{gap:1px}.sb .sb-chip{font-size:11px}.sb-say{font-size:21px}.sb-y li{grid-template-columns:32px minmax(0,1fr) 66px;gap:7px;font-size:13px}}
+.sb :is(a,button):focus-visible,.sb-sh button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (hover:hover){.sb-y button:hover b,.sb-g th button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}button.sb-dy:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}}
+/* movements: the ring draws itself, signs and bars follow */
+.sb.go>*,.sb.go .sb-m>*{animation:sb-up .5s cubic-bezier(.2,.8,.2,1) backwards}.sb.go>.sb-m{animation:none}.sb.go .sb-b{animation-delay:.08s}.sb.go .sb-side{animation-delay:.16s}.sb.go .sb-more{animation-delay:.2s}
+.sb-ring .dr{animation:sb-dr .95s cubic-bezier(.3,.7,.2,1) backwards}.sb-g .sb-c[class*=" s-"]{animation:sb-po .4s cubic-bezier(.2,.8,.2,1) calc(var(--i)*35ms + 120ms) backwards}.sb-dy .sb-o{animation:sb-tu .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*35ms + 80ms) backwards}
+.sb-bar,.sb-ba i{transform-origin:0 50%;animation:sb-ba .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*45ms + 120ms) backwards}
+@keyframes sb-up{from{opacity:0;transform:translateY(12px)}}@keyframes sb-dr{from{stroke-dashoffset:100}}@keyframes sb-po{from{opacity:0;transform:scale(.6)}}@keyframes sb-tu{from{opacity:0;transform:rotate(-180deg)}}@keyframes sb-ba{from{transform:scaleX(0)}}@keyframes sb-sh{from{transform:translateY(40%);opacity:.3}}
+.sb.still *,.sb-sh.still{animation:none!important}@media (prefers-reduced-motion:reduce){.sb *,.sb-sh{animation:none!important}}
+@media (max-width:384px){.sb-top{grid-template-columns:116px minmax(0,1fr);gap:16px 18px}.sb-ring b{font-size:28px}.sb-lg li{font-size:14.5px;gap:9px}}
+@media (max-width:359px){.sb-h h2{font-size:22px}.sb-h .seg button{font-size:12.5px}.sb-top{grid-template-columns:98px minmax(0,1fr);gap:14px;padding:15px 14px}.sb-ring b{font-size:24px}.sb-ring span{font-size:12px}.sb-lg li{grid-template-columns:20px minmax(0,1fr) auto;font-size:13.5px;gap:7px}.sb-lg .sb-c{width:20px;height:20px}.sb-lg b{font-size:15px}.sb-b,.sb-5,.sb-lns{padding:15px 13px}.sb-g .nm{width:55px;font-size:12.5px}.sb-g th{font-size:11.5px}.sb-g .sb-c{width:25px;height:25px}.sb-dy{font-size:12.5px}.sb-dy b{width:20px;height:20px}.sb-say{font-size:20px}.sb-y li>*{grid-template-columns:30px minmax(0,1fr) 68px 7px;gap:8px;font-size:13px}.sb-5 li{grid-template-columns:59px minmax(0,1fr) auto;gap:9px}}
 @media (min-width:700px){.sb-h{grid-template-columns:1fr auto 1fr}.sb-h .daynav{grid-column:2;grid-row:1;gap:16px}.sb-h .daynav .t{min-width:210px}.sb-h .seg{grid-column:3}.sb-h h2{font-size:31px}
-  .sb-g{font-size:14.5px}.sb-g .nm{width:84px;font-size:15.5px}.sb-c{height:50px}.sb-c svg{width:32px;height:32px}.sb-dy{height:62px;gap:7px;font-size:14.5px;padding:0 14%}.sb-dy i{height:19px;border-radius:3px}.sb-bar{height:27px}.sb-y{font-size:15px}.sb-y li{grid-template-columns:48px minmax(0,1fr) 92px;gap:14px}.sb-say{font-size:29px}}
-@media (min-width:960px){.sb{gap:16px}.sb-m{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;align-items:stretch}.sb-b{padding:26px 30px}.sb-b .sb-say{font-size:34px;margin-bottom:20px}.sb-b .sb-say:has(+.sb-sub){margin-bottom:0}.sb-sub{font-size:16px;margin-bottom:20px}
-  .sb-side{gap:14px}.sb-side:has(.sb-ln:nth-child(3)){grid-template-rows:auto 1fr;align-content:stretch}.sb-chips{grid-template-columns:1fr 1fr;gap:14px}.sb .sb-chip{display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;padding:15px 8px}.sb-chip i{width:12px;height:30px;margin:0;max-width:none}.sb-chip b{font-size:27px}
-  .sb-lns{padding:22px 24px;display:flex;flex-direction:column;justify-content:space-evenly}.sb-det{display:block;columns:2;column-gap:16px}.sb .sb-det>*{break-inside:avoid;margin-bottom:16px}}
-@media (min-width:700px) and (max-width:959px){.sb-m{display:grid;gap:12px}}
-@media (max-width:699px){.sb-m{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}}
+  .sb,.sb-m,.sb-side{gap:16px}.sb-top{grid-template-columns:164px minmax(0,1fr);grid-template-rows:auto auto;gap:22px 36px;padding:26px 30px;align-content:center}.sb-ring{grid-row:1/3;grid-column:1}.sb-hd{grid-column:2;align-self:end}.sb-ring b{font-size:40px}.sb-ring span{font-size:14.5px}.sb-say{font-size:29px}.sb-sub{font-size:16px}
+  .sb-lg{grid-column:2;align-self:start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.sb-lg li{grid-template-columns:22px minmax(0,1fr);gap:2px 9px;padding:2px 0 2px 20px}.sb-lg li:first-child{padding-left:0}.sb-lg li+li{border-top:0;border-left:1px solid var(--line)}.sb-lg b{grid-column:1/-1;grid-row:1;font:600 30px/1.2 var(--f-display)}
+  .sb .sb-t{font-size:18px;margin-bottom:16px}.sb-b,.sb-5,.sb-lns{padding:22px 26px}.sb-g{font-size:14.5px}.sb-g .nm{width:92px;font-size:15.5px}.sb-g tfoot .nm{font-size:14px}.sb-g .sb-c{width:34px;height:34px}.sb-g td{padding:7px 0}.sb-gm td{padding:4px 0}.sb-dy{font-size:15px}.sb-dy b{width:27px;height:27px}.sb-y{font-size:15px}.sb-y li>*{grid-template-columns:44px minmax(0,1fr) 96px 10px;gap:14px;min-height:41px}.sb-bar{height:14px;border-radius:7px}.sb-key{font-size:14px}.sb-5 li{font-size:15.5px;padding:8px 0}.sb-more{padding:16px 26px}}
+@media (min-width:700px) and (max-width:959px){.sb-top{grid-template-columns:148px minmax(0,1fr);gap:20px 28px;padding:22px 24px}.sb-lg{grid-template-columns:repeat(4,auto)}.sb-lg li{grid-template-columns:20px minmax(0,1fr);font-size:14px;gap:2px 7px;padding-left:13px;white-space:nowrap}.sb-lg .sb-c{width:20px;height:20px}}
+@media (min-width:960px){.sb-m{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-content:stretch}.sb-side{grid-template-rows:1fr auto}.sb-5{display:flex;flex-direction:column}.sb-5 ul{flex:1;display:grid;align-content:space-between}.sb-b{display:flex;flex-direction:column}.sb-b .sb-g{flex:1}.sb-b .sb-y{flex:1;display:grid;align-content:space-between}.sb-g .sb-c{width:38px;height:38px}.sb-g tfoot th,.sb-g tfoot td{font-size:16px}.sb-det{display:block;columns:2;column-gap:16px}.sb .sb-det>*{break-inside:avoid;margin-bottom:16px}}
 /* ---------- Dashboard, feature pages, AI Islamic (2026-12-12) ---------- */
 :root{--fc-salah:#e6f3ec;--fc-salah-i:#23794d;--fc-quran:#e8f0e6;--fc-quran-i:#2f6b45;--fc-dhikr:#eef0fb;--fc-dhikr-i:#4b55a8;--fc-cal:#e5f0f7;--fc-cal-i:#256a93;
   --fc-fast:#fbeee3;--fc-fast-i:#a65a1d;--fc-zakat:#f6efdc;--fc-zakat-i:#94680c;--fc-charity:#fbe9ee;--fc-charity-i:#a63a5a;--fc-learn:#ece8f6;--fc-learn-i:#5b4597}
@@ -4783,7 +4804,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(
 addEventListener("resize",motRun);
 /* swipe left/right on Today, Summary and the profile tabs */
 let swp=null;
-document.addEventListener("touchstart",e=>{if(e.touches.length!==1||!["today","summary","profile"].includes(state.tab)||state.sheet||state.menu||e.target.closest("input,textarea,select,.tl,.heat,.chart,canvas,.av-crop")){swp=null;return}
+document.addEventListener("touchstart",e=>{if(e.touches.length!==1||!["today","summary","profile"].includes(state.tab)||state.sheet||state.sbd||state.menu||e.target.closest("input,textarea,select,.tl,.heat,.chart,canvas,.av-crop")){swp=null;return}
   swp={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
 document.addEventListener("touchend",e=>{if(!swp)return;const t=e.changedTouches[0];const dx=t.clientX-swp.x,dy=t.clientY-swp.y,dt=Date.now()-swp.t;swp=null;
   if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6||dt>700)return;const dir=dx<0?1:-1;let btn=null;
@@ -5074,51 +5095,73 @@ function maybeCelebrateWeek(){const S=state.settings;if(!S.awardStart||ringing)r
     '<p style="color:var(--band-muted);max-width:320px;margin:4px 0 8px">'+(w.medal==="grow"?"A new week is a fresh start. You can do it, in sha Allah.":"Alhamdulillah! May Allah accept your prayers.")+'</p>'+
     '<button class="btn primary" data-act="weekok" style="background:var(--gold);color:var(--band);border-color:var(--gold);padding:12px 28px">Continue</button>';
   document.body.appendChild(el);if(w.medal==="gold"||w.medal==="silver")setTimeout(()=>{const m=el.querySelector("svg");celebrate("jamaah",m?m.getBoundingClientRect():null,true)},300)}
-/* ---------- Summary: one sentence, one board, four counts, three short lines; the charts wait under "More details" ---------- */
-const SB_I={fajr:'<path d="M3 18h18M6.5 14.5a5.5 5.5 0 0 1 11 0M12 3.5v2.7M4.8 7.3l1.8 1.7M19.2 7.3l-1.8 1.7"/>',
-  dhuhr:'<circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M18.4 5.6l-1.5 1.5M7.1 16.9l-1.5 1.5"/>',
-  asr:'<circle cx="14.5" cy="9.5" r="3.7"/><path d="M14.5 2.5v1.3M21.5 9.5h-1.3M19.5 4.5l-.9.9M9.5 4.5l.9.9M3 20.5h18M4 20.5l7-6.5"/>',
-  maghrib:'<path d="M3 17h18M7 20.5h10M7 13.5a5 5 0 0 1 10 0M12 3v4.5M9.7 5.5L12 7.8l2.3-2.3"/>',isha:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',
-  many:'<circle cx="12" cy="12" r="8.2"/><path d="M12 7.3V12l3.2 2"/>',ok:'<path d="M5 12.8l4.6 4.6L19.5 7.5"/>',up:'<path d="M4 17l5.5-5.5 4 4L20 9M14.5 8.5H20V14"/>',down:'<path d="M4 8l5.5 5.5 4-4L20 16M14.5 16.5H20V11"/>',same:'<path d="M5 9.5h14M5 14.5h14"/>',
-  qd:'<path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4L4.5 8.8M4.5 4.2v4.6h4.6"/>'};
-const sbPrayed=c=>c.jamaah+c.ontime+c.late,sbDue=c=>sbPrayed(c)+c.missed+c.none,sbNum=n=>n.toLocaleString();
+/* ---------- Summary: a clean page (2026-12-26): one sentence, a ring with the four counts, one board, the five prayers, two short lines; the charts wait under "More details" ----------
+   Movements are short and come once per visit (rrStart); they stand still with "Moving pictures" off, with less motion and in High contrast */
+const SB_G={jamaah:'<circle cx="9.3" cy="9" r="3"/><path d="M3.6 18.2a5.7 5.7 0 0 1 11.4 0M15.6 6.3a2.8 2.8 0 0 1 0 5.3M17.4 13.7a5 5 0 0 1 3 4.5"/>',ontime:'<path d="M6 12.6l4 4 8-8.6"/>',late:'<circle cx="12" cy="12" r="7.6"/><path d="M12 7.8V12l2.9 1.9"/>',missed:'<path d="M7.6 7.6l8.8 8.8M16.4 7.6l-8.8 8.8"/>',exc:'<path d="M9.4 8v8M14.6 8v8"/>',none:'<path d="M9.3 9.6a2.75 2.75 0 1 1 3.9 2.5c-.8.4-1.200.9-1.2 1.700M12 16.9v.1"/>'};
+const sbGl=s=>SB_G[s]?'<svg viewBox="0 0 24 24" aria-hidden="true">'+SB_G[s]+'</svg>':"";
+const sbPrayed=c=>c.jamaah+c.ontime+c.late,sbDue=c=>sbPrayed(c)+c.missed+c.none,sbNum=n=>n.toLocaleString(),sbStill=()=>rrStill()||!artOn();
+const sbDay=(d,o)=>d.toLocaleDateString(undefined,o||{weekday:"long",day:"numeric",month:"long"});
+const sbTally=c=>{const due=sbDue(c);return(due?sbPrayed(c)+" of "+due+" prayed":"")+(c.exc?(due?", ":"")+c.exc+" excused":"")};
 function sbWhen(end){const p=state.period;let n=0,a=today0();while(n<600&&periodRange(p,a).start>end){a=shiftAnchor(p,a,-1);n++}
   return{n,rel:n===0?"This "+p:n===1?"Last "+p:n+" "+p+"s ago",on:n===0?"this "+p:n===1?"last "+p:p==="week"?"that week":p==="month"?"in "+end.toLocaleDateString(undefined,{month:"long"}):"in "+end.getFullYear()}}
 function sbSay(t,w){const p=sbPrayed(t),d=sbDue(t);const say=!d?(t.exc?"No prayers were due "+w.on+".":w.n?"No prayers recorded "+w.on+".":"Your "+state.period+" is just starting."):
     "You prayed <em>"+(p===d&&d>1?"all "+sbNum(d):sbNum(p)+" of "+sbNum(d))+"</em> prayer"+(d===1?"":"s")+' <span class="nb">'+esc(w.on)+".</span>";
   const sub=[];if(d&&p===d)sub.push("Alhamdulillah.");if(t.none)sub.push(sbNum(t.none)+" not logged yet. "+(w.n?"":'<a href="#today">Log now</a>'));if(t.exc)sub.push(sbNum(t.exc)+" excused.");
-  return'<p class="sb-say">'+say+'</p>'+(sub.length?'<p class="sb-sub">'+sub.join(" ")+'</p>':"")}
-function sbWeek(days){const wd=days.map(d=>d.date.toLocaleDateString(undefined,{weekday:"short"})),long=wd.some(x=>x.length>4),tk=keyOf(today0());
-  return'<table class="sb-g"><thead><tr><td class="nm"></td>'+days.map((d,i)=>'<th scope="col"'+(d.key===tk?' class="now"':"")+'>'+esc(long?d.date.toLocaleDateString(undefined,{weekday:"narrow"}):wd[i])+'</th>').join("")+'</tr></thead><tbody>'+
-    PRAYERS.map(p=>'<tr><th scope="row" class="nm">'+p.n+'</th>'+days.map(d=>{const s=d.s[p.k],jm=p.k==="dhuhr"&&d.jum&&s&&s!=="none"&&s!=="exc";const n=!s?"No record yet":s==="none"?"Not logged":jm?(JSTATUSES.find(x=>x.k===s)||{}).n:SNAME[s];
-      return'<td><div class="sb-c'+(s?" s-"+s:"")+'" title="'+esc((jm?JUMUAH.n:p.n)+", "+d.date.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})+": "+n)+'">'+(ICONS[s]||"").replace("<svg ",'<svg aria-hidden="true" ')+(jm?'<b aria-hidden="true">J</b>':"")+'<span class="sr">'+esc(n)+'</span></div></td>'}).join("")+'</tr>').join("")+
-    '</tbody><tfoot><tr><th scope="row" class="nm">Prayed</th>'+days.map(d=>sbDue(d.c)?'<td class="num">'+sbPrayed(d.c)+'</td>':'<td class="off">–</td>').join("")+'</tr></tfoot></table>'+
-    (days.some(d=>d.jum)?'<p class="sb-key"><b>J</b> marks Jumu\'ah.</p>':"")}
-function sbMonth(days){const ws=+state.settings.weekStart||0,lead=(days[0].date.getDay()-ws+7)%7,tk=keyOf(today0());const cells=Array(lead).fill("<td></td>").concat(days.map(d=>{const due=sbDue(d.c),off=d.future||!Object.keys(d.s).length;
-    return'<td><div class="sb-dy'+(off?" off":"")+(d.key===tk?" now":"")+'" title="'+esc(d.date.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})+(off?"":": "+(due?sbPrayed(d.c)+" of "+due+" prayed":"")+(d.c.exc?(due?", ":"")+d.c.exc+" excused":"")))+'">'+d.date.getDate()+(off?"":'<span aria-hidden="true">'+PRAYERS.map(p=>"<i"+(d.s[p.k]?' class="s-'+d.s[p.k]+'"':"")+"></i>").join("")+'</span><span class="sr">'+(due?sbPrayed(d.c)+" of "+due+" prayed":"excused")+'</span>')+'</div></td>'}));
-  while(cells.length%7)cells.push("<td></td>");let h='<table class="sb-g"><thead><tr>';for(let i=0;i<7;i++)h+='<th scope="col">'+esc(new Date(2024,0,7+(i+ws)%7).toLocaleDateString(undefined,{weekday:"narrow"}))+'</th>';h+='</tr></thead><tbody>';
-  for(let i=0;i<cells.length;i+=7)h+='<tr>'+cells.slice(i,i+7).join("")+'</tr>';return h+'</tbody></table><p class="sb-key">Each box is a day. Its five bars are the five prayers, from Fajr to Isha.</p>'}
+  return'<p class="sb-say">'+say+'</p>'+(sub.length?'<p class="sb-sub">'+sub.join(" ").replace("</a> ","</a> · ")+'</p>':"")}
+/* the ring: every prayer of the period, one arc for each kind; what is not logged stays empty */
+function sbRing(t){const d=sbDue(t),p=sbPrayed(t),K=["jamaah","ontime","late","missed"].filter(k=>t[k]),gap=K.length>1||t.none?.9:0,pc=d?p===d?100:Math.min(99,Math.max(p?1:0,Math.floor(100*p/d))):0;let a=0;
+  return'<div class="sb-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><mask id="sb-rm"><circle class="dr" cx="60" cy="60" r="52" pathLength="100"/></mask></defs><circle class="tr" cx="60" cy="60" r="52"/><g mask="url(#sb-rm)">'+
+    K.map(k=>{const f=100*t[k]/d,l=Math.max(.6,f-gap),h='<circle class="a-'+k+'" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="'+l.toFixed(2)+' '+(100-l).toFixed(2)+'" stroke-dashoffset="'+(-a-gap/2).toFixed(2)+'"/>';a+=f;return h}).join("")+
+    '</g></svg><div><b class="num"'+(pc>1?' data-n="'+pc+'"':"")+'>'+(d?pc+"%":"–")+'</b><span>prayed</span></div></div>'}
+/* the five prayers of one day as a small ring, Fajr first, then clockwise */
+const sbMini=d=>'<svg class="sb-o" viewBox="0 0 40 40" aria-hidden="true">'+PRAYERS.map((p,i)=>'<circle cx="20" cy="20" r="17" pathLength="100" stroke-dasharray="16.4 83.6" stroke-dashoffset="'+(-i*20-1.8).toFixed(1)+'"'+(d.s[p.k]?' class="a-'+d.s[p.k]+'"':"")+'/>').join("")+'</svg>';
+function sbWeek(days){const wd=days.map(d=>sbDay(d.date,{weekday:"short"})),long=wd.some(x=>x.length>4),tk=keyOf(today0()),has=d=>Object.keys(d.s).length,now=(d,c)=>d.key===tk?' class="'+(c?c+" ":"")+'now"':c?' class="'+c+'"':"";
+  return'<table class="sb-g"><thead><tr><td class="nm"></td>'+days.map((d,i)=>{const x=esc(long?sbDay(d.date,{weekday:"narrow"}):wd[i]);return'<th scope="col"'+now(d)+'>'+(has(d)?'<button data-act="sb-day" data-k="'+d.key+'" aria-label="'+esc(sbDay(d.date))+'">'+x+'</button>':x)+'</th>'}).join("")+'</tr></thead><tbody>'+
+    PRAYERS.map((p,pi)=>'<tr><th scope="row" class="nm">'+p.n+'</th>'+days.map((d,di)=>{const s=d.s[p.k],jm=p.k==="dhuhr"&&d.jum&&s&&s!=="none"&&s!=="exc";const n=!s?"No record yet":s==="none"?"Not logged":jm?(JSTATUSES.find(x=>x.k===s)||{}).n:SNAME[s];
+      return'<td'+now(d)+(has(d)?' data-act="sb-day" data-k="'+d.key+'"':"")+'><div class="sb-c'+(s?" s-"+s:"")+'" style="--i:'+(di+pi)+'" title="'+esc((jm?JUMUAH.n:p.n)+", "+sbDay(d.date)+": "+n)+'">'+sbGl(s)+(jm?'<b aria-hidden="true">J</b>':"")+'<span class="sr">'+esc(n)+'</span></div></td>'}).join("")+'</tr>').join("")+
+    '</tbody><tfoot><tr><th scope="row" class="nm">Prayed</th>'+days.map(d=>sbDue(d.c)?'<td'+now(d,"num")+'>'+sbPrayed(d.c)+'</td>':'<td'+now(d,"off")+'>–</td>').join("")+'</tr></tfoot></table>'+
+    (days.some(has)?'<p class="sb-key">'+(days.some(d=>d.jum)?"<b>J</b> marks Jumu'ah. ":"")+'Tap a day to open it.</p>':"")}
+function sbMonth(days){const ws=+state.settings.weekStart||0,lead=(days[0].date.getDay()-ws+7)%7,tk=keyOf(today0());const cells=Array(lead).fill("<td></td>").concat(days.map((d,i)=>{const off=d.future||!Object.keys(d.s).length,c=' class="sb-dy'+(off?" off":"")+(d.key===tk?" now":"")+'" style="--i:'+(i+lead)%7+'"',n="<b>"+d.date.getDate()+"</b>";
+    return'<td>'+(off?'<div'+c+'>'+n+'</div>':'<button'+c+' data-act="sb-day" data-k="'+d.key+'" title="'+esc(sbDay(d.date)+": "+sbTally(d.c))+'" aria-label="'+esc(sbDay(d.date)+": "+sbTally(d.c))+'">'+sbMini(d)+n+'</button>')+'</td>'}));
+  while(cells.length%7)cells.push("<td></td>");let h='<table class="sb-g sb-gm"><thead><tr>';for(let i=0;i<7;i++)h+='<th scope="col">'+esc(new Date(2024,0,7+(i+ws)%7).toLocaleDateString(undefined,{weekday:"narrow"}))+'</th>';h+='</tr></thead><tbody>';
+  for(let i=0;i<cells.length;i+=7)h+='<tr>'+cells.slice(i,i+7).join("")+'</tr>';return h+'</tbody></table><p class="sb-key">Each ring is a day. Its five parts are the five prayers: Fajr first, then clockwise. Tap a day to open it.</p>'}
 function sbYear(days){const M=Array.from({length:12},()=>blank());days.forEach(d=>{const c=M[d.date.getMonth()];for(const k in d.c)c[k]+=d.c[k]});const y=days[0].date.getFullYear();
-  const first=M.findIndex(c=>sbDue(c)+c.exc>0);if(first<0)return"";// months before the first record are left out
-  return'<ul class="sb-y">'+M.map((c,m)=>{if(m<first)return"";const due=sbDue(c),all=due+c.exc,n=new Date(y,m,1);return'<li'+(all?"":' class="off"')+'><b title="'+esc(n.toLocaleDateString(undefined,{month:"long"}))+'">'+esc(n.toLocaleDateString(undefined,{month:"short"}))+'</b><div class="sb-bar" aria-hidden="true">'+["jamaah","ontime","late","missed","none","exc"].map(k=>c[k]?'<i class="s-'+k+'" style="width:'+(100*c[k]/all).toFixed(2)+'%"></i>':"").join("")+'</div><span class="num">'+(due?sbPrayed(c)+' of '+due:all?"Excused":"–")+'</span></li>'}).join("")+'</ul><p class="sb-key">Each bar is a month. The numbers are the prayers you prayed.</p>'}
+  const first=M.findIndex(c=>sbDue(c)+c.exc>0);if(first<0)return'<p class="sb-key">Nothing recorded here.</p>';// months before the first record are left out
+  return'<ul class="sb-y">'+M.map((c,m)=>{if(m<first)return"";const due=sbDue(c),all=due+c.exc,n=new Date(y,m,1),T=all?["button",' data-act="sb-mo" data-m="'+m+'"']:["div",""];return'<li'+(all?"":' class="off"')+' style="--i:'+(m-first)+'"><'+T[0]+T[1]+'><b title="'+esc(sbDay(n,{month:"long"}))+'">'+esc(sbDay(n,{month:"short"}))+'</b><span class="sb-bar" aria-hidden="true">'+["jamaah","ontime","late","missed","none","exc"].map(k=>c[k]?'<i class="s-'+k+'" style="flex:'+c[k]+' 1 0"></i>':"").join("")+'</span><span class="num">'+(due?sbPrayed(c)+' of '+due:all?"Excused":"–")+'</span>'+(all?'<u aria-hidden="true">›</u>':"")+'</'+T[0]+'></li>'}).join("")+'</ul><p class="sb-key">Each bar is a month. The numbers are the prayers you prayed. Tap a month to open it.</p>'}
+/* the prayer that needs the most care, and the five prayers side by side */
+function sbCare(st){const R=PRAYERS.map(p=>{const c=st.per[p.k];return{p,g:c.jamaah+c.ontime,n:sbPrayed(c)+c.missed}}),L=R.filter(x=>x.n),tot=L.reduce((a,x)=>a+x.n,0);let t="Your five prayers",low=[];if(!tot)return"";
+  if(tot>=5){const lo=Math.min(...L.map(x=>x.g/x.n));low=L.filter(x=>x.g/x.n===lo);
+    if(lo===1){t=st.tot.none?"Every logged prayer on time":"Every prayer on time";low=[]}
+    else t=low.length===1?low[0].p.n+" needs the most care":low.length===2?low[0].p.n+" and "+low[1].p.n+" need the most care":low.length===5?"Every prayer needs care":low.length+" prayers need the most care"}
+  return'<section class="card sb-5 rr-m" data-in="sb-5'+sbKey+'"><h3 class="sb-t">'+t+'</h3><ul>'+R.map((x,i)=>'<li'+(low.length<5&&low.includes(x)?' class="low"':"")+'><b>'+x.p.n+'</b><span class="sb-ba" aria-hidden="true"><i style="--w:'+(x.n?(x.g/x.n).toFixed(3):0)+';--i:'+i+'"></i></span><span class="num">'+(x.n?sbNum(x.g)+" of "+sbNum(x.n):"–")+'</span></li>').join("")+'</ul><p class="sb-key">Prayed on time or in Jamaah.</p></section>'}
 /* an unfinished week, month or year is compared with the same days of the one before, and today only with the prayers already logged */
 function sbCompare(logs,start,end){const p=state.period,t0=today0(),cur=end>=t0;const ps=periodRange(p,shiftAnchor(p,start,-1));let ce=end,pe=ps.end;
   if(cur){if(p==="week")pe=addDays(ps.start,Math.round((t0-start)/864e5));else pe=new Date(ps.start.getFullYear(),p==="month"?ps.start.getMonth():t0.getMonth(),t0.getDate());
     ce=t0;if(p!=="week"&&pe.getDate()!==t0.getDate()){pe=addDays(pe,-pe.getDate());ce=new Date(t0.getFullYear(),t0.getMonth(),pe.getDate())}}
   const A=computeStats(logs,start,ce),a=A.tot,B=computeStats(logs,ps.start,pe),b=B.tot;if(B.days.some(d=>d.future)||!(b.jamaah+b.ontime+b.late+b.missed)||!(a.jamaah+a.ontime+a.late+a.missed))return null;
   let g=b.jamaah+b.ontime;if(cur&&keyOf(ce)===keyOf(t0)){const l=B.days[B.days.length-1].s,now=logs[keyOf(t0)]||{};PRAYERS.forEach(q=>{if(!now[q.k]&&(l[q.k]==="jamaah"||l[q.k]==="ontime"))g--})}
-  const d=a.jamaah+a.ontime-g,open=a.none-(cur?A.days[A.days.length-1].c.none:0);return(d<0&&(a.exc||open))||(d>0&&b.exc)?null:{d,cur}}
-function sbLines(st,logs,start,end,w,sample){const L=[],P=state.period;const ln=(ic,cl,b,s,href)=>L.push((href?'<a class="sb-ln" href="'+href+'">':'<div class="sb-ln">')+'<i class="'+cl+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+SB_I[ic]+'</svg></i><div><b>'+b+'</b><span>'+s+'</span></div>'+(href?'<u aria-hidden="true">›</u></a>':'</div>'));
-  const R=PRAYERS.map(p=>{const c=st.per[p.k];return{p,g:c.jamaah+c.ontime,n:sbPrayed(c)+c.missed}}).filter(x=>x.n);const tot=R.reduce((a,x)=>a+x.n,0);
-  if(tot>=5){const lo=Math.min(...R.map(x=>x.g/x.n)),low=R.filter(x=>x.g/x.n===lo);const of=x=>sbNum(x.g)+" of "+sbNum(x.n);
-    if(lo===1)ln("ok","good",st.tot.none?"Every logged prayer on time":"Every prayer on time",sbNum(tot)+" of "+sbNum(tot)+" on time or in Jamaah.");
-    else if(low.length===1)ln(low[0].p.k,"care",low[0].p.n+" needs the most care",of(low[0])+" on time.");
-    else ln("many","care",low.length===2?low[0].p.n+" and "+low[1].p.n+" need the most care":low.length===5?"Every prayer needs care":low.length+" prayers need the most care","On time: "+low.map(x=>x.p.n+" "+of(x)).join(", ")+".")}
-  const c=sbCompare(logs,start,end);if(c){const pv=c.cur?"last "+P:"the "+P+" before",n=sbNum(Math.abs(c.d)),same=c.cur?" (same days)":"";
-    ln(c.d>0?"up":c.d<0?"down":"same",c.d>0?"good":"cmp",c.d>0?"Better than "+pv:c.d<0?pv[0].toUpperCase()+pv.slice(1)+" was stronger":"Level with "+pv,c.d?n+(c.d>0?" more":" fewer")+" on time"+same+".":"The same number on time"+same+".")}
-  if(!sample){const Q=qadaCounts(),q=normQada(state.settings.qada),a=keyOf(start),b=keyOf(end);let made=0;for(const k in q.log)if(k>=a&&k<=b)made+=logTot(q.log[k]);
-    ln("qd","qd",Q.total?sbNum(Q.total)+" prayer"+(Q.total===1?"":"s")+" to make up":"Nothing to make up",made?sbNum(made)+" made up "+esc(w.on)+".":Q.total?"None made up "+esc(w.on)+(w.n?".":" yet."):"Alhamdulillah.","#qada")}
-  return L.length?'<div class="card sb-lns">'+L.join("")+'</div>':""}
+  const d=a.jamaah+a.ontime-g,open=a.none-(cur?A.days[A.days.length-1].c.none:0);return(d<0&&(a.exc||open))||(d>0&&b.exc)?null:{d,cur,a:a.jamaah+a.ontime,b:g}}
+function sbLines(logs,start,end,w,sample){const P=state.period,L=[],bar=(l,x,m,c,n)=>'<div class="sb-br"><span>'+l+'</span><span class="sb-ba'+(c?" "+c:"")+'" aria-hidden="true"><i style="--w:'+(m?x/m:0).toFixed(3)+';--i:'+L.length+'"></i></span><span class="num">'+n+'</span></div>',ln=(b,s,x,q)=>L.push((q?'<a class="sb-ln" href="#qada">':'<div class="sb-ln">')+'<div><b>'+b+'</b><span>'+s+'</span></div>'+(q?'<u aria-hidden="true">›</u>':"")+x+(q?'</a>':'</div>'));
+  const c=sbCompare(logs,start,end);if(c){const pv=c.cur?"last "+P:"the "+P+" before",n=sbNum(Math.abs(c.d)),same=c.cur?" (same days)":"",m=Math.max(c.a,c.b);
+    ln(c.d>0?"Better than "+pv:c.d<0?pv[0].toUpperCase()+pv.slice(1)+" was stronger":"Level with "+pv,c.d?n+(c.d>0?" more":" fewer")+" on time"+same+".":"The same number on time"+same+".",bar(c.cur?"This "+P:"That "+P,c.a,m,"",sbNum(c.a))+bar(c.cur?"Last "+P:"Before",c.b,m,"was",sbNum(c.b)))}
+  if(!sample){const Q=qadaCounts(),q=normQada(state.settings.qada),a=keyOf(start),b=keyOf(end),all=Q.done+Q.total;let made=0;for(const k in q.log)if(k>=a&&k<=b)made+=logTot(q.log[k]);
+    ln(Q.total?sbNum(Q.total)+" prayer"+(Q.total===1?"":"s")+" to make up":"Nothing to make up",made?sbNum(made)+" made up "+esc(w.on)+".":Q.total?"None made up "+esc(w.on)+(w.n?".":" yet."):"Alhamdulillah.",all?bar("Made up",Q.done,all,"",sbNum(Q.done)+" of "+sbNum(all)):"",1)}
+  return L.length?'<section class="card sb-lns rr-m" data-in="sb-l'+sbKey+'">'+L.join("")+'</section>':""}
+/* one day: a sheet from below with its five prayers */
+function sbSheet(){const k=state.sbd,sample=!hasReal()&&!Object.keys(effLogs()).length,g=parseKey(k),D=computeStats(sample?getSample():effLogs(),g,g).days[0],p=sbPrayed(D.c),d=sbDue(D.c);
+  return'<div class="scrim" data-act="sb-x"></div><div class="sheet wrap sb-sh'+(sbStill()?" still":"")+'" role="dialog" aria-modal="true" aria-label="'+esc(sbDay(g))+'"><div class="grab"></div><div class="sb-sd">'+sbMini(D)+'<div><h2 tabindex="-1">'+esc(sbDay(g))+'</h2><p>'+(d===5&&p===5?"All five prayed. Alhamdulillah.":esc(sbTally(D.c)))+'</p></div></div>'+
+    '<ul>'+PRAYERS.map(q=>{const s=D.s[q.k],jm=q.k==="dhuhr"&&D.jum&&s&&s!=="none"&&s!=="exc",n=!s?"Not yet":s==="none"?"Not logged":jm?(JSTATUSES.find(x=>x.k===s)||{}).n:SNAME[s];return'<li><span class="sb-c'+(s?" s-"+s:"")+'">'+sbGl(s)+'</span><b>'+(jm?JUMUAH.n:q.n)+'</b><span>'+esc(n||"")+'</span></li>'}).join("")+'</ul>'+
+    '<div class="actions">'+(sample?"":'<button class="btn primary grow" data-act="sb-go" data-k="'+k+'">'+(d>p?"Change this day":"Open this day")+'</button>')+'<button class="btn'+(sample?" grow":"")+'" data-act="sb-x">Close</button></div></div>'}
+function sbClose(){const k=state.sbd;state.sbd=null;renderLayer();const b=k&&document.querySelector('#view button[data-act="sb-day"][data-k="'+k+'"]');if(b)b.focus({preventScroll:true})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='sb-']");if(!b)return;const a=b.dataset.act;
+  if(a==="sb-day"){state.sbd=b.dataset.k;state.sheet=null;renderLayer();const h=$(".sb-sh h2");if(h)h.focus({preventScroll:true})}
+  else if(a==="sb-x")sbClose();
+  else if(a==="sb-go"){state.sbd=null;state.dayKey=b.dataset.k;state.expanded=null;state.calOpen=false;location.hash="#today"}
+  else if(a==="sb-mo"){state.period="month";state.anchor=new Date(state.anchor.getFullYear(),+b.dataset.m,1);slidePend=-1;renderSummary();scrollTo({top:0,behavior:sbStill()?"auto":"smooth"})}});
+document.addEventListener("keydown",e=>{if(!state.sbd)return;if(e.key==="Escape"){e.stopImmediatePropagation();sbClose()}else if(e.key==="Tab"){const f=[...document.querySelectorAll(".sb-sh button")],i=f.indexOf(document.activeElement);if(!f.length)return;if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}},true);
+/* the number in the ring counts up with it (nodeValue: a changed child would hold back slideIn) */
+let sbKey="",sbRaf=0;function sbCount(){const e=$(".sb-ring [data-n]");cancelAnimationFrame(sbRaf);if(!e)return;const n=+e.dataset.n,t0=performance.now(),x=e.firstChild;
+  const f=t=>{if(!e.isConnected)return;const q=Math.min(1,Math.max(0,(t-t0)/900));x.nodeValue=Math.round(n*(1-Math.pow(1-q,3)))+"%";if(q<1)sbRaf=requestAnimationFrame(f)};x.nodeValue="0%";sbRaf=requestAnimationFrame(f)}
 function sbDetails(st,start,end,word,sample){const t=st.tot,P=state.period,logged=t.jamaah+t.ontime+t.late+t.missed||1;
   let h='<div class="card"><h3>Share of prayers</h3><div class="donutrow">'+donut(t)+'<div class="legend">'+
     [...STATUSES.slice().reverse(),{k:"none",n:"Not logged"}].concat(t.exc?[{k:"exc",n:"Excused"}]:[]).map(s=>'<div class="li"><i class="sw s-'+s.k+'"></i><span>'+s.n+'</span><b class="num">'+t[s.k]+'</b><span class="pc num">'+(s.k==="none"||s.k==="exc"?"":Math.round(100*t[s.k]/logged)+"%")+'</span></div>').join("")+'</div></div></div>';
@@ -5132,16 +5175,17 @@ function sbDetails(st,start,end,word,sample){const t=st.tot,P=state.period,logge
   return h+qadaSummaryCard(start,end,word)+trophyShelf()}
 function renderSummary(){
   const sample=!hasReal()&&!Object.keys(effLogs()).length;const logs=sample?getSample():effLogs();const P=state.period,open=!!state.sumMore;
-  const{start,end}=periodRange(P,state.anchor);const st=computeStats(logs,start,end),t=st.tot;const atEnd=end>=today0(),w=sbWhen(end);
+  const{start,end}=periodRange(P,state.anchor);const st=computeStats(logs,start,end),t=st.tot;const atEnd=end>=today0(),w=sbWhen(end);sbKey=P+keyOf(start);
+  const again=rrNav===state.qNav,first=!again||!rrT.sb,draw=!again||!rrT["sb-r"+sbKey];
   let h='<div class="sb-h"><h2>Summary</h2><div class="seg" role="group" aria-label="Show">'+["week","month","year"].map(p=>'<button data-act="period" data-v="'+p+'" class="'+(P===p?"on":"")+'" aria-pressed="'+(P===p)+'">'+p[0].toUpperCase()+p.slice(1)+'</button>').join("")+'</div>'+
     '<div class="daynav"><button class="iconbtn" data-act="shift" data-n="-1" aria-label="Previous '+P+'">‹</button><div class="t"><b>'+esc(P==="week"?w.rel:periodLabel())+'</b><small>'+esc(P==="week"?periodLabel():w.rel)+'</small></div>'+
-    '<button class="iconbtn" data-act="shift" data-n="1" aria-label="Next '+P+'" '+(atEnd?"disabled":"")+'>›</button></div></div><div class="sb">';
+    '<button class="iconbtn" data-act="shift" data-n="1" aria-label="Next '+P+'" '+(atEnd?"disabled":"")+'>›</button></div></div><div class="sb'+(sbStill()?" still":first?" go":"")+'">';
   if(sample)h+='<div class="sample"><b>Sample</b><span>This is example data, so you can see how the page looks. It switches to your own record as soon as you log your first prayer in the <a href="#today">Salah Tracker</a>.</span></div>';
-  h+='<div class="sb-m"><div class="card sb-b">'+sbSay(t,w)+(P==="week"?sbWeek(st.days):P==="month"?sbMonth(st.days):sbYear(st.days))+'</div><div class="sb-side"><div class="sb-chips">'+
-    STATUSES.slice().reverse().map(s=>'<div class="card sb-chip"><i class="s-'+s.k+'"></i><b class="num">'+sbNum(t[s.k])+'</b><span>'+s.n+'</span></div>').join("")+'</div>'+sbLines(st,logs,start,end,w,sample)+'</div></div>';
+  h+='<section class="card sb-top rr-m" data-in="sb-r'+sbKey+'"><div class="sb-hd">'+sbSay(t,w)+'</div>'+sbRing(t)+'<ul class="sb-lg">'+STATUSES.slice().reverse().map(s=>'<li class="sb-chip"><i class="sb-c s-'+s.k+'">'+sbGl(s.k)+'</i><span>'+s.n+'</span><b class="num">'+sbNum(t[s.k])+'</b></li>').join("")+'</ul></section>'+
+    '<div class="sb-m"><section class="card sb-b rr-m" data-in="sb-b'+sbKey+'"><h3 class="sb-t">'+{week:"Every prayer",month:"Every day",year:"Every month"}[P]+'</h3>'+(P==="week"?sbWeek(st.days):P==="month"?sbMonth(st.days):sbYear(st.days))+'</section><div class="sb-side">'+sbCare(st)+sbLines(logs,start,end,w,sample)+'</div></div>';
   h+='<button class="card sb-more" data-act="summore" aria-expanded="'+open+'"><span>More details<small>All the charts, each prayer, medals</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>';
   if(open)h+='<div class="sb-det">'+sbDetails(st,start,end,P,sample)+'</div>';
-  $("#view").innerHTML=h+'</div>'}
+  $("#view").innerHTML=h+'</div>';rrStart();rrT.sb=1;if(draw&&!sbStill())sbCount()}
 
 const PALS=[["classic","Classic"],["emerald","Emerald"],["ocean","Ocean"],["plum","Plum"],["sand","Soft sand"],["contrast","High contrast"]];const PAL_SW={"classic": ["#0e1a2e", "#1b2d4a", "#e3b24a"], "emerald": ["#0b2a22", "#17614a", "#d9a93f"], "ocean": ["#0a2238", "#0f5f7c", "#3cc0d6"], "plum": ["#2a1336", "#5d2c72", "#ee9fbd"], "sand": ["#3b2a1a", "#7a5430", "#e2ab55"], "contrast": ["#000000", "#1a1a1a", "#9a6700"]};
 function applyLook(){const S=state.settings,R=document.documentElement;const pal=PAL_SW[S.palette]?S.palette:"classic";if(pal==="classic")delete R.dataset.palette;else R.dataset.palette=pal;
@@ -5219,6 +5263,7 @@ function renderLayer(){const L=$("#layer");
       '<div class="ar">'+p.ar+'</div><div class="en">'+(sun?"Sunrise · Fajr time has ended":p.jum?"Jumu'ah · Dhuhr time has begun":"Time for "+p.n)+'</div><div class="num" style="color:var(--band-muted)">'+esc(fmtH(prayerTimes(ringing.k)[p.k]))+' · '+esc(state.settings.city)+(p.jum&&jmNote()?'<br>'+esc(jmNote()):"")+'</div>'+
       '<div class="opts">'+(sun?"":stList(ringing.k,ringing.p).slice(1).reverse().map(st=>'<button class="opt s-'+st.k+(s===st.k?" sel":"")+'" data-act="alarmlog" data-s="'+st.k+'">'+st.n+'<small>Log it now</small></button>').join(""))+
       '<button class="opt" style="background:transparent;color:var(--band-ink);border-color:var(--band-muted)" data-act="stop">Stop alarm<small>'+(sun?"Dismiss":"Log later")+'</small></button></div></div>';return}
+  if(state.sbd&&state.tab!=="summary")state.sbd=null;if(state.sbd){L.innerHTML=sbSheet();return}
   if(state.xs){L.innerHTML=excSheet();return}
   if(state.sheet){const{k,p:pk}=state.sheet;const p=pAt(k,pk);const s=(state.logs[k]||{})[pk];const d=parseKey(k);
     L.innerHTML='<div class="scrim" data-act="close"></div><div class="sheet wrap" role="dialog" aria-label="Log '+p.n+'"><div class="grab"></div>'+
