@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Al Ibada Home Display</title>
+<meta name="description" content="A big clock with the prayer times for an old tablet at home.">
+<meta name="theme-color" content="#0e1a2e">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../app/manifest.webmanifest">
+<style>html{background:#0e1a2e;color:#eef2f8;font:18px/1.5 system-ui,sans-serif}body{margin:0;padding:18vh 24px;text-align:center}a{color:#f0c25c}</style>
+<script>
+/* A short address that is easy to type on an old tablet. When the display is set to open by itself on this device, it starts at once. */
+(function(){var on=false;try{on=!!(JSON.parse(localStorage.getItem("alibada.wl"))||{}).boot}catch(e){}location.replace("../app/#display"+(on?"/on":""))})();
+</script>
+</head>
+<body>
+<p><a href="../app/#display">Open Al Ibada Home Display</a></p>
+</body>
+</html>

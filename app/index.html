@@ -3817,6 +3817,126 @@ body.cme-on .dk-gr{pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.fwp *,.fwp *::before,.fwp *::after{animation:none!important;transition:none!important}}
 @media (max-width:359px){.fw,.fw-tn{font-size:9px}.fw-w h2{font-size:22px}.fw-w{padding-inline:16px}.fwp .fw-sq{padding:0 12px}.fw-sq span{display:none}.fw-md b{font-size:14px}.fw-ms{width:38px;height:46px}}
 @media (min-width:700px){.fw{font-size:11.5px}.fw-w{padding-top:22px}.fw-w h2{font-size:32px}.fw-w p{font-size:17px}.fw-bar{padding:16px 20px 18px;align-items:center}.fw-bar>:is(.fw-big,.fw-b2,.fw-rd,.fw-2){width:100%;max-width:470px}.fw-cp{width:38em}.fw-tn{font-size:12px;height:18em}.fw-c.rr-m{border-radius:26px}.fw-ls{grid-template-columns:1fr 1fr}.fw-fs{grid-template-columns:1fr 1fr}.fw-pl{font-size:1.4em}.fw-r .fw-w{height:38em}.fw-rt{height:11em}.rt-y,.rt-k{font-size:1.2em}.tn-m.m2{left:calc(50% - 21em)}.tn-p.p2{left:calc(50% - 18em)}.tn-m.m3{left:calc(50% + 14em)}.tn-p.p3{left:calc(50% + 22.5em)}.gt-p{height:20em}.gt-p>svg{height:20em;width:42.35em;left:calc(50% - 21.18em)}.gt-p::before,.gt-p::after{width:calc(50% - 21em);height:10.6em}.gt-d{width:4.35em;height:13.88em;top:5.41em}.gt-d.d1{left:calc(50% - 4.35em)}.du-b{padding:18px 24px 22px}.fw-o h1{font-size:32px}.fwp .fd-map{height:min(62vh,500px)}.fwp .fd-map.sm{height:min(46vh,400px)}}
+/* ---------- Home Display ----------
+   Everything inside .wl is measured in em; the script sets the font size of the box, so one drawing fits a phone, a tablet and a television.
+   No inset, aspect-ratio, :is() or gap in flex boxes here: old tablets do not know them. */
+.wl{--a:#0a1429;--b:#1c3158;--i:#f6f8fc;--m:#b0bfd8;--g:#f0c25c;--c:rgba(255,255,255,.075);--l:rgba(255,255,255,.15);--ok:#5fe0a0;--wa:#ffae5e;--ur:#ff8385;--cd:var(--ok);--fa:#fbf6ea;--fi:#1b2742;
+  position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:var(--a);background:radial-gradient(120% 100% at 78% 0%,var(--b),var(--a) 68%);color:var(--i);font-family:var(--f-body);line-height:1.2;text-align:left}
+.wl *{box-sizing:border-box}.wl.warn{--cd:var(--wa)}.wl.urgent{--cd:var(--ur)}
+.wl.c-emerald{--a:#05211a;--b:#125541;--m:#a9d0c0;--fi:#0d3a2c}.wl.c-plum{--a:#1b0d29;--b:#4d2465;--m:#cfb8dd;--g:#f6c177;--fi:#371a4a}.wl.c-black{--a:#000;--b:#000;--i:#f3f3f3;--m:#a8a8a8;--c:rgba(255,255,255,.09);--fa:#101010;--fi:#f3f3f3}
+.wl.c-cream{--a:#f0e5cd;--b:#fdf8ec;--i:#2b2013;--m:#665638;--g:#8f560a;--c:rgba(255,255,255,.62);--l:rgba(90,62,16,.2);--ok:#0a6b42;--wa:#9a4a00;--ur:#b3203a;--fa:#fffdf6;--fi:#2b2013}
+.wl .v{position:absolute;left:0;right:0;top:0;bottom:0;padding:2.6em 3.2em;display:flex;flex-direction:column;justify-content:space-between;transition:transform 2s}
+.wl.t .v{padding:3em 2.8em}.wl b{font-weight:600}.wl i{font-style:normal}
+.wl .r{display:flex;align-items:center;justify-content:space-between}.wl .r>*{min-width:0}
+/* time */
+.wl-tm{font-family:var(--f-body);font-weight:600;line-height:.8;white-space:nowrap;display:flex;align-items:baseline;letter-spacing:-.045em}.wl-tm>i{margin:0 .02em;position:relative;top:-.06em;color:var(--g)}
+.wl-tm .sd{display:flex;flex-direction:column;align-items:flex-start;align-self:stretch;justify-content:space-between;margin-left:.34em;font-size:.2em;letter-spacing:0;line-height:.8}.wl-tm .sd b{font-size:.85em;color:var(--m);font-weight:600}.wl-tm .sd em{font-style:normal;color:var(--g);min-width:1.25em}
+.wl.nos .wl-tm .sd{justify-content:flex-end}
+.wl-tm.sm .sd,.wl-tm.md .sd{font-size:.27em}.wl-tm.sm{font-size:8.6em}.wl-tm.md{font-size:12em}.wl-tm.lg{font-size:19em}.wl-tm.xl{font-size:26em;justify-content:center;margin:.02em 0}
+.wl.t .wl-tm.md{font-size:13em}.wl.t .wl-tm.lg{font-size:17em}
+/* date, next prayer */
+.wl-dt{display:flex;flex-direction:column;font-size:2.3em;line-height:1.3;color:var(--m)}.wl-dt b{font:600 1.5em/1.2 var(--f-display);color:var(--i)}.wl-dt .hi{color:var(--g)}
+.wl.t .wl-dt{font-size:2.3em}
+.wl-nx{font-size:3.6em;line-height:1.15;font-family:var(--f-display);font-weight:500;color:var(--m);white-space:nowrap}.wl-nx b{color:var(--i)}.wl-nx em{font-style:normal;font-weight:600;color:var(--cd)}
+/* the six times */
+.wl-ts{display:grid}.wl-t{min-width:0;color:var(--i)}.wl-t b{white-space:nowrap}.wl-t i{font-family:var(--f-display);color:var(--m)}.wl-t span{font-weight:600;white-space:nowrap}.wl-t small{font-size:.52em;font-weight:600;color:var(--m);margin-left:.25em}
+.wl-t.past{color:var(--m)}.wl-ts.g6{grid-template-columns:repeat(6,1fr);grid-gap:1.1em}.wl-ts.g3{grid-template-columns:repeat(3,1fr);grid-gap:1em}
+.g6 .wl-t,.g3 .wl-t{display:flex;flex-direction:column;align-items:center;padding:1em .4em .95em;border-radius:1.6em;background:var(--c);border:.16em solid transparent}.g6 .wl-t b,.g3 .wl-t b{font-size:2.15em;line-height:1.2}.g6 .wl-t i,.g3 .wl-t i{font-size:1.9em;line-height:1.35}.g6 .wl-t span,.g3 .wl-t span{font-size:3.5em;line-height:1.12;letter-spacing:-.02em}
+.g3 .wl-t{display:block;text-align:center;padding:.8em .2em .75em;white-space:nowrap}.g3 .wl-t b{font-size:2em}.g3 .wl-t i{font-size:1.8em;margin-left:.35em}.g3 .wl-t span{display:block;font-size:3.8em}.g6 .wl-t.on,.g3 .wl-t.on{border-color:var(--g);background:rgba(240,194,92,.17)}.wl-t.on b{color:var(--g)}.wl-t.on small{color:var(--i)}
+.rows .wl-t{display:flex;align-items:center;padding:.44em 1em;border-radius:1.1em}.rows .wl-t+.wl-t{margin-top:.12em}.rows .wl-t b{font-size:2.4em;width:4.9em}.rows .wl-t i{font-size:2.1em;flex:1}.rows .wl-t span{font-size:2.7em}.rows .wl-t.on{background:var(--c);box-shadow:inset .4em 0 0 var(--g)}
+/* reminders, dates, duas */
+.wl-if{position:relative;overflow:hidden;border-radius:1.6em;min-height:0;background:var(--c);display:flex;align-items:center;justify-content:center;height:9.2em;flex:none}.wl-if.no{visibility:hidden}
+.wl-if .in{width:100%;padding:.7em 1.8em;text-align:center;opacity:1}.wl-if .in.go{animation:wl-in .7s ease-out}.wl.still .in.go{animation:none}@keyframes wl-in{from{opacity:0;transform:translateY(.8em)}}
+.wl-if .kk{display:block;font-size:1.75em;line-height:1.3;color:var(--g);font-weight:600}.wl-if .kk.w{color:var(--wa)}.wl-if .kk svg{width:1em;height:1em;vertical-align:-.12em;margin-right:.4em}.wl-if p{margin:0}.wl-if .big{font:600 2.9em/1.25 var(--f-display)}.wl-if .tx{font-size:2em;line-height:1.3}
+.wl-if .ar{font-family:var(--f-quran);font-size:3em;line-height:1.8;color:var(--i);padding-bottom:.26em}.wl-if .du .kk{display:inline}.wl-if .du .tx{margin:.1em 0}.wl-if .ar.one{font-size:4em;line-height:1.7;padding-bottom:.22em}.wl-if .tx.one{font-size:2.6em}.wl-if .rf{display:block;font-size:1.6em;line-height:1.35;color:var(--m)}
+.wl.w .v-digital .du,.wl.w .v-flip .du{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;text-align:left}.wl.w .v-digital .du .ar,.wl.w .v-flip .du .ar{flex:0 1 auto;max-width:50%;font-size:3.5em;line-height:1.7;margin-left:.7em;text-align:right}.wl.w .v-digital .du .en,.wl.w .v-flip .du .en{flex:0 1 auto}
+.wl-if ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center}.wl-if li{font-size:2.5em;line-height:1.35;margin:0 .7em;font-weight:600}.wl-if li b{color:var(--g);margin-right:.45em;white-space:nowrap}.wl.w .v-calendar li,.wl.w .v-ring li{width:100%;margin:.2em 0}.wl.w .v-calendar li b,.wl.w .v-ring li b{display:block;margin:0;font-size:.85em}
+.wl.t .wl-if{height:14em;flex:0 1 auto;margin-top:.9em}
+/* classic clock */
+.wl.w .v-classic{flex-direction:row;align-items:stretch;justify-content:center}.wl.w .v-classic .a{width:50em;margin-right:4.2em;display:flex;align-items:center}.wl.w .v-classic .b{width:39.4em;display:flex;flex-direction:column;justify-content:space-between}
+.wl-face{display:block;width:100%;height:auto;max-height:100%}.wl.t .v-classic .a{flex:0 1 44.5em;min-height:0}.wl.x .v-classic .a{flex-basis:50em}.wl.x .wl-tm.two{font-size:29em}.wl.x .wl-fl .fl{font-size:25em}.wl.x .v-board .ro .led{font-size:7em}.wl.x .v-board .ro b,.wl.x .v-board .ro i{font-size:3.1em}.wl.x .v-calendar .r2{max-height:46em}.wl.x .wl-if{height:17em}.wl.t .v-classic .a svg{height:100%;margin:0 auto}.wl.t .v-classic .wl-if{height:13em}
+.v-classic .b .wl-dt{font-size:1.85em;text-align:right;line-height:1.35}.v-classic .b .wl-dt b{font-size:1.3em}.v-classic .b .wl-dt .lo{font-size:.8em;line-height:1.6}.v-classic .b .wl-tm{font-size:8em}.v-classic .b .wl-nx{font-size:3.6em;margin:.25em 0}.v-classic .b .wl-if{flex:1 1 7em;height:auto;margin-top:.6em;max-height:16em}
+.wl-face .bz{fill:var(--g)}.wl-face .bz2{fill:#6b4a12;opacity:.55}.wl-face .fc{fill:var(--fa)}.wl-face .tk{stroke:var(--fi);stroke-width:1.6;opacity:.5}.wl-face .tk.h{stroke-width:5;opacity:1;stroke-linecap:round}.wl-face .nu{font:600 40px var(--f-display);fill:var(--fi);text-anchor:middle}.wl-face .nu.ar{font-size:46px}
+.wl-face .pt{fill:none;stroke:#b98a34;stroke-width:1;opacity:.42}.wl-face .hj{font:600 16px var(--f-body);text-anchor:middle;fill:var(--fi);opacity:.85}
+.wl-face .ac{fill:none;stroke:var(--ab,#1d9d68);stroke-width:7;stroke-linecap:round}.wl.warn .wl-face{--ab:#e8812a}.wl.urgent .wl-face{--ab:#dc3c50}.wl-face .mk{fill:var(--ab,#1d9d68);stroke:var(--fa);stroke-width:2}.wl-face .ms{fill:#fff}
+.wl-face .hh,.wl-face .hm{fill:var(--fi)}.wl-face .hs path{stroke:#d1442f;stroke-width:2.600;stroke-linecap:round}.wl-face .hs circle{fill:#d1442f}.wl-face .cpp{fill:var(--fi)}.wl-face .cq{fill:var(--g)}.wl-face [data-w=h],.wl-face [data-w=m],.wl-face .hs{transform-origin:200px 200px}
+.wl-face .hs{transition:transform .16s cubic-bezier(.3,2.2,.6,.9)}.wl.still .wl-face .hs{transition:none}.wl.nos .wl-face .hs{display:none}
+/* digital: hours over minutes when the screen is tall */
+.wl-tm.two{display:block;position:relative;font-size:24.5em;line-height:.8;text-align:center;letter-spacing:-.05em;margin:.02em 0}.wl-tm.two>span[data-h]{display:block}.wl-tm.two>span+span[data-h]{color:var(--g);margin-top:.1em}
+.wl-tm.two .sd{position:absolute;right:-.1em;top:0;bottom:0;font-size:.16em;margin:0;align-items:flex-end;line-height:1}
+.wl.w .v-digital .r .wl-dt{display:block}.wl.w .v-digital .r .wl-dt b,.wl.w .v-flip .r .wl-dt b{display:inline;margin-right:.3em}.wl.w .v-flip .r .wl-dt{display:block}.wl .r .wl-dt .hi{white-space:nowrap}
+.wl.w .v-digital .r .wl-dt .hi::before,.wl.w .v-flip .r .wl-dt .hi::before{content:"\A";white-space:pre}
+.wl.t .v-digital>.wl-dt,.wl.t .v-flip>.wl-dt,.wl.t .v-ring>.wl-dt{text-align:center;display:block;font-size:2.4em}.wl.t .v-digital>.wl-dt b,.wl.t .v-flip>.wl-dt b,.wl.t .v-ring>.wl-dt b{display:block;font-size:1.7em}.wl.t .v-digital>.wl-dt .hi::before,.wl.t .v-flip>.wl-dt .hi::before,.wl.t .v-ring>.wl-dt .hi::before{content:" · "}.wl.t .v-digital>.wl-nx,.wl.t .v-flip>.wl-nx,.wl.t .v-classic>.wl-nx{text-align:center;font-size:4.2em}
+/* flip clock */
+.wl-fl{display:flex;justify-content:center}.wl-fl .fl{position:relative;width:1.42em;height:.98em;font-size:27em;font-weight:700;letter-spacing:-.04em;perspective:4em;margin:0 .045em}.wl.w .wl-fl .fl{font-size:22.2em;width:1.62em}
+.fl i{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#20293a;color:#f8f5ec}.fl .u,.fl .fu{top:0;border-radius:.09em .09em 0 0;background:linear-gradient(#323d52,#262f42)}.fl .d,.fl .fd{bottom:0;border-radius:0 0 .09em .09em;background:linear-gradient(#1c2434,#262f42)}
+.fl i>b{position:absolute;left:0;right:0;height:200%;display:flex;align-items:center;justify-content:center;font-weight:700;line-height:1}.fl .u>b,.fl .fu>b{top:0}.fl .d>b,.fl .fd>b{bottom:0}.fl em{position:absolute;left:.7em;top:.6em;font:600 .085em/1 var(--f-body);letter-spacing:0;color:#f0c25c}
+.fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:.014em;margin-top:-.007em;background:#0a0e18;z-index:3}.fl .fu{transform-origin:50% 100%;animation:wl-fu .3s ease-in both;z-index:2}.fl .fd{transform-origin:50% 0;animation:wl-fd .36s .3s ease-out both;z-index:2}
+@keyframes wl-fu{to{transform:rotateX(-90deg)}}@keyframes wl-fd{from{transform:rotateX(90deg)}to{transform:none}}.wl.still .fl .fu{display:none}.wl.still .fl .fd{animation:none}
+.wl.c-emerald .fl i{background:linear-gradient(#134334,#0f372a)}.wl.c-plum .fl i{background:linear-gradient(#42255a,#351c49)}.wl.c-black .fl i{background:#1b1b1b}.wl.c-cream .fl i{background:linear-gradient(#3b2f20,#2f2518)}
+.wl.t .wl-fl{flex-direction:column;align-items:center}.wl.t .wl-fl .fl{font-size:22em;width:1.9em;height:.94em;margin:.035em 0}
+/* calendar */
+.wl.w .v-calendar{flex-direction:row;justify-content:center}.wl.w .v-calendar .a{width:29em;margin-right:2.6em;display:flex}.wl.w .v-calendar .b{width:62em;display:flex;flex-direction:column;justify-content:space-between}.v-calendar .r2{flex:1 1 0;min-height:0;margin:2.2em 0;display:flex;justify-content:space-between;align-items:stretch}.v-calendar .r2 .wl-mo{width:34em}.wl.w .v-calendar .r2 .wl-if{width:26.4em;height:auto}.wl.w .v-calendar .g6{grid-gap:.7em}.wl.w .v-calendar .g6 .wl-t{padding:.7em .1em}.wl.w .v-calendar .g6 .wl-t b{font-size:1.9em}.wl.w .v-calendar .g6 .wl-t i{font-size:1.7em}.wl.w .v-calendar .g6 .wl-t span{font-size:2.9em}.wl.w .v-calendar .g6 small{display:none}
+.wl.w .v-calendar .wl-nx{font-size:3em;white-space:normal;text-align:right}.wl.w .v-calendar .wl-nx em{display:block;white-space:nowrap;font-size:1.25em}
+.wl-pg{position:relative;width:100%;display:flex;flex-direction:column;justify-content:space-between;background:#fffdf6;color:#2b2013;border-radius:1.6em;overflow:hidden;box-shadow:0 .5em 0 -.1em #e2d5b8,0 1em 0 -.3em #cbbb97,0 1.6em 2.4em rgba(0,0,0,.35);text-align:center;margin-bottom:1em}
+.wl-pg .hd{position:relative;background:#a92f3c;color:#fff;padding:2em .8em .8em;font:600 2.9em/1.2 var(--f-display)}.wl-pg .hd span{margin-left:.35em;opacity:.92}.wl-pg .hd{font-size:2.9em;padding:.8em .5em .35em}.wl-pg .hd i{position:absolute;top:.22em;left:26%;width:.42em;height:.42em;border-radius:50%;background:#5e141d;box-shadow:inset 0 .08em 0 rgba(0,0,0,.4)}.wl-pg .hd i+i{left:auto;right:26%}
+.wl-pg .no{font-size:18.5em;font-weight:700;line-height:.95;letter-spacing:-.05em}.wl-pg .wd{font:600 3.2em/1.1 var(--f-display);color:#a92f3c}.wl-pg .hj{border-top:.14em dashed #d6c7a4;margin:0 1.4em;padding:.8em 0 1em;display:flex;align-items:center;flex-wrap:wrap;justify-content:center;color:#0b5a41}.wl-pg .hj>b{font-size:4em;line-height:1;margin-right:.25em}.wl-pg .hj span{font-size:2.1em;font-weight:600;text-align:left;line-height:1.15}.wl-pg .hj small{display:block;font-size:.85em;font-weight:500;color:#5b5139}.wl-pg .hj em{font:600 2.1em/1.6 var(--f-display);width:100%}
+.wl-mo{display:grid;grid-template-columns:repeat(7,1fr);grid-gap:.2em .1em;align-content:space-between;text-align:center}.wl-mo i{position:relative;font-size:2.05em;line-height:1.72;font-weight:500;border-radius:.5em}.wl-mo .w{font-size:1.6em;line-height:1.5;color:var(--m);font-weight:600}.wl-mo .past{color:var(--m)}.wl-mo .fr{color:var(--g)}.wl-mo .now{background:var(--g);color:#1d1403;font-weight:700}.wl.c-cream .wl-mo .now{color:#fff}
+.wl-mo .ev::after{content:"★";position:absolute;right:.1em;top:-.35em;font-size:.55em;color:var(--g)}.wl-mo .ev.now::after{color:#1d1403}
+.wl.t .v-calendar .r2{flex:1 1 40em;max-height:40em;margin:1.4em 0}.wl.t .v-calendar .wl-pg{width:23em}.wl.t .v-calendar .r2 .wl-mo{width:26.4em}.wl.t .v-calendar .wl-mo i{font-size:1.95em;line-height:1.85}.wl.t .v-calendar .wl-mo .w{font-size:1.45em}.wl.t .v-calendar .wl-pg .no{font-size:14em}.wl.t .v-calendar .wl-pg .hd{font-size:2.4em}.wl.t .v-calendar .wl-nx{font-size:3.2em;white-space:normal;text-align:right}.wl.t .v-calendar .wl-nx em{display:block;white-space:nowrap}.wl.t .v-calendar .wl-pg .wd{font-size:2.7em}.wl.t .v-calendar .wl-pg .hj{margin:0 .6em}.wl.t .v-calendar .wl-pg .hj span{font-size:1.8em}
+/* mosque sky */
+.wl-sky{position:absolute;left:-1em;right:-1em;top:-1em;bottom:-1em;overflow:hidden;--k1:#0b1838;--k2:#16315c;--k3:#2b4f7e;--town:#071022;--far:#132747;--lit:0;--shine:#fff;background:linear-gradient(180deg,var(--k1),var(--k2) 45%,var(--k3) 80%)}
+.wl-sky>*{position:absolute;display:block}.wl-sky .k-star{left:0;right:0;top:0;bottom:34%;display:none}.wl-sky .k-town{left:0;width:100%;height:25em;bottom:14.6em}.wl.t .wl-sky .k-town{height:22em;bottom:35.6em}.wl-sky .sea{left:0;right:0;bottom:0;height:14.8em;background:var(--sea,#0a1a33)}.wl.t .wl-sky .sea{height:35.8em}
+.wl-sky .orb,.wl-sky .moon,.wl-sky .gl{left:var(--x,70%);top:var(--y,20%);display:none}.wl-sky .orb{width:8em;height:8em;margin:-4em;border-radius:50%;background:radial-gradient(circle at 45% 42%,#fff6cf,#ffd65c 60%,#ffb93a)}.wl-sky .moon{width:8em;height:8em;margin:-4em}.wl-sky .moon svg{display:block;width:100%;height:100%;overflow:visible}
+.wl-sky .gl{width:44em;height:44em;margin:-22em;border-radius:50%;background:radial-gradient(circle,rgba(255,214,110,.5),rgba(255,190,80,.16) 38%,transparent 68%);animation:k-breathe 7s ease-in-out infinite}
+.wl-sky .cl{width:100%;left:0;display:none;animation:k-drift 120s linear infinite}.wl-sky .cl svg{display:block;width:17em;height:6.2em;fill:#fff;opacity:.2}.wl-sky .c1{top:9%;animation-delay:-30s}.wl-sky .c2{top:27%;animation-duration:170s;animation-delay:-95s}.wl-sky .c3{top:4%;animation-duration:210s;animation-delay:-150s}
+.wl-sky[data-sc=fajr]{--k1:#0a1233;--k2:#2b2f66;--k3:#b0607a;--far:#3a2f5c;--town:#120f2b;--lit:.75;--sea:#3f2c50}.wl-sky[data-sc=morning]{--k1:#0c3358;--k2:#175074;--k3:#a9744c;--far:#2f5672;--town:#0d2338;--sea:#1b3a52}.wl-sky[data-sc=dhuhr]{--k1:#0a3a63;--k2:#13527c;--k3:#357a9d;--far:#2a6485;--town:#0c2c45;--sea:#0f3d5c}
+.wl-sky[data-sc=asr]{--k1:#16325a;--k2:#514750;--k3:#b87a35;--far:#6b4c3c;--town:#2a1a18;--sea:#4a3428}.wl-sky[data-sc=maghrib]{--k1:#1c1544;--k2:#6a2a5e;--k3:#d9683a;--far:#6d2f4e;--town:#1c0f26;--lit:.9;--sea:#4e2440}.wl-sky[data-sc=isha]{--k1:#050b1f;--k2:#0c1a3d;--k3:#1d3566;--far:#142650;--town:#040a19;--lit:.95;--sea:#0a1530}
+.wl-sky[data-sc=fajr] .k-star,.wl-sky[data-sc=isha] .k-star,.wl-sky[data-sc=maghrib] .k3,.wl-sky[data-sc=fajr] .moon,.wl-sky[data-sc=isha] .moon,.wl-sky[data-sc=maghrib] .moon,.wl-sky[data-sc=morning] .orb,.wl-sky[data-sc=dhuhr] .orb,.wl-sky[data-sc=asr] .orb,.wl-sky[data-sc=morning] .gl,.wl-sky[data-sc=dhuhr] .gl,.wl-sky[data-sc=asr] .gl,.wl-sky[data-sc=morning] .cl,.wl-sky[data-sc=dhuhr] .cl,.wl-sky[data-sc=asr] .cl{display:block}
+.wl.m-sky{--i:#fff;--m:#dbe4f2;--g:#ffd67a;--c:rgba(5,13,27,.44);--l:rgba(255,255,255,.2);--ok:#7bf0b6;--wa:#ffc07e;--ur:#ffa3a3;color:#fff}.m-sky .tp{position:relative;text-shadow:0 .06em .3em rgba(5,13,27,.55)}.m-sky .wl-ts,.m-sky .bt{position:relative}.wl.w .bt .wl-if{margin:0 0 1.2em auto}.wl.t .bt .wl-if{margin-top:1.1em;height:13em;background:rgba(5,13,27,.5)}.m-sky .wl-nx,.m-sky .wl-dt{text-shadow:0 .06em .3em rgba(5,13,27,.75)}
+.wl.w .v-sky .tp .r{justify-content:flex-start;margin-top:1.6em}.wl.w .v-sky .wl-nx{margin-left:1em}.wl.w .v-sky .wl-if{width:33em;height:13em;background:rgba(5,13,27,.62)}.wl.t .v-sky .tp .r{margin-top:1.6em}.wl.t .v-sky .wl-nx{font-size:3.1em;white-space:normal;text-align:right}.wl.t .v-sky .wl-nx em{display:block;white-space:nowrap}
+.wl.still .wl-sky *{animation:none!important}
+/* the day as a ring */
+.wl-ring{display:block;width:100%;height:100%}.wl.w .v-ring{flex-direction:row;align-items:stretch;justify-content:center}.wl.w .v-ring .a{width:67em;margin-right:1em}.wl.w .v-ring .b{width:25.5em;display:flex;flex-direction:column;justify-content:space-between;text-align:right}.wl.w .v-ring .wl-dt{font-size:2.2em}.wl.w .v-ring .wl-if{height:auto;flex:0 1 27em;min-height:20em}
+.wl.t .v-ring .a{width:100%;flex:0 1 38em;min-height:0}.wl.t .v-ring .wl-tm{justify-content:center}.wl.t .v-ring .wl-if{height:15em}
+.wl-ring .rg{fill:none;stroke:var(--l);stroke-width:34}.wl-ring .rs{fill:none;stroke-width:22}.wl-ring .n{stroke:#3a5aa8}.wl-ring .f{stroke:#9a80e6}.wl-ring .d{stroke:#63bdec}.wl-ring .z{stroke:#ffd25a}.wl-ring .a{stroke:#ff9d4d}.wl-ring .m{stroke:#d9638a}
+.wl-ring .dt{fill:var(--i);stroke:var(--a);stroke-width:4}.wl-ring .dt.on{fill:var(--g)}.wl-ring text{font-family:var(--f-body);fill:var(--i)}.wl-ring .rl text{font-size:25px;font-weight:600}.wl-ring .rl .tt{font-size:31px;font-weight:700}.wl-ring .past text{fill:var(--m)}.wl-ring .rl.on text{fill:var(--g)}
+.wl-ring .tm{font-size:130px;font-weight:600;letter-spacing:-6px;text-anchor:middle}.wl-ring .tm.sm{font-size:72px;letter-spacing:-2px}.wl-ring .cd{fill:var(--cd)}.wl.t .wl-ring .dy{font-size:42px}.wl-ring .dy{font:600 30px var(--f-display);text-anchor:middle;fill:var(--m)}.wl-ring .nx{font:600 32px var(--f-display);text-anchor:middle}.wl-ring .nx .cd{fill:var(--cd)}
+.wl-ring .ha{fill:#ffe08a;opacity:.3}.wl-ring .su{fill:#ffb52e;stroke:#fff;stroke-width:2}.wl-ring .sc{fill:#ffe9a8}.wl-ring .mo{fill:#fff1c4}.wl-ring .mc{fill:#3a5aa8}
+/* mosque board */
+.v-board .fr{position:absolute;left:1.6em;right:1.6em;top:1.6em;bottom:1.6em;border:.5em solid #b98a34;border-radius:1.8em;background:#07100c;background:radial-gradient(90% 90% at 50% 0%,#12251c,#050b08);color:#f4f2e6;padding:1.8em 2.2em;display:flex;justify-content:space-between;box-shadow:inset 0 0 0 .22em #050b08,inset 0 0 0 .36em rgba(240,194,92,.4)}
+.wl.m-board{--i:#f6f3e4;--m:#b3c4b8;--g:#f0c25c;--ok:#5fe0a0;--wa:#ffae5e;--ur:#ff8385;--c:rgba(255,255,255,.07)}.wl.t .v-board .fr{flex-direction:column}.wl.w .v-board .fr{justify-content:center}.wl.w .v-board .a{width:41em;margin-right:4em}.wl.w .v-board .b{width:45em}.v-board .a,.v-board .b{display:flex;flex-direction:column;justify-content:space-between}.wl.t .v-board .b{flex:1 1 auto;margin:1.2em 0}
+.v-board .ti{text-align:center;color:var(--g)}.v-board .ti b{display:block;font:600 4.4em/1.3 var(--f-display)}.v-board .ti span{font-size:1.9em;color:var(--m)}.v-board .lc{display:flex;align-items:flex-end;justify-content:center;color:#ff5246;font-size:11.2em}.v-board .led{display:inline-flex;align-items:center;height:1em}.v-board .led svg{height:1em;width:auto;margin:0 .035em;overflow:visible}.v-board .led .sgm{width:.572em}.v-board .led .cl{width:.286em}.v-board .led path,.v-board .led circle{fill:currentColor}.v-board .led .o{opacity:.1}
+.v-board .ls{display:flex;flex-direction:column;align-items:center;margin-left:.16em}.v-board .ls .led{font-size:.42em}.v-board .ls b{font:700 .18em/1.5 var(--f-body);color:var(--g)}.v-board .ld{text-align:center;font-size:2.2em;line-height:1.4;font-weight:600}.v-board .ld span{color:var(--g)}.v-board .wl-nx{text-align:center;font-size:3.1em}
+.v-board .ro{display:flex;align-items:center;justify-content:space-between;padding:.55em 1.2em;border-radius:1em;background:rgba(255,255,255,.045)}.v-board .ro b{font-size:2.9em;width:4.6em}.v-board .ro i{font:600 2.9em/1.2 var(--f-display);width:4.2em;text-align:right;color:var(--g)}.v-board .ro .led{color:#ffb347;font-size:5.4em}.v-board .ro.past{color:#9fb0a4}.v-board .ro.past .led{color:#b98a4a}.v-board .ro.on{background:rgba(95,224,160,.16);box-shadow:inset 0 0 0 .18em #5fe0a0}.v-board .ro.on .led{color:#5fe0a0}
+.wl.w .v-board .wl-if{height:11em}.wl.t .v-board .lc{font-size:13em;margin:.08em 0}.wl.t .v-board .wl-if{height:13.5em}.wl.t .v-board .ro b,.wl.t .v-board .ro i{font-size:2.7em}
+
+/* the display over the whole screen */
+.wl-lock,.wl-lock body{overflow:hidden!important}.wl-full{position:fixed;left:0;right:0;top:0;bottom:0;z-index:200;background:#000;overflow:hidden;cursor:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.wl-full.ctl{cursor:default}
+.wl-stage{position:absolute;transform-origin:0 0;overflow:hidden}.wl-dk{position:absolute;left:0;right:0;top:0;bottom:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1.5s}.wl-stage.night .wl-dk{opacity:.66}.wl-vid{position:fixed;left:0;bottom:0;z-index:199;width:1px;height:1px;opacity:.01}
+.wl-ct{position:absolute;left:50%;bottom:18px;transform:translate(-50%,24px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:308px;max-width:94%;padding:8px;border-radius:22px;background:rgba(10,16,28,.92);color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.wl-full.ctl .wl-ct{opacity:1;visibility:visible;transform:translate(-50%,0)}.wl-ct button{width:52px;height:48px;margin:0 2px;border:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center}.wl-ct button[hidden]{display:none}.wl-ct svg{width:24px;height:24px}.wl-ct .nm{flex:1 0 100%;text-align:center;font:600 14px/1.3 var(--f-body);padding:7px 6px 1px}
+.wl-pop{position:absolute;left:0;right:0;top:0;bottom:0;display:none;text-align:center;color:#fff}.wl-pop.pmo{display:flex;align-items:center;justify-content:center;background:#0a1429;background:radial-gradient(90% 90% at 50% 40%,#2a4a80,#081022 75%);animation:wl-in2 1s ease-out}@keyframes wl-in2{from{opacity:0}}
+.wl-pop .tx{position:relative}.wl-pop .tx b{display:block;font:600 15em/1.25 var(--f-display);color:#ffd67a}.wl-pop .tx p{font:600 6em/1.2 var(--f-display);margin:0}.wl-pop .tx small{display:block;font-size:2.4em;color:#cbd7ec;margin-top:.4em}.wl-pop .tx span{display:block;font-size:7em;font-weight:600;letter-spacing:-.03em;margin-top:.18em}
+.wl-pop .cir i{position:absolute;left:50%;top:50%;width:70em;height:70em;margin:-35em;border-radius:50%;border:.2em solid #ffd67a;opacity:0;animation:wl-cir 6s ease-out infinite}.wl-pop .cir i+i{animation-delay:2s}.wl-pop .cir i+i+i{animation-delay:4s}@keyframes wl-cir{0%{transform:scale(.3);opacity:.5}100%{transform:scale(1.4);opacity:0}}.wl-pop.still .cir{display:none}.wl-pop.still{animation:none}
+.wl-pop.rp{display:flex;align-items:center;justify-content:center;background:rgba(4,9,18,.72)}.wl-pop.rp .cd{width:46em;max-width:92%;background:#fffdf6;color:#2b2013;border-radius:2.4em;padding:2.8em 3em;box-shadow:0 2em 5em rgba(0,0,0,.5);animation:wl-in .5s ease-out}.wl-pop.rp.still .cd{animation:none}.wl-pop.rp svg{width:6em;height:6em;color:#a86d0d}.wl-pop.rp p{font:600 4.6em/1.25 var(--f-display);margin:.2em 0 .3em;overflow-wrap:break-word;word-wrap:break-word}.wl-pop.rp span{font-size:3em;font-weight:600;color:#665638}
+
+/* the page and the card on the Salah Tracker */
+.wl-mini{display:block;position:relative;overflow:hidden;width:100%;background:#0a1429}.wl-mini>div{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.wl-dev{display:block;position:relative;padding:9px;border-radius:20px;background:#10151f;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 16px 34px rgba(10,18,34,.3)}.wl-dev .wl-mini{border-radius:12px}
+.wl-hero{text-align:center;margin:4px 0 22px}.wl-hero .wl-dev{margin:0 auto;max-width:560px}.wl-hero.t .wl-dev{max-width:270px}.wl-hero .wl-dev::after{content:"";position:absolute;left:50%;bottom:-13px;width:120px;margin-left:-60px;height:13px;background:#1c2433;border-radius:0 0 14px 14px}
+.wl-hs{margin-top:28px}.wl-hs p{margin:0 auto 14px;max-width:440px;font-size:15px}.wl-hs .wl-city{margin:14px auto 0;font-size:14px}.wl-city a{color:inherit;font-weight:600}.wl-go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:16px;font-size:17px}.wl-go svg{width:22px;height:22px;margin-right:10px}
+.wl-h{font-family:var(--f-display);font-size:18px;font-weight:600;margin:0 2px 10px}.wl-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:12px;margin-bottom:20px}.wl-pick button{display:block;padding:6px 6px 9px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:inherit;font:inherit;text-align:center}.wl-pick button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}.wl-pick .wl-mini{border-radius:10px;margin-bottom:8px}.wl-pick button>b{font-weight:600;font-size:14px}
+.wl-cols{display:grid;grid-gap:14px}.wl-cols .card{margin:0}.wl-cols>div>.card+.card{margin-top:14px}.wl-cols .toggle{font-weight:500}.wl-cols .toggle small{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.wl-or{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:8px}.wl-or button,.wl-cl button{border:2px solid var(--line);border-radius:14px;background:transparent;color:inherit;font:600 13px/1.2 var(--f-body);padding:10px 4px;min-height:48px}.wl-or button.on,.wl-cl button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.wl-or svg{display:block;width:30px;height:30px;margin:0 auto 5px}
+.wl-cl{display:grid;grid-template-columns:repeat(5,1fr);grid-gap:6px}.wl-cl button{font-size:12px;padding:8px 1px}.wl-cl i{display:block;width:28px;height:28px;border-radius:50%;border:3px solid;margin:0 auto 5px}
+.wl-rems{list-style:none;margin:0 0 12px;padding:0}.wl-rems li{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.wl-rems li>span{flex:1;min-width:0}.wl-rems b{display:block;font-weight:600;overflow-wrap:break-word;word-wrap:break-word}.wl-rems small{color:var(--muted);font-size:12.5px}.wl-rems .btn{margin-left:6px;min-height:40px}.wl-add{width:100%;min-height:46px}.wl-days{display:grid;grid-template-columns:repeat(7,1fr);grid-gap:5px;margin-bottom:14px}.wl-days button{min-height:44px;border:1.5px solid var(--line);border-radius:11px;background:transparent;color:inherit;font:600 12.5px var(--f-body);padding:0}.wl-days button.on{background:var(--gold);border-color:var(--gold);color:#241700}
+.wl-form .btnrow{margin-top:4px}.wl-how ol{margin:0;padding-left:20px}.wl-how li{margin:0 0 8px}.wl-how b{overflow-wrap:anywhere;word-wrap:break-word}
+.wl-link{display:flex;align-items:center;margin:14px 0;color:inherit;text-decoration:none}.wl-link .tx{flex:1;min-width:0;margin:0 12px 0 14px}.wl-link .tx b{display:block;font:600 17px/1.25 var(--f-display)}.wl-link .tx small{display:block;color:var(--muted);font-size:13px;margin-top:3px}.wl-dev.sm{width:128px;flex:none;padding:5px;border-radius:12px}.wl-dev.sm .wl-mini{border-radius:8px}
+@media (min-width:700px){.wl-hero{display:flex;align-items:center;justify-content:center;text-align:left}.wl-hero .wl-dev{flex:0 1 560px;margin:0}.wl-hero.t .wl-dev{flex-basis:270px}.wl-hs{margin:0 0 0 34px;flex:0 1 300px}.wl-hs p{margin-left:0;font-size:16px}.wl-hs .wl-city{margin-left:0}.wl-pick{grid-template-columns:repeat(4,minmax(0,1fr))}.wl-cols{grid-template-columns:1fr 1fr;align-items:start}}
+:root[data-palette=contrast] .wl-pick button,:root[data-palette=contrast] .wl-or button,:root[data-palette=contrast] .wl-cl button{border-color:var(--ink)}:root[data-palette=contrast] .wl-pick .on,:root[data-palette=contrast] .wl-or .on,:root[data-palette=contrast] .wl-cl .on{box-shadow:0 0 0 3px var(--ink)}
+/* browsers without color-mix (before 2023): solid cards and menu bar instead of glass, so that nothing shines through */
+@supports not (color:color-mix(in srgb,red,blue)){:root[data-glass="1"]:not(#_):not(#__){--surface:var(--surf);--chip:var(--line)}}
 </style>
 
 <div class="app">
@@ -3840,6 +3960,7 @@ body.cme-on .dk-gr{pointer-events:auto}
 <script>
 (function(){
 "use strict";
+if(!Object.fromEntries)Object.fromEntries=a=>{const o={};for(const x of a)o[x[0]]=x[1];return o};
 /* ---------- constants ---------- */
 const PRAYERS=[
   {k:"fajr",n:"Fajr",ar:"الفجر"},{k:"dhuhr",n:"Dhuhr",ar:"الظهر"},{k:"asr",n:"Asr",ar:"العصر"},
@@ -3936,6 +4057,8 @@ function methFix(s){if(s&&s.city==="My location")for(const k of ["lat","lng"])if
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
+/* Keep out of this file: ?. and ?? and (?<= in a pattern. A tablet with an older browser stops at the first one and shows an empty page */
+const orV=(v,d)=>v==null?d:v;
 const keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const parseKey=k=>{const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c)};
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
@@ -3951,10 +4074,12 @@ function julian(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.
 function sunPos(jd){const D=jd-2451545;const g=fixA(357.529+.98560028*D),q=fixA(280.459+.98564736*D);
   const L=fixA(q+1.915*dsin(g)+.02*dsin(2*g)),e=23.439-.00000036*D;
   const RA=deg(Math.atan2(dcos(e)*dsin(L),dcos(L)))/15;return{decl:deg(Math.asin(dsin(e)*dsin(L))),eqt:q/15-fixH(RA)}}
+/* the hour 0 to 23 out of formatToParts. Older browsers do not know hourCycle and give AM or PM */
+const pHour=p=>{const a=p.dayPeriod||p.dayperiod,h=+p.hour%24;return a?h%12+(/p/i.test(a)?12:0):h};
 function tzOffset(tz,date){
   try{const f=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
     const p={};f.formatToParts(date).forEach(x=>p[x.type]=x.value);
-    return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)-date.getTime())/3600000}
+    return (Date.UTC(+p.year,+p.month-1,+p.day,pHour(p),+p.minute)-date.getTime())/3600000}
   catch{return -date.getTimezoneOffset()/60}}
 const timeCache=new Map();
 /* Ramadan by the Umm al-Qura calendar */
@@ -4155,7 +4280,7 @@ async function loadAcctCreated(){if(!FB_ON||!auth||acctBusy)return;acctBusy=true
     if(auth&&u.localId===auth.uid&&c>0){const ch=!acct||acct.uid!==auth.uid||+acct.created!==c;acct={uid:auth.uid,created:c};lsSet(ACCT_LS,acct);if(ch){logRev++;render()}rwSoon()}}
   catch(e){}finally{acctBusy=false}}
 function tzParts(ms){try{const f=new Intl.DateTimeFormat("en-US",{timeZone:state.settings.tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
-    const p={};f.formatToParts(new Date(ms)).forEach(x=>p[x.type]=x.value);return{k:p.year+"-"+p.month+"-"+p.day,h:(+p.hour%24)+(+p.minute)/60}}
+    const p={};f.formatToParts(new Date(ms)).forEach(x=>p[x.type]=x.value);return{k:p.year+"-"+p.month+"-"+p.day,h:pHour(p)+(+p.minute)/60}}
   catch{const d=new Date(ms);return{k:keyOf(d),h:d.getHours()+d.getMinutes()/60}}}
 function trackStart(){const c=acctCreated();return c?tzParts(c).k:""}
 function lastClosedKey(now){const n=tzParts(now||Date.now());const f=prayerTimes(n.k).fajr;return keyOf(addDays(parseKey(n.k),isNaN(f)||n.h>=f?-1:-2))}
@@ -4580,7 +4705,7 @@ async function cmBlob(f,prog){const key=CM_KEY+"file/"+f.id;let c=null;try{c=awa
 /* the address of an uploaded file (or the address itself when it is an ordinary link) */
 async function cmUrl(r){const f=cmFile(r);if(!f)return r;if(!cmUrls.has(f.id))cmUrls.set(f.id,cmBlob(f).then(b=>URL.createObjectURL(b)).catch(e=>{cmUrls.delete(f.id);throw e}));return cmUrls.get(f.id)}
 const cmImg=(b,cls)=>b&&b.src?'<figure class="cm-fig'+(cls?" "+cls:"")+'"><img '+(cmFile(b.src)?'data-cms="'+esc(b.src)+'"':'src="'+esc(/^(https:|data:image\/)/.test(b.src)?b.src:"")+'"')+' alt="'+esc(txt(b.alt)||txt(b.cap))+'" loading="lazy">'+(txt(b.cap)?'<figcaption>'+esc(txt(b.cap))+'</figcaption>':"")+'</figure>':"";
-function cmHydrate(root){(root.querySelectorAll?root.querySelectorAll("img[data-cms]"):[]).forEach(im=>{const r=im.dataset.cms;delete im.dataset.cms;cmUrl(r).then(u=>{im.src=u}).catch(()=>{im.closest("figure")?.classList.add("bad")})})}
+function cmHydrate(root){(root.querySelectorAll?root.querySelectorAll("img[data-cms]"):[]).forEach(im=>{const r=im.dataset.cms;delete im.dataset.cms;cmUrl(r).then(u=>{im.src=u}).catch(()=>{const g=im.closest("figure");if(g)g.classList.add("bad")})})}
 
 /* words on the pages: a text is found by the page it is on and its original words, and replaced when the page is drawn */
 let cmtMap=new Map(),cmtPart=[],cmtOn=false;/* cmtPart = words that stand inside a longer line, next to a name or a number */
@@ -4920,12 +5045,12 @@ const SOUNDS={chime:{n:"Chime",notes:[[587.33,0],[783.99,.45],[987.77,.9],[783.9
 function soundCard(){const S=state.settings;const snd=SOUNDS[S.soundAlarm]?S.soundAlarm:"chime";
   return'<div class="card" id="sound-set"><h2>Sound & notifications</h2>'+
     '<div class="field"><label for="f-snd">Alarm sound</label><div class="sndrow"><select id="f-snd" data-set="soundAlarm">'+Object.entries(SOUNDS).map(([k,v])=>'<option value="'+k+'"'+(k===snd?" selected":"")+'>'+v.n+'</option>').join("")+'</select><button class="btn" type="button" data-act="sndtest">▶ Play</button></div></div>'+
-    '<div class="field"><label for="f-vol">Alarm volume <b class="num" id="vol-v">'+(S.volAlarm??80)+'%</b></label><input type="range" min="10" max="100" step="5" id="f-vol" data-set="volAlarm" value="'+(S.volAlarm??80)+'"></div>'+
+    '<div class="field"><label for="f-vol">Alarm volume <b class="num" id="vol-v">'+(orV(S.volAlarm,80))+'%</b></label><input type="range" min="10" max="100" step="5" id="f-vol" data-set="volAlarm" value="'+(orV(S.volAlarm,80))+'"></div>'+
     '<label class="toggle"><span>Sounds when I log On time or Jamaah</span><input type="checkbox" data-set="soundFx"'+(S.soundFx!==false?" checked":"")+'></label>'+
-    '<div class="field" style="margin-top:10px"><label for="f-fxvol">Celebration volume <b class="num" id="fxvol-v">'+(S.volFx??70)+'%</b></label><input type="range" min="10" max="100" step="5" id="f-fxvol" data-set="volFx" value="'+(S.volFx??70)+'"></div>'+
+    '<div class="field" style="margin-top:10px"><label for="f-fxvol">Celebration volume <b class="num" id="fxvol-v">'+(orV(S.volFx,70))+'%</b></label><input type="range" min="10" max="100" step="5" id="f-fxvol" data-set="volFx" value="'+(orV(S.volFx,70))+'"></div>'+
     '<label class="toggle"><span>Vibrate</span><input type="checkbox" data-set="vibrate"'+(S.vibrate!==false?" checked":"")+'></label>'+
     '<p class="note" style="margin:10px 0 0">'+(NATIVE?"On the phone, alarms ring as notifications with the sound you pick. Their loudness follows your phone\'s notification volume, and the Test alarm button in Alarms lets you hear it.":"These volumes are for alarms and sounds played while the app is open.")+'</p></div>'}
-function playAlarmSound(){if(!audioCtx)return;const S=state.settings;const s=SOUNDS[S.soundAlarm]||SOUNDS.chime;const v=(S.volAlarm??80)/100*(s.type==="square"?.25:s.type==="triangle"?.55:.45);const t0=audioCtx.currentTime;
+function playAlarmSound(){if(!audioCtx)return;const S=state.settings;const s=SOUNDS[S.soundAlarm]||SOUNDS.chime;const v=(orV(S.volAlarm,80))/100*(s.type==="square"?.25:s.type==="triangle"?.55:.45);const t0=audioCtx.currentTime;
   s.notes.forEach(([f,dt])=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=s.type;o.frequency.value=f;
     g.gain.setValueAtTime(0,t0+dt);g.gain.linearRampToValueAtTime(v,t0+dt+.03);g.gain.exponentialRampToValueAtTime(.001,t0+dt+s.dur);o.connect(g).connect(audioCtx.destination);o.start(t0+dt);o.stop(t0+dt+s.dur+.1)})}
 function renderToday(){
@@ -4966,8 +5091,8 @@ function renderToday(){
   h+=awardCard();
   h+=qadaCard();
   h+='<p class="note" style="margin:0">Times for '+esc(S.city)+'. Tap a prayer name to log it.</p>';
-  h+='<div class="salah-more">'+salahMoreHTML()+'</div>';
-  $("#view").innerHTML=h}
+  h+=wlCardLink()+'<div class="salah-more">'+salahMoreHTML()+'</div>';
+  $("#view").innerHTML=h;wlBeat()}
 
 function calDayState(k,tk,L){if(k>tk)return"";const x=L[k];const st=PRAYERS.filter(p=>!excAt(k,p.k)).map(p=>x&&x[p.k]);if(!st.length)return"exc";
   if(st.some(s=>s==="missed"))return"miss";if(st.every(s=>s&&s!=="missed"))return"done";if(st.some(Boolean)||k===tk)return"part";return""}
@@ -5195,7 +5320,7 @@ function lookCard(){const S=state.settings;const pal=PAL_SW[S.palette]?S.palette
     '<div class="field"><label>Mode</label><div class="lseg sm">'+[["","Auto"],["light","Light"],["dark","Dark"]].map(([v,t])=>'<button class="'+(T===v?"on":"")+'" data-act="look-mode" data-v="'+v+'">'+t+'</button>').join("")+'</div></div>'+
     '<label class="toggle"><span>Glass effect'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-glass"'+(S.glass!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
     '<label class="toggle"><span>Moving sky on the Dashboard'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-sky"'+(S.sky!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
-    '<label class="toggle"><span>Moving pictures on the Dashboard cards, in the Islamic Calendar, in the Library, in Dhikr &amp; Dua, on the Fasting page, in the Zakat Calculator, in Learn Islam, on the Find pages and in the steps of the prayer'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-art"'+(S.art!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
+    '<label class="toggle"><span>Moving pictures on the Dashboard cards, in the Islamic Calendar, in the Library, in Dhikr &amp; Dua, on the Fasting page, in the Zakat Calculator, in Learn Islam, on the Find pages, in the steps of the prayer and on the Home Display'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-art"'+(S.art!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
     '<label class="toggle"><span>Decorations for Ramadan and Eid'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-deco"'+(S.deco!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
     '<label class="toggle"><span>Moving background on the Salah Tracker'+(pal==="contrast"?' <small class="muted">(off in High contrast)</small>':'')+'</span><input type="checkbox" data-act="look-trk"'+(S.trk!==false?" checked":"")+(pal==="contrast"?" disabled":"")+'></label>'+
     '<p class="note" style="margin:6px 0 0">Prayer status colours stay the same in every theme. The moving sky changes with each prayer time. High contrast makes text and borders easiest to read.</p></div>'}
@@ -5243,8 +5368,8 @@ function renderPrefs(){const S=state.settings;const isPreset=CITIES.some(c=>c[0]
 
 let tkFrom="";
 function render(){logRev++;setTimeout(maybeCelebrateWeek,600);applyLook();
-  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar","achievements","trophies","medal","league","medaladmin","users","deleteaccount","reports"].includes(T)?"profile":["today","excused","alquran","dhikr","tasbih","notices","calendar","fasting","zakat","charity","relief","reliefadmin","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin","getapp"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
-  document.body.classList.toggle("no-band",T!=="today");document.body.classList.toggle("on-dash",T==="home");document.body.classList.toggle("on-relief",T==="relief"||T==="reliefadmin");document.body.classList.toggle("wide",T==="home"||T==="summary"||T==="learn"&&rrOn()||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["notices","excused","alquran","dhikr","calendar","fasting","zakat","charity","relief",rrOn()?"":"learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin","achievements","trophies","medal","league","medaladmin","users","reports","admin"].includes(T));renderBand();
+  const T=state.tab;const hi=T==="qada"?(state.qFrom==="today"?"home":state.qFrom||"summary"):["settings","account","community","friend","chat","avatar","achievements","trophies","medal","league","medaladmin","users","deleteaccount","reports"].includes(T)?"profile":["today","excused","alquran","dhikr","tasbih","notices","calendar","fasting","zakat","charity","relief","reliefadmin","learn","quran","read","salah","knowledge","lesson","practice","compare","madhhab","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","library","books","book","lread","mylib","libsearch","hadith","tafsir","qtopic","libadmin","getapp","display"].includes(T)?"home":T==="admin"?"profile":T==="coach"?"ai":T;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===hi));
+  document.body.classList.toggle("no-band",T!=="today");document.body.classList.toggle("on-dash",T==="home");document.body.classList.toggle("on-relief",T==="relief"||T==="reliefadmin");document.body.classList.toggle("wide",T==="home"||T==="display"||T==="summary"||T==="learn"&&rrOn()||LIB_WIDE.includes(T));document.body.classList.toggle("mid",["notices","excused","alquran","dhikr","calendar","fasting","zakat","charity","relief",rrOn()?"":"learn","ai","find","qibla","mosques","mosque","hajj","prophets","quiz","arabic","book","hadith","tafsir","qtopic","libadmin","achievements","trophies","medal","league","medaladmin","users","reports","admin"].includes(T));renderBand();
   if(T!=="chat")clearInterval(chatPoll);if(T!=="read"){if(qa.i>=0)qStop();if(qObs){qObs.disconnect();qObs=null}}if(!["lesson","practice","compare","admin","dhikr"].includes(T))slStop();if(T!=="qibla")compStop();if(T!=="lread")rdClose();if(T!=="tafsir"&&T!=="qtopic"&&typeof tfIO!=="undefined"&&tfIO){tfIO.disconnect();tfIO=null}if(T!=="arabic")try{arA.pause()}catch{}
   if(T==="summary")renderSummary();else if(T==="settings")renderPrefs();else if(T==="qada")renderQada(state.qAnim);else if(T==="profile")renderProfile();else if(T==="account")renderAccount();
   else if(T==="community")renderCommunity();else if(T==="friend")renderFriend();else if(T==="chat")renderChat();else if(T==="learn")renderLearnHub();else if(LXR[T])LXR[T]();else if(LBR[T])LBR[T]();else if(T==="home")renderDash();else if(T==="ai")renderAI();else if(T==="alquran")renderAlQuran();else if(T==="dhikr")renderDhikr();else if(T==="tasbih")renderTasbih();else if(T==="calendar")renderCalendar();else if(T==="fasting")renderFasting();else if(T==="zakat")renderZakat();else if(T==="quran")renderQuran();else if(T==="read")renderReader();else if(T==="salah")renderSalah();else if(T==="lesson")renderLesson();else if(T==="practice")renderPractice();else if(T==="compare")renderCompare();else if(T==="madhhab")renderMadhhab();else if(T==="admin")renderAdmin();else if(T==="avatar")renderAvatar();else if(T==="knowledge")renderLearnSoon(T);else{renderToday();if(tkFrom!=="today")tkOpen()}tkFrom=T;state.qAnim=false;updateDots();
@@ -5256,7 +5381,7 @@ let ringing=null;
 function renderLayer(){const L=$("#layer");
   if(state.sf&&!ringing){state.menu=false;L.innerHTML=sfSheet();return}
   if(state.menu&&!ringing){L.innerHTML='<div class="menu-scrim" data-act="menuclose"></div><nav class="menu" aria-label="Menu"><div class="mh">'+(FB_ON&&auth?avatarHTML(myName(),auth.uid,44)+'<div style="min-width:0"><b>'+esc(myName())+'</b><div class="muted" style="font-size:12px;overflow:hidden;text-overflow:ellipsis">'+esc(auth.email)+'</div></div>':'<b>Al Ibada <span style="color:var(--gold)">Namaz</span></b>')+'</div>'+
-    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#achievements"><span class="mi-e">🏅</span>My Achievements</a><a href="#league"><span class="mi-e">🏆</span>Weekly League</a>'+(lnOpen("salah")||lnOpen("hajj")?'<a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>':"")+(gaOn()?'<a href="#getapp"><span class="mi-e">📱</span>Get the app</a>':"")+(rlCanAdmin()?'<a href="#reliefadmin"><span class="mi-e">🤲</span>Relief admin</a>':'')+(slAdmin()?'<a href="#users"><span class="mi-e">👥</span>Users overview</a><a href="#reports"><span class="mi-e">🚩</span>Reports'+(RP.open?' <span class="cp hot">'+RP.open+'</span>':"")+'</a><a href="#admin"><span class="mi-e">🛠️</span>Content admin</a><button class="mi" data-act="cm-edit-on"><span class="mi-e">✏️</span>Edit this page</button>':slStaff()?'<a href="#admin"><span class="mi-e">📝</span>Review lessons</a>':'')+
+    '<a href="#settings"><span class="mi-e">⚙️</span>Settings</a><a href="#settings" data-act="tosound"><span class="mi-e">🔔</span>Sound & notifications</a><a href="#qada"><span class="mi-e">🔁</span>Qada</a><a href="#display"><span class="mi-e">🕰️</span>Home Display</a><a href="#community"><span class="mi-e">🤝</span>Community</a><a href="#achievements"><span class="mi-e">🏅</span>My Achievements</a><a href="#league"><span class="mi-e">🏆</span>Weekly League</a>'+(lnOpen("salah")||lnOpen("hajj")?'<a href="#madhhab"><span class="mi-e">🕌</span>My Madhhab</a>':"")+(gaOn()?'<a href="#getapp"><span class="mi-e">📱</span>Get the app</a>':"")+(rlCanAdmin()?'<a href="#reliefadmin"><span class="mi-e">🤲</span>Relief admin</a>':'')+(slAdmin()?'<a href="#users"><span class="mi-e">👥</span>Users overview</a><a href="#reports"><span class="mi-e">🚩</span>Reports'+(RP.open?' <span class="cp hot">'+RP.open+'</span>':"")+'</a><a href="#admin"><span class="mi-e">🛠️</span>Content admin</a><button class="mi" data-act="cm-edit-on"><span class="mi-e">✏️</span>Edit this page</button>':slStaff()?'<a href="#admin"><span class="mi-e">📝</span>Review lessons</a>':'')+
     (FB_ON?(auth?'<a href="#account"><span class="mi-e">👤</span>Account</a><button class="mi" data-act="au-out"><span class="mi-e">↩︎</span>Log out</button>':'<a href="#account"><span class="mi-e">🔑</span>Log in or create account</a>'):'')+'</nav>';return}
   if(ringing){const p=pAt(ringing.k,ringing.p);const s=(state.logs[ringing.k]||{})[p.k];const sun=p.k==="sunrise";
     L.innerHTML='<div class="alarm" role="alertdialog" aria-label="'+p.n+' alarm"><div class="pulse">'+bellSVG.replace("<svg",'<svg width="40" height="40" style="color:var(--gold)"')+'</div>'+
@@ -5288,7 +5413,7 @@ function chimeOld(){if(!audioCtx)return;const t0=audioCtx.currentTime;[[587.33,0
 /* celebration: sound + particle burst for On time and In Jamaah */
 let fxV=.7;function tone(f,t,dur,vol,type){vol*=fxV;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.value=f;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur+.05)}
-function celebrateSound(kind){if(state.settings.soundFx===false)return;fxV=(state.settings.volFx??70)/100;unlockAudio();if(!audioCtx)return;const t=audioCtx.currentTime+.02;
+function celebrateSound(kind){if(state.settings.soundFx===false)return;fxV=(orV(state.settings.volFx,70))/100;unlockAudio();if(!audioCtx)return;const t=audioCtx.currentTime+.02;
   if(kind==="ontime"){[[659.25,0],[987.77,.11]].forEach(([f,d])=>{tone(f,t+d,.5,.28);tone(f*2,t+d,.25,.05,"triangle")})}
   else{[[523.25,0],[659.25,.1],[783.99,.2],[1046.5,.32]].forEach(([f,d])=>{tone(f,t+d,.9,.22);tone(f*1.5,t+d,.5,.05,"triangle")});
     [1567.98,2093].forEach((f,i)=>tone(f,t+.5+i*.09,.7,.06))}}
@@ -5319,7 +5444,7 @@ function stopRing(){ringing=null;clearInterval(chimeT);renderLayer()}
 function checkAlarms(){const S=state.settings;if(!S.alarmsOn||NATIVE)return;const now=Date.now();
   const fired=lsGet("alibada.fired",{});const k=keyOf(today0());const T=prayerTimes(k);let dirtyF=false;
   for(const p of ALL){if(!S.alarms[p.k]||isExc(k,p.k==="sunrise"?"fajr":p.k))continue;const at=atDate(k,T[p.k]).getTime()-(+S.alarmBefore||0)*60000;const id=k+":"+p.k;
-    if(now>=at&&now-at<15*60000&&!fired[id]){fired[id]=1;dirtyF=true;if(!ringing)startRing(k,p.k)}}
+    if(now>=at&&now-at<15*60000&&!fired[id]){fired[id]=1;dirtyF=true;if(!ringing&&!WL.on)startRing(k,p.k)}}
   if(dirtyF){for(const id in fired)if(id.slice(0,10)<keyOf(addDays(today0(),-2)))delete fired[id];lsSet("alibada.fired",fired)}}
 async function applyWake(){try{if(state.settings.keepAwake&&!wakeLock&&navigator.wakeLock&&document.visibilityState==="visible"){wakeLock=await navigator.wakeLock.request("screen");wakeLock.addEventListener("release",()=>wakeLock=null)}
   else if(!state.settings.keepAwake&&wakeLock){await wakeLock.release();wakeLock=null}}catch{wakeLock=null}}
@@ -6760,7 +6885,7 @@ async function cmUpload(blob,name,ext,prog){const id=rid()+rid(),n=Math.max(1,Ma
   await fsSet("cms_files/"+id,{name:String(name).slice(0,120),mime:CM_MIME[ext]||blob.type||"",size:blob.size,n,by:auth.uid,byName:String(myName()).slice(0,80),at:new Date()},null,true);
   let next=0,done=0;prog&&prog(0);const one=async()=>{while(next<n){const i=next++;const d=await cmB64(blob.slice(i*CM_PART,(i+1)*CM_PART));for(let t=0;;t++)try{await fsx("/cms_files/"+id+"/parts?documentId="+i,{method:"POST",body:{fields:{d:{bytesValue:d}}}});break}catch(e){if(e.code===409)break;if(t>2||e.code===403)throw e;await new Promise(r=>setTimeout(r,900*(t+1)))}done++;prog&&prog(done/n)}};
   await Promise.all([one(),one()]);const ref="cms:"+id+"."+n+"."+ext;cmUrls.set(id,Promise.resolve(URL.createObjectURL(blob)));return ref}
-const cmExt=(f,m)=>{const x=(/\.([a-z0-9]+)$/i.exec(f.name||"")||[])[1]||"",e=x.toLowerCase();if(m[e])return m[e];return Object.entries(m).find(([,v])=>(f.type||"").includes(v))?.[1]||""};
+const cmExt=(f,m)=>{const x=(/\.([a-z0-9]+)$/i.exec(f.name||"")||[])[1]||"",e=x.toLowerCase();if(m[e])return m[e];return(Object.entries(m).find(([,v])=>(f.type||"").includes(v))||[])[1]||""};
 async function cmPickAudio(f,prog){const ext=cmExt(f,{mp3:"mp3",mpeg:"mp3",m4a:"m4a",mp4:"m4a",aac:"m4a",ogg:"ogg",oga:"ogg",opus:"ogg",wav:"wav"});if(!ext)throw new Error("Choose an MP3, M4A, OGG or WAV recording");if(f.size>20e6)throw new Error("The recording is over 20 MB. Save it as MP3 to make it smaller.");return cmUpload(f,f.name,ext,prog)}
 async function cmPickImage(f,prog){if(!/^image\/(jpeg|png|webp)$/.test(f.type))throw new Error("Choose a JPEG, PNG or WebP picture");const url=URL.createObjectURL(f);
   try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("This picture can't be opened"));i.src=url});const s=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));
@@ -6789,7 +6914,7 @@ const cf={
   /* a text that is either plain or {en, ml} */
   tx:(p,label,o)=>{o=o||{};const v=cfGet(p),ob=v&&typeof v==="object",en=ob?v.en||"":v||"",ml=ob?v.ml||"":"",mk=(lang,val,lb,q)=>cfWrap(p+"."+lang,lb,(o.area?'<textarea rows="'+(o.rows||3)+'"':'<input')+' id="'+cfId(p+"."+lang)+'" data-cf="'+p+'" data-ct="tx" data-lang="'+lang+'" dir="auto"'+(lang==="ml"?' lang="ml"':"")+(o.area?'>'+esc(val)+'</textarea>':' autocomplete="off" value="'+esc(val)+'">'),q);
     return mk("en",en,label,o)+(cfMl()||ml?mk("ml",ml,cmtNorm(label)+" in Malayalam",{hint:"Only from a translation that has been checked."}):"")},
-  sel:(p,label,opts,o)=>{const v=String(cfGet(p)??"");return cfWrap(p,label,'<select id="'+cfId(p)+'" data-cf="'+p+'"'+(o&&o.num?' data-ct="num"':"")+(o&&o.re?' data-re="1"':"")+'>'+opts.map(([k,t])=>'<option value="'+esc(k)+'"'+(String(k)===v?" selected":"")+'>'+esc(t)+'</option>').join("")+'</select>',o)},
+  sel:(p,label,opts,o)=>{const v=String(orV(cfGet(p),""));return cfWrap(p,label,'<select id="'+cfId(p)+'" data-cf="'+p+'"'+(o&&o.num?' data-ct="num"':"")+(o&&o.re?' data-re="1"':"")+'>'+opts.map(([k,t])=>'<option value="'+esc(k)+'"'+(String(k)===v?" selected":"")+'>'+esc(t)+'</option>').join("")+'</select>',o)},
   tog:(p,label,o)=>'<label class="toggle cf-tog"><span>'+label+(o&&o.hint?'<small>'+o.hint+'</small>':"")+'</span><input type="checkbox" data-cf="'+p+'" data-ct="'+(o&&o.inv?"off":"on")+'"'+((o&&o.inv?!cfGet(p):cfGet(p))?" checked":"")+(o&&o.re?' data-re="1"':"")+'></label>',
   chips:(p,label,opts,o)=>{const v=cfGet(p)||[];return cfWrap(p,label,'<div class="cf-chips">'+opts.map(([k,t])=>'<button type="button" class="chip'+(v.includes(k)?" on":"")+'" data-act="cf-chip" data-p="'+p+'" data-v="'+esc(k)+'" aria-pressed="'+v.includes(k)+'">'+esc(t)+'</button>').join("")+'</div>',o)},
   /* one hadith reference: collection and number. arr = kept as ["muslim","591"] */
@@ -7637,7 +7762,7 @@ const AD_STEPS=["Read","Some words","First words","By heart"];
 async function adLoad(){if(adBusy||Date.now()-AD.at<5*60e3)return;adBusy=true;let ch=false;
   try{const r=await fetch(AD_URL);if(!r.ok)throw new Error("HTTP "+r.status);const p=await r.json();if(!p||!p.items)throw new Error("empty");ch=JSON.stringify(p)!==JSON.stringify(adRaw);adRaw=p;AD={at:Date.now(),p};if(ch)lsSet(AD_LS,AD);adMerge()}
   catch{ch=!AD.p;AD.at=Date.now()-4.5*60e3}
-  adBusy=false;if(ch){adIx=null;if(state.tab==="dhikr"&&document.activeElement?.id!=="f-adq")slRerender()}}
+  adBusy=false;if(ch){adIx=null;if(state.tab==="dhikr"&&(document.activeElement||{}).id!=="f-adq")slRerender()}}
 function adS(){const s=state.settings;let A=s.adh;if(!A||typeof A!=="object")A=s.adh={};for(const k of["fav","mem"])if(!A[k]||typeof A[k]!=="object")A[k]={};
   const d=keyOf(today0());if(!A.c||A.c.d!==d)A.c={d,s:{}};if(!A.c.s)A.c.s={};return A}
 const adIt=id=>AD.p&&AD.p.items[id]||null;
@@ -7751,7 +7876,7 @@ function renderAdPractice(id){const o=adIt(id);if(!o){saRoot(topbar("#dhikr/lear
   if(o.q){const ay=o.q.map(adQuran);if(!ay.every(Boolean)){Promise.all(o.q.map(q=>saAyat(...q))).then(()=>{if(state.arg==="m."+id)slRerender()}).catch(()=>{const e=$(".sl-load");if(e)e.textContent="Couldn't load the Quran text. Check your internet connection."});
       saRoot(topbar("#dhikr/learn","Learn by heart")+'<div class="card"><p class="sl-load muted" style="margin:0">Loading from the Quran library…</p></div>',"ad");return}
     const all=ay.flat();ph=all.map(x=>x.ar);en=all.map(x=>x.en).join(" ");ml=all.map(x=>x.ml).join(" ");tl=all.map(x=>x.tl).join(" ")}
-  else ph=o.ar.split(/(?<=[،.؛])\s+/);
+  else ph=o.ar.replace(/([،.؛])\s+/g,"$1\n").split("\n");
   let i=0;const words=ph.map(p=>p.split(/\s+/).filter(Boolean).map((w,j)=>{const x=i++,letters=/[\u0621-\u064a]/.test(w),hid=letters&&!S.s[x]&&(S.l===3||S.l===2&&j>0||S.l===1&&x%2===1);
     return hid?'<button class="ad-w" data-act="x-ad-w" data-v="'+x+'" aria-label="Covered word, tap to show"><span aria-hidden="true">'+esc(w)+'</span></button>':S.l&&S.s[x]?'<span class="ad-w on'+(S.n===x?" new":"")+'">'+esc(w)+'</span>':esc(w)}).join(" ")).join(" ");
   const play=o.au?audCtl("u"+o.au,'data-src="'+esc(o.au)+'"'):o.a?audCtl("h"+o.a,'data-src="'+AD_AUD+o.a+'.mp3"'):o.q&&o.q.length===1?audCtl("q"+o.q[0].join(":"),'data-q="'+o.q[0].join(":")+'"'):"";
@@ -9698,7 +9823,7 @@ function azBurst(host,x,y,n){if(!host||rrStill())return;const f=document.createE
   f.innerHTML=Array.from({length:n},(_,i)=>{const a=-Math.PI*(-.05+1.1*i/(n-1)),d=6+i*7%8;return'<i style="left:'+x+'px;top:'+y+'px;--tx:'+(Math.cos(a)*d*1.7).toFixed(1)+'em;--ty:'+(Math.sin(a)*d*1.4).toFixed(1)+'em;--r:'+(i*53%280-140)+'deg;--s:'+(1+i%3*.45)+'em;--d:'+(i%5*35)+'ms;color:'+c[i%6]+'">'+(i%2?'<svg viewBox="-10 -10 20 20"><path d="M0-10C6-5 6 4 0 10C-6 4-6-5 0-10z" fill="currentColor"/></svg>':HC_ST4)+'</i>'}).join("");host.appendChild(f);setTimeout(()=>f.remove(),1700)}
 function tzFlower(){const f=tzFlowers();document.querySelectorAll("#tz .tz-f").forEach((x,i)=>{const on=i<f;if(on!==x.classList.contains("on")){x.classList.toggle("on",on);x.classList.toggle("nw",on)}})}
 /* a short knock of wood when a bead moves, only when it is switched on */
-function tzKnock(end){if(!tbS().snd)return;try{unlockAudio();if(!audioCtx)return;fxV=(state.settings.volFx??70)/100;const t=audioCtx.currentTime+.005;if(end){tone(783.99,t,.7,.16);tone(1174.66,t+.12,.9,.14)}else{tone(1250+Math.random()*120,t,.05,.2,"triangle");tone(520,t,.07,.16)}}catch{}}
+function tzKnock(end){if(!tbS().snd)return;try{unlockAudio();if(!audioCtx)return;fxV=(orV(state.settings.volFx,70))/100;const t=audioCtx.currentTime+.005;if(end){tone(783.99,t,.7,.16);tone(1174.66,t+.12,.9,.14)}else{tone(1250+Math.random()*120,t,.05,.2,"triangle");tone(520,t,.07,.16)}}catch{}}
 
 /* the page stays as it is while counting; only the numbers, the beads and the flowers change */
 let tzT=0,tzAt=0;
@@ -13803,7 +13928,273 @@ window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("
   else if(a==="cme-done"){cmeStop();toast("Done")}else if(a==="cme-x")cmeClose();else if(a==="cme-go")cmeGo(b);else if(a==="cme-w")cmeWord({p:b.dataset.p,o:b.dataset.o,part:true});else if(a==="cme-save")cmeSave(b);else if(a==="cme-back")cmeSave(b,true)});
 window.addEventListener("keydown",e=>{if(e.key==="Escape"&&$(".cme-sheet"))cmeClose()});
 
-cmApply();if(NATIVE)nativeShims();route();cmBoot();checkAlarms();applyWake();if(NATIVE)nativeInit();initDb().then(()=>{if(!coll)ensureAwardStart();rwBoot=true;rwSoon(600)});
+/* ---------- Home Display ----------
+   Turns a tablet, an old phone or a screen on the wall into a clock with the prayer times (Salah Tracker > Home Display).
+   #display = choose and try, #display/on = the clock over the whole screen.
+   What the clock looks like belongs to the device (localStorage alibada.wl), so the tablet in the kitchen can differ from the
+   phone. Family reminders are in the private settings (settings.wl.rem), so a reminder written on the phone shows on the tablet.
+   The screen stands in the home where guests see it: nothing from the prayer record, Qada, names or excused days is shown here.
+   Written for old tablets: no newer CSS or script than Safari 12 and Chrome 66 can read. */
+const WL_M=[["classic","Classic clock"],["digital","Digital"],["flip","Flip clock"],["calendar","Calendar"],["sky","Mosque sky"],["ring","Day ring"],["board","Mosque board"]];
+const WL_C=[["midnight","Midnight","#0d1a33","#f0c25c"],["emerald","Emerald","#0a3a2c","#f0c25c"],["plum","Plum","#38194a","#f6c177"],["black","Black","#000000","#f0c25c"],["cream","Cream","#f6eedd","#9a5f0c"]];
+const WL_LS="alibada.wl",WL_DAY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const wlD={m:"digital",o:"auto",c:"midnight",sec:1,info:1,snd:1,night:1,boot:0,ar:0};
+let WLS=Object.assign({},wlD,lsGet(WL_LS,{}));if(!WL_M.some(x=>x[0]===WLS.m))WLS.m=wlD.m;if(!WL_C.some(x=>x[0]===WLS.c))WLS.c=wlD.c;
+const WL={on:false,el:null,x:null,xk:"",ix:0,tm:0,ct:0,off:null,wake:null,noWake:!navigator.wakeLock,done:{},pm:null,rp:null,lit:0,rung:0,sound:0,auto:false,form:null,del:""};
+const wlSet=o=>{Object.assign(WLS,o);lsSet(WL_LS,WLS);WL.xk=""};
+const wlStill=()=>!artMoves()||RM();
+const wlFont="Reem Kufi,Instrument Sans,system-ui,sans-serif";
+
+/* ----- family reminders ----- */
+function wlRem(){const s=state.settings.wl;return s&&Array.isArray(s.rem)?s.rem.filter(r=>r&&r.t):[]}
+const wlRemOn=(r,d)=>r.x?r.x===keyOf(d):!r.r||!r.r.length||r.r.indexOf(d.getDay())>=0;
+/* the minute of the day: a time that was typed, or some minutes before or after a prayer. null = the whole day */
+function wlRemAt(r,d){if(r.w==="at"&&/^\d\d:\d\d$/.test(r.h||""))return atDate(keyOf(d),clockH(r.h)).getTime();
+  if(r.w==="pr"&&pinfo(r.p)){const h=prayerTimes(keyOf(d))[r.p];return isNaN(h)?null:atDate(keyOf(d),h).getTime()+(+r.f||0)*6e4}return null}
+const wlRemWhen=(r,d)=>{const a=wlRemAt(r,d||today0());return a==null?"":wlClock(new Date(a)).txt};
+const wlOffN=f=>f?Math.abs(f)+" min "+(f<0?"before":"after"):"at";
+const wlRemSay=r=>(r.w==="at"?wlRemWhen(r):r.w==="pr"?wlOffN(+r.f||0).replace(/^at$/,"At")+" "+pinfo(r.p).n:"All day")+" · "+(r.x?parseKey(r.x).toLocaleDateString(undefined,{day:"numeric",month:"long"}):!r.r||!r.r.length?"every day":r.r.slice().sort((a,b)=>(a+6)%7-(b+6)%7).map(i=>WL_DAY[i]).join(", "));
+/* today's reminders in the order of the day; one with a time leaves the list half an hour after it */
+function wlToday(now){const d=today0();return wlRem().filter(r=>wlRemOn(r,d)).map(r=>({r,at:wlRemAt(r,d)})).filter(x=>x.at==null||now-x.at<18e5).sort((a,b)=>(a.at||0)-(b.at||0))}
+
+/* ----- what the display says now ----- */
+function wlClock(d){const h=d.getHours(),m=pad(d.getMinutes()),H=state.settings.h24?pad(h):String(h%12||12),ap=state.settings.h24?"":h<12?"AM":"PM";return{hh:H,mm:m,ss:pad(d.getSeconds()),ap,txt:H+":"+m+(ap?" "+ap:"")}}
+function wlH(h){if(h==null||isNaN(h))return{t:"--:--",a:""};const s=fmtH(h).split(" ");return{t:s[0],a:s[1]||""}}
+/* minutes left, counted the way the clock shows them */
+const wlLeft=np=>Math.max(1,Math.ceil((np.at-Date.now())/6e4-.0001));
+const wlDur=m=>{const h=Math.floor(m/60);return h?h+"h "+pad(m%60)+"m":m+" min"};
+function wlData(){const S=state.settings,now=Date.now(),mk=Math.floor(now/6e4)+"|"+S.city+S.method+S.h24+logRev;if(WL.x&&WL.xk===mk)return WL.x;WL.xk=mk;
+  const t=today0(),k=keyOf(t),T=prayerTimes(k),np=nextPrayer(),tom=!!np&&np.k!==k,T2=tom?prayerTimes(np.k):T;
+  const L=ALL.map(p0=>{const p=pAt(k,p0.k),nx=tom&&(p0.k==="fajr"||p0.k==="sunrise"),h=(nx?T2:T)[p0.k],c=wlH(h);
+    return{k:p0.k,n:p.n,ar:p.ar,h,t:c.t,a:c.a,on:!!np&&np.p.k===p0.k,past:!nx&&now>=atDate(k,h).getTime()}});
+  const h=hParts(t),is=atDate(k,T.isha).getTime(),fj=atDate(k,T.fajr).getTime();
+  return WL.x={k,t,T,np,tom,L,h,scene:dhScene(),cls:np?cdClass(np.at-now):"ok",left:np?wlLeft(np):0,
+    wd:t.toLocaleDateString(undefined,{weekday:"long"}),dt:t.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}),ds:t.toLocaleDateString(undefined,{day:"numeric",month:"long"}),hi:hStr(t),hia:hStr(t,true),
+    dark:now<fj||now>=is+36e5}}
+
+/* ----- Islamic information: only words that are already in the app with their source ----- */
+const WL_DUA={fajr:["m-bika","m-yadurr","m-khalqihi","m-subhan"],morning:["m-yadurr","g-hudaa","h-out1","z-two"],dhuhr:["g-qalb","z-two","f-after2","g-saddid","z-hawla","g-five"],asr:["e-bika","z-four","m-yadurr","s-dhikrika","g-qalb2"],
+  maghrib:["e-bika","m-yadurr","e-tammat","f-bism","f-forgot","f-after2"],isha:["b-amut","b-kafana","b-qini","o-majlis","m-istighfar"]};
+const wlRef=o=>o.r&&o.r[0]?(HB[o.r[0][0]]||o.r[0][0])+" "+o.r[0][1]+(o.g&&o.g[0]?" · "+o.g[0].replace(/^[^:]*: /,"")+"":""):o.bk||"";
+const wlCard=(kk,t,s,o)=>Object.assign({kk,t,s:s||""},o||{});
+function wlFacts(x){const L=[],t=x.t,T=x.T,h=x.h,tm=addDays(t,1),ht=hParts(tm),ev=evOn(h),fk=fastKinds(t),ft=fastKinds(tm),fri=t.getDay()===5;
+  const q=g=>{const z=hcQuote(g);return z&&z.q.length<=250?z:null},add=(kk,t,s,z)=>{L.push(wlCard(kk,t,s));if(z)L.push(wlCard("Hadith",z.q,z.r,{lg:1}))};
+  if(ev.length)add("Today",ev.map(e=>e[2]).join(" · "),x.hi,q(t));
+  if(h.m===9)L.push(wlCard("Ramadan, day "+h.d,"Fast from "+fmtH(T.fajr)+" to "+fmtH(T.maghrib),"Fajr to Maghrib"));
+  else if(!ev.length&&fk.length)add("Today",FNAME[fk[0]],"Sunnah fast · Maghrib is at "+fmtH(T.maghrib),q(t));
+  if(fri)add("Friday",jmNote()||"Jumu'ah today, Dhuhr begins at "+fmtH(T.dhuhr),jmNote()?"Dhuhr begins at "+fmtH(T.dhuhr):"",HC_Q.jumuah&&HC_Q.jumuah.q.length<=250?HC_Q.jumuah:null);
+  const et=evOn(ht);if(et.length)add("Tomorrow",et.map(e=>e[2]).join(" · "),hStr(tm));else if(ft.length&&h.m!==9)add("Tomorrow",FNAME[ft[0]],"Sunnah fast · Fajr is at "+fmtH(prayerTimes(keyOf(tm)).fajr),fk.length?null:FREF[ft[0]]&&FREF[ft[0]].q.length<=250?FREF[ft[0]]:null);
+  const u=upcomingEvents(3).filter(e=>Math.round((e.g-t)/864e5)>1)[0];
+  if(u){const n=Math.round((u.g-t)/864e5);L.push(wlCard("Coming",u.e[2],calIn(n).replace(/^i/,"I")+" · "+u.g.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})+(hConfirmed(u.y,u.e[0])?"":" (predicted)")))}
+  return L}
+function wlCards(x){const L=[],w=[],now=Date.now(),fam=wlToday(now);if(fam.length)L.push({kk:"At home today",fam:fam.slice(0,4),more:fam.length-4});
+  if(WL.off!=null&&Math.abs(WL.off)>9e4){const m=Math.round(Math.abs(WL.off)/6e4);w.push(wlCard("Check the clock","This device is "+wlDur(m)+(WL.off>0?" slow":" fast"),"Switch on automatic date and time in its settings",{warn:1}))}
+  if(wlZone())w.push(wlCard("Check the time zone","The prayer times are for "+state.settings.city,"This device is set to another time zone",{warn:1}));
+  const F=WLS.info?wlFacts(x):[],D=WLS.info?WL_DUA[x.scene].map(adIt).filter(o=>o&&o.ar&&o.en).map(o=>({kk:o.t,ar:o.ar,t:o.en,s:wlRef(o)})):[];
+  /* family, a dua, a fact, a dua, a fact... the family card comes back every fourth time */
+  const M=[];const sp=evOn(x.h).length||x.h.m===9||x.t.getDay()===5;/* on Eid, in Ramadan and on Friday the day itself comes first */for(let i=0;i<Math.max(F.length,D.length);i++)(sp?[F[i],D[i]]:[D[i],F[i]]).forEach(c=>{if(c)M.push(c)});const out=w.concat(L);M.forEach((c,i)=>{if(L[0]&&i&&i%3===0)out.push(L[0]);out.push(c)});return out}
+/* the times are for the place in Settings: a tablet with another time zone would show a wrong hour */
+const wlZone=()=>Math.abs(tzOffset(state.settings.tz,new Date())+new Date().getTimezoneOffset()/60)>.02;
+const wlCardHTML=c=>c.fam?'<small class="kk">'+WL_I.home+esc(c.kk)+'</small><ul>'+c.fam.map(f=>'<li>'+(f.at==null?'':'<b class="num">'+esc(wlClock(new Date(f.at)).txt)+'</b>')+'<span>'+esc(f.r.t)+'</span></li>').join("")+(c.more>0?'<li><span>and '+c.more+' more</span></li>':"")+'</ul>'
+  :c.ar||c.lg?'<div class="'+(c.ar?"du":"")+'">'+(c.ar?'<p class="ar" lang="ar" dir="rtl">'+esc(c.ar)+'</p>':"")+'<div class="en"><small class="kk">'+esc(c.kk)+'</small><p class="tx">'+esc(c.t)+'</p><small class="rf">'+esc(c.s)+'</small></div></div>'
+  :'<small class="kk'+(c.warn?" w":"")+'">'+esc(c.kk)+'</small><p class="big">'+esc(c.t)+'</p>'+(c.s?'<small class="rf">'+esc(c.s)+'</small>':"");
+
+/* ----- parts ----- */
+const WL_S='viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const WL_I={home:'<svg '+WL_S+'><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>',tab:'<svg '+WL_S+'><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6M12 17v4"/></svg>',
+  prev:'<svg '+WL_S+'><path d="M15 5l-7 7 7 7"/></svg>',next:'<svg '+WL_S+'><path d="M9 5l7 7-7 7"/></svg>',turn:'<svg '+WL_S+'><rect x="8" y="8" width="13" height="9" rx="1.500"/><path d="M3 13V6a2 2 0 0 1 2-2h7M9.500 1.500L12 4 9.500 6.500"/></svg>',
+  full:'<svg '+WL_S+'><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',x:'<svg '+WL_S+'><path d="M6 6l12 12M18 6L6 18"/></svg>',bell:bellSVG,auto:'<svg '+WL_S+'><path d="M20 11a8 8 0 0 0-14-4.500L3.500 9M4 13a8 8 0 0 0 14 4.500l2.500-2.500M3.500 4.500V9H8M20.500 19.500V15H16"/></svg>',
+  tall:'<svg '+WL_S+'><rect x="6.500" y="3" width="11" height="18" rx="2"/><path d="M10 8h4M10 11.500h4"/></svg>',wide:'<svg '+WL_S+'><rect x="3" y="6.500" width="18" height="11" rx="2"/><path d="M7 11h6M7 14h3"/></svg>'};
+const wlTm=c=>'<div class="wl-tm num '+(c||"")+'"><span data-h="hh"></span><i>:</i><span data-h="mm"></span><span class="sd"><b data-h="ap"></b><em data-h="ss"></em></span></div>';
+const wlNx=x=>x.np?'<div class="wl-nx"><b>'+esc(x.np.p.n)+'</b> <span>in</span> <em class="num" data-h="cd"></em></div>':"";
+/* s: 1 = short, without the year; 0 = without the Islamic year where the name of the month is long */
+const wlDt=(x,s)=>'<div class="wl-dt"><b>'+esc(x.wd)+'</b><span>'+esc(s?x.ds:x.dt)+'</span><span class="hi'+(s&&HM[x.h.m-1].length>10?" lo":"")+'">'+esc(s||s===0&&x.hi.length>25?x.h.d+" "+HM[x.h.m-1]:x.hi)+'</span></div>';
+const wlTs=(x,c)=>'<div class="wl-ts '+c+'">'+x.L.map(p=>'<div class="wl-t'+(p.on?" on":p.past?" past":"")+(p.k==="sunrise"?" sun":"")+'"><b>'+esc(p.n)+'</b><i lang="ar" dir="rtl">'+esc(p.ar)+'</i><span class="num">'+esc(p.t)+(p.a?'<small>'+p.a+'</small>':"")+'</span></div>').join("")+'</div>';
+const WL_IF='<div class="wl-if"><div class="in"></div></div>';
+
+/* classic clock: the hour hand reaches the gold mark when the next prayer begins */
+const wlArc=(r,a,b)=>{const p=z=>(200+r*Math.sin(z*Math.PI/180)).toFixed(1)+" "+(200-r*Math.cos(z*Math.PI/180)).toFixed(1);return"M"+p(a)+"A"+r+" "+r+" 0 "+(b-a>180?1:0)+" 1 "+p(b)};
+const wlStar=(cx,cy,r,q)=>{let d="";for(let i=0;i<16;i++){const a=i*Math.PI/8,z=i%2?r*(q||.765):r;d+=(i?"L":"M")+(cx+z*Math.sin(a)).toFixed(1)+" "+(cy-z*Math.cos(a)).toFixed(1)}return d+"z"};
+function wlFace(x){let g="";for(let i=0;i<60;i++)g+='<path d="M200 '+(i%5?31:29)+'V'+(i%5?37:44)+'" transform="rotate('+i*6+' 200 200)" class="'+(i%5?"tk":"tk h")+'"/>';
+  for(let i=1;i<=12;i++){const a=i*Math.PI/6;g+='<text x="'+(200+130*Math.sin(a)).toFixed(1)+'" y="'+(200-130*Math.cos(a)+14).toFixed(1)+'" class="nu'+(WLS.ar?" ar":"")+'">'+(WLS.ar?arNum(i):i)+'</text>'}
+  let pt="";for(let i=0;i<8;i++)pt+='<path d="M200 128L216 161 200 178 184 161z" transform="rotate('+i*45+' 200 200)"/>';
+  return'<svg class="wl-face" viewBox="0 0 400 400" role="img" aria-label="Clock"><circle cx="200" cy="200" r="198" class="bz"/><circle cx="200" cy="200" r="190" class="bz2"/><circle cx="200" cy="200" r="184" class="fc"/><g class="pt"><path d="'+wlStar(200,200,86)+'"/><path d="'+wlStar(200,200,72)+'"/>'+pt+'</g>'+g+
+    '<path class="ac" data-w="arc" d=""/><g data-w="mark"><circle cx="200" cy="22" r="9" class="mk"/><path d="'+wlStar(200,22,6)+'" class="ms"/></g><text x="200" y="276" class="hj">'+esc(x.h.d+" "+HM[x.h.m-1])+'</text>'+
+    '<g class="sh"><path data-w="h" class="hh" d="M200 214C194 214 193 206 194 198L196.500 112 200 98 203.500 112 206 198C207 206 206 214 200 214z"/><path data-w="m" class="hm" d="M200 218C195 218 194.500 208 195.500 198L198 62 200 48 202 62 204.500 198C205.500 208 205 218 200 218z"/></g><g data-w="s" class="hs"><path d="M200 236V44"/><circle cx="200" cy="228" r="7"/></g><circle cx="200" cy="200" r="9" class="cpp"/><circle cx="200" cy="200" r="3.500" class="cq"/></svg>'}
+function wlHands(el,d){const s=d.getSeconds(),m=d.getMinutes()+s/60,h=d.getHours()%12+m/60,N=el._w,x=WL.x;if(!N)return;const day=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)*1440;/* turns are counted on, so that no hand runs backwards at 12 */
+  if(N.s)N.s.style.transform="rotate("+((day*60)%216e3+d.getHours()*3600+d.getMinutes()*60+s)*6+"deg)";N.m.style.transform="rotate("+m*6+"deg)";N.h.style.transform="rotate("+h*30+"deg)";
+  if(x.np&&el._am!==x.left){el._am=x.left;const z=x.left/2,a=h*30;N.mark.setAttribute("transform","rotate("+(a+z).toFixed(1)+" 200 200)");N.arc.setAttribute("d",z<359?wlArc(178,a,a+z):"")}}
+
+/* the day as a ring: midnight at the bottom, noon at the top, sunrise on the left, sunset on the right */
+function wlRing(x,t){const T=x.T,R=190,A=h=>h/24*360+180,P=(r,a)=>[(r*Math.sin(a*Math.PI/180)).toFixed(1),(-r*Math.cos(a*Math.PI/180)).toFixed(1)];
+  const arc=(a,b,c)=>{let u=A(a),v=A(b);while(v<u)v+=360;u+=1.4;v-=1.4;if(v<=u)return"";return'<path class="'+c+'" d="M'+P(R,u).join(" ")+"A"+R+" "+R+" 0 "+(v-u>180?1:0)+" 1 "+P(R,v).join(" ")+'"/>'};
+  let g=arc(T.isha,T.fajr+24,"rs n")+arc(T.fajr,T.sunrise,"rs f")+arc(T.sunrise,T.dhuhr,"rs d")+arc(T.dhuhr,T.asr,"rs z")+arc(T.asr,T.maghrib,"rs a")+arc(T.maghrib,T.isha,"rs m");
+  let ly=null;x.L.forEach(p=>{const a=A(p.h),s=Math.sin(a*Math.PI/180),c=-Math.cos(a*Math.PI/180),q=P(R,a),top=Math.abs(s)<.3;let y=c*216+(top?(c<0?-34:30):-4);const X=top?0:s*228;
+    /* two names on the same side keep their distance */
+    if(ly&&!top&&ly.r===(s>0)&&Math.abs(y-ly.y)<64)y=ly.y+(s>0?64:-64);if(!top)ly={r:s>0,y};
+    g+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(p.k==="sunrise"?6:9)+'" class="dt'+(p.on?" on":"")+'"/><g class="rl'+(p.on?" on":p.past?" past":"")+'" text-anchor="'+(top?"middle":s>0?"start":"end")+'"><text x="'+X.toFixed(1)+'" y="'+y.toFixed(1)+'">'+esc(p.n)+'</text><text x="'+X.toFixed(1)+'" y="'+(y+31).toFixed(1)+'" class="tt">'+esc(p.t)+'</text></g>'});
+  return'<svg class="wl-ring" viewBox="-350 -288 700 516" role="img" aria-label="The day as a ring"><circle r="'+R+'" class="rg"/>'+g+'<g data-w="sun"><g transform="translate(0 -'+R+')"><circle r="30" class="ha"/>'+(["isha","fajr"].indexOf(x.scene)>=0?'<circle r="17" class="mo"/><circle r="15" cx="7" cy="-4" class="mc"/>':'<path d="'+wlStar(0,0,25,.8)+'" class="su"/><circle r="15" class="sc"/>')+'</g></g>'+
+    (t?'<text y="-20" class="dy">'+(x.np?esc(x.np.p.n):"")+' in</text><text y="52" class="tm sm cd" data-h="cd"></text>':'<text y="-74" class="dy">'+esc(x.wd)+'</text><text y="26" class="tm" data-h="hm"></text><text y="68" class="nx"><tspan data-h="nn"></tspan> <tspan class="cd" data-h="cd"></tspan></text>')+'</svg>'}
+
+/* numbers made of lights, as on the boards in mosques */
+const WL_SEG=["M3 1h10l-2 2.600H5z","M14 2v11l-2.600-1.800V4z","M14 15v11l-2.600-2V16.800z","M3 27h10l-2-2.600H5z","M2 15v11l2.600-2V16.800z","M2 2v11l2.600-1.800V4z","M3.200 14l1.800-1.400h6l1.800 1.400-1.800 1.400H5z"],WL_NUM=["012345","12","01346","01236","1256","02356","023456","012","0123456","012356"];
+const wlSeg=c=>'<svg class="sgm" viewBox="0 0 16 28" aria-hidden="true"><path class="o" d="'+WL_SEG.join("")+'"/><path d="'+(WL_NUM[c]||"").split("").map(i=>WL_SEG[i]).join("")+'"/></svg>';
+const wlLed=s=>'<span class="led" role="img" aria-label="'+esc(s)+'">'+String(s).split("").map(c=>c===":"?'<svg class="cl" viewBox="0 0 8 28" aria-hidden="true"><circle cx="4" cy="9" r="1.900"/><circle cx="4" cy="19" r="1.900"/></svg>':wlSeg(c)).join("")+'</span>';
+const wlPadH=t=>t.length<5?" "+t:t;
+
+/* the page of the calendar and the days of the month; Islamic days have a gold star */
+function wlMonth(x){const y=x.t.getFullYear(),m=x.t.getMonth(),n=new Date(y,m+1,0).getDate(),ws=+state.settings.weekStart||0,lead=(new Date(y,m,1).getDay()-ws+7)%7;let h="";
+  for(let i=0;i<7;i++)h+='<i class="w">'+esc(new Date(2024,0,7+(i+ws)%7).toLocaleDateString(undefined,{weekday:"short"}))+'</i>';for(let i=0;i<lead;i++)h+="<i></i>";
+  for(let d=1;d<=n;d++){const g=new Date(y,m,d),e=evOn(hParts(g)).length;h+='<i class="num'+(d===x.t.getDate()?" now":d<x.t.getDate()?" past":"")+(g.getDay()===5?" fr":"")+(e?" ev":"")+'">'+d+'</i>'}
+  return'<div class="wl-mo">'+h+'</div>'}
+const wlPad=x=>'<div class="wl-pg"><div class="hd"><i></i><i></i><b>'+esc(x.t.toLocaleDateString(undefined,{month:"long"}))+'</b><span class="num">'+x.t.getFullYear()+'</span></div><div class="no num">'+x.t.getDate()+'</div><div class="wd">'+esc(x.wd)+'</div><div class="hj"><b class="num">'+x.h.d+'</b><span>'+esc(HM[x.h.m-1])+'<small class="num">'+x.h.y+' AH</small></span><em lang="ar" dir="rtl">'+esc(arNum(x.h.d)+" "+HMA[x.h.m-1])+'</em></div></div>';
+
+/* the sky over the one mosque of the app */
+const wlSky=()=>'<div class="wl-sky" aria-hidden="true"><i class="k-star k1"></i><i class="k-star k3"></i><i class="gl"></i><i class="orb"></i><i class="moon">'+dhMoon()+'</i>'+[1,2,3].map(i=>'<i class="cl c'+i+'">'+TK_CL+'</i>').join("")+DH_TOWN+'<i class="sea"></i></div>';
+/* the sun goes from the left to the right between sunrise and Maghrib, the moon between Maghrib and Fajr */
+function wlOrb(el,x){const n=Date.now(),a=k=>atDate(x.k,x.T[k]).getTime(),day=n>=a("sunrise")&&n<a("maghrib"),s=day?a("sunrise"):n<a("sunrise")?a("maghrib")-864e5:a("maghrib"),e=day?a("maghrib"):n<a("sunrise")?a("sunrise"):a("sunrise")+864e5,f=Math.max(0,Math.min(1,(n-s)/(e-s)));
+  const S=el.querySelector(".wl-sky"),w=el.className.indexOf(" t")<0;S.style.setProperty("--x",((w?58:14)+f*(w?34:72)).toFixed(1)+"%");S.style.setProperty("--y",((w?37:47)-Math.sin(f*Math.PI)*(w?25:13)).toFixed(1)+"%")}
+
+/* ----- the seven clocks: x = data, w = wide ----- */
+const WL_V={
+  classic:(x,w)=>w?'<div class="a">'+wlFace(x)+'</div><div class="b"><div class="r">'+wlTm("sm")+wlDt(x,1)+'</div>'+wlNx(x)+wlTs(x,"rows")+WL_IF+'</div>':'<div class="a">'+wlFace(x)+'</div><div class="r"><div>'+wlTm("sm")+'</div>'+wlDt(x,0)+'</div>'+wlNx(x)+wlTs(x,"g3")+WL_IF,
+  digital:(x,w)=>w?'<div class="r">'+wlDt(x)+wlNx(x)+'</div>'+wlTm("xl")+wlTs(x,"g6")+WL_IF:wlDt(x,0)+'<div class="wl-tm two num"><span data-h="hh"></span><span data-h="mm"></span><span class="sd"><b data-h="ap"></b><em data-h="ss"></em></span></div>'+wlNx(x)+wlTs(x,"g3")+WL_IF,
+  flip:(x,w)=>{const c='<div class="wl-fl num"><div class="fl" data-f="hh"></div><div class="fl" data-f="mm"></div></div>';return w?'<div class="r">'+wlDt(x)+wlNx(x)+'</div>'+c+wlTs(x,"g6")+WL_IF:wlDt(x,0)+c+wlNx(x)+wlTs(x,"g3")+WL_IF},
+  calendar:(x,w)=>w?'<div class="a">'+wlPad(x)+'</div><div class="b"><div class="r">'+wlTm("md")+wlNx(x)+'</div><div class="r2">'+wlMonth(x)+WL_IF+'</div>'+wlTs(x,"g6")+'</div>':'<div class="r">'+wlTm("md")+wlNx(x)+'</div><div class="r2">'+wlPad(x)+wlMonth(x)+'</div>'+wlTs(x,"g3")+WL_IF,
+  sky:(x,w)=>wlSky()+'<div class="tp">'+wlTm("lg")+'<div class="r">'+wlDt(x)+wlNx(x)+'</div>'+'</div><div class="bt">'+(w?WL_IF+wlTs(x,"g6"):wlTs(x,"g3")+WL_IF)+'</div>',
+  ring:(x,w)=>w?'<div class="a">'+wlRing(x)+'</div><div class="b">'+wlDt(x)+WL_IF+'</div>':wlDt(x,0)+wlTm("lg")+'<div class="a">'+wlRing(x,1)+'</div>'+WL_IF,
+  board:(x,w)=>'<div class="fr"><div class="a"><div class="ti"><b lang="ar" dir="rtl">أوقات الصلاة</b><span>Prayer times · '+esc(state.settings.city)+'</span></div><div class="lc" data-g="t"></div><div class="ld">'+esc(x.wd+", "+x.dt)+'<br><span>'+esc(x.hi)+'</span></div>'+wlNx(x)+(w?WL_IF:"")+'</div><div class="b">'+x.L.map(p=>'<div class="ro'+(p.on?" on":p.past?" past":"")+'"><b>'+esc(p.n)+'</b>'+wlLed(p.t)+'<i lang="ar" dir="rtl">'+esc(p.ar)+'</i></div>').join("")+'</div>'+(w?"":WL_IF)+'</div>'};
+
+/* one clock in a box: o = {m, c, w}. Built when the day, the next prayer or the settings change, then only the numbers change */
+function wlTick(el,o){const now=new Date(),x=wlData(),c=wlClock(now),sg=[o.m,o.c,o.w,x.k,x.np&&x.np.k+x.np.p.k,x.scene,WLS.sec,WLS.ar,WLS.info,state.settings.h24,state.settings.city,x.L.map(p=>p.t).join(),x.hi].join("|");
+  if(el._sg!==sg){el._sg=sg;el.innerHTML='<div class="v v-'+o.m+'">'+WL_V[o.m](x,o.w)+'</div>';el._h={};el._w={};el._q=null;el._am=null;el._ix=null;el.querySelectorAll("[data-h]").forEach(n=>(el._h[n.dataset.h]=el._h[n.dataset.h]||[]).push(n));el.querySelectorAll("[data-w]").forEach(n=>el._w[n.dataset.w]=n)}
+  const K="wl "+(o.w?"w":o.x?"t x":"t")+" c-"+o.c+" m-"+o.m+" "+x.cls+(WLS.sec?"":" nos")+(o.still||wlStill()?" still":"")+(o.dim?" dim":"");if(el.className!==K)el.className=K;
+  const V={hh:c.hh,mm:c.mm,ss:WLS.sec?c.ss:"",ap:c.ap,hm:c.hh+":"+c.mm,cd:wlDur(x.np?wlLeft(x.np):0),nn:x.np?x.np.p.n+" in":""};
+  for(const k in V)(el._h[k]||[]).forEach(n=>{if(n._v!==V[k]){n._v=V[k];n.textContent=V[k]}});
+  if(o.m==="classic")wlHands(el,now);
+  if(o.m==="ring"&&el._mk!==x.xk+c.mm+sg){el._mk=x.xk+c.mm+sg;el._w.sun.setAttribute("transform","rotate("+(180+(now.getHours()*60+now.getMinutes())/4)+")")}
+  if(o.m==="sky"){const S=el.querySelector(".wl-sky");if(S.dataset.sc!==x.scene)S.dataset.sc=x.scene;if(el._om!==c.mm+sg){el._om=c.mm+sg;wlOrb(el,x)}}
+  if(o.m==="flip")el.querySelectorAll(".fl").forEach(f=>{const v=V[f.dataset.f],b=f._v;if(b===v)return;f._v=v;const a=f.dataset.f==="hh"&&c.ap?'<em>'+c.ap+'</em>':"",P=(k,t)=>'<i class="'+k+'"><b>'+t+'</b>'+(k.indexOf("u")>=0?a:"")+'</i>';f.innerHTML=P("u",v)+P("d",b||v)+(b?P("fu",b)+P("fd",v):"")});
+  if(o.m==="board"){const s=wlPadH(c.hh+":"+c.mm)+(WLS.sec?"|"+c.ss:"")+c.ap,g=el.querySelector("[data-g]");if(g._v!==s){g._v=s;g.innerHTML=wlLed(wlPadH(c.hh+":"+c.mm))+'<span class="ls">'+(c.ap?'<b>'+c.ap+'</b>':"")+(WLS.sec?wlLed(c.ss):"")+'</span>'}}
+  const f=el.querySelector(".wl-if");if(f)wlInfo(el,f,x,c.mm)}
+/* the card with reminders, dates and duas: a new one every 20 seconds. When a dua is too long to be read from across the room,
+   its Arabic words stand there for the first ten seconds and the meaning for the next ten */
+function wlInfo(el,f,x,mm){const L=el._q&&el._qm===mm+WL.xk?el._q:(el._qm=mm+WL.xk,el._q=wlCards(x)),c=L.length?L[WL.ix%L.length]:null,h=c?wlCardHTML(c):"",hf=WL.on&&Date.now()/1000-(WL.ixs||0)>=10?1:0,n=f.firstChild;
+  if(el._ix===h&&(!el._sp||el._hf===hf))return;const put=s=>{n.innerHTML=s;n.className="in";let z=1;n.style.fontSize="1em";while((n.offsetHeight>f.clientHeight+1||n.scrollWidth>f.clientWidth+1)&&z>.5){z-=.04;n.style.fontSize=z.toFixed(2)+"em"}return z};
+  f.classList.toggle("no",!h);if(el._ix!==h){el._ix=h;el._sp=put(h)<.86&&!!c.ar}
+  if(el._sp){el._hf=hf;const k='<small class="kk">'+esc(c.kk)+'</small>';put(hf?k+'<p class="tx one">'+esc(c.t)+'</p><small class="rf">'+esc(c.s)+'</small>':k+'<p class="ar one" lang="ar" dir="rtl">'+esc(c.ar)+'</p>')}
+  void n.offsetWidth;n.className="in go"}
+
+/* ----- the display over the whole screen ----- */
+function wlOpen(){if(WL.on)return;WL.on=true;if(ringing)stopRing();WL.ix=0;WL.lit=Date.now();WL.auto=!WL.tap;const k=keyOf(today0()),T=prayerTimes(k);WL.done={};PRAYERS.forEach(p=>{if(Date.now()-atDate(k,T[p.k]).getTime()>6e4)WL.done[k+p.k]=1});/* a prayer that began before the display was opened is not announced */
+  wlRem().forEach(r=>{const a=wlRemAt(r,today0());if(a!=null&&Date.now()-a>6e4)WL.done[k+r.id]=1});
+  const d=document.createElement("div");d.id="wl";d.className="wl-full";d.innerHTML='<div class="wl-stage"><div class="wl"></div><div class="wl-pop" aria-live="assertive"></div><i class="wl-dk"></i><div class="wl-ct" role="group" aria-label="Home Display">'+
+    [["prev","prev","Previous clock"],["next","next","Next clock"],["turn","turn","Turn"],["full","full","Full screen"]].map(b=>'<button type="button" data-act="wl-'+b[0]+'" aria-label="'+b[2]+'">'+WL_I[b[1]]+'</button>').join("")+'<button type="button" data-act="wl-x" data-back aria-label="Close the display">'+WL_I.x+'</button><span class="nm"></span></div></div>';
+  document.body.appendChild(d);document.documentElement.classList.add("wl-lock");WL.el=d;adLoad();wlFit();wlBeat();wlWake();wlTime();wlShow(WL.auto?9000:4500)}
+function wlClose(){if(!WL.on)return;WL.on=false;WL.tap=false;WL.pm=WL.rp=null;clearTimeout(WL.ct);if(WL.el)WL.el.remove();WL.el=null;wlFilmEnd();document.documentElement.classList.remove("wl-lock");
+  if(WL.wake){WL.wake.release().catch(()=>{});WL.wake=null}const D=document,x=D.exitFullscreen||D.webkitExitFullscreen;if(WL.fs&&(D.fullscreenElement||D.webkitFullscreenElement))try{const p=x.call(D);if(p&&p.catch)p.catch(()=>{})}catch(e){}WL.fs=false;try{screen.orientation.unlock()}catch(e){}if(NATIVE)try{Plug("SystemBars").show()}catch(e){}}
+const wlTouch=()=>!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
+/* the size of everything follows the screen. Vertical on a tablet that lies flat: the picture is turned, so the tablet can hang upright. On a computer it becomes a tall column instead */
+function wlFit(){if(!WL.el)return;let W=innerWidth,H=innerHeight;const w=WLS.o==="wide"?true:WLS.o==="tall"?false:W>=H,off=w!==W>=H,s=WL.el.firstChild,turn=off&&wlTouch();if(turn){const q=W;W=H;H=q}
+  let l=0,t=0;if(off&&!turn){if(w){t=(H-W*.62)/2;H=W*.62}else{l=(W-H*.62)/2;W=H*.62}}
+  s.style.cssText="width:"+W+"px;height:"+H+"px;left:"+l+"px;top:"+t+"px;transform:"+(turn?"translate("+H+"px,0) rotate(90deg)":"none")+";font-size:"+wlFs(W,H,w).toFixed(2)+"px";WL.w=w;WL.xt=!w&&H>W*1.9;s.firstChild._ix=null}
+const wlFs=(W,H,w)=>w?Math.min(W/100,H/56.25):Math.min(W/56.25,H/100);
+function wlFull(){const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(NATIVE)try{Plug("SystemBars").hide()}catch(e){}if(!f||document.fullscreenElement||document.webkitFullscreenElement)return;
+  try{const p=f.call(e);WL.fs=true;Promise.resolve(p).then(()=>{if(WL.on&&WLS.o!=="auto"&&wlTouch()&&screen.orientation&&screen.orientation.lock)screen.orientation.lock(WLS.o==="tall"?"portrait":"landscape").catch(()=>{})}).catch(()=>{})}catch(e){}}
+/* keeps the screen on. Older tablets have no wake lock: there a tiny silent film does the same. It may only start inside a tap */
+async function wlWake(){if(!WL.on||document.visibilityState!=="visible")return;if(navigator.wakeLock){if(WL.wake)return;try{const l=await navigator.wakeLock.request("screen");if(!WL.on){l.release();return}WL.wake=l;WL.noWake=false;l.addEventListener("release",()=>{if(WL.wake===l)WL.wake=null;setTimeout(wlWake,1500)});return}catch(e){WL.noWake=true}}
+  wlFilm()}
+function wlFilm(){if(NATIVE||navigator.wakeLock&&!WL.noWake)return;let v=WL.vid;if(!v){v=WL.vid=document.createElement("video");v.setAttribute("playsinline","");v.setAttribute("title","Al Ibada Home Display");v.loop=true;v.src="../img/awake.mp4";v.className="wl-vid";document.body.appendChild(v)}
+  if(v.paused)try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+const wlFilmEnd=()=>{const v=WL.vid;WL.vid=null;if(v){v.pause();v.remove()}};
+/* old tablets often have a wrong clock: compare with the time of the website. off = how much later the real time is, in ms */
+async function wlTime(){if(NATIVE||!navigator.onLine)return;try{const a=Date.now(),r=await fetch("manifest.webmanifest?t="+a,{method:"HEAD",cache:"no-store"}),b=Date.now(),d=Date.parse(r.headers.get("date")||"");if(d&&b-a<8000){WL.off=d+500-(a+b)/2;WL.xk="";const n=$("#wl-warn");if(n)n.innerHTML=wlWarn()}}catch(e){}}
+function wlBeat(){clearTimeout(WL.tm);const mini=document.querySelectorAll(".wl-mini");if(!WL.on&&!mini.length)return;try{if(WL.on)wlLive();else mini.forEach(wlMini)}catch(e){console.log("Home Display",e)}WL.tm=setTimeout(wlBeat,1004-Date.now()%1000)}
+function wlLive(){const now=Date.now(),x=wlData(),s=Math.floor(now/1000),el=WL.el.querySelector(".wl"),dim=!!WLS.night&&x.dark&&now-WL.lit>6e4&&!WL.pm&&!WL.rp;if(s-(WL.ixs||0)>=20){WL.ix+=WL.ixs?1:0;WL.ixs=s}
+  wlTick(el,{m:WLS.m,c:WLS.c,w:WL.w,x:WL.xt,dim});WL.el.firstChild.classList.toggle("night",dim);
+  /* the picture moves a little every minute so that nothing burns into the screen */
+  const q=Math.floor(now/6e4)%8,v=el.firstChild;if(v&&el._bq!==q+el._sg){el._bq=q+el._sg;v.style.transform="translate("+[0,.35,.5,.35,0,-.35,-.5,-.35][q]+"em,"+[-.5,-.35,0,.35,.5,.35,0,-.35][q]+"em)"}
+  wlMoment(now,x);const m=Math.floor(now/3e5);if(WL.pull!==m){if(WL.pull)wlPull();WL.pull=m}if(s%21600<1)wlTime();if(!WL.wake&&s%30===0)wlWake()}
+/* the moment a prayer begins, and the reminders that have a time */
+function wlMoment(now,x){const pop=WL.el.querySelector(".wl-pop");if(WL.pm&&(now>=WL.pm.to||!WL.pm)){WL.pm=null}if(WL.rp&&now>=WL.rp.to)WL.rp=null;
+  PRAYERS.forEach(p0=>{const at=atDate(x.k,x.T[p0.k]).getTime(),id=x.k+p0.k;if(now<at||WL.done[id])return;WL.done[id]=1;if(now-at>3e5)return;const p=pAt(x.k,p0.k);WL.pm={id,p,to:at+3e5};WL.rung=0;WL.ring=now-at<6e4&&WLS.snd&&state.settings.alarms[p0.k]!==false&&!(NATIVE&&state.settings.alarmsOn)?3:0});
+  wlRem().forEach(r=>{const id=x.k+r.id;if(WL.done[id]||!wlRemOn(r,x.t))return;const at=wlRemAt(r,x.t);if(at==null||now<at)return;WL.done[id]=1;if(now-at>18e4)return;WL.rp={id,t:r.t,at,to:at+18e4};if(WLS.snd&&!WL.ring)WL.ring=1});
+  if(WL.ring>0&&now-WL.rung>4000){WL.rung=now;WL.ring--;chime()}
+  const c=wlClock(new Date(now)),k=WL.pm?"p"+WL.pm.id:WL.rp?"r"+WL.rp.id:"";if(pop._k!==k){pop._k=k;pop.className="wl-pop"+(WL.pm?" pmo":WL.rp?" rp":"")+(wlStill()?" still":"");
+    pop.innerHTML=WL.pm?'<div class="cir"><i></i><i></i><i></i></div><div class="tx"><b lang="ar" dir="rtl">'+esc(WL.pm.p.ar)+'</b><p>'+(WL.pm.p.jum?"Jumu\'ah":"Time for "+esc(WL.pm.p.n))+'</p>'+(WL.pm.p.jum?'<small>'+(jmNote()?esc(jmNote()):"Dhuhr time has begun")+'</small>':"")+'<span class="num"></span></div>'
+      :WL.rp?'<div class="cd">'+WL_I.bell+'<p>'+esc(WL.rp.t)+'</p><span class="num"></span></div>':""}
+  const n=k&&pop.querySelector("span.num");if(n&&n.textContent!==c.txt)n.textContent=c.txt}
+/* a reminder or a new city from the phone reaches the tablet within five minutes */
+async function wlPull(){if(!FB_ON||!auth||document.hidden)return;if(!coll){cloudSync(true);return}if(dirty.has("settings")||writing==="settings")return;try{const d=await fsReq("/docs/settings"),j=JSON.parse(d.fields.json.stringValue);if(dirty.has("settings")||writing==="settings")return;if(applyRemote("settings",j,false)){saveLocal();WL.xk="";if(WL.el)WL.el.querySelector(".wl")._q=null}}catch(e){}}
+function wlShow(ms){if(!WL.el)return;const b=WL.el.querySelector(".wl-ct"),n=WL_M.filter(x=>x[0]===WLS.m)[0][1];b.querySelector(".nm").textContent=WL.auto&&WLS.snd&&!audioReady?"Tap the screen once for sound and full screen":n+" · "+{auto:"turns with the device",tall:"vertical",wide:"horizontal"}[WLS.o];
+  b.querySelector("[data-act='wl-full']").hidden=!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)||!!(document.fullscreenElement||document.webkitFullscreenElement);WL.el.classList.add("ctl");clearTimeout(WL.ct);WL.ct=setTimeout(()=>{if(WL.el)WL.el.classList.remove("ctl")},ms||4500)}
+function wlGo(n){const i=WL_M.findIndex(x=>x[0]===WLS.m);wlSet({m:WL_M[(i+n+WL_M.length)%WL_M.length][0]});WL.ix=0;if(WL.on){wlLive();wlShow()}}
+function wlStart(){unlockAudio();WL.tap=true;wlFilm();wlFull();if(location.hash==="#display/on"){wlOpen();return}location.hash="#display/on"}
+
+/* ----- small live clocks for the pages ----- */
+function wlMini(b){const w=b.dataset.v==="w",W=w?(+b.dataset.r||1.6)*560:560,H=w?560:(+b.dataset.r||1.6)*560,m=b.dataset.m||WLS.m;let s=b.firstChild;if(!s){s=document.createElement("div");s.innerHTML='<div class="wl"></div>';b.appendChild(s)}
+  const k=b.clientWidth/W;if(!k)return;if(b._k!==k){b._k=k;s.style.cssText="width:"+W+"px;height:"+H+"px;font-size:"+wlFs(W,H,w).toFixed(2)+"px;transform:scale("+k+")";b.style.height=(H*k).toFixed(1)+"px"}wlTick(s.firstChild,{m,c:WLS.c,w,still:b.dataset.still==="1"})}
+
+/* ----- the page: choose, try, write reminders ----- */
+const wlView=()=>WLS.o==="tall"?"t":WLS.o==="wide"?"w":innerWidth>=innerHeight?"w":"t";
+function wlWarn(){let h="";if(WL.off!=null&&Math.abs(WL.off)>9e4)h+='<div class="banner"><span>The clock of this device is '+wlDur(Math.round(Math.abs(WL.off)/6e4))+(WL.off>0?" slow":" fast")+'. Switch on automatic date and time in its settings, otherwise the prayer moments come at the wrong time.</span></div>';
+  if(wlZone())h+='<div class="banner"><span>The prayer times are for <b>'+esc(state.settings.city)+'</b>, but this device is set to another time zone. Choose your city in Settings, or correct the time zone of the device.</span><a class="btn" href="#prefs">Settings</a></div>';return h}
+const wlPick=()=>'<div class="wl-pick" role="group" aria-label="Clock">'+WL_M.map(([k,n])=>'<button type="button" class="'+(k===WLS.m?"on":"")+'" data-act="wl-m" data-v="'+k+'" aria-pressed="'+(k===WLS.m)+'"><span class="wl-mini" data-m="'+k+'" data-v="'+wlView()+'" data-r="'+(wlView()==="w"?1.6:1.5)+'" data-still="1" aria-hidden="true"></span><b>'+n+'</b></button>').join("")+'</div>';
+const wlTog=(k,t,d)=>'<label class="toggle"><span>'+t+(d?'<small>'+d+'</small>':"")+'</span><input type="checkbox" data-wl="'+k+'"'+(WLS[k]?" checked":"")+'></label>';
+function wlFormHTML(){const f=WL.form;if(!f)return'<button type="button" class="btn wl-add" data-act="wl-add">Add a reminder</button>';const o=(v,n,s)=>'<option value="'+v+'"'+(String(v)===String(s)?" selected":"")+'>'+n+'</option>';
+  return'<form id="wl-form" class="wl-form" novalidate><div class="field"><label for="wl-t">Reminder</label><input id="wl-t" data-wf="t" maxlength="60" autocomplete="off" placeholder="For example: Quran time together" value="'+esc(f.t)+'"></div>'+
+    '<div class="grid2"><div class="field"><label for="wl-w">When</label><select id="wl-w" data-wf="w">'+o("day","All day",f.w)+o("at","At a time",f.w)+o("pr","Around a prayer",f.w)+'</select></div>'+
+    (f.w==="at"?'<div class="field"><label for="wl-h">Time</label><input type="time" id="wl-h" data-wf="h" value="'+esc(f.h)+'"></div></div>':f.w==="pr"?'<div class="field"><label for="wl-p">Prayer</label><select id="wl-p" data-wf="p">'+PRAYERS.map(p=>o(p.k,p.n,f.p)).join("")+'</select></div></div><div class="field"><label for="wl-f">Minutes</label><select id="wl-f" data-wf="f">'+[-30,-20,-10,-5,0,10,20,30,60].map(n=>o(n,n?wlOffN(n)+" the prayer begins":"When the prayer begins",f.f)).join("")+'</select></div>':'</div>')+
+    '<div class="field"><label for="wl-r">Days</label><select id="wl-r" data-wf="d">'+o("all","Every day",f.d)+o("some","On some days",f.d)+o("one","On one date",f.d)+'</select></div>'+
+    (f.d==="some"?'<div class="wl-days" role="group" aria-label="Days">'+[1,2,3,4,5,6,0].map(i=>'<button type="button" class="'+(f.r.indexOf(i)>=0?"on":"")+'" data-act="wl-d" data-v="'+i+'" aria-pressed="'+(f.r.indexOf(i)>=0)+'">'+WL_DAY[i]+'</button>').join("")+'</div>':f.d==="one"?'<div class="field"><label for="wl-x">Date</label><input type="date" id="wl-x" data-wf="x" min="'+keyOf(today0())+'" value="'+esc(f.x)+'"></div>':"")+
+    '<p class="au-err" id="wl-err" role="alert" hidden></p><div class="btnrow"><button class="btn primary" type="submit">Save reminder</button><button class="btn" type="button" data-act="wl-no">Cancel</button></div></form>'}
+const wlRemHTML=()=>{const L=wlRem();return(L.length?'<ul class="wl-rems">'+L.map(r=>'<li><span><b>'+esc(r.t)+'</b><small>'+esc(wlRemSay(r))+'</small></span><button type="button" class="btn sm" data-act="wl-ed" data-v="'+esc(r.id)+'">Change</button><button type="button" class="btn sm" data-act="wl-rm" data-v="'+esc(r.id)+'">'+(WL.del===r.id?"Remove?":"Remove")+'</button></li>').join("")+'</ul>':"")+(L.length>=20&&!WL.form?'<p class="note">You have 20 reminders. Remove one to add another.</p>':wlFormHTML())};
+function renderDisplay(){if(state.arg==="on"){if(!WL.on){$("#view").innerHTML="";wlOpen()}WL.xk="";return}wlClose();adLoad();const v=wlView(),fs=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+  $("#view").innerHTML='<div class="wl-page">'+topbar("#today","<b>Home Display</b>")+'<div id="wl-warn">'+wlWarn()+'</div>'+
+    '<div class="wl-hero '+v+'"><div class="wl-dev"><div class="wl-mini" data-v="'+v+'" data-r="'+(v==="w"?1.6:1.45)+'" role="img" aria-label="Preview of the display"></div></div><div class="wl-hs"><p>A clock with the prayer times for your home. Put an old tablet on a stand and leave it on.</p><button type="button" class="btn primary wl-go" data-act="wl-start">'+WL_I.full+'Start the display</button><p class="wl-city">Prayer times for <b>'+esc(state.settings.city)+'</b> · <a href="#prefs">Change city</a></p></div></div>'+
+    '<h2 class="wl-h">Choose a clock</h2>'+wlPick()+
+    '<div class="wl-cols"><section class="card"><h2>View</h2><div class="wl-or" role="group" aria-label="View">'+[["auto","Automatic"],["tall","Vertical"],["wide","Horizontal"]].map(([k,n])=>'<button type="button" class="'+(WLS.o===k?"on":"")+'" data-act="wl-o" data-v="'+k+'" aria-pressed="'+(WLS.o===k)+'">'+WL_I[k]+'<span>'+n+'</span></button>').join("")+'</div>'+
+      '<div class="field" style="margin-top:14px"><label>Colour</label><div class="wl-cl" role="group" aria-label="Colour">'+WL_C.map(([k,n,a,b])=>'<button type="button" class="'+(WLS.c===k?"on":"")+'" data-act="wl-c" data-v="'+k+'" aria-pressed="'+(WLS.c===k)+'"><i style="background:'+a+';border-color:'+b+'"></i>'+n+'</button>').join("")+'</div></div>'+(WLS.m==="sky"?'<p class="note">The mosque sky has its own colours. They follow the time of day.</p>':"")+
+      wlTog("sec","Show seconds")+(WLS.m==="classic"?wlTog("ar","Arabic numbers on the clock"):"")+wlTog("info","Duas and Islamic days","With their source, from the Dhikr &amp; Dua and Calendar pages")+wlTog("snd","Sound when a prayer begins","Your alarm sound, for the prayers whose alarm is on")+wlTog("night","Dim at night","From one hour after Isha until Fajr. Tap for light")+wlTog("boot","Open the display when Al Ibada starts","Only on this device")+'</section>'+
+    '<div><section class="card"><h2>Family reminders</h2><p class="note" style="margin-top:0">They show on the display. '+(FB_ON?auth?"Write them on your phone: a tablet with the same account shows them within five minutes.":"Log in with the same account on your phone and the tablet, and you can write them on your phone.":"")+'</p><div id="wl-rem">'+wlRemHTML()+'</div></section>'+
+    '<section class="card wl-how"><h2>Set up an old tablet</h2><ol>'+(NATIVE?'<li>Install Al Ibada on the tablet and open Salah Tracker, Home Display.</li>':'<li>On the tablet, open <b>hadiabidameri.github.io/al-ibada/display</b></li>')+'<li>Check that the city is right'+(FB_ON?" and log in with your account if you want the family reminders":"")+'.</li>'+(NATIVE?"":'<li>Add the page to the home screen from the menu of the browser, so that it opens without the browser bars.</li>')+'<li>Leave the charger connected, choose a clock and tap Start the display.</li><li>So that it starts by itself next time, switch on Open the display when Al Ibada starts.</li></ol>'+
+      '<p class="note">'+(WL.noWake?"This browser may let the screen switch off by itself. Set the screen time of the device to the longest, for example Display, Screen timeout (iPad: Display &amp; Brightness, Auto-Lock, Never).":"The display keeps the screen on. If it still switches off, set the screen time of the device to the longest.")+(fs||NATIVE?"":" This device has no full screen in the browser: open Al Ibada from the home screen instead.")+'</p><p class="note">On the display: tap to see the buttons, swipe to change the clock. Your prayer record, Qada and name are never shown there.</p></section></div></div></div>';
+  wlBeat();wlTime()}
+const wlRemPaint=()=>{const b=$("#wl-rem");if(b)b.innerHTML=wlRemHTML();WL.xk=""};
+const wlRemSave=L=>setSetting({wl:Object.assign({},state.settings.wl,{rem:L})});
+function wlBlank(r){const n=new Date(Date.now()+36e5);return r?{id:r.id,t:r.t,w:r.w||"day",h:r.h||"17:00",p:r.p||"maghrib",f:+r.f||0,d:r.x?"one":r.r&&r.r.length?"some":"all",r:(r.r||[]).slice(),x:r.x||keyOf(today0())}:{id:"",t:"",w:"day",h:pad(n.getHours())+":00",p:"maghrib",f:10,d:"all",r:[],x:keyOf(today0())}}
+/* the card at the bottom of the Salah Tracker */
+const wlCardLink=()=>'<a class="card wl-link" href="#display"><span class="wl-dev sm"><span class="wl-mini" data-v="w" data-r="1.6" data-still="1" aria-hidden="true"></span></span><span class="tx"><b>Home Display</b><small>A big clock with the prayer times for an old tablet</small></span><span class="ft-go">'+XI.go+'</span></a>';
+
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-act^='wl-']");
+  if(!b){if(WL.on&&e.target.closest&&e.target.closest("#wl")){const lit=WL.el.firstChild.classList.contains("night");WL.lit=Date.now();wlFilm();if(WL.auto){WL.auto=false;wlFull()}if(WL.pm||WL.rp){if(WL.pm)WL.pm=null;else WL.rp=null;WL.ring=0;wlLive()}else{wlLive();if(!lit)wlShow()}}return}
+  const a=b.dataset.act.slice(3),v=b.dataset.v;if(WL.on)WL.lit=Date.now();
+  if(a==="start")wlStart();else if(a==="x"){if(state.prevHash==="#display"&&history.length>1)history.back();else location.replace("#display")}else if(a==="prev")wlGo(-1);else if(a==="next")wlGo(1);else if(a==="full"){wlFull();setTimeout(()=>wlShow(),400)}
+  else if(a==="turn"){wlSet({o:WLS.o==="auto"?(WL.w?"tall":"wide"):WLS.o==="tall"?"wide":"tall"});try{screen.orientation.unlock()}catch(e){}wlFit();wlLive();wlShow()}
+  else if(a==="m"||a==="o"||a==="c"){wlSet({[a]:v});const y=scrollY;renderDisplay();scrollTo(0,y);const n=document.querySelector('[data-act="wl-'+a+'"][data-v="'+v+'"]');if(n)n.focus({preventScroll:true})}
+  else if(a==="add"){WL.form=wlBlank();WL.del="";wlRemPaint();$("#wl-t").focus()}else if(a==="no"){WL.form=null;wlRemPaint()}
+  else if(a==="d"){const r=WL.form.r,i=r.indexOf(+v);if(i<0)r.push(+v);else r.splice(i,1);b.classList.toggle("on",i<0);b.setAttribute("aria-pressed",i<0)}
+  else if(a==="ed"){const r=wlRem().filter(x=>x.id===v)[0];if(r){WL.form=wlBlank(r);WL.del="";wlRemPaint();$("#wl-t").focus()}}
+  else if(a==="rm"){if(WL.del!==v){WL.del=v;wlRemPaint();const n=document.querySelector('[data-act="wl-rm"][data-v="'+v+'"]');if(n)n.focus()}else{WL.del="";if(WL.form&&WL.form.id===v)WL.form=null;wlRemSave(wlRem().filter(x=>x.id!==v));wlRemPaint();toast("Reminder removed")}}});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.wf;if(k&&WL.form)WL.form[k]=k==="f"?+e.target.value:e.target.value});
+document.addEventListener("change",e=>{const el=e.target,k=el.dataset&&el.dataset.wl,f=el.dataset&&el.dataset.wf;if(k){wlSet({[k]:el.checked?1:0});document.querySelectorAll(".wl-mini .wl").forEach(n=>{n._sg="";n._q=null});if(k==="snd"&&el.checked)chime();wlBeat()}
+  else if(f&&WL.form){WL.form[f]=f==="f"?+el.value:el.value;if(f==="w"||f==="d"){wlRemPaint();const n=$("#"+el.id);if(n)n.focus()}}});
+document.addEventListener("submit",e=>{if(e.target.id!=="wl-form")return;e.preventDefault();const f=WL.form,t=f.t.trim().replace(/\s+/g," "),err=m=>{const n=$("#wl-err");n.textContent=m;n.hidden=false};
+  if(!t)return err("Write the reminder.");if(f.w==="at"&&!/^\d\d:\d\d$/.test(f.h))return err("Choose a time.");if(f.d==="some"&&!f.r.length)return err("Choose at least one day.");if(f.d==="one"&&!EXK.test(f.x))return err("Choose a date.");
+  const r={id:f.id||xid(),t:t.slice(0,60),w:f.w};if(f.w==="at")r.h=f.h;if(f.w==="pr"){r.p=f.p;r.f=+f.f||0}if(f.d==="some")r.r=f.r.slice().sort();if(f.d==="one")r.x=f.x;
+  const L=wlRem(),i=L.findIndex(x=>x.id===r.id);if(i<0)L.push(r);else L[i]=r;WL.form=null;wlRemSave(L);wlRemPaint();toast("Reminder saved")});
+document.addEventListener("keydown",e=>{if(!WL.on)return;const k=e.key;if(k==="ArrowRight")wlGo(1);else if(k==="ArrowLeft")wlGo(-1);else if(k==="Escape")location.hash="#display";else if(k==="Tab"||k==="Enter"||k===" ")wlShow(8000);else if(k==="f")wlFull()});
+{let x0=null,y0=0;document.addEventListener("touchstart",e=>{x0=null;if(!WL.on||e.touches.length>1)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",e=>{if(x0==null||!WL.on)return;const t=e.changedTouches[0];let dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(WL.el.firstChild.style.transform.indexOf("rotate")>=0){const q=dx;dx=dy;dy=-q}if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){WL.lit=Date.now();wlGo(dx<0?1:-1)}},{passive:true})}
+document.addEventListener("mousemove",()=>{if(WL.on&&!wlTouch()&&!WL.el.classList.contains("ctl")){WL.lit=Date.now();wlShow(3000)}});
+window.addEventListener("resize",()=>{if(WL.on){wlFit();wlLive()}else if(state.tab==="display"){clearTimeout(WL.rs);WL.rs=setTimeout(()=>{const n=$(".wl-hero");if(n&&n.className!=="wl-hero "+wlView()&&!WL.form)renderDisplay();else wlBeat()},200)}else if($(".wl-mini"))wlBeat()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(WL.on){wlWake();wlTime()}wlBeat()}});
+window.addEventListener("hashchange",()=>{if(WL.on&&location.hash!=="#display/on")wlClose()});
+LXR.display=()=>renderDisplay();PAGES.push("display");DEPTH.display=2;
+/* a tablet that is only a clock opens as a clock */
+function wlBoot(){if(WLS.boot&&/^#?(home)?$/.test(location.hash))history.replaceState(null,"","#display/on")}
+
+cmApply();if(NATIVE)nativeShims();wlBoot();route();cmBoot();checkAlarms();applyWake();if(NATIVE)nativeInit();initDb().then(()=>{if(!coll)ensureAwardStart();rwBoot=true;rwSoon(600)});
 })();
 </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script></body></html>
