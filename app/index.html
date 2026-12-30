@@ -669,6 +669,9 @@ html.mus-lock .ltop{top:0}
 /* Quran translations in many languages */
 .ay-tr{margin:0 0 6px;font-size:15px;line-height:1.65;text-align:start;overflow-wrap:anywhere}
 .ay-tr[lang=ur],.ay-tr[lang=ckb],.ay-tr[lang=ug],.ay-tr[lang=ps],.ay-tr[lang=sd],.ay-tr[lang=fa],.ay-tr[lang=prs],.ay-tr[lang=dv],.ay-tr[lang=nqo]{font-size:17px}
+.qt-m{color:var(--muted);font:600 11px/1 system-ui,sans-serif;margin:0 1px;unicode-bidi:isolate}
+.qt-nw{margin:-2px 0 8px;text-align:start}.qt-nb{min-height:32px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:600 12.5px/1.3 system-ui,sans-serif;cursor:pointer}.qt-nb:after{content:" \25BE"}.qt-nb[aria-expanded=true]:after{content:" \25B4"}
+.qt-nt{margin-top:6px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:14px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere;text-align:start}.qt-nt b{color:var(--muted);font-size:12px}
 .qt-no{color:var(--muted);font:italic 13px/1.5 var(--f-ui,system-ui)}
 .qt-row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-align:left;font-size:14px;cursor:pointer;margin-top:8px}
 .qt-row svg{width:20px;height:20px;flex:none;color:var(--gold)}.qt-row span{flex:1;min-width:0;display:block}.qt-row b{font-weight:650}.qt-row small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -5683,89 +5686,102 @@ function applyTheme(){const t=state.learn.p.theme;if(t)document.documentElement.
 /* ---------- Quran translations in many languages ----------
    Each file holds the published work of one translator (nothing is translated by a computer): translations/<id>.json on this website,
    6,236 texts in the order of the ayahs. How the files were checked and corrected: translations/README.md.
-   QTL: language code, English name, own name, [[id, translator, source, version of the file], ...]; the first translator is the default.
+   QTL: language code, English name, own name, [[id, translator, source, version of the file, version at the source, version of the notes file], ...]; the first translator is the default.
+   Translator's notes are in translations/notes/<id>.json; [1] in a text points to them.
    "en" (Saheeh International) and "ml" (Abdul Hameed and Parappoor) come with the Arabic text as before. */
 const QTB="https://hadiabidameri.github.io/al-ibada/translations/";
 const QTL=[
+  ["aa","Afar","Qafar af",[["hamza","Mahmoud Abdulqader Hamza and other scholars","Q","17992ccb","1.0.2"]]],
   ["af","Afrikaans","Afrikaans",[["baker","Imam M. A. Baker","Islamic Dawah Movement of Southern Africa","81f49219"]]],
-  ["sq","Albanian","Shqip",[["nahi","Hasan Efendi Nahi","Q","ba870965"]]],
-  ["am","Amharic","አማርኛ",[["sadiq","Muhammed Sadiq and Muhammed Sani Habib","T","cbaf814a"]]],
-  ["as","Assamese","অসমীয়া",[["rafeequl","Rafeequl Islam Habibur-Rahman","Q","b3a726fb"]]],
-  ["az","Azerbaijani","Azərbaycanca",[["musayev","Alikhan Musayev","T","a74cc13b"],["mammadaliyev","Vasim Mammadaliyev and Ziya Bunyadov","T","b1b4f6f4"]]],
-  ["bn","Bengali","বাংলা",[["zakaria","Abu Bakr Muhammad Zakaria","K","5cab46b4"],["muhiuddin","Muhiuddin Khan","T","0a77679a"]]],
-  ["bs","Bosnian","Bosanski",[["mehanovic","Muhamed Mehanović","Q","d5098f85"],["korkut","Besim Korkut","T","69c813e3"]]],
+  ["ak","Akan (Asante Twi)","Asante Twi",[["harun","Harun Ismail","Q","2d9dd803","1.0.3"]]],
+  ["sq","Albanian","Shqip",[["nahi","Hasan Efendi Nahi","Q","3e8b5926","1.1.0","5fb5a8b1"],["rowwad","Rowwad Translation Center","Q","2684e4d1","1.0.5","c0eb6234"]]],
+  ["am","Amharic","አማርኛ",[["sadiq","Muhammed Sadiq and Muhammed Sani Habib","Q","49e91dbd","1.1.2","81bf760a"],["zain","Muhammad Zain Zahruddin (Africa Academy)","Q","c227c25c","1.0.4","5c185496"]]],
+  ["as","Assamese","অসমীয়া",[["rafeequl","Rafeequl Islam Habibur-Rahman","Q","fb543102","1.0.5","67f85d12"]]],
+  ["az","Azerbaijani","Azərbaycanca",[["musayev","Alikhan Musayev","Q","c7853a9c","1.0.4","480358f2"],["mammadaliyev","Vasim Mammadaliyev and Ziya Bunyadov","T","b1b4f6f4"]]],
+  ["bn","Bengali","বাংলা",[["zakaria","Abu Bakr Muhammad Zakaria","K","5cab46b4"],["muhiuddin","Muhiuddin Khan","T","0a77679a"],["rowwad","Rowwad Translation Center","Q","7e0acf08","1.1.4","77bff7b7"]]],
+  ["bs","Bosnian","Bosanski",[["mehanovic","Muhamed Mehanović","Q","6fe18ac6","1.1.2"],["korkut","Besim Korkut","T","69c813e3"],["rowwad","Rowwad Translation Center","Q","805cf732","2.0.4","36fa2873"]]],
   ["bg","Bulgarian","Български",[["theophanov","Tzvetan Theophanov","T","560e4004"]]],
   ["my","Burmese","မြန်မာ",[["hashim","Ghazi Mohammad Hashim","Myanmar Muslim Students","5b373490"]]],
-  ["ca","Catalan","Català",[["lyoussi","Youssef Lyoussi","F","5652b7fc"]]],
-  ["ny","Chichewa","Chichewa",[["betala","Khaled Ibrahim Betala","Q","d252ebcb"]]],
-  ["zh","Chinese (Simplified)","简体中文",[["makin","Muhammad Makin (Ma Jian)","Q","7316a0ca"]]],
+  ["ca","Catalan","Català",[["lyoussi","Youssef Lyoussi","F","5652b7fc"],["team","Catalan language team, supervised by Muhammad Isa Garcia","Q","7e146d5e","1.0.1","c8b3caf7"]]],
+  ["ceb","Cebuano (Bisaya)","Bisaya",[["rowwad","Rowwad Translation Center","Q","91976eff","1.1.3","5740725c"]]],
+  ["ny","Chichewa","Chichewa",[["betala","Khaled Ibrahim Betala","Q","a742d448","","c28399eb"]]],
+  ["zh","Chinese (Simplified)","简体中文",[["makin","Muhammad Makin (Ma Jian)","Q","0cd92f08","1.0.2"],["suliman","Muhammad Makin, reviewed by Muhammad Sulaiman","Q","2e29ad0a","1.0.8"]]],
   ["zh-hant","Chinese (Traditional)","繁體中文",[["majian","Ma Jian","T","03ee3340"]]],
+  ["hr","Croatian","Hrvatski",[["rowwad","Rowwad Translation Center","Q","c2650ad5","1.0.1","7cd9f2fc"]]],
   ["cs","Czech","Čeština",[["hrbek","Ivan Hrbek","T","79c93473"]]],
   ["dag","Dagbani","Dagbanli",[["gbetobu","Muhammad Baba Gbetobu","Islamic Invitation","42cca153"]]],
-  ["prs","Dari","دری",[["badakhshani","Mawlawi Muhammad Anwar Badakhshani","Q","847c5a95"]]],
+  ["prs","Dari","دری",[["badakhshani","Mawlawi Muhammad Anwar Badakhshani","Q","3af6979a"]]],
   ["dv","Divehi","ދިވެހި",[["president","Office of the President of Maldives","T","e9763d3d"]]],
-  ["nl","Dutch","Nederlands",[["siregar","Sofian S. Siregar","T","2bf09bb7"]]],
-  ["en","English","English",[["hilali-khan","Muhammad Taqi-ud-Din al-Hilali and Muhammad Muhsin Khan","T","e395124e"],["rowwad","Rowwad Translation Center","Q","830779d0"],["yusufali","Abdullah Yusuf Ali","T","d681e47f"],["pickthall","Marmaduke Pickthall","T","13e8e79b"]]],
-  ["fil","Filipino (Tagalog)","Filipino",[["rowwad","Rowwad Translation Center","Q","fcb50005"]]],
-  ["fr","French","Français",[["hamidullah","Muhammad Hamidullah","Q","f9c82816"],["montada","Montada Islamic Foundation","Q","92eff8fc"],["maash","Rashid Maash","Q","6b4e98a6"]]],
-  ["ff","Fulah","Fulfulde",[["rowwad","Rowwad Translation Center","Q","a6334406"]]],
+  ["nl","Dutch","Nederlands",[["siregar","Sofian S. Siregar","T","2bf09bb7"],["rowwad","Rowwad Translation Center","Q","ed461dcb","2.0.10","ebdbdcba"]]],
+  ["en","English","English",[["hilali-khan","Muhammad Taqi-ud-Din al-Hilali and Muhammad Muhsin Khan","Q","d4a7f76f","1.1.3","20a520c3"],["rowwad","Rowwad Translation Center","Q","fa82f3ed","1.0.22","d3a2b887"],["yusufali","Abdullah Yusuf Ali","T","d681e47f"],["pickthall","Marmaduke Pickthall","T","13e8e79b"]]],
+  ["fil","Filipino (Tagalog)","Filipino",[["rowwad","Rowwad Translation Center","Q","f613ae6c","1.1.4","e4a8b0db"]]],
+  ["fr","French","Français",[["hamidullah","Muhammad Hamidullah","Q","47077fa2","","5d5bc7d9"],["montada","Montada Islamic Foundation","Q","655151a8","1.0.0","f6c9fa71"],["maash","Rashid Maash","Q","c062f277","1.0.6","4257c740"]]],
+  ["ff","Fulah","Fulfulde",[["rowwad","Rowwad Translation Center","Q","e1c0cb49","1.0.3","8e10acd1"]]],
   ["lg","Ganda (Luganda)","Luganda",[["musa","Fareeq Musa","F","1cd0a2ae"]]],
-  ["de","German","Deutsch",[["bubenheim","Frank Bubenheim and Nadeem Elyas","Q","d0492ca6"],["rassoul","Abu Rida Muhammad ibn Ahmad ibn Rassoul","T","cc37815f"]]],
-  ["gu","Gujarati","ગુજરાતી",[["omari","Rabila Al-Omari","Al Birr Foundation","1371f57c"]]],
-  ["ha","Hausa","Hausa",[["gummi","Abubakar Mahmood Gummi","Q","18020407"]]],
-  ["hi","Hindi","हिन्दी",[["umari","Azizul-Haqq Al-Umary","Q","dbc89e05"]]],
-  ["id","Indonesian","Bahasa Indonesia",[["ministry","Indonesian Ministry of Religious Affairs","Q","0cbd170f"],["complex","King Fahd Quran Complex","Q","4e0521bc"],["sabiq","Sabiq Company","Q","63248cec"]]],
+  ["ka","Georgian","ქართული",[["rowwad","Rowwad Translation Center","Q","14c25e58","1.0.8","f02057ef"]]],
+  ["de","German","Deutsch",[["bubenheim","Frank Bubenheim and Nadeem Elyas","Q","54fabda2","1.1.6"],["rassoul","Abu Rida Muhammad ibn Ahmad ibn Rassoul","T","cc37815f"],["rowwad","Rowwad Translation Center","Q","d8387f1b","1.0.16","61a69d2a"]]],
+  ["gu","Gujarati","ગુજરાતી",[["omari","Rabila Al-Omari","Q","16edf74c","1.1.4","771a67f5"]]],
+  ["ha","Hausa","Hausa",[["gummi","Abubakar Mahmood Gummi","Q","b87892f8","1.2.3","f2386b58"]]],
+  ["hi","Hindi","हिन्दी",[["umari","Azizul-Haqq Al-Umary","Q","4d4d8d9c","1.1.5","168e9dc7"]]],
+  ["id","Indonesian","Bahasa Indonesia",[["ministry","Indonesian Ministry of Religious Affairs","Q","059bd681","1.0.1","dba5a445"],["complex","King Fahd Quran Complex","Q","5e9be746","1.0.1","be81cf17"],["sabiq","Sabiq Company","Q","dac4fb26","1.1.3","a418ae16"]]],
   ["it","Italian","Italiano",[["piccardo","Hamza Roberto Piccardo","T","94c05c99"]]],
-  ["ja","Japanese","日本語",[["mita","Ryoichi Mita","Q","d87e359a"]]],
+  ["ja","Japanese","日本語",[["sato","Saeed Sato","Q","6faac52b","1.0.13","b2ebffee"],["mita","Ryoichi Mita","Q","d87e359a"]]],
   ["kab","Kabyle (Berber)","Taqbaylit",[["mansour","Ramdane At Mansour","T","59354c99"]]],
+  ["kn","Kannada","ಕನ್ನಡ",[["hamza","Muhammad Hamza Batur","Q","b4f063db","1.0.3","8c3173f4"]]],
   ["kk","Kazakh","Қазақша",[["altai","Khalifa Altai","Khalifa Altai Charity Foundation","eb69979f"]]],
-  ["km","Khmer","ភាសាខ្មែរ",[["cmcd","Cambodian Muslim Community Development","Q","f8cf0d6e"]]],
-  ["rw","Kinyarwanda","Ikinyarwanda",[["association","Rwanda Muslims Association","Q","83fd30ab"]]],
+  ["km","Khmer","ភាសាខ្មែរ",[["cmcd","Cambodian Muslim Community Development","Q","2b202993","1.0.2"],["rowwad","Rowwad Translation Center","Q","a56b7443","1.0.4"]]],
+  ["rw","Kinyarwanda","Ikinyarwanda",[["association","Rwanda Muslims Association","Q","b488e504","1.0.5","a4224b2f"]]],
+  ["rn","Kirundi","Ikirundi",[["gahiti","Yusuf Gahiti","Q","11b10c26","1.0.5","b0834135"]]],
   ["ko","Korean","한국어",[["choi","Hamid Choi","K","0b128460"]]],
-  ["ckb","Kurdish (Sorani)","کوردی",[["bamoki","Muhammad Saleh Bamoki","Q","9eea808b"]]],
-  ["ln","Lingala","Lingála",[["balingongo","Zakariya Muhammed Balingongo","Q","c1cfbb17"]]],
+  ["ckb","Kurdish (Sorani)","کوردی",[["bamoki","Muhammad Saleh Bamoki","Q","72b065f8","1.1.1"]]],
+  ["ky","Kyrgyz","Кыргызча",[["hakimov","Shamsuddin Hakimov Abdulkhaliq","Q","488eb773","1.0.2","3404e55a"]]],
+  ["ln","Lingala","Lingála",[["balingongo","Zakariya Muhammed Balingongo","Q","493ab3d1","1.0.2","63128db0"]]],
+  ["lt","Lithuanian","Lietuvių",[["rowwad","Rowwad Translation Center","Q","297e12ec","1.0.9","f26dcfa8"]]],
   ["luy","Luhya","Oluluhya",[["sebwa","Mohammad Ramadhan Sebwa and others","Islamic Invitation","09cce63c"]]],
-  ["mk","Macedonian","Македонски",[["scholars","Group of Macedonian scholars","Q","d49d378d"]]],
+  ["mk","Macedonian","Македонски",[["scholars","Group of Macedonian scholars","Q","ff1f36d6","1.0.1","395d8c7b"]]],
+  ["mdh","Maguindanaon","Maguindanaon",[["rowwad","Rowwad Translation Center","Q","e12e18e4","1.0.4"]]],
   ["ms","Malay","Bahasa Melayu",[["basmeih","Abdullah Muhammad Basmeih","T","0fb36df1"]]],
   ["ml","Malayalam","മലയാളം",[["karakunnu","Muhammad Karakunnu and Vanidas Elayavoor","T","f16d5e3e"]]],
   ["mrw","Maranao","Mëranaw",[["saromantang","Guro Alim Saromantang","qurandatabase.org","d12149bf"]]],
   ["mr","Marathi","मराठी",[["ansari","Muhammad Shafi Ansari","Al Birr Foundation","a43dec26"]]],
-  ["nqo","N'Ko (Bambara)","ߒߞߏ",[["kanti","Fodi Suliman Kanti","Q","28d075dc"],["jani","Baba Mamadi Jani","Q","ff66c639"]]],
+  ["mos","Moore","Mooré",[["rowwad","Rowwad Translation Center","Q","7a82a733","1.0.2","7d4b8620"]]],
+  ["nqo","N'Ko (Bambara)","ߒߞߏ",[["kanti","Fodi Suliman Kanti","Q","195f0acb"],["jani","Baba Mamadi Jani","Q","8c15e1bf","1.0.5"]]],
   ["ne","Nepali","नेपाली",[["ahlalhadith","Ahl Al-Hadith Central Society of Nepal","F","18ed9464"]]],
   ["no","Norwegian","Norsk",[["berg","Einar Berg","T","6ff4efdc"]]],
-  ["om","Oromo","Afaan Oromoo",[["ababor","Ghali Apapur Apaghuna","Q","d9882bfb"]]],
-  ["ps","Pashto","پښتو",[["abdulwali","Abdulwali Khan","T","9dbfb8f7"]]],
-  ["fa","Persian","فارسی",[["islamhouse","IslamHouse Persian Team","Q","a40542b7"],["taji","Hussein Taji Kal Dari","Q","fc2b51fa"],["fooladvand","Mohammad Mahdi Fooladvand","T","9a051bd4"]]],
+  ["om","Oromo","Afaan Oromoo",[["ababor","Ghali Apapur Apaghuna","Q","2e1fa297","1.0.4","e4db8f8b"],["rowwad","Rowwad Translation Center","Q","c9b0a99c","1.0.1","58d39efa"]]],
+  ["ps","Pashto","پښتو",[["abdulwali","Abdulwali Khan","T","9dbfb8f7"],["rowwad","Rowwad Translation Center","Q","06e79e8a","1.0.1","b39811ed"]]],
+  ["fa","Persian","فارسی",[["islamhouse","Rowwad Translation Center and IslamHouse","Q","5776f7db","1.1.3"],["taji","Hussein Taji Kal Dari","Q","fc2b51fa"],["fooladvand","Mohammad Mahdi Fooladvand","T","9a051bd4"]]],
   ["pl","Polish","Polski",[["bielawski","Józef Bielawski","T","3fc456f3"]]],
-  ["pt","Portuguese","Português",[["nasr","Helmi Nasr","Q","e34c7603"],["elhayek","Samir El-Hayek","T","6a2ddc50"]]],
-  ["ro","Romanian","Română",[["grigore","George Grigore","T","914e2d18"]]],
+  ["pt","Portuguese","Português",[["nasr","Helmi Nasr","Q","a837385d","1.4.1","b1f6b2dc"],["elhayek","Samir El-Hayek","T","6a2ddc50"]]],
+  ["pa","Punjabi","ਪੰਜਾਬੀ",[["arif","Arif Haleem","Q","a69a4637","1.0.1","9e880e03"]]],
+  ["ro","Romanian","Română",[["islam4ro","Islam4ro.com","Q","e77b05db","1.0.5","55dd6b71"],["grigore","George Grigore","T","914e2d18"]]],
   ["ru","Russian","Русский",[["kuliev","Elmir Kuliev","T","6ce4361b"],["abuadel","Abu Adel","T","794a642e"]]],
-  ["sr","Serbian","Српски",[["rowwad","Rowwad Translation Center","Q","b7ad2d3f"]]],
+  ["sr","Serbian","Српски",[["rowwad","Rowwad Translation Center","Q","04d583c7","1.0.4","667c2370"]]],
   ["sd","Sindhi","سنڌي",[["amroti","Taj Mehmood Amroti","T","ff315e35"]]],
-  ["si","Sinhala","සිංහල",[["islamhouse","IslamHouse","IslamHouse","89b3b03e"]]],
-  ["so","Somali","Soomaali",[["yacoub","Abdullah Hasan Yacoub","Q","2dc7fe4d"],["abduh","Mahmud Muhammad Abduh","T","af0bdfde"]]],
-  ["es","Spanish","Español",[["montada","Montada Islamic Foundation (Spain)","Q","ee81742f"],["montada-latin","Montada Islamic Foundation (Latin America)","Q","43d1240c"],["garcia","Muhammad Isa García","T","c5481d04"]]],
-  ["sw","Swahili","Kiswahili",[["abubakr","Abdullah Muhammad Abu Bakr","F","d7fc6295"],["barwani","Ali Muhsin Al-Barwani","T","73bf5380"]]],
-  ["sv","Swedish","Svenska",[["bernstrom","Knut Bernström","T","6b9734a1"]]],
-  ["tg","Tajik","Тоҷикӣ",[["arifi","Khoja Mirov (Arifi)","Q","9b45101b"],["ayati","Abdolmohammad Ayati","T","1b4e19d4"]]],
-  ["ta","Tamil","தமிழ்",[["baqavi","Abdulhameed Baqavi","Q","79d31bf9"]]],
+  ["si","Sinhala","සිංහල",[["islamhouse","Rowwad Translation Center","Q","9a3cea68","1.0.6","b9bcb658"]]],
+  ["so","Somali","Soomaali",[["yacoub","Abdullah Hasan Yacoub","Q","8e34b7ee","1.0.28","5945143d"],["abduh","Mahmud Muhammad Abduh","T","af0bdfde"]]],
+  ["es","Spanish","Español",[["montada","Montada Islamic Foundation (Spain)","Q","c2a45347","1.0.1","542d7169"],["montada-latin","Montada Islamic Foundation (Latin America)","Q","824838a2","1.0.1","5ef77b71"],["garcia","Muhammad Isa García","Q","3a37eb3c","1.0.3","4fb8851b"]]],
+  ["sw","Swahili","Kiswahili",[["abubakr","Abdullah Muhammad Abu Bakr","F","d7fc6295"],["barwani","Ali Muhsin Al-Barwani","Q","2eb35169","1.0.1","5e1261a1"],["rowwad","Rowwad Translation Center","Q","362fdba5","1.0.6","7c4982ae"]]],
+  ["sv","Swedish","Svenska",[["bernstrom","Knut Bernström","T","6b9734a1"],["rowwad","Rowwad Translation Center","Q","2c6f6bb5","1.0.2","78a65e96"]]],
+  ["tg","Tajik","Тоҷикӣ",[["arifi","Khoja Mirov (Arifi)","Q","8dbf24f3","1.0.2","20dcf979"],["ayati","Abdolmohammad Ayati","T","1b4e19d4"]]],
+  ["ta","Tamil","தமிழ்",[["baqavi","Abdulhameed Baqavi","Q","ff3d7168","1.0.1"],["omar","Omar Sharif","Q","50141571","1.0.4","d36e0e53"],["omar-brief","Omar Sharif, shorter version","Q","e9739fe1","1.0.2","a34e4ac9"]]],
   ["tt","Tatar","Татарча",[["nugman","Yakub Ibn Nugman","T","427da9f8"]]],
-  ["te","Telugu","తెలుగు",[["moulana","Abdul Raheem Mohammad Moulana","K","3a99bfb5"]]],
-  ["th","Thai","ไทย",[["graduates","Society of Graduates of Thai Universities and Institutes","F","c34bdede"]]],
-  ["tr","Turkish","Türkçe",[["diyanet","Diyanet İşleri","T","44d11e1b"],["elmalili","Elmalılı Hamdi Yazır","T","b4047d32"],["britch","Shaban Britch","Q","bf76fcde"]]],
-  ["uk","Ukrainian","Українська",[["yakubovych","Mykhaylo Yakubovych","Q","1ea21a89"]]],
-  ["ur","Urdu","اردو",[["junagarhi","Muhammad Junagarhi","T","94d7c2d0"],["jalandhry","Fateh Muhammad Jalandhry","T","c302967c"],["maududi","Abul A'la Maududi","T","80d77a75"]]],
-  ["ug","Uyghur","ئۇيغۇرچە",[["saleh","Muhammad Saleh","Q","b9da318d"]]],
-  ["uz","Uzbek","Oʻzbekcha",[["mansour","Alauddin Mansour","Q","800be8aa"],["sodik","Muhammad Sodiq Muhammad Yusuf","T","52f7fcd0"]]],
-  ["vi","Vietnamese","Tiếng Việt",[["rowwad","Rowwad Translation Center","Q","82bf0a94"]]],
+  ["te","Telugu","తెలుగు",[["moulana","Abdul Raheem Mohammad Moulana","Q","873f3bcd","1.0.9","95e2836b"]]],
+  ["th","Thai","ไทย",[["graduates","Society of Graduates of Thai Universities and Institutes","F","c34bdede"],["rowwad","Rowwad Translation Center","Q","90df863c","1.0.1","293852b2"]]],
+  ["tr","Turkish","Türkçe",[["diyanet","Diyanet İşleri","T","44d11e1b"],["elmalili","Elmalılı Hamdi Yazır","T","b4047d32"],["britch","Shaban Britch","Q","5e5aa723","1.1.0"],["rowwad","Rowwad Translation Center","Q","213bfac5","1.0.4","123e4170"],["ozek","Ali Özek and others","Q","bff4b755","1.0.1"]]],
+  ["uk","Ukrainian","Українська",[["yakubovych","Mykhaylo Yakubovych","Q","b16640c8","","c1f789db"]]],
+  ["ur","Urdu","اردو",[["junagarhi","Muhammad Junagarhi","Q","f796ec34","1.1.3","672700ca"],["jalandhry","Fateh Muhammad Jalandhry","T","c302967c"],["maududi","Abul A'la Maududi","T","80d77a75"]]],
+  ["ug","Uyghur","ئۇيغۇرچە",[["saleh","Muhammad Saleh","Q","2a5518fa","1.0.3"]]],
+  ["uz","Uzbek","Oʻzbekcha",[["mansour","Alauddin Mansour","Q","faebaf60","1.0.1","d6d4c905"],["sodik","Muhammad Sodiq Muhammad Yusuf","T","52f7fcd0"],["rowwad","Rowwad Translation Center","Q","5026fcdb","1.0.5"]]],
+  ["vi","Vietnamese","Tiếng Việt",[["rowwad","Rowwad Translation Center","Q","f400aa87","1.0.10","1a138043"]]],
   ["yao","Yao","Ciyawo",[["silika","Muhammad bin Abdul-Hamid Silika","Q","f0bc0eb4"]]],
-  ["yo","Yoruba","Yorùbá",[["mikail","Abu Rahimah Mikael Aykyuni","Q","fdf51b8c"]]]];
+  ["yo","Yoruba","Yorùbá",[["mikail","Abu Rahimah Mikael Aykyuni","Q","f9d548d9","1.0.11","ace8807d"]]]];
 const QTS={Q:["QuranEnc.com","https://quranenc.com"],T:["Tanzil.net","https://tanzil.net/trans/"],K:["King Fahd Quran Complex","https://qurancomplex.gov.sa"],F:["Open Quran API","https://github.com/fawazahmed0/quran-api"]};
 const QTM=new Map([["en",{id:"en",code:"en",en:"English",own:"English",by:"Saheeh International",src:"T",app:1}],["ml",{id:"ml",code:"ml",en:"Malayalam",own:"മലയാളം",by:"Cheriyamundam Abdul Hameed and Kunhi Mohammed Parappoor",src:"T",app:1}]]);
-QTL.forEach(L=>L[3].forEach(r=>{const id=L[0]+"-"+r[0];QTM.set(id,{id,code:L[0],en:L[1],own:L[2],by:r[1],src:r[2],v:r[3]})}));
+QTL.forEach(L=>L[3].forEach(r=>{const id=L[0]+"-"+r[0];QTM.set(id,{id,code:L[0],en:L[1],own:L[2],by:r[1],src:r[2],v:r[3],ver:r[4]||"",nv:r[5]||""})}));
 const QTGRP=["tr-diyanet","tr-elmalili","ug-saleh","ta-baqavi","dv-president"];/* these translators put some ayahs together */
 const QTRTL=["ur","fa","prs","ps","sd","ug","ckb","dv","nqo","ar","he"];
-const qtSrc=t=>QTS[t.src]?QTS[t.src][0]:t.src;
+const qtSrc=t=>(QTS[t.src]?QTS[t.src][0]:t.src)+(t.ver?", version "+t.ver:"");
 const qtBy=t=>t.by+" · "+qtSrc(t);
 /* attributes of a text in that language: lang, direction, font */
 function qtLA(code){libFontLoad(code);const F=LIB_FONTS[code];return' lang="'+code+'" dir="'+(QTRTL.includes(code)?"rtl":"ltr")+'"'+(F?' style="font-family:'+F.f+';line-height:'+F.lh+'"':'')}
@@ -5775,28 +5791,43 @@ const qtNow=()=>{const s=qtSel();if(s.length)return s;const P=state.learn.p;cons
 function qtSet(list){const P=state.learn.p;const l=[];list.forEach(id=>{if(QTM.has(id)&&l.indexOf(id)<0&&l.length<2)l.push(id)});if(!l.length)l.push("en");
   if(l.every(id=>QTM.get(id).app)){P.qt=[];P.tr=l.length>1?"both":l[0];P.trl=P.tr;P.atr=P.tr}else{P.qt=l;if(P.tr==="none")P.tr=P.trl||"en"}learnSave(true)}
 const qtMem=new Map(),qtBusy=new Map(),qtBad=new Set();
+async function qtFile(path,v){const base=QTB+path,url=base+"?v="+v;let c=null,j=null;try{c=await caches.open("quran-tr-v1")}catch{}
+  if(c){try{const hit=await c.match(url);if(hit)j=await hit.json()}catch{}}
+  if(!j){try{const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);const k=c?r.clone():null;j=await r.json();
+      if(c){try{for(const q of await c.keys())if(q.url.split("?")[0]===base)await c.delete(q);await c.put(url,k)}catch{}}}
+    catch(e){/* offline: an earlier version of the same file is still good */if(c){try{const old=await c.match(base,{ignoreSearch:true});if(old)j=await old.json()}catch{}}if(!j)throw e}}
+  return j}
 function qtGet(id){if(qtMem.has(id))return Promise.resolve(qtMem.get(id));if(qtBusy.has(id))return qtBusy.get(id);
-  const T=QTM.get(id);if(!T||T.app)return Promise.reject(new Error("no file"));const base=QTB+id+".json",url=base+"?v="+T.v;
-  const pr=(async()=>{let c=null,j=null;try{c=await caches.open("quran-tr-v1")}catch{}
-    if(c){try{const hit=await c.match(url);if(hit)j=await hit.json()}catch{}}
-    if(!j){try{const r=await fetch(url);if(!r.ok)throw new Error("HTTP "+r.status);const k=c?r.clone():null;j=await r.json();
-        if(c){try{for(const q of await c.keys())if(q.url.split("?")[0]===base)await c.delete(q);await c.put(url,k)}catch{}}}
-      catch(e){/* offline: an earlier version of the same file is still good */if(c){try{const old=await c.match(base,{ignoreSearch:true});if(old)j=await old.json()}catch{}}if(!j)throw e}}
-    if(!j||!Array.isArray(j.t)||j.t.length!==QTOTAL)throw new Error("incomplete file");qtMem.set(id,j.t);qtBad.delete(id);if(qtMem.size>4)qtMem.delete(qtMem.keys().next().value);return j.t})();
+  const T=QTM.get(id);if(!T||T.app)return Promise.reject(new Error("no file"));
+  const pr=(async()=>{const j=await qtFile(id+".json",T.v);
+    if(!j||!Array.isArray(j.t)||j.t.length!==QTOTAL)throw new Error("incomplete file");j.t.x=j.x||[];qtMem.set(id,j.t);qtBad.delete(id);if(qtMem.size>4)qtMem.delete(qtMem.keys().next().value);return j.t})();
   qtBusy.set(id,pr);const done=()=>{qtBusy.delete(id)};pr.then(done,done);return pr}
 /* hosted translations that are chosen but not loaded yet */
 const qtNeed=()=>state.learn.p.tr==="none"?[]:qtSel().filter(id=>!QTM.get(id).app&&!qtMem.has(id)&&!qtBad.has(id));
 const qtLoad=()=>Promise.all(qtNeed().map(id=>qtGet(id).catch(()=>{qtBad.add(id)})));
 const qtKey=()=>state.learn.p.tr==="none"?"":qtSel().join(",");
-const qtText=(id,x)=>id==="en"?x.en:id==="ml"?x.ml:qtMem.has(id)?qtMem.get(id)[x.id-1]:null;
+const qtText=(id,x)=>id==="en"?x.en:id==="ml"?x.ml:qtMem.has(id)?qtTidy(qtMem.get(id)[x.id-1],x.id):null;
+/* some translators write the number of the ayah in the text; the app shows it already */
+function qtTidy(t,n){const a=String(refOf(n)).split(":")[1];return t.replace(/^\s*(\d+)\s*[.)]\s*/,(m,k)=>k===a?"":m).replace(/\s*[(\[](\d+)[)\]](?=[.\s]*$)/,(m,k)=>k===a&&/\(/.test(m)?"":m)}
+/* translator's notes: [1] in the text, the notes open with a tap */
+const qtPlain=(id,x)=>{const t=qtText(id,x);return t&&t.replace(/\s*\[\d+\]/g,"")};
+const qtMark=t=>esc(t).replace(/\s*\[(\d+)\]/g,'<sup class="qt-m">[$1]</sup>');
+const qtNMem=new Map();
+function qtNoteBtn(id,x){const T=QTM.get(id),m=qtMem.get(id);if(!T.nv||!m||!(/\[\d+\]/.test(m[x.id-1])||m.x.indexOf(x.id)>=0))return"";
+  return'<div class="qt-nw" dir="'+(QTRTL.includes(T.code)?"rtl":"ltr")+'"><button class="qt-nb" aria-expanded="false" data-act="q-qtn" data-v="'+id+"|"+x.id+'">Notes</button></div>'}
+async function qtNote(b){const w=b.parentNode,old=w.querySelector(".qt-nt");if(old){old.remove();b.setAttribute("aria-expanded","false");return}
+  const v=b.dataset.v.split("|"),T=QTM.get(v[0]);b.setAttribute("aria-expanded","true");w.insertAdjacentHTML("beforeend",'<div class="qt-nt"><span class="spin"></span></div>');const box=w.querySelector(".qt-nt");
+  try{let f=qtNMem.get(v[0]);if(!f){f=(await qtFile("notes/"+v[0]+".json",T.nv)).f;qtNMem.set(v[0],f);if(qtNMem.size>2)qtNMem.delete(qtNMem.keys().next().value)}
+    box.innerHTML='<div'+qtLA(T.code)+'>'+(f[v[1]]?esc(f[v[1]]).replace(/(^|\n)\s*(\[\d+\]\.?)/g,'$1<b>$2</b>'):'<span class="qt-no">This note is missing at the source.</span>')+'</div>'}
+  catch(e){box.innerHTML='<span class="qt-no">Couldn\'t load the notes. Check your internet connection and tap Notes again.</span>'}}
 const QTNO="This ayah is missing in this copy of the translation.";
 function qtP(id,x){const T=QTM.get(id),t=qtText(id,x);if(t===null)return"";
-  return id==="en"?'<p class="ay-en">'+esc(t)+'</p>':id==="ml"?'<p class="ay-ml" lang="ml">'+esc(t)+'</p>':t?'<p class="ay-tr"'+qtLA(T.code)+'>'+esc(t)+'</p>':'<p class="ay-tr"><span class="qt-no">'+QTNO+'</span></p>'}
+  return id==="en"?'<p class="ay-en">'+esc(t)+'</p>':id==="ml"?'<p class="ay-ml" lang="ml">'+esc(t)+'</p>':t?'<p class="ay-tr"'+qtLA(T.code)+'>'+qtMark(t)+'</p>'+qtNoteBtn(id,x):'<p class="ay-tr"><span class="qt-no">'+QTNO+'</span></p>'}
 function qtErrHTML(){const b=qtSel().filter(id=>qtBad.has(id));return b.length&&state.learn.p.tr!=="none"?'<div class="qt-err" role="status">Couldn\'t load the '+b.map(id=>esc(QTM.get(id).en)).join(" and ")+' translation. Check your internet connection.'+(qtSel().some(id=>QTM.get(id).app||qtMem.has(id))?"":" Until then you see the earlier translation.")+'<button class="btn sm" data-act="q-qtre">Try again</button></div>':""}
-const qtSrcLine=()=>qtSel().map(id=>{const T=QTM.get(id);return esc(T.en)+": "+esc(T.by)+" ("+(QTS[T.src]?'<a href="'+QTS[T.src][1]+'" target="_blank" rel="noopener">'+esc(QTS[T.src][0])+'</a>':esc(T.src))+")."+(QTGRP.indexOf(id)>=0?" This translator puts some ayahs together, so the same words can stand under two ayahs.":"")}).join(" ");
+const qtSrcLine=()=>qtSel().map(id=>{const T=QTM.get(id);return esc(T.en)+": "+esc(T.by)+" ("+(QTS[T.src]?'<a href="'+QTS[T.src][1]+'" target="_blank" rel="noopener">'+esc(QTS[T.src][0])+'</a>'+(T.ver?", version "+esc(T.ver):""):esc(T.src))+")."+(QTGRP.indexOf(id)>=0?" This translator puts some ayahs together, so the same words can stand under two ayahs.":"")}).join(" ");
 /* language of the device, if there is a translation for it */
 function qtDevice(){const out=[];(navigator.languages||[navigator.language||""]).forEach(l=>{l=String(l||"").toLowerCase();let c=l.split("-")[0];
-    if(c==="zh")c=/hant|tw|hk|mo/.test(l)?"zh-hant":"zh";else if(c==="tl")c="fil";else if(c==="nb"||c==="nn")c="no";else if(l==="fa-af")c="prs";
+    if(c==="zh")c=/hant|tw|hk|mo/.test(l)?"zh-hant":"zh";else if(c==="tw")c="ak";else if(c==="tl")c="fil";else if(c==="nb"||c==="nn")c="no";else if(l==="fa-af")c="prs";
     if(out.indexOf(c)<0&&(c==="en"||c==="ml"||QTL.some(L=>L[0]===c)))out.push(c)});return out}
 const qtLangRow=c=>c==="en"||c==="ml"?{code:c,en:QTM.get(c).en,own:QTM.get(c).own}:(L=>L?{code:c,en:L[1],own:L[2]}:null)(QTL.find(L=>L[0]===c));
 function qtAskHTML(){const P=state.learn.p;if(P.qtAsk||qtSel().length||P.tr==="none"||P.tr==="both")return"";const c=qtDevice()[0];if(!c||c==="en"||P.tr==="ml")return"";const L=qtLangRow(c);if(!L)return"";
@@ -5837,10 +5868,11 @@ function qtPick(id){const st=state.qtp;if(!st)return;const l=qtNow().slice();if(
   qtBad.clear();qtSet(l.filter(Boolean));qtClose();qtApply()}
 /* words in the chosen translations, searched on the device */
 async function qtFind(q){const w=qtN(q);if(w.length<3)return null;const out=[];for(const id of qtSel()){if(QTM.get(id).app)continue;let t;try{t=await qtGet(id)}catch{continue}
-    for(let i=0;i<t.length;i++)if(qtN(t[i]).includes(w))out.push({id,n:i+1,t:t[i]})}return out}
+    for(let i=0;i<t.length;i++){const y=qtTidy(t[i],i+1).replace(/\s*\[\d+\]/g,"");if(qtN(y).includes(w))out.push({id,n:i+1,t:y})}}return out}
 document.addEventListener("input",e=>{if(e.target.id==="f-qt"&&state.qtp){state.qtp.q=e.target.value;const l=$("#qt-list");if(l){l.innerHTML=qtListHTML();l.scrollTop=0}}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-act^="q-qt"]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
   if(a==="q-qt")qtOpen(0);else if(a==="q-qtx")qtClose();else if(a==="q-qtslot"){state.qtp.slot=+v;qtPaint()}else if(a==="q-qts")qtPick(v);
+  else if(a==="q-qtn")qtNote(b);
   else if(a==="q-qtre"){qtBad.clear();qtApply()}
   else if(a==="q-qtask"){state.learn.p.qtAsk=1;if(v){const g=v==="ml"?"ml":QTL.find(L=>L[0]===v);qtSet([v==="ml"?"ml":v+"-"+g[3][0][0]]);qtApply()}else{learnSave(true);const x=b.closest(".qt-ask");if(x)x.remove()}}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&state.qtp){e.stopImmediatePropagation();qtClose()}},true);
@@ -6265,7 +6297,7 @@ function qAyHTML(){const st=state.qAy;if(!st)return"";const id=st.id;const su=su
   let body="";
   if(tab==="tr"){const lang=P.atr||(P.tr==="none"?(P.trl||"en"):P.tr);
     const ts=qtSel();if(ts.length)body=(!d||ts.some(id=>!QTM.get(id).app&&!qtMem.has(id)&&!qtBad.has(id))?'<div class="rload"><span class="spin"></span>Loading…</div>':
-      (P.tl&&d.tl?'<p class="qa-tl">'+esc(d.tl)+'</p>':'')+qtErrHTML()+ts.map(k=>{const T=QTM.get(k),t=qtText(k,d);return t===null?"":'<div class="qa-box"><p'+qtLA(T.code)+'>'+(t?esc(t):'<span class="qt-no" lang="en" dir="ltr">'+QTNO+'</span>')+'</p><small>'+esc(T.en)+' · '+esc(qtBy(T))+'</small></div>'}).join(""))+qtRowHTML();
+      (P.tl&&d.tl?'<p class="qa-tl">'+esc(d.tl)+'</p>':'')+qtErrHTML()+ts.map(k=>{const T=QTM.get(k),t=qtText(k,d);return t===null?"":'<div class="qa-box"><p'+qtLA(T.code)+'>'+(t?T.app?esc(t):qtMark(t):'<span class="qt-no" lang="en" dir="ltr">'+QTNO+'</span>')+'</p>'+(T.app?"":qtNoteBtn(k,d))+'<small>'+esc(T.en)+' · '+esc(qtBy(T))+'</small></div>'}).join(""))+qtRowHTML();
     else body='<div class="lseg sm">'+[["en","English"],["ml","മലയാളം"],["both","Both"]].map(([v,t])=>'<button class="'+(lang===v?"on":"")+'" data-act="q-atr" data-v="'+v+'">'+t+'</button>').join("")+'</div>'+
       (!d?'<div class="rload"><span class="spin"></span>Loading…</div>':
       (P.tl&&d.tl?'<p class="qa-tl">'+esc(d.tl)+'</p>':'')+
@@ -6293,7 +6325,7 @@ function qAyOpen(id){if(mauto.on&&!mauto.paused)mautoPause();state.qAy={id,tab:(
   requestAnimationFrame(()=>{const w=document.querySelector('.mw[data-a="'+id+'"]')||document.getElementById("ay-"+id);const sh=$(".qay");if(!w||!sh)return;const r=w.getBoundingClientRect();const top=sh.getBoundingClientRect().top;if(r.bottom>top-12||r.top<70)window.scrollBy({top:r.top-90,behavior:"smooth"})})}
 function qAyClose(){state.qAy=null;qAySel(0);qAyRefresh();qPlayerRefresh()}
 function qAyText(id){const d=qAyRow(id);const s=surahOf(id);const S=sInfo(s);const an=id-S.first+1;if(!d)return"";const P=state.learn.p;const lang=P.atr||(P.tr==="none"?(P.trl||"en"):P.tr);
-  const ts=qtSel().filter(k=>qtText(k,d));if(ts.length)return d.ar+" ﴿"+arNum(an)+"﴾"+ts.map(k=>"\n\n"+qtText(k,d)+" ("+QTM.get(k).by+")").join("")+"\n\nQuran "+s+":"+an+" · "+S.en;
+  const ts=qtSel().filter(k=>qtText(k,d));if(ts.length)return d.ar+" ﴿"+arNum(an)+"﴾"+ts.map(k=>"\n\n"+qtPlain(k,d)+" ("+QTM.get(k).by+")").join("")+"\n\nQuran "+s+":"+an+" · "+S.en;
   return d.ar+" ﴿"+arNum(an)+"﴾"+(lang!=="ml"?"\n\n"+d.en+" (Saheeh International)":"")+(lang!=="en"?"\n\n"+d.ml+" (Abdul Hameed & Parappoor)":"")+"\n\nQuran "+s+":"+an+" · "+S.en}
 
 /* ---------- audio ---------- */
@@ -9703,6 +9735,7 @@ const LIB_FONTS={ar:{f:"'Amiri','Noto Naskh Arabic',serif",g:"Amiri:ital,wght@0,
   fa:{f:"'Vazirmatn','Noto Naskh Arabic',sans-serif",g:"Vazirmatn:wght@400;700",lh:1.9},ps:{f:"'Noto Naskh Arabic',serif",g:"Noto+Naskh+Arabic:wght@400;700",lh:1.95},sd:{f:"'Noto Naskh Arabic',serif",g:"Noto+Naskh+Arabic:wght@400;700",lh:1.95},ug:{f:"'Noto Naskh Arabic',serif",g:"Noto+Naskh+Arabic:wght@400;700",lh:1.95},
   ml:{f:"'Noto Sans Malayalam','Manjari',sans-serif",g:"Noto+Sans+Malayalam:wght@400;600",lh:1.85},hi:{f:"'Noto Sans Devanagari',sans-serif",g:"Noto+Sans+Devanagari:wght@400;600",lh:1.8},ta:{f:"'Noto Sans Tamil',sans-serif",g:"Noto+Sans+Tamil:wght@400;600",lh:1.8},
   bn:{f:"'Noto Sans Bengali',sans-serif",g:"Noto+Sans+Bengali:wght@400;600",lh:1.8},te:{f:"'Noto Sans Telugu',sans-serif",g:"Noto+Sans+Telugu:wght@400;600",lh:1.8},kn:{f:"'Noto Sans Kannada',sans-serif",g:"Noto+Sans+Kannada:wght@400;600",lh:1.8},gu:{f:"'Noto Sans Gujarati',sans-serif",g:"Noto+Sans+Gujarati:wght@400;600",lh:1.8},
+  pa:{f:"'Noto Sans Gurmukhi',sans-serif",g:"Noto+Sans+Gurmukhi:wght@400;600",lh:1.8},ka:{f:"'Noto Sans Georgian',sans-serif",g:"Noto+Sans+Georgian:wght@400;600",lh:1.7},
   prs:{f:"'Vazirmatn','Noto Naskh Arabic',sans-serif",g:"Vazirmatn:wght@400;700",lh:1.9},ckb:{f:"'Noto Naskh Arabic',serif",g:"Noto+Naskh+Arabic:wght@400;700",lh:1.95},mr:{f:"'Noto Sans Devanagari',sans-serif",g:"Noto+Sans+Devanagari:wght@400;600",lh:1.8},ne:{f:"'Noto Sans Devanagari',sans-serif",g:"Noto+Sans+Devanagari:wght@400;600",lh:1.8},as:{f:"'Noto Sans Bengali',sans-serif",g:"Noto+Sans+Bengali:wght@400;600",lh:1.8},
   dv:{f:"'Noto Sans Thaana',sans-serif",g:"Noto+Sans+Thaana:wght@400;600",lh:1.9},nqo:{f:"'Noto Sans NKo',sans-serif",g:"Noto+Sans+NKo",lh:1.8},am:{f:"'Noto Sans Ethiopic',sans-serif",g:"Noto+Sans+Ethiopic:wght@400;600",lh:1.8},si:{f:"'Noto Sans Sinhala',sans-serif",g:"Noto+Sans+Sinhala:wght@400;600",lh:1.8},km:{f:"'Noto Sans Khmer',sans-serif",g:"Noto+Sans+Khmer:wght@400;600",lh:1.9},my:{f:"'Noto Sans Myanmar',sans-serif",g:"Noto+Sans+Myanmar:wght@400;600",lh:2}};
 const libFontOk=f=>/^[\w\s'",.-]{1,160}$/.test(f||"");
@@ -11039,7 +11072,7 @@ const qtrOf=code=>{const T=qtrAll()[code];return T&&!T.off?T:null};
 function tfTrLang(){const want=LU.p.tlang||LU.p.lang||"en";if(want==="ar")return"ar";return qtrOf(want)?want:qtrOf("en")?"en":"ar"}
 const qtrMem=new Map();
 async function qtrSurah(code,s){const T=qtrOf(code);if(!T)return null;if(T.app){const rows=await qLoad("s",s);return rows.map(r=>r[code])}
-  if(T.host){const t=await qtGet(T.host),i=sInfo(s);return t.slice(i.first-1,i.last).map(x=>x||QTNO)}
+  if(T.host){const t=await qtGet(T.host),i=sInfo(s);return t.slice(i.first-1,i.last).map((x,k)=>qtTidy(x,i.first+k).replace(/\s*\[\d+\]/g,"")||QTNO)}
   const k="qt/"+T.ed+"/"+s;if(qtrMem.has(k))return qtrMem.get(k);let v=await libCGet(k);
   if(!v){let last=null;outer:for(const base of LIB_QT)for(const ext of[".min.json",".json"]){try{const r=await fetch(base+T.ed+"/"+s+ext);if(r.ok){const j=await r.json();v=(j.chapter||[]).map(x=>x.text);break outer}last=new Error("HTTP "+r.status)}catch(e){last=e}}
     if(!v)throw last||new Error("Not found");libCPut(k,v)}qtrMem.set(k,v);if(qtrMem.size>40)qtrMem.delete(qtrMem.keys().next().value);return v}
