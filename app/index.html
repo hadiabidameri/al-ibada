@@ -4177,6 +4177,53 @@ body.on-story{overflow:hidden}
 .ps-sc{scrollbar-width:thin;scrollbar-color:var(--pg) transparent;outline:none}.ps-sc::-webkit-scrollbar{width:8px}.ps-sc::-webkit-scrollbar-track{background:none;margin:12px 0}.ps-sc::-webkit-scrollbar-thumb{background:var(--pl);border-radius:9px;border:2px solid transparent;background-clip:padding-box}.ps-sc:focus-visible{box-shadow:inset 0 0 0 3px var(--pg)}
 .ps-f.pg::after{content:"";position:absolute;left:0;right:12px;bottom:0;height:34px;border-radius:0 0 0 4px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),var(--pp2))}.ps-blank::after{display:none}
 :root{--ps-orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cg fill='none' stroke='%23a87714' stroke-width='1.3'%3E%3Cpath d='M2 7h42M76 7h42'/%3E%3Cpath d='M44 7q8-8 16 0q8 8 16 0M44 7q8 8 16 0q8-8 16 0'/%3E%3C/g%3E%3Ccircle cx='60' cy='7' r='2.2' fill='%23a87714'/%3E%3C/svg%3E")}
+/* ================= 2027-01-02: the full life of Prophet Muhammad (peace be upon him), a whole book in the same book view ================= */
+.lf-card{display:flex;align-items:stretch;margin:16px 0 0;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff6dd;background:#0f3b33;background:linear-gradient(120deg,#17574a,#0b2f29);box-shadow:var(--shadow);border:1.5px solid #e0b95e}
+.lf-card .lf-pc{flex:none;width:38%;max-width:300px;min-height:172px;position:relative;overflow:hidden}.lf-card .ps-svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.lf-card>span:last-child{flex:1;min-width:0;padding:16px 16px 16px 18px;display:flex;flex-direction:column;justify-content:center}.lf-card em{font-style:normal;font-size:12.5px;font-weight:700;color:#ffd98a}.lf-card b{display:block;font-family:var(--f-display);font-size:21px;line-height:1.25;margin:3px 0 6px}.lf-card small{display:block;font-size:14px;line-height:1.45;color:#dfe9df}.lf-card .lf-go{align-self:flex-start;margin-top:11px;padding:8px 17px;border-radius:99px;background:#ffd98a;color:#2b2003;font-weight:700;font-size:14.5px}
+.lf-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.lf-card.plain{background:var(--surface);color:var(--ink);border-color:var(--line)}.lf-card.plain small,.lf-card.plain em{color:var(--ink)}.lf-card.plain .lf-go{background:var(--ink);color:var(--bg)}
+@media (max-width:430px){.lf-card .lf-pc{width:32%}.lf-card b{font-size:19px}}
+/* contents */
+.lf-home .ps-hero{background:#0d3029}.lf-home .ps-hero::after{background:linear-gradient(180deg,rgba(13,48,41,0) 110px,#0d3029 222px)}.lf-home .ps-hero .lf-acts{display:flex;flex-wrap:wrap;margin:14px -5px -5px}.lf-acts>*{margin:5px}
+.lf-home .ps-plain.ps-hero{background:var(--surface)}
+.lf-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 20px;border-radius:99px;font:inherit;font-weight:700;font-size:15.5px;text-decoration:none;cursor:pointer;border:1.5px solid #ffd98a;background:none;color:#ffe9b8}.lf-btn.pri{background:#ffd98a;color:#2b2003}.ps-plain .lf-btn{border-color:var(--ink);color:var(--ink)}.ps-plain .lf-btn.pri{background:var(--ink);color:var(--bg)}
+@media (min-width:760px){.lf-home .ps-hero::after{background:linear-gradient(90deg,#0d3029 44%,rgba(13,48,41,0) 74%)}}
+.lf-h3{margin:20px 2px 8px;font-size:16px}
+.lf-lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:8px}@media (min-width:620px){.lf-lg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.lf-lg button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:15px;padding:9px 12px;min-height:54px;font:inherit;text-align:left;cursor:pointer}.lf-lg button b{display:block;font-size:16px;line-height:1.3}.lf-lg button small{color:var(--muted);font-size:13px}.lf-lg button[aria-pressed="true"]{border-color:var(--l-si);box-shadow:inset 0 0 0 1px var(--l-si);background:var(--chip)}
+.lf-ch{display:flex;flex-wrap:wrap;margin:0 -4px}.lf-ch button{margin:4px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;min-height:44px;padding:7px 15px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}.lf-ch button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lf-pt{margin:12px 0 0;border-radius:20px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.lf-pt>button{display:flex;align-items:center;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:10px 14px 10px 10px;cursor:pointer}.lf-pt .lf-th{flex:none;position:relative;width:84px;height:68px;border-radius:13px;overflow:hidden;margin-right:14px;background:var(--chip)}.lf-pt .ps-svg{width:100%;height:100%;display:block}
+.lf-pt>button>span:nth-last-child(2){flex:1;min-width:0}.lf-pt>button b{display:block;font-size:17px;line-height:1.3}.lf-pt>button small{display:block;color:var(--muted);font-size:13.5px;line-height:1.4}.lf-pt .lbar{margin:7px 0 0;max-width:260px}.lf-pt .lf-ar{flex:none;width:24px;height:24px;color:var(--muted);transition:transform .2s}.lf-pt .lf-ar svg{width:24px;height:24px}.lf-pt.on .lf-ar{transform:rotate(90deg)}
+.lf-pt>button:focus-visible,.lf-ch button:focus-visible,.lf-lg button:focus-visible,.lf-rw:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.lf-rs{border-top:1px solid var(--line)}.lf-rw{display:flex;align-items:center;padding:10px 14px;min-height:52px;box-sizing:border-box;text-decoration:none;color:var(--ink)}.lf-rw+.lf-rw{border-top:1px solid var(--line)}.lf-rw .lf-no{flex:none;min-width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:12px;background:var(--chip);font-size:13.5px;font-weight:700}.lf-rw .lf-no svg{width:17px;height:17px}.lf-rw.dn .lf-no{background:#1e8a52;color:#fff}.lf-rw>span:nth-child(2){flex:1;min-width:0}.lf-rw b{display:block;font-weight:600;font-size:16px;line-height:1.4;overflow-wrap:break-word}.lf-rw small{display:block;color:var(--muted);font-size:13.5px}.lf-rw.now{background:var(--chip)}
+@media (hover:hover){.lf-rw:hover,.lf-pt>button:hover{background:var(--chip)}.lf-rw.dn:hover .lf-no{background:#1e8a52}}
+.lf-src{margin-top:16px}.lf-src h3{margin:0 0 8px;font-size:17px;text-transform:none;letter-spacing:0;color:var(--ink)}.lf-src p{margin:0 0 10px;font-size:15px;line-height:1.55}.lf-src a{color:inherit}.lf-more{margin-top:12px}.lf-more summary{cursor:pointer;font-weight:600;font-size:15.5px;padding:10px 2px;min-height:44px;box-sizing:border-box}.lf-more div{display:flex;flex-wrap:wrap}.lf-more div a{display:inline-flex;align-items:center;min-height:40px;margin:3px 4px 3px 0;padding:4px 13px;border-radius:99px;border:1px solid var(--line);font-size:14.5px;color:var(--ink);text-decoration:none}
+/* the pages */
+.ps-f.pg .lf-pg{position:absolute;left:0;top:0;right:0;bottom:0;padding:18px 20px 40px;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;border-radius:inherit}
+.ps-f.pg.lf::after{display:none}
+.lf-b{font-size:calc(17px * var(--pz,1));line-height:1.62;color:var(--pi);overflow-wrap:break-word}
+.ps.single .lf-b .ps-pic{height:30vh;min-height:150px;max-height:330px;margin:-6px -8px 18px}
+.lf-b p{margin:0 0 .75em}.lf-b>:last-child{margin-bottom:0}.lf-b .ps-hd{margin:0 0 .8em}.lf-b .ps-hd h2{font-size:1.42em;text-align:center}.lf-b .lf-k{display:block;text-align:center;font-size:13.5px;font-weight:700;color:var(--pr);margin:0 0 4px}
+.lf-b h3{margin:.35em 0 .5em;font-family:var(--f-display);font-size:1.14em;line-height:1.35;font-weight:600;color:var(--pr)}.lf-b h3.b{font-size:1.25em}
+.lf-b .lf-v{padding:.1em 0 .1em .85em;border-left:3px solid var(--pg)}.lf-b .lf-q{padding-left:1.1em}
+.lf-b .lf-li{display:flex;margin:0 0 .5em}.lf-b .lf-li>span{flex:none;min-width:1.35em;padding-right:.35em;color:var(--pr);font-weight:600}.lf-b .lf-li>div{flex:1;min-width:0}
+.lf-b i{font-style:italic}.lf-b[lang="ta"] i,.lf-b[lang="si"] i{font-style:normal;font-weight:600}
+.lf-hn{font-family:var(--f-quran);font-size:1em;line-height:1;white-space:nowrap}
+.lf-n{display:inline-block;vertical-align:.32em;min-width:20px;height:20px;line-height:19px;margin:-4px 1px;padding:0 4px;box-sizing:border-box;border:0;border-radius:99px;background:var(--pk);color:var(--pr);font:700 12px/19px var(--f-body);text-align:center;cursor:pointer;position:relative}.lf-n::after{content:"";position:absolute;left:-9px;right:-9px;top:-11px;bottom:-11px}
+.lf-d{font-size:.66em;color:var(--pm);line-height:0;vertical-align:.45em}
+.lf-ft{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;color:var(--pm);font-weight:600;pointer-events:none}
+.lf-our{font-size:.84em;line-height:1.5;color:var(--pm);border:1px dashed var(--pl);border-radius:10px;padding:8px 12px;margin:0 0 1em!important}
+.lf-ms{visibility:hidden;pointer-events:none}
+@media (min-width:900px){.ps:not(.single) .lf-pg{padding:30px 40px 46px 44px}.ps:not(.single) .ps-s.l .lf-pg{padding:30px 44px 46px 40px}.lf-ft{padding:0 44px;height:42px}}
+.ps-f.pl.lf-l{overflow:hidden}.ps-s.l .ps-f.lf{border-radius:14px 4px 4px 14px;background:linear-gradient(270deg,rgba(90,62,20,.22),rgba(90,62,20,.05) 4%,rgba(90,62,20,0) 11%),linear-gradient(135deg,var(--pp2),var(--pp));box-shadow:-2px 2px 0 -1px var(--pp2),-3px 3px 0 0 var(--pl),-5px 5px 0 -1px var(--pp2),-6px 6px 0 0 var(--pl),0 18px 34px -12px rgba(40,26,6,.5)}
+.ps-leaf .ps-sd.bk .ps-f.lf{border-radius:14px 4px 4px 14px}
+.lf-emp{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}.lf-emp::after{content:"";width:150px;height:18px;background:var(--ps-orn) center/100% 100% no-repeat}
+.lf-nt p{margin:0 0 14px;font-size:16px;line-height:1.6;overflow-wrap:break-word}.lf-sh-l .lf-lg{margin-bottom:12px}.lf-toc{flex:1 1 auto!important;min-height:0;overflow:auto;margin:0 -18px;padding:0 4px}.lf-toc h3{margin:14px 14px 4px!important;color:var(--muted)!important}
+@media (max-height:519px){.ps.single .lf-b .ps-pic{height:120px;min-height:0}.ps-f.pg .lf-pg{padding:12px 24px 30px}.lf-ft{height:28px}}
+.lf-home .ps-hb p{max-width:46ch}
+.lf-fl,.lf-fu span{display:flex;flex-wrap:wrap;margin:2px -4px -4px}.lf-fl a,.lf-fu a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:6px 14px;margin:4px;border-radius:22px;border:1px solid var(--line);color:inherit;font-size:15px;font-weight:600;text-decoration:none}.lf-fl a:focus-visible,.lf-fu a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lf-fu{margin:18px 0 0}.lf-fu b{display:block;font-size:15px}.lf-fu a{border-color:currentColor}.lf-fu span{justify-content:center}.lf-allf{display:flex;justify-content:space-between;align-items:center;min-height:52px;margin:12px 0 0;padding:8px 16px;box-sizing:border-box;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;font-weight:600;text-decoration:none}.lf-allf:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.lf-allf svg{width:18px;height:18px;flex:none}
 </style>
 
 <div class="app">
@@ -4953,7 +5000,7 @@ let cmtMap=new Map(),cmtPart=[],cmtOn=false;/* cmtPart = words that stand inside
 const CM_HTML=[...document.body.children].filter(x=>!/^(SCRIPT|STYLE)$/.test(x.tagName)).map(x=>x.outerHTML).join("\n");
 const cmtWas=new WeakMap(),cmtNorm=s=>String(s).replace(/\s+/g," ").trim();
 const cmtKey=(p,o)=>p+"|"+o;
-const CMT_NO="textarea,script,style,noscript,svg,[contenteditable],.msgs,.cu-ut,.cm-ui,.sl-ar,.sl-en,.sl-ml,.sl-tl,.sa-ex,.hd-ar,.ar-c,.rd,.ps-tx,.mus,#mushaf,blockquote,.rr-q q,.tz-ar,[data-lk]";
+const CMT_NO="textarea,script,style,noscript,svg,[contenteditable],.msgs,.cu-ut,.cm-ui,.sl-ar,.sl-en,.sl-ml,.sl-tl,.sa-ex,.hd-ar,.ar-c,.rd,.ps-tx,.lf-b,.lf-nt,.lf-rw,.mus,#mushaf,blockquote,.rr-q q,.tz-ar,[data-lk]";
 function cmtBuild(){cmtMap=new Map();cmtPart=[];const T=cmItems("text");for(const k in T){const x=T[k];if(x&&x.o&&x.n!=null){cmtMap.set(cmtKey(x.p||"*",x.o),x.n);if(x.c)cmtPart.push(x)}}cmtOn=cmtOn||cmtMap.size>0}
 const cmtNew=k=>{const a=cmtMap.get(cmtKey(state.tab,k));return a!=null?a:cmtMap.get(cmtKey("*",k))};
 /* texts that people read (Quran, hadith, books, lessons) are never changed in the middle of a line */
@@ -9511,13 +9558,13 @@ function renderLearnHub(){const read=totalRead();const pq=Math.floor(read*1000/Q
   const soon=[{e:"📜",t:"Hadith learning",d:"Short hadith with references",soon:1}],soonT="Sections marked coming soon are being prepared from verified sources only.";
   if(!art){let h=fpHead("#home","Learn Islam","Explore Islamic knowledge and educational resources."+(rule?" "+rule:""),"learn");
     h+=fGroup("Worship",[{e:"🕌",t:"Salah Academy",d:"Learn to pray step by step, by Madhhab",h:"#salah"},{e:"🕊️",t:"Janazah Guide",d:"Funeral prayer and burial, in the Salah Academy",h:"#salah/sec13"},hj,{e:"📖",t:"Quran learning",d:"Read with translation, tafsir and audio",h:"#quran"},{e:"🤲",t:"Dua memorisation",d:"Learn duas by heart, step by step",h:"#dhikr/learn"}]);
-    h+=fGroup("Knowledge",[{e:"❓",t:"Islamic Knowledge Quiz",d:"Six categories, three levels, daily challenge",h:"#quiz"},{e:"📚",t:"Stories of the Prophets",d:"25 story books from the Quran, in your language",h:"#prophets"},{e:"ﺍ",t:"Arabic Learning",d:"Alphabet to Quranic words and grammar",h:"#arabic"},{e:"💡",t:"Islamic knowledge",d:"Teachings, good habits, 99 Names",h:"#knowledge"}]);
+    h+=fGroup("Knowledge",[{e:"❓",t:"Islamic Knowledge Quiz",d:"Six categories, three levels, daily challenge",h:"#quiz"},{e:"📚",t:"Stories of the Prophets",d:"25 story books, and the full life of Prophet Muhammad ﷺ",h:"#prophets"},{e:"ﺍ",t:"Arabic Learning",d:"Alphabet to Quranic words and grammar",h:"#arabic"},{e:"💡",t:"Islamic knowledge",d:"Teachings, good habits, 99 Names",h:"#knowledge"}]);
     h+=fGroup("Coming soon",soon,soonT)+'<div class="card"><h2>Learning progress</h2>'+stats+wait+'</div>';
     $("#view").innerHTML='<div class="learn fpage">'+h+'</div>';return}
   const S=SLs(),n=Object.keys(S.done).filter(i=>S.done[i]).length+ard,fr=Array.from({length:114},(_,i)=>sInfo(i+1)).filter(s=>readIn(s.first,s.last)===s.count).length;
   let h=topbar("#home","<b>Learn Islam</b>")+RR_DEFS+HC_DEFS+LW_DEFS+lwHero("Explore Islamic knowledge and educational resources.")+lwNext();
   h+=lwCards("Worship",[["salah","Salah Academy","Learn to pray step by step, by Madhhab","#salah"],["quran","Quran learning","Read with translation, tafsir and audio","#quran"],["hajj",esc(hj.t),hj.d,hj.h],["dua","Dua memorisation","Learn duas by heart, step by step","#dhikr/learn"],["janazah","Janazah Guide","Funeral prayer and burial, in the Salah Academy","#salah/sec13"]]);
-  h+=lwDua()+lwCards("Knowledge",[["arabic","Arabic Learning","Alphabet to Quranic words and grammar","#arabic"],["prophets","Stories of the Prophets","25 story books from the Quran, in your language","#prophets"],["quiz","Islamic Knowledge Quiz","Six categories, three levels, daily challenge","#quiz"],["know","Islamic knowledge","Teachings, good habits, 99 Names","#knowledge"]])+lwLetter();
+  h+=lwDua()+lwCards("Knowledge",[["arabic","Arabic Learning","Alphabet to Quranic words and grammar","#arabic"],["prophets","Stories of the Prophets","25 story books, and the full life of Prophet Muhammad ﷺ","#prophets"],["quiz","Islamic Knowledge Quiz","Six categories, three levels, daily challenge","#quiz"],["know","Islamic knowledge","Teachings, good habits, 99 Names","#knowledge"]])+lwLetter();
   h+=libSec("Learning progress","",'<div class="card lw-pr rr-m"><div class="lw-tp2">'+lwTree(n+fr,fr,qc)+'</div><div class="lw-pb"><p>'+(n||fr?"<b>"+[n?n+(n===1?" lesson":" lessons")+" finished":"",fr?fr+(fr===1?" surah":" surahs")+" read to the end":""].filter(Boolean).join(", ")+".</b> ":"Your tree is waiting for its first leaf. ")+'Every finished lesson and every surah read to the end gives your tree a leaf. Surahs also bring fruits'+(lnOpen("quiz")?', and right quiz answers bring flowers':"")+'.</p>'+stats+wait+'</div></div>')+lwQuote();
   h+=(NATIVE?"":libSec("Coming soon","",'<div class="lw-soon"><span>'+lwArt("hadith")+'</span><p><b>Hadith learning</b><small>Short hadith with references</small></p><em class="ft-soon">Coming soon</em></div><p class="note">'+soonT+'</p>'))+(rule?'<p class="note lw-rule">'+rule+'</p>':"");
   $("#view").innerHTML='<div class="learn fpage lw'+(rrStill()?" rr-still":"")+'">'+h+'</div>';rrStart()}
@@ -9776,10 +9823,10 @@ function psCovers(){if(psIO){psIO.disconnect();psIO=null}const L=document.queryS
   if(!window.IntersectionObserver){L.forEach(put);return}psIO=new IntersectionObserver(E=>E.forEach(x=>{if(x.isIntersecting){psIO.unobserve(x.target);put(x.target)}}),{rootMargin:"500px"});L.forEach(e=>psIO.observe(e))}
 
 /* ---------- the shelf (#prophets) ---------- */
-function renderProphets(){if(FB_ON)lxPrep();const S=SLs(),ord=state.arg==="az"?"az":state.arg==="saved"?"saved":"chron",B=psBooks(),art=rrOn(),dn=psCount();
+function renderProphets(){if(state.arg==="life")return renderLifeHome();if(state.arg==="full")return renderFull();if(FB_ON)lxPrep();const S=SLs(),ord=state.arg==="az"?"az":state.arg==="saved"?"saved":"chron",B=psBooks(),art=rrOn(),dn=psCount();
   let h=topbar("#learn","<b>Stories of the Prophets</b>");if(FB_ON)h+=lxStaffBar();
   h+='<section class="ps-hero'+(art?"":" ps-plain")+'">'+(art?'<div class="ps-hp'+(rrStill()?"":" ps-on")+'" aria-hidden="true">'+psPic("dusk|mt,sand|ark 322 268 .38,tentw 84 300 .5,palm 40 306 .7,lamp 176 306 .5,palm 372 312 .6|stars 60,star 250 176 .9").replace('viewBox="0 0 400 400"','viewBox="0 124 400 222"')+'</div>':"")+
-    '<div class="ps-hb"><h2>25 story books</h2><p>The Prophets named in the Quran. Every story is told in the words of the Quran itself, with sound hadith, in the language you read.</p>'+pbar(Math.round(dn*100/25))+'<small>'+(dn?dn+" of 25 books finished":"Open a book to begin")+'</small></div></section>';
+    '<div class="ps-hb"><h2>25 story books</h2><p>The Prophets named in the Quran. Every story is told in the words of the Quran itself, with sound hadith, in the language you read.</p>'+pbar(Math.round(dn*100/25))+'<small>'+(dn?dn+" of 25 books finished":"Open a book to begin")+'</small></div></section>'+lfCard()+'<a class="lf-allf" href="#prophets/full"><span>Longer stories of the other Prophets</span>'+PS_NX+'</a>';
   if(!psMem.books)h+=PSX.err?psErr():'<div class="rload"><span class="spin"></span>Opening the bookshelf…</div>';
   else{const on=B.filter(b=>psSt(b.s)&&!psSt(b.s).f&&psSt(b.s).p>0).sort((a,b)=>psSt(b.s).t-psSt(a.s).t)[0];
     if(on&&ord==="chron"){const n=psSt(on.s).p;h+='<a class="ps-cont" href="#story/'+on.s+'/'+n+'"><span class="ps-cv ph" data-b="'+on.s+'"></span><span><em>Continue reading</em><b>'+esc(on.n)+'</b><small>Page '+n+' of '+on.p.length+(on.p[n-1]?": "+esc(on.p[n-1][0]):"")+'</small>'+pbar(Math.round(n*100/on.p.length),"sm")+'</span>'+XI.go+'</a>'}
@@ -9832,11 +9879,11 @@ const psPicAt=(b,n)=>rrOn()?'<div class="ps-pic" role="img" aria-label="'+esc("P
 function psCoverSide(b){const st=psSt(b.s),n=st&&!st.f?st.p:0;
   return'<div class="ps-f cov"><div class="ps-cov"><div class="ps-cv">'+psCover(b,1)+'</div></div><div class="ps-cvb"><p>'+esc(b.sub)+'. '+b.p.length+' pages.</p><button class="ps-go pri" data-act="ps-to" data-v="'+(n||1)+'">'+(n?"Continue on page "+n:"Open the book")+'</button>'+qtAskHTML()+'</div></div>'}
 function psEnd(b){const i=PS_S.indexOf(b.s),nx=psBook(PS_S[i+1]),q=b.p.filter(p=>typeof p[2]==="string"),hd=b.p.filter(p=>typeof p[2]==="number"),E=psMem["hadith/en"];
-  return'<div class="ps-fin"><div class="ps-ok">'+IC.check+'</div><div class="ps-hd"><h2>You finished this book</h2></div><p>'+esc(b.n)+', '+psPeace(b)+'.</p><div class="ps-acts">'+(nx?'<a class="ps-go pri" href="#story/'+nx.s+'">Next book: '+esc(nx.n)+'</a>':"")+'<a class="ps-go" href="#prophets">All 25 books</a><button class="ps-go" data-act="ps-to" data-v="1">Read again</button></div>'+
+  return'<div class="ps-fin"><div class="ps-ok">'+IC.check+'</div><div class="ps-hd"><h2>You finished this book</h2></div><p>'+esc(b.n)+', '+psPeace(b)+'.</p><div class="ps-acts">'+(nx?'<a class="ps-go pri" href="#story/'+nx.s+'">Next book: '+esc(nx.n)+'</a>':b.s==="muhammad"?'<a class="ps-go pri" href="#prophets/life">Read his full life story</a>':"")+'<a class="ps-go" href="#prophets">All 25 books</a><button class="ps-go" data-act="ps-to" data-v="1">Read again</button></div>'+lfMoreOf(b)+
     '<div class="ps-srcs"><h3>Where this story comes from</h3><ul>'+q.map(p=>'<li><b>'+esc(p[0])+'</b>'+psRef(p[2]).map(r=>'<a href="#read/s'+r.s+'/'+r.ids[0]+'">Quran '+r.t+'</a>').join(", ")+'</li>').join("")+hd.map(p=>'<li><b>'+esc(p[0])+'</b><a href="'+psHUrl("en",p[2])+'" target="_blank" rel="noopener">HadeethEnc.com, hadith '+p[2]+'</a>, '+esc(E[p[2]][1])+', '+esc(E[p[2]][2])+'</li>').join("")+'</ul>'+
     '<p>Arabic text: Tanzil.net. English: Saheeh International. Other languages: the translator is named on every page.'+(hd.length?" Hadith and their translations: HadeethEnc.com.":"")+'</p><p>We chose and ordered the verses, wrote the short page titles and drew the pictures. This choice has not been reviewed by a scholar yet.</p><p><a href="#qtopic/prophets/'+b.s+'">All verses that name '+esc(b.n.replace(/ \(.*/,""))+'</a></p></div></div>'}
 /* n = 0 cover, 1..N pages, N+1 end */
-function psSide(b,n,w){const N=b.p.length,sc=x=>'<div class="ps-sc" tabindex="0">'+x+'</div>';
+function psSide(b,n,w){if(b.life)return lfSide(b,n,w);const N=b.p.length,sc=x=>'<div class="ps-sc" tabindex="0">'+x+'</div>';
   if(w==="l")return n<1?"":rrOn()?'<div class="ps-f pl">'+psPicAt(b,n)+'</div>':'<div class="ps-f pl">'+'<div class="ps-msg"><h2>'+esc(b.n)+'</h2><p lang="ar" dir="rtl" class="ps-ar">'+esc(b.ar)+'</p></div></div>';
   if(n<1)return psCoverSide(b);const t='<div class="ps-tx">'+(n>N?psEnd(b):psTextHTML(b,n))+'</div>';
   return'<div class="ps-f pg">'+sc((w==="s"?psPicAt(b,n):"")+t)+'</div>'}
@@ -9844,7 +9891,7 @@ function psSide(b,n,w){const N=b.p.length,sc=x=>'<div class="ps-sc" tabindex="0"
 /* ---------- the open book (#story/<slug>/<page>) ---------- */
 const psWide=()=>matchMedia("(min-width:900px) and (min-height:520px),(min-width:640px) and (max-height:519px)").matches;
 const psHash=()=>{const a=decodeURIComponent(location.hash).split("/");return{s:a[1]||"",n:a[2]==="end"?1e3:Math.max(0,parseInt(a[2])||0)}};
-function renderStory(){const q=psHash(),slug=PS_S.indexOf(q.s)>=0?q.s:"";if(!slug){location.replace("#prophets");return}
+function renderStory(){const q=psHash();if(q.s==="life")return renderLife();const slug=PS_S.indexOf(q.s)>=0?q.s:"";if(!slug){location.replace("#prophets");return}
   const b=psMem.books&&psBook(slug);
   if(!b||!psReady(b)){$("#view").innerHTML='<div class="ps'+(rrOn()?"":" plain")+'">'+psTopHTML(b,q.n)+'<div class="ps-stage"><div class="ps-msg">'+(PSX.err?psErr():'<div class="rload"><span class="spin"></span>Opening the book…</div>')+'</div></div></div>';
     if(!PSX.err)psLoad(slug).then(()=>{if(state.tab==="story")renderStory()}).catch(()=>{PSX.err=1;if(state.tab==="story")renderStory()});return}
@@ -9852,10 +9899,10 @@ function renderStory(){const q=psHash(),slug=PS_S.indexOf(q.s)>=0?q.s:"";if(!slu
   const still=rrStill();$("#view").innerHTML='<div class="ps'+(rrOn()?"":" plain")+(still?" still":"")+(PSX.two?"":" single")+'" style="--pz:'+psZ()+'">'+psTopHTML(b,n)+'<div class="ps-stage"><button class="ps-ib ps-side p" data-act="ps-prev" aria-label="Previous page">'+IC.back+'</button><div class="ps-bk" id="ps-bk"></div><button class="ps-ib ps-side n" data-act="ps-next" aria-label="Next page">'+PS_NX+'</button></div>'+psBotHTML(b,n)+'<p class="sr" aria-live="polite" id="ps-say"></p></div>';
   psPut(n);psSeen();psSheet()}
 function psTopHTML(b,n){const bm=b&&SLs().bm["pr-"+b.s];return'<div class="ps-top"><a class="ps-ib" href="#prophets" aria-label="Back to all books">'+IC.back+'</a><div class="ps-tt" id="ps-tt">'+(b?psTitle(b,n):"<b>Stories of the Prophets</b>")+'</div>'+(b?'<button class="ps-ib" data-act="ps-bm" aria-pressed="'+!!bm+'" aria-label="Save this book">'+(bm?IC.bmOn:IC.bm)+'</button><button class="ps-ib" data-act="ps-toc" aria-label="Pages of this book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button>':'<span style="width:44px"></span>')+'</div>'}
-const psTitle=(b,n)=>'<b>'+esc(b.n)+' <span lang="ar" dir="rtl" style="font-weight:400">'+psHon(b)+'</span></b><small>'+(n<1?"Cover":n>b.p.length?"The end":"Page "+n+" of "+b.p.length)+'</small>';
+const psTitle=(b,n)=>b.life?lfTt(b,n):'<b>'+esc(b.n)+' <span lang="ar" dir="rtl" style="font-weight:400">'+psHon(b)+'</span></b><small>'+(n<1?"Cover":n>b.p.length?"The end":"Page "+n+" of "+b.p.length)+'</small>';
 const PS_NX=IC.back.replace("M15 5l-7 7 7 7","M9 5l7 7-7 7");
 const PS_AA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19L8 5l5.500 14M4.500 14.500h7"/><path d="M21 12.500v6.500M21 15.800a3 3.200 0 1 1-6 0a3 3.200 0 0 1 6 0z"/></svg>';
-function psBotHTML(b,n){const N=b.p.length,t=QTM.get(qtNow()[0]),can=n>0&&n<=N&&typeof b.p[n-1][2]==="string",pl=PSX.play>=0;
+function psBotHTML(b,n){if(b.life)return lfBot(b,n);const N=b.p.length,t=QTM.get(qtNow()[0]),can=n>0&&n<=N&&typeof b.p[n-1][2]==="string",pl=PSX.play>=0;
   return'<div class="ps-bot" id="ps-bot"><div class="ps-pr" aria-hidden="true"><i style="width:'+Math.round(Math.min(n,N)*100/N)+'%"></i></div><div class="ps-tools">'+
     '<button class="ps-tb" data-act="ps-prev"'+(n<1?" disabled":"")+'>'+IC.back+'<span>Back</span></button>'+
     '<button class="ps-tb'+(pl?" on":"")+'" data-act="ps-play"'+(can||pl?"":" disabled")+'>'+(pl?IC.pause:IC.play)+'<span>'+(pl?"Pause":"Listen")+'</span></button>'+
@@ -9866,14 +9913,14 @@ const PS_Z=[.9,1,1.15,1.3,1.5],psZ=()=>PS_Z[state.learn.p.sbz==null?1:Math.max(0
 const psKey=()=>[qtNow().join(),psMode(),psZ(),!!state.learn.p.sbx,rrOn(),rrStill()].join("|");
 function psPut(n){const b=PSX.b,k=$("#ps-bk");if(!k)return;PSX.key=psKey();k.innerHTML=PSX.two?'<div class="ps-s l">'+psSide(b,n,"l")+'</div><div class="ps-s r">'+psSide(b,n,"r")+'</div>':'<div class="ps-s">'+psSide(b,n,"s")+'</div>';psShift(n);psLive()}
 /* the closed book lies in the middle of the table */
-function psShift(n){const k=$("#ps-bk");if(k)k.style.transform=PSX.two&&n<1?"translateX(-25%)":""}
+function psShift(n){const k=$("#ps-bk");if(k)k.style.transform=PSX.two&&n<1&&!PSX.b.life?"translateX(-25%)":""}
 /* after every turn: bars, movement in the picture, explanation, recitation mark */
 function psLive(){const b=PSX.b,n=PSX.n;document.querySelectorAll("#ps-bk .ps-pic").forEach(x=>x.classList.toggle("ps-on",!rrStill()));const t=$("#ps-tt");if(t)t.innerHTML=psTitle(b,n);const f=$("#ps-bot");if(f)f.outerHTML=psBotHTML(b,n);
-  document.querySelectorAll(".ps-side").forEach(x=>{x.disabled=x.dataset.act==="ps-prev"?n<1:n>b.p.length});if(state.learn.p.sbx)psExLoad(b,n);psMark()}
-function psSeen(){const b=PSX.b,n=PSX.n,N=b.p.length;PSX.last=n;if(n<1)return;const st=LX().st,o=st[b.s]||{};const end=n>N;if(!end&&o.p===n&&!o.f)return;
+  document.querySelectorAll(".ps-side").forEach(x=>{x.disabled=x.dataset.act==="ps-prev"?b.life?n<2&&!b.pv:n<1:n>b.p.length});if(state.learn.p.sbx&&!b.life)psExLoad(b,n);psMark()}
+function psSeen(){if(PSX.b.life)return lfSeen();const b=PSX.b,n=PSX.n,N=b.p.length;PSX.last=n;if(n<1)return;const st=LX().st,o=st[b.s]||{};const end=n>N;if(!end&&o.p===n&&!o.f)return;
   st[b.s]=end?{p:N,f:1,t:Date.now()}:{p:n,t:Date.now()};if(end&&!psDone(b.s)){SLs().done["pr-"+b.s]=Date.now();learnSave(true);setTimeout(()=>liCheer(".ps-stage"),350)}else learnSave(end)}
 /* one sheet of paper turns. c.set(0..1) follows the finger, c.end(true) lays it down */
-function psLeaf(to){const b=PSX.b,from=PSX.n,k=$("#ps-bk");if(!k||PSX.leaf||to===from||to<0||to>b.p.length+1)return null;const fw=to>from,el=document.createElement("div");el.className="ps-leaf";el.setAttribute("aria-hidden","true");
+function psLeaf(to){const b=PSX.b,from=PSX.n,k=$("#ps-bk");if(!k||PSX.leaf||to===from||to<0||to>b.p.length+1)return null;if(b.life&&!lfCan(b,to)){lfWait(b,to);return null}const fw=to>from,el=document.createElement("div");el.className="ps-leaf";el.setAttribute("aria-hidden","true");
   const q=s=>k.querySelector(s),face=(h,bk)=>{const d=document.createElement("div");d.className="ps-sd"+(bk?" bk":"");if(typeof h==="string")d.innerHTML=h;else while(h.firstChild)d.appendChild(h.firstChild);const f=d.querySelector(".ps-f:not(.cov)");if(f){const s=document.createElement("div");s.className="ps-shd";f.appendChild(s)}return d};
   if(PSX.two){el.style.left="50%";el.style.right="0";const l=q(".ps-s.l"),r=q(".ps-s.r");
     if(fw){el.appendChild(face(r));el.appendChild(face(psSide(b,to,"l"),1));r.innerHTML=psSide(b,to,"r")}
@@ -9884,8 +9931,8 @@ function psLeaf(to){const b=PSX.b,from=PSX.n,k=$("#ps-bk");if(!k||PSX.leaf||to==
   const shd=el.querySelectorAll(".ps-shd"),set=(p,ms)=>{p=Math.max(0,Math.min(1,p));const a=fw?-180*p:-180*(1-p),tr=ms?"transform "+ms+"ms cubic-bezier(.35,.1,.25,1)":"none";el.style.webkitTransition=el.style.transition=tr;el.style.webkitTransform=el.style.transform="rotateY("+a+"deg)";shd.forEach(s=>{s.style.transition=ms?"opacity "+ms/2+"ms":"none";s.style.opacity=ms?0:Math.sin(Math.PI*p)})};
   set(0);const c={to:to,set:p=>set(p),end:ok=>{if(c.done)return;c.done=1;const ms=rrStill()?0:ok?c.ms||760:320;if(ok)psShift(to);
       const fin=()=>{if(c.fin)return;c.fin=1;if(!k.isConnected)return;PSX.leaf=null;if(ok){if(PSX.two){const l=q(".ps-s.l"),r=q(".ps-s.r"),F=el.children;if(fw)psMove(F[1],l);else psMove(F[0],r)}else if(!fw)psMove(el.children[0],q(".ps-s"));el.remove()}else{el.remove();psPut(from)}
-        if(ok){PSX.n=to;history.replaceState(null,"","#story/"+b.s+(to<1?"":to>b.p.length?"/end":"/"+to));state.lastHash=location.hash;psLive();psSeen();const s=$("#ps-say");if(s)s.textContent=to<1?"Cover":to>b.p.length?"The end":"Page "+to+": "+b.p[to-1][0]}if(c.then)c.then()};
-      if(!ms){fin();return}shd.forEach(s=>{s.style.opacity=.9});void el.offsetWidth;set(ok?1:0,ms);if(PSX.two&&ok)setTimeout(()=>{if(el.isConnected&&to<1){const l=q(".ps-s.l");if(l)l.innerHTML=""}},ms);setTimeout(fin,ms+30)}};
+        if(ok&&b.life)lfLand(b,to);else if(ok){PSX.n=to;history.replaceState(null,"","#story/"+b.s+(to<1?"":to>b.p.length?"/end":"/"+to));state.lastHash=location.hash;psLive();psSeen();const s=$("#ps-say");if(s)s.textContent=to<1?"Cover":to>b.p.length?"The end":"Page "+to+": "+b.p[to-1][0]}if(c.then)c.then()};
+      if(!ms){fin();return}shd.forEach(s=>{s.style.opacity=.9});void el.offsetWidth;set(ok?1:0,ms);if(PSX.two&&ok)setTimeout(()=>{if(el.isConnected&&to<1&&!b.life){const l=q(".ps-s.l");if(l)l.innerHTML=""}},ms);setTimeout(fin,ms+30)}};
   PSX.leaf=c;return c}
 function psMove(a,t){t.innerHTML="";a.querySelectorAll(".ps-shd").forEach(x=>x.remove());while(a.firstChild)t.appendChild(a.firstChild)}
 function psTurn(to,then,ms){if(PSX.leaf){return false}if(PSX.sheet){PSX.sheet="";psSheet()}const c=psLeaf(to);if(!c)return false;c.then=then;if(ms)c.ms=ms;c.end(true);return true}
@@ -9904,7 +9951,7 @@ function psListen(){if(PSX.play>=0){psHalt();return}const p=PSX.b.p[PSX.n-1];if(
 function psLeave(){psHalt();PSX.sheet="";PSX.leaf=null;PSX.err=0;PSX.no={};PSX.slug=""}
 
 /* ---------- pages list and text settings ---------- */
-function psSheet(){document.querySelectorAll(".ps-sh,.ps-scr").forEach(x=>x.remove());const k=PSX.sheet,b=PSX.b;if(!k||!b||state.tab!=="story")return;const P=state.learn.p;let h;
+function psSheet(){document.querySelectorAll(".ps-sh,.ps-scr").forEach(x=>x.remove());const k=PSX.sheet,b=PSX.b;if(!k||!b||state.tab!=="story")return;if(b.life)return lfSheet();const P=state.learn.p;let h;
   if(k==="toc")h='<div class="qay-h"><h2>'+esc(b.n)+'</h2><button class="lico" data-act="ps-x" aria-label="Close">✕</button></div><ul class="ps-toc"><li><button data-act="ps-to" data-v="0"'+(PSX.n<1?' class="on"':"")+'><span class="ps-th">'+(rrOn()?psPic(b.c):"")+'</span><span><b>Cover</b><small>'+esc(b.sub)+'</small></span></button></li>'+
     b.p.map((p,i)=>'<li><button data-act="ps-to" data-v="'+(i+1)+'"'+(PSX.n===i+1?' class="on" aria-current="page"':"")+'><span class="ps-th">'+(rrOn()?psPic(p[1]):"")+'</span><span><b>'+(i+1)+'. '+esc(p[0])+'</b><small>'+(typeof p[2]==="number"?"Hadith, HadeethEnc.com":"Quran "+esc(p[2].replace(/;/g,", ")))+'</small></span></button></li>').join("")+
     '<li><button data-act="ps-to" data-v="'+(b.p.length+1)+'"'+(PSX.n>b.p.length?' class="on"':"")+'><span class="ps-th"></span><span><b>The end</b><small>Sources and next book</small></span></button></li></ul>';
@@ -9915,7 +9962,7 @@ function psSheet(){document.querySelectorAll(".ps-sh,.ps-scr").forEach(x=>x.remo
   $("#view").insertAdjacentHTML("beforeend",'<div class="scrim ps-scr" data-act="ps-x"></div><div class="sheet wrap ps-sh" role="dialog" aria-modal="true" aria-label="'+(k==="toc"?"Pages of this book":"Text and sound")+'"><div class="grab"></div>'+h+'</div>');
   if(k==="toc"){const o=$(".ps-toc .on"),s=$(".ps-toc");if(o)s.scrollTop=Math.max(0,o.parentNode.offsetTop-s.offsetTop-90)}}
 /* text changed (language, size, explanation): the same page again, at the same place */
-function psAgain(){if(state.tab!=="story"||!PSX.b||PSX.leaf)return;const s=$("#ps-bk .ps-sc"),y=s?s.scrollTop:0;if(!psReady(PSX.b)){const t=setTimeout(()=>toast("Loading "+qtLabel(qtNow())+"…",2500),700);psLoad(PSX.slug).then(()=>{clearTimeout(t);psAgain()}).catch(()=>{clearTimeout(t);toast("Couldn't load this language. Check your internet connection.")});return}
+function psAgain(){if(state.tab!=="story"||!PSX.b||PSX.leaf)return;if(PSX.b.life)return lfAgain();const s=$("#ps-bk .ps-sc"),y=s?s.scrollTop:0;if(!psReady(PSX.b)){const t=setTimeout(()=>toast("Loading "+qtLabel(qtNow())+"…",2500),700);psLoad(PSX.slug).then(()=>{clearTimeout(t);psAgain()}).catch(()=>{clearTimeout(t);toast("Couldn't load this language. Check your internet connection.")});return}
   const r=$(".ps");if(r)r.style.setProperty("--pz",psZ());psPut(PSX.n);const e=$("#ps-bk .ps-sc");if(e)e.scrollTop=y}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='ps-']");if(!b)return;const a=b.dataset.act,v=b.dataset.v,P=state.learn.p;
   if(a==="ps-next"){psHalt();psTurn(PSX.n+1)}else if(a==="ps-prev"){psHalt();psTurn(PSX.n-1)}
@@ -9932,7 +9979,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='ps-'
   else if(a==="ps-retry"){PSX.err=0;PSX.no={};qtBad.clear();if(state.tab==="prophets")renderProphets();else if($("#ps-bk"))psAgain();else renderStory()}});
 document.addEventListener("change",e=>{if(e.target.id==="ps-rec"){state.learn.p.rec=e.target.value;learnSave(true);if(PSX.play>=0)psSay(PSX.play)}});
 document.addEventListener("keydown",e=>{if(state.tab!=="story"||state.qtp||state.menu||e.altKey||e.ctrlKey||e.metaKey||/input|select|textarea/i.test(e.target.tagName))return;const k=e.key;
-  if(k==="Escape"){if(PSX.sheet){PSX.sheet="";psSheet()}else location.hash="#prophets";return}if(PSX.sheet||!PSX.b||!$("#ps-bk"))return;
+  if(k==="Escape"){if(PSX.sheet){PSX.sheet="";psSheet()}else location.hash=PSX.b&&PSX.b.life?"#prophets/life":"#prophets";return}if(PSX.sheet||!PSX.b||!$("#ps-bk"))return;
   if(k==="ArrowRight"||k==="PageDown"){e.preventDefault();psHalt();psTurn(PSX.n+1)}else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();psHalt();psTurn(PSX.n-1)}});
 /* the page follows the finger */
 (()=>{let s=null;const end=e=>{if(!s)return;const c=s.c,p=s.p,v=s.v;s=null;if(c){c.ms=420;if(p>.28||v>.5)psHalt();c.end(p>.28||v>.5)}};
@@ -9941,7 +9988,175 @@ document.addEventListener("keydown",e=>{if(state.tab!=="story"||state.qtp||state
     if(!s.c){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){s=null;return}if(Math.abs(dx)<14||Math.abs(dx)<Math.abs(dy)*1.4)return;if(rrStill()){const d=dx<0?1:-1;s=null;psHalt();psTurn(PSX.n+d);return}s.c=psLeaf(PSX.n+(dx<0?1:-1));if(!s.c){s=null;return}s.d=dx<0?-1:1;s.x+=s.d*14}
     if(e.cancelable)e.preventDefault();const w=$("#ps-bk").clientWidth*(PSX.two?.9:.95),p=Math.max(0,(t.clientX-s.x)*s.d/w),now=Date.now();s.v=(p-s.p)/Math.max(8,now-s.t)*200;s.p=p;s.t=now;s.c.set(Math.min(.98,p))},{passive:false});
   document.addEventListener("touchend",end);document.addEventListener("touchcancel",()=>{if(s&&s.c){const c=s.c;s=null;c.end(false)}s=null})})();
-window.addEventListener("resize",()=>{if(state.tab==="story"&&PSX.b&&$("#ps-bk")&&PSX.two!==psWide()&&!PSX.leaf)renderStory()});
+window.addEventListener("resize",()=>{if(state.tab==="story"&&PSX.b&&!PSX.b.life&&$("#ps-bk")&&PSX.two!==psWide()&&!PSX.leaf)renderStory()});
+
+/* ================= 2027-01-02: the full life of Prophet Muhammad, peace be upon him ================= */
+/* A whole published book in the same book view. stories/life/index.json: parts, chapters, pictures; stories/life/<language>/<part>.json: the text, word for word, with its footnotes.
+   Pages are made on the device: the text is measured and cut so that every page fits without scrolling. A place in the book is [block, word], so it stays right on every screen and text size. */
+const LF_A="Prof. Dr. Abdulaziz bin Ibrahim al-Omary",LF_U="https://omaryforum.com/storage/books/files/";
+const LF_L={
+  en:{own:"English",en:"English",t:"Noble Life of The Last Prophet & Messenger of Allah Muhammad, Religion & State",by:"Darussalam, Riyadh, 2020, ISBN 978-603-500-457-2",pdf:"Noble-life-of-prophet-17X-24-after-corrections-النسخة-المعتمدة-1.pdf"},
+  ta:{own:"தமிழ்",en:"Tamil",t:"இறுதித் தூதர்: ஆன்மிக, லௌகிக வாழ்வு",by:"translated by A. F. Zainul Hussain (Naleemi), Thanweer Academy, Thihariya",pdf:"Final-works-Layoutكتاب-الاصطفاء-باللغة-التاميلية.pdf",f:"\"Noto Sans Tamil\",\"Tamil Sangam MN\",\"Nirmala UI\",Latha,var(--f-body)"},
+  si:{own:"සිංහල",en:"Sinhala",t:"උතුම් චරිතාපදානය: අවසන් දේව දූත මුහම්මද්",by:"Thanweer Academy, Thihariya, 2025",pdf:"Final-Layoutكتاب-الاصطفاء-باللغة-السنهالية.pdf",f:"\"Noto Sans Sinhala\",\"Sinhala Sangam MN\",\"Nirmala UI\",\"Iskoola Pota\",var(--f-body)"},
+  sw:{own:"Kiswahili",en:"Swahili",t:"Kuchagua kutoka katika Historia ya Mtume Mteule",by:"translated by the Ruwwad Translation Center, published by IslamHouse, 2019",pdf:"كتاب الاصطفاء مع الغلاف ــ اللغة السواحيلية.pdf"}};
+/* short introduction by the Presidency of Religious Affairs of the Two Holy Mosques, on IslamHouse.com */
+const LF_IH="ml:2844239:Malayalam,ar:2842502:Arabic,ur:2842779:Urdu,hi:2842668:Hindi,bn:2842674:Bengali,id:2842673:Indonesian,ms:2842804:Malay,tl:2842620:Filipino,tr:2842806:Turkish,fa:2842618:Persian,fr:2842675:French,es:2842849:Spanish,pt:2842805:Portuguese,de:2846181:German,ru:2842653:Russian,uz:2842408:Uzbek,az:2844337:Azerbaijani,bs:2846266:Bosnian,bg:2844334:Bulgarian,da:2846282:Danish,te:2844235:Telugu,kn:2842638:Kannada,gu:2842621:Gujarati,as:2844336:Assamese,ne:2846182:Nepali,th:2844234:Thai,vi:2846183:Vietnamese,ha:2842669:Hausa,am:2844317:Amharic,af:2846358:Afrikaans,zu:2846361:Zulu".split(",").map(x=>x.split(":"));
+const LF_HN={"\ue001":"رضي الله عنه","\ue002":"عليه السلام","\ue003":"رضي الله عنها","\ue004":"رضي الله عنهم","\ue005":"سبحانه وتعالى"};
+const LF_PI={intro:"dusk|hill,sand|book 200 316 1.7,lantern 320 330 1|stars 50",world:"day|mt,dune|tentw 130 310 1.1,palm 290 316 1.2|sun 320 90",youth:"night|mt,sand|houselit 200 306 1.5|stars 90,star 290 90 2",makkah:"night|mt,sand|cave 200 314 1.5|stars 90,rays 200 -60",hijrah:"dusk|mt,dune|path 200 280 1.4,palm 90 312 1.2|sun 200 190",madinah:"day|hill,sand|mosque 200 308 1.35,palm 60 320 1.1|sun 330 84",battles:"dust|dune|well 120 318 1.2,tent 270 306 1.1|sun 200 100",letters:"gold|dune|letter 200 316 1.9|sun 200 100",victory:"gold|mt,sand|kaaba 200 312 1.5|rays 200 -50",tribes:"day|dune|tent 120 312 1.2,tentw 280 306 1.1|sun 200 84",farewell:"day|peak,sand|tentw 90 330 .8,tentw 200 340 .9,tentw 310 330 .8|sun 200 84",nation:"gold|dune|scales 200 314 1.8|sun 200 100",death:"dusk|hill,sand|mosque 200 306 1.4,palm 60 318 1.1|stars 40"};
+const LF_HERO="gold|mt,sand|kaaba 150 306 .78,mosque 292 312 .62,palm 64 318 .8,palm 366 320 .8|sun 220 130 1.1,clouds";
+const lfI=()=>psMem["life/index"],lfCh=id=>lfI().ch.find(c=>c[0]===id)||null,lfMin=w=>Math.max(1,Math.round(w/190))+" min";
+const lfLang=()=>{const p=state.learn.p.lfl;if(LF_L[p])return p;const c=qtNow().map(id=>QTM.get(id).code).find(x=>LF_L[x]);return c||"en"};
+const lfFont=l=>LF_L[l].f?" style='font-family:"+LF_L[l].f+"'":"";
+const lfToc=l=>lfI().toc[l];
+/* a chapter that an edition does not have as a chapter of its own lies inside the one before it */
+function lfHas(id,l){const T=lfToc(l);if(T.some(t=>t[0]===id))return id;const A=lfI().ch.map(c=>c[0]);for(let i=A.indexOf(id);i>=0;i--)if(T.some(t=>t[0]===A[i]))return A[i];return T[0][0]}
+const lfSt=()=>{const S=LX().st;if(!S.life||typeof S.life!=="object")return{};return S.life};
+const lfIsDone=id=>!!((lfSt().d||{})[id]);
+const lfFile=(l,id)=>"life/"+l+"/"+lfCh(id)[1];
+const lfData=(l,id)=>{const f=psMem[lfFile(l,id)];return f?f[id]:null};
+const lfHon=t=>t.replace(/[\ue001-\ue005]/g,c=>'<span class="lf-hn" lang="ar" dir="rtl">'+LF_HN[c]+'</span>');
+const lfTitle=(t)=>lfHon(esc(t.replace(/\ue012.*?\ue013/g,"")));
+const lfPlain=t=>t.replace(/\ue012.*?\ue013/g,"").replace(/[\ue001-\ue005]/g,c=>LF_HN[c]);
+/* ---------- text with its marks ---------- */
+const lfIt=(W,i)=>{let on=false;for(let k=0;k<i;k++)for(const c of W[k]){if(c==="\ue010")on=true;else if(c==="\ue011")on=false}return on};
+function lfMark(s,it){let h=(it?"<i>":"")+esc(s).replace(/[\ue010\ue011]/g,c=>{if(c==="\ue010"){if(it)return"";it=true;return"<i>"}if(!it)return"";it=false;return"</i>"});if(it)h+="</i>";
+  return lfHon(h).replace(/\ue012(\d+)\ue013/g,'<button class="lf-n" data-act="lf-n" data-v="$1" aria-label="Note $1">$1</button>').replace(/\ue014(\d+)\ue015/g,'<sup class="lf-d">$1</sup>')}
+/* one piece of a block: words i..j */
+function lfPiece(B,i,j){const k=B.k,W=B.w,s=W.slice(i,j).join(" "),x=lfMark(s,lfIt(W,i));
+  if(k==="h"||k==="H")return'<h3'+(k==="H"?' class="b"':"")+'>'+x+'</h3>';
+  if(k==="li")return'<div class="lf-li"><span>'+(i?"":esc(B.m))+'</span><div>'+x+'</div></div>';
+  return'<p'+(k==="v"?' class="lf-v"':k==="q"?' class="lf-q"':"")+'>'+x+'</p>'}
+function lfBlocks(d){if(d.B)return d.B;d.B=d.b.map(b=>{let t=b[1],m="";if(b[0]==="li"){const a=t.match(/^(\S{1,5})[\t ]+/);if(a){m=a[1];t=t.slice(a[0].length)}}return{k:b[0],w:t.split(/[ \n]+/).filter(Boolean),m:m,g:b[2]}});return d.B}
+
+/* ---------- cutting the text into pages ---------- */
+function lfHead(id,l,pic){const T=lfToc(l),i=T.findIndex(t=>t[0]===id),c=lfCh(id),d=lfData(l,id);
+  return(pic&&rrOn()?'<div class="ps-pic" role="img" aria-label="Picture for this chapter">'+(pic===2?"":psPic(c[3]))+'</div>':"")+'<div class="ps-hd"><span class="lf-k" lang="en">Chapter '+(i+1)+' of '+T.length+'</span><h2>'+lfMark(d.t,false)+'</h2></div>'+
+    (id==="isra"&&(l==="en"||l==="sw")?'<p class="lf-our" lang="en">Our note: the heading in the printed book adds the year 9 AH. The Night Journey was before the Hijrah, as the order of the chapters shows.</p>':"")}
+const lfMem=new Map();
+const lfKey=(id,l)=>{const k=$("#ps-bk");return[id,l,PSX.two,k?k.clientWidth+"x"+k.clientHeight:"",psZ(),rrOn(),LFX.f].join("|")};
+const LFX={f:0,open:"",tag:"",tk:0};
+function lfCut(id,l){const bk=$("#ps-bk"),B=lfBlocks(lfData(l,id)),out=[];
+  const f=document.createElement("div");f.className="ps-s r";f.style.zIndex="-1";f.innerHTML='<div class="ps-f pg lf lf-ms"><div class="lf-pg"><div class="lf-b" lang="'+l+'"'+lfFont(l)+'></div></div></div>';bk.appendChild(f);
+  const pg=f.querySelector(".lf-pg"),box=f.querySelector(".lf-b"),cs=getComputedStyle(pg),H=pg.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2,fits=()=>box.offsetHeight<=H;
+  if(H<80){bk.removeChild(f);return[B.length?[[0,0,B[0].w.length]]:[]]}
+  let cur=[];let np=PSX.two||!rrOn();const start=()=>{box.innerHTML=out.length?"":lfHead(id,l,np?0:2)};/* no room for the picture beside a long title in large letters */if(!np){start();if(box.offsetHeight>H*.72)np=true}
+  const flush=()=>{let back=[];while(cur.length>1&&/h/i.test(B[cur[cur.length-1][0]].k)&&cur[cur.length-1][1]===0)back.unshift(cur.pop());out.push(cur);cur=[];start();back.forEach(x=>{cur.push(x);box.insertAdjacentHTML("beforeend",lfPiece(B[x[0]],x[1],x[2]))})};
+  start();
+  for(let b=0;b<B.length;b++){const W=B[b].w;let i=0;for(;;){box.insertAdjacentHTML("beforeend",lfPiece(B[b],i,W.length));const el=box.lastElementChild;if(fits()){cur.push([b,i,W.length]);break}
+      const tail=box.children.length===1||(!out.length&&!cur.length);let lo=0,hi=W.length-i-1;
+      if(/h/i.test(B[b].k)&&!tail){box.removeChild(el);flush();continue}
+      const h0=el.offsetHeight,g0=h0-(box.offsetHeight-H),put=m=>{const t=document.createElement("div");t.innerHTML=lfPiece(B[b],i,i+m);box.replaceChild(t.firstChild,box.lastElementChild);return fits()};
+      /* first guess from the height, then closer and closer */
+      let g=Math.max(1,Math.min(hi,Math.floor((hi+1)*g0/h0))),st=7;if(g0<=0)hi=0;while(lo<hi){if(g<=lo)g=lo+1;if(g>hi)g=hi;if(put(g)){lo=g;g=hi-lo>2*st?lo+st:Math.ceil((lo+hi)/2)}else{hi=g-1;g=hi-lo>2*st?hi-st:Math.ceil((lo+hi)/2)}}
+      /* no lonely words at the foot or the head of a page */
+      if(lo<7&&cur.length&&!(cur.length===1&&/h/i.test(B[cur[0][0]].k)))lo=0;else if(W.length-i-lo<5&&lo>12)lo=W.length-i-5;
+      if(!lo&&!cur.length&&out.length)lo=Math.max(1,Math.min(1,W.length-i));if(i+lo>=W.length&&lo){box.removeChild(box.lastElementChild);cur.push([b,i,W.length]);flush();break}
+      box.removeChild(box.lastElementChild);if(lo){cur.push([b,i,i+lo]);i+=lo}else if(!cur.length){out.push([]);start();continue}flush()}}
+  if(cur.length)out.push(cur);bk.removeChild(f);out.np=np;return out}
+function lfBook(id,l){const k=lfKey(id,l);if(lfMem.has(k))return lfMem.get(k);const P=lfCut(id,l),T=lfToc(l),i=T.findIndex(t=>t[0]===id),N=PSX.two?1+Math.ceil((P.length-1)/2):P.length,b={s:"life",life:1,id:id,l:l,k:k,i:i,P:P,p:new Array(N),t:T[i][1],pv:i?T[i-1][0]:"",nx:i<T.length-1?T[i+1][0]:"",B:lfBlocks(lfData(l,id))};
+  lfMem.set(k,b);if(lfMem.size>6)lfMem.delete(lfMem.keys().next().value);return b}
+/* turn n shows these text pages (numbers from 1) */
+const lfOf=(b,n)=>PSX.two?n<2?[1]:[2*n-2,2*n-1].filter(x=>x<=b.P.length):[n];
+const lfTurnOf=(b,q)=>PSX.two?q<2?1:Math.ceil((q-1)/2)+1:q;
+function lfAtPage(b,at){let r=1;b.P.forEach((p,i)=>{if(p.length&&(p[0][0]<at[0]||p[0][0]===at[0]&&p[0][1]<=at[1]))r=i+1});return r}
+const lfPos=(b,n)=>{const p=b.P[lfOf(b,Math.max(1,Math.min(n,b.p.length)))[0]-1];return p&&p.length?[p[0][0],p[0][1]]:[0,0]};
+function lfText(b,q,w){const P=b.P[q-1],l=b.l;if(!P)return'<div class="ps-f pg lf"><div class="lf-emp"></div></div>';const g=P.length?b.B[P[0][0]].g:lfToc(l)[b.i][3];
+  return'<div class="ps-f pg lf"><div class="lf-pg" tabindex="0"><div class="lf-b" lang="'+l+'"'+lfFont(l)+'>'+(q===1?lfHead(b.id,l,w==="s"&&!b.P.np?1:0):"")+P.map(x=>lfPiece(b.B[x[0]],x[1],x[2])).join("")+'</div></div><div class="lf-ft"><span>'+q+'</span><span>Printed page '+g+'</span></div></div>'}
+function lfSide(b,n,w){const N=b.p.length;
+  if(n<1&&b.pv){const o=lfBook(b.pv,b.l);return lfSide(o,o.p.length,w)}
+  if(n>N){if(b.nx)return lfSide(lfBook(b.nx,b.l),1,w);return w==="l"?'<div class="ps-f pl">'+(rrOn()?'<div class="ps-pic">'+psPic(LF_PI.intro)+'</div>':'<div class="lf-emp"></div>')+'</div>':'<div class="ps-f pg"><div class="ps-sc" tabindex="0"><div class="ps-tx">'+lfEnd(b)+'</div></div></div>'}
+  if(w==="l")return n<2?'<div class="ps-f pl">'+(rrOn()?'<div class="ps-pic" role="img" aria-label="Picture for this chapter">'+psPic(lfCh(b.id)[3])+'</div>':'<div class="lf-emp"></div>')+'</div>':lfText(b,2*n-2,w);
+  return lfText(b,w==="s"?n:n<2?1:2*n-1,w)}
+const lfSrc=l=>{const L=LF_L[l];return'<p><b'+(L.f?' lang="'+l+'"'+lfFont(l):' lang="'+l+'"')+'>'+esc(L.t)+'</b><br>by '+LF_A+', former professor of Seerah at Imam Muhammad ibn Saud Islamic University in Riyadh. '+esc(L.en)+' edition: '+esc(L.by)+'.</p>'+
+  '<p>The author allows everyone to copy this edition free of charge, without changing it. The text and the notes are word for word. <a href="'+esc(encodeURI(LF_U+L.pdf))+'" target="_blank" rel="noopener">Open the printed book (PDF)</a> or visit <a href="https://omaryforum.com" target="_blank" rel="noopener">omaryforum.com</a>.</p>'};
+function lfEnd(b){return'<div class="ps-fin"><div class="ps-ok">'+IC.check+'</div><div class="ps-hd"><h2>You reached the end</h2></div><p>The life of Prophet Muhammad, peace and blessings be upon him.</p><div class="ps-acts"><a class="ps-go pri" href="#prophets/life">All chapters</a><a class="ps-go" href="#prophets">25 story books</a></div><div class="ps-srcs"><h3>Where this book comes from</h3>'+lfSrc(b.l)+'<p>The groups of chapters, the topic words and the pictures are ours.</p></div></div>'}
+
+/* ---------- loading ---------- */
+async function lfLoad(id,l){await psGet("life/index");if(id)await psGet(lfFile(l,lfHas(id,l)))}
+/* the chapters before and after, so that turning never waits */
+function lfNear(b){const go=id=>{if(id&&!lfData(b.l,id))return psGet(lfFile(b.l,id)).catch(()=>{});return Promise.resolve()};const tk=LFX.tk;
+  const cut=id=>{if(id&&tk===LFX.tk&&state.tab==="story"&&PSX.b===b&&!PSX.leaf&&lfData(b.l,id)&&$("#ps-bk"))lfBook(id,b.l)};
+  setTimeout(()=>{go(b.nx).then(()=>{if(PSX.n>=b.p.length-1)cut(b.nx)});if(PSX.n<=1)go(b.pv).then(()=>cut(b.pv))},500)}
+const lfCan=(b,to)=>to<1?!!(b.pv&&lfData(b.l,b.pv)):to>b.p.length?(b.nx?!!lfData(b.l,b.nx):to===b.p.length+1):true;
+/* a turn to a chapter that is still on its way */
+function lfWait(b,to){const id=to<1?b.pv:b.nx;if(!id||PSX.wt)return;PSX.wt=1;const t=setTimeout(()=>toast("Loading the next pages…",2000),500);psGet(lfFile(b.l,id)).then(()=>{clearTimeout(t);PSX.wt=0;if(PSX.b===b&&state.tab==="story")psTurn(to)},()=>{clearTimeout(t);PSX.wt=0;toast("Couldn't load the next chapter. Check your internet connection.")})}
+
+/* ---------- the open book (#story/life/<chapter>/<page>) ---------- */
+const lfHashQ=()=>{const a=decodeURIComponent(location.hash).split("/");return{id:a[2]||"",n:Math.max(0,parseInt(a[3])||0)}};
+function renderLife(){const l=lfLang(),art=rrOn();let q=lfHashQ();const st=lfSt(),I=lfI();if(!q.id)q.id=st.c||"era";if(I&&!lfCh(q.id)){location.replace("#prophets/life");return}
+  const id=I?lfHas(q.id,l):"",d=id&&lfData(l,id);
+  const shell=(b,x)=>'<div class="ps lf-book'+(art?"":" plain")+(rrStill()?" still":"")+(psWide()?"":" single")+'" style="--pz:'+psZ()+'">'+lfTop(b)+'<div class="ps-stage">'+x+'</div>';
+  if(!d){$("#view").innerHTML=shell(null,'<div class="ps-msg">'+(PSX.err?psErr():'<div class="rload"><span class="spin"></span>Opening the book…</div>')+'</div>')+'</div>';if(!PSX.err)lfLoad(q.id,l).then(()=>{if(state.tab==="story")renderStory()}).catch(()=>{PSX.err=1;if(state.tab==="story")renderStory()});return}
+  const o=PSX.b;if($("#ps-bk")&&PSX.slug==="life"&&o&&o.life&&o.id===id&&o.l===l&&o.k===lfKey(id,l)&&(PSX.leaf||!q.n||PSX.n===q.n))return;
+  /* the same place as before when only the size, the language or the look changed */
+  const keep=PSX.slug==="life"&&o&&o.life&&o.id===id&&o.l===l&&$("#ps-bk")&&(!q.n||q.n===PSX.n)?lfPos(o,PSX.n):null;
+  PSX.two=psWide();PSX.slug="life";PSX.leaf=null;PSX.b=null;LFX.tk++;
+  $("#view").innerHTML=shell({t:lfToc(l).find(t=>t[0]===id)[1]},'<button class="ps-ib ps-side p" data-act="ps-prev" aria-label="Previous page">'+IC.back+'</button><div class="ps-bk" id="ps-bk"></div><button class="ps-ib ps-side n" data-act="ps-next" aria-label="Next page">'+PS_NX+'</button>')+lfBot({p:[0],l:l},1)+'<p class="sr" aria-live="polite" id="ps-say"></p></div>';
+  const b=lfBook(id,l),N=b.p.length;let n=q.n;if(keep)n=lfTurnOf(b,lfAtPage(b,keep));else if(!n)n=st.c===id&&st.l===l&&st.a&&!lfIsDone(id)?lfTurnOf(b,lfAtPage(b,st.a)):1;else if(n>N)n=b.nx?N:N+1;
+  PSX.b=b;PSX.n=n;lfUrl(b,n);psPut(n);psSeen();psSheet();lfFonts()}
+/* other letters change the size of the text: cut the pages again once the fonts are there */
+function lfFonts(){if(LFX.f||!document.fonts||!document.fonts.ready)return;if(document.fonts.status==="loaded"){LFX.f=1;const b=PSX.b;lfMem.clear();if(b&&b.life){b.k=lfKey(b.id,b.l);lfMem.set(b.k,b)}return}
+  document.fonts.ready.then(()=>{if(LFX.f)return;LFX.f=1;lfMem.clear();if(state.tab==="story"&&PSX.b&&PSX.b.life&&!PSX.leaf&&$("#ps-bk"))lfAgain()})}
+const lfUrl=(b,n)=>{history.replaceState(null,"","#story/life/"+b.id+"/"+n);state.lastHash=location.hash};
+const lfTop=b=>'<div class="ps-top"><a class="ps-ib" href="#prophets/life" aria-label="Back to all chapters">'+IC.back+'</a><div class="ps-tt" id="ps-tt">'+(b?'<b>'+lfTitle(b.t)+'</b>':"<b>The life of Prophet Muhammad ﷺ</b>")+'</div><button class="ps-ib" data-act="ps-toc" aria-label="All chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button></div>';
+function lfTt(b,n){const N=b.p.length;if(n>N)return"<b>The life of Prophet Muhammad ﷺ</b><small>The end</small>";const q=lfOf(b,n);return'<b lang="'+b.l+'"'+lfFont(b.l)+'>'+lfTitle(b.t)+'</b><small>Chapter '+(b.i+1)+(q.length>1?", pages ":", page ")+q.join(" and ")+' of '+b.P.length+'</small>'}
+function lfBot(b,n){const N=b.p.length;return'<div class="ps-bot" id="ps-bot"><div class="ps-pr" aria-hidden="true"><i style="width:'+Math.round(Math.min(n,N)*100/N)+'%"></i></div><div class="ps-tools">'+
+  '<button class="ps-tb" data-act="ps-prev"'+(n<2&&!b.pv?" disabled":"")+'>'+IC.back+'<span>Back</span></button>'+
+  '<button class="ps-tb" data-act="ps-toc">'+IC_LF+'<span>Chapters</span></button>'+
+  '<button class="ps-tb" data-act="lf-lang" aria-label="Language: '+LF_L[b.l].en+'. Change the language">'+ICGLOBE+'<span lang="'+b.l+'">'+LF_L[b.l].own+'</span></button>'+
+  '<button class="ps-tb" data-act="ps-set">'+PS_AA+'<span>Text</span></button>'+
+  '<button class="ps-tb" data-act="ps-next"'+(n>N?" disabled":"")+'>'+PS_NX+'<span>Next</span></button></div></div>'}
+const IC_LF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.700v13.800c3.500-.2 6.500.3 8.500 1.800 2-1.500 5-2 8.500-1.800V4.700C17 4.500 14 5 12 6.500zM12 6.500v13.800"/></svg>';
+/* a sheet was laid down: page 0 and page N+1 belong to the neighbour chapters */
+function lfLand(b,to){let o=b,n=to;if(to<1&&b.pv){o=lfBook(b.pv,b.l);n=o.p.length}else if(to>b.p.length&&b.nx){lfMarkDone(b.id);o=lfBook(b.nx,b.l);n=1}PSX.b=o;PSX.n=n;lfUrl(o,n);psLive();psSeen();const s=$("#ps-say");if(s)s.textContent=n>o.p.length?"The end":"Chapter "+(o.i+1)+", page "+lfOf(o,n).join(" and ")}
+function lfMarkDone(id){const S=LX().st;if(!S.life||typeof S.life!=="object")S.life={};const d=S.life.d=S.life.d||{};if(!d[id]){d[id]=1;learnSave(false)}}
+function lfSeen(){const b=PSX.b,n=PSX.n,S=LX().st;if(!S.life||typeof S.life!=="object")S.life={};const o=S.life;if(n>b.p.length){lfMarkDone(b.id);if(!o.f){o.f=1;setTimeout(()=>liCheer(".ps-stage"),350)}o.t=Date.now();learnSave(true);return}
+  const a=lfPos(b,n);if(o.c===b.id&&o.l===b.l&&o.a&&o.a[0]===a[0]&&o.a[1]===a[1])return;if(o.f&&b.nx)delete o.f;o.c=b.id;o.l=b.l;o.a=a;o.i=b.i+1;o.t=Date.now();learnSave(false);lfNear(b)}
+/* size, language or text size changed: the same place again */
+function lfAgain(){const o=PSX.b;if(!o||PSX.leaf||state.tab!=="story")return;const l=lfLang(),id=lfHas(o.id,l);if(!lfData(l,id)){const t=setTimeout(()=>toast("Loading "+LF_L[l].en+"…",2500),600);lfLoad(id,l).then(()=>{clearTimeout(t);lfAgain()}).catch(()=>{clearTimeout(t);state.learn.p.lfl=o.l;toast("Couldn't load this language. Check your internet connection.")});return}
+  const r=$(".ps");if(!r)return;PSX.two=psWide();r.classList.toggle("single",!PSX.two);r.style.setProperty("--pz",psZ());const at=o.id===id&&o.l===l?lfPos(o,PSX.n):[0,0],end=PSX.n>o.p.length,b=lfBook(id,l);PSX.b=b;PSX.n=end&&!b.nx?b.p.length+1:lfTurnOf(b,lfAtPage(b,at));LFX.tk++;lfUrl(b,PSX.n);psPut(PSX.n);psSeen()}
+/* ---------- sheets ---------- */
+const lfLangs=()=>'<div class="lf-lg">'+Object.keys(LF_L).map(l=>'<button data-act="lf-l" data-v="'+l+'" aria-pressed="'+(lfLang()===l)+'"><b lang="'+l+'"'+lfFont(l)+'>'+LF_L[l].own+'</b><small>'+LF_L[l].en+'</small></button>').join("")+'</div>';
+const lfRow=(t,i,l,now)=>{const dn=lfIsDone(t[0]);return'<a class="lf-rw'+(dn?" dn":"")+(now?" now":"")+'"'+(now?' aria-current="page"':"")+' href="#story/life/'+t[0]+'"><span class="lf-no">'+(dn?IC.check:i+1)+'</span><span><b lang="'+l+'"'+lfFont(l)+'>'+lfTitle(t[1])+'</b><small>'+(dn?"Read, ":"")+lfMin(t[2])+'</small></span></a>'};
+function lfSheet(){const k=PSX.sheet,b=PSX.b,l=b.l;let h,t;const x=s=>'<div class="qay-h"><h2>'+s+'</h2><button class="lico" data-act="ps-x" aria-label="Close">✕</button></div>';
+  if(k==="toc"){t="All chapters";const T=lfToc(l);h=x("All chapters")+'<div class="lf-toc">'+lfI().parts.map(p=>{const R=T.map((c,i)=>[c,i]).filter(z=>lfCh(z[0][0])[1]===p[0]);return R.length?'<h3>'+esc(p[1])+'</h3>'+R.map(z=>lfRow(z[0],z[1],l,z[0][0]===b.id)).join(""):""}).join("")+'</div>'}
+  else if(k==="note"){t="Note "+PSX.nt;const d=lfData(l,PSX.ntb||b.id);h=x(t)+'<div class="lf-nt"><p lang="'+l+'"'+lfFont(l)+'>'+lfMark(d.n[PSX.nt-1]||"",false)+'</p></div>'}
+  else if(k==="lang"){t="Language";h=x(t)+lfLangs()+'<p class="note" style="margin:0 0 14px">Four editions of the same book that the author allows everyone to copy. Each one keeps its own wording, so the chapters can differ a little.</p>'}
+  else{t="Text size";h=x(t)+'<div class="ps-zs" style="margin-bottom:14px"><button class="btn" data-act="ps-z" data-v="-1" aria-label="Smaller text">A−</button><output>'+Math.round(psZ()*100)+'%</output><button class="btn" data-act="ps-z" data-v="1" aria-label="Larger text">A+</button></div>'}
+  $("#view").insertAdjacentHTML("beforeend",'<div class="scrim ps-scr" data-act="ps-x"></div><div class="sheet wrap ps-sh lf-sh-l" role="dialog" aria-modal="true" aria-label="'+t+'"><div class="grab"></div>'+h+'</div>');
+  if(k==="toc"){const o=$(".lf-toc .now"),s=$(".lf-toc");if(o)s.scrollTop=Math.max(0,o.offsetTop-s.offsetTop-90)}}
+
+/* ---------- contents (#prophets/life) ---------- */
+const lfCard=()=>{const st=lfSt(),n=st.i;return'<a class="lf-card'+(rrOn()?"":" plain")+'" href="#prophets/life">'+(rrOn()?'<span class="lf-pc" aria-hidden="true">'+psPic("gold|mt,sand|kaaba 200 306 1.35|sun 200 110 1.1")+'</span>':"")+'<span><em>Full life story</em><b>The life of Prophet Muhammad ﷺ</b><small>Birth, growing up, prophethood, Hijrah, how Islam grew, battles, friends, family and his last days. A whole book in 99 chapters.</small><span class="lf-go">'+(n?"Continue, chapter "+n:"Open the book")+'</span></span></a>'};
+function renderLifeHome(){const I=lfI(),l=lfLang(),art=rrOn();let h=topbar("#prophets","<b>The life of Prophet Muhammad ﷺ</b>");
+  if(!I){h+=PSX.err?psErr():'<div class="rload"><span class="spin"></span>Opening the book…</div>';$("#view").innerHTML='<div class="learn sl lx ps-shelf lf-home">'+h+'</div>';if(!PSX.err)psGet("life/index").then(()=>{if(state.tab==="prophets")renderProphets()}).catch(()=>{PSX.err=1;if(state.tab==="prophets")renderProphets()});return}
+  const T=lfToc(l),st=lfSt(),dn=T.filter(t=>lfIsDone(t[0])).length,at=st.c?T.findIndex(t=>t[0]===lfHas(st.c,l)):-1;
+  h+='<section class="ps-hero'+(art?"":" ps-plain")+'">'+(art?'<div class="ps-hp'+(rrStill()?"":" ps-on")+'" aria-hidden="true">'+psPic(LF_HERO).replace('viewBox="0 0 400 400"','viewBox="0 124 400 222"')+'</div>':"")+'<div class="ps-hb"><h2>From his birth to his last days</h2><p>A whole book by '+LF_A+', a professor of the life of the Prophet ﷺ. Every word and every footnote, in '+T.length+' chapters.</p>'+(dn?pbar(Math.round(dn*100/T.length))+'<small>'+dn+' of '+T.length+' chapters read</small>':"")+
+    '<div class="lf-acts">'+(at>=0?'<a class="lf-btn pri" href="#story/life/'+T[at][0]+'">Continue, chapter '+(at+1)+'</a>':"")+'<a class="lf-btn'+(at>=0?"":" pri")+'" href="#story/life/era/1">Start with his birth</a>'+(at>=0?"":'<a class="lf-btn" href="#story/life/'+T[0][0]+'/1">Start at page 1</a>')+'</div></div></section>';
+  h+='<h2 class="lf-h3">Language</h2>'+lfLangs();
+  h+='<h2 class="lf-h3">What do you want to read about?</h2><div class="lf-ch">'+[["","Everything"]].concat(I.tags).map(t=>'<button data-act="lf-t" data-v="'+t[0]+'" aria-pressed="'+(LFX.tag===t[0])+'">'+t[1]+'</button>').join("")+'</div>';
+  const R=T.map((t,i)=>[t,i,lfCh(t[0])]);
+  if(LFX.tag){const L=R.filter(r=>r[2][2].indexOf(LFX.tag)>=0);h+='<div class="lf-pt on"><div class="lf-rs" style="border:0">'+L.map(r=>lfRow(r[0],r[1],l,r[1]===at)).join("")+'</div></div>'}
+  else{const op=LFX.open||(at>=0?lfCh(T[at][0])[1]:"youth");h+=I.parts.map(p=>{const L=R.filter(r=>r[2][1]===p[0]);if(!L.length)return"";const d=L.filter(r=>lfIsDone(r[0][0])).length,on=op===p[0],w=L.reduce((a,r)=>a+r[0][2],0);
+    return'<section class="lf-pt'+(on?" on":"")+'"><button data-act="lf-p" data-v="'+p[0]+'" aria-expanded="'+on+'">'+(art?'<span class="lf-th" aria-hidden="true">'+psPic(LF_PI[p[0]])+'</span>':"")+'<span><b>'+esc(p[1])+'</b><small>'+L.length+(L.length>1?" chapters, ":" chapter, ")+lfMin(w)+'</small>'+(d?pbar(Math.round(d*100/L.length),"sm"):"")+'</span><span class="lf-ar">'+PS_NX+'</span></button>'+(on?'<div class="lf-rs">'+L.map(r=>lfRow(r[0],r[1],l,r[1]===at)).join("")+'</div>':"")+'</section>'}).join("")}
+  h+='<div class="card lf-src"><h3>Where this book comes from</h3>'+lfSrc(l)+'<p class="note" style="margin:0">The groups of chapters, the topic words and the pictures are ours. The pictures show places and things, never a person.</p></div>';
+  h+='<details class="lf-more"><summary>Other languages: a short introduction to his life</summary><p class="note">The full book has no free edition in these languages yet. IslamHouse.com has a short book about him, from the Presidency of Religious Affairs of the Two Holy Mosques.</p><div>'+LF_IH.map(x=>'<a href="https://islamhouse.com/'+x[0]+'/books/'+x[1]+'" target="_blank" rel="noopener">'+x[2]+'</a>').join("")+'</div></details>';
+  $("#view").innerHTML='<div class="learn sl lx ps-shelf lf-home'+(rrStill()?" rr-still":"")+'">'+h+'</div>'}
+/* ---------- longer stories of the other Prophets (#prophets/full): links only, the texts stay with their publishers ---------- */
+/* chapter of Ibn Kathir's book in our Library (edition LF_QA, first chapter = 0), article on IslamHouse.com. The Library copy has only a small part about Nuh, so he has no Arabic link. */
+const LF_QA="bmy00gn20ogmw42",LF_FU={adam:[0,427384],idris:[5],nuh:["",427387],hud:[7,427532],salih:[8,427451],ibrahim:[10,427397],lut:[20,427414],ismail:[13,427397,"Abraham"],ishaq:[15,427397,"Abraham"],yaqub:[23,427418,"Joseph"],yusuf:[24,427418],shuayb:[21],ayyub:[25,427534],dhulkifl:[26],musa:[31,427422],harun:[31,427422,"Moses"],yunus:[29,427448],dawud:[50],sulayman:[51],ilyas:[45],alyasa:[48],zakariyya:[59],yahya:[59],isa:[61,427429]};
+function lfFuLinks(s){const f=LF_FU[s];if(s==="muhammad")return'<a href="#prophets/life">His whole life, in the book view</a>';if(!f)return"";return(f[1]?'<a href="https://islamhouse.com/en/articles/'+f[1]+'" target="_blank" rel="noopener">English'+(f[2]?", in the story of "+f[2]:"")+'</a>':"")+(FB_ON&&f[0]!==""?'<a href="#lread/'+LF_QA+'/'+f[0]+'">Arabic, Ibn Kathir</a>':"")}
+const lfMoreOf=b=>{const x=b.s==="muhammad"?"":lfFuLinks(b.s);return x?'<div class="lf-fu"><b>A longer story</b><span>'+x+'</span></div>':""};
+function renderFull(){let h=topbar("#prophets","<b>Longer stories</b>")+'<div class="card lf-src"><p>The life of Prophet Muhammad ﷺ is here as a whole book. For the other Prophets we lead you to longer stories that scholars and publishers have written.</p><p style="margin:0">English: articles by IslamReligion.com, on IslamHouse.com. Arabic: the book of Ibn Kathir, in our Library.</p></div>';
+  if(!psMem.books)h+=PSX.err?psErr():'<div class="rload"><span class="spin"></span>Opening…</div>';else h+='<div class="lf-pt on" style="margin-top:14px"><div class="lf-rs" style="border:0">'+psBooks().map(b=>'<div class="lf-rw lf-fr"><span><b>'+esc(b.n)+'</b><span class="lf-fl">'+lfFuLinks(b.s)+'</span></span></div>').join("")+'</div></div>';
+  $("#view").innerHTML='<div class="learn sl lx ps-shelf lf-home">'+h+'</div>';if(!psMem.books&&!PSX.err)psGet("books").then(()=>{if(state.tab==="prophets")renderProphets()}).catch(()=>{PSX.err=1;if(state.tab==="prophets")renderProphets()})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act^='lf-']");if(!b)return;const a=b.dataset.act,v=b.dataset.v,P=state.learn.p;
+  if(a==="lf-n"){const s=b.closest(".ps-s,.ps-leaf");PSX.nt=+v;PSX.ntb=PSX.b.id;PSX.sheet="note";psSheet();const x=$(".ps-sh .lico");if(x)x.focus({preventScroll:true})}
+  else if(a==="lf-lang"){PSX.sheet="lang";psSheet();const x=$(".ps-sh .lico");if(x)x.focus({preventScroll:true})}
+  else if(a==="lf-l"){P.lfl=v;learnSave(true);if(state.tab==="story"){PSX.sheet="";psSheet();lfAgain()}else{const y=window.scrollY;renderProphets();window.scrollTo(0,y)}}
+  else if(a==="lf-t"){LFX.tag=v;const y=window.scrollY;renderProphets();window.scrollTo(0,y)}
+  else if(a==="lf-p"){const y=window.scrollY;LFX.open=b.getAttribute("aria-expanded")==="true"?"-":v;renderProphets();window.scrollTo(0,y);const x=document.querySelector('[data-act="lf-p"][data-v="'+v+'"]');if(x)x.focus({preventScroll:true})}});
+(()=>{let t=0;window.addEventListener("resize",()=>{if(state.tab!=="story"||!PSX.b||!PSX.b.life)return;clearTimeout(t);t=setTimeout(()=>{const b=PSX.b;if(state.tab==="story"&&b&&b.life&&$("#ps-bk")&&!PSX.leaf&&b.k!==lfKey(b.id,b.l)){lfAgain();psSheet()}},220)})})();
 
 /* ---------- Islamic Knowledge Quiz ---------- */
 const QZ_LV=[["b","Beginner"],["i","Intermediate"],["a","Advanced"]];
@@ -10706,7 +10921,7 @@ const LW_B={
 const lwHas=m=>Object.values(SL.live||{}).some(v=>lxMod((SL.lessons||{})[v.lessonId])===m);
 const lwList=()=>[["salah","Salah Academy","Learn to pray step by step, by Madhhab","#salah",lnOpen("salah")],["quran","Quran learning","Read with translation, tafsir and audio","#quran",1],
   lnOpen("hajj")?["hajj","Hajj &amp; Umrah Guide","Step by step, with duas and checklists","#hajj",1]:["hajj","Hajj &amp; Umrah checklists","Tick off what to prepare and pack","#hajj/check",1],["dua","Dua memorisation","Learn duas by heart, step by step","#dhikr/learn",1],
-  ["prophets","Stories of the Prophets","25 story books from the Quran, in your language","#prophets",1],["arabic","Arabic Learning","Alphabet to Quranic words and grammar","#arabic",1],["quiz","Islamic Knowledge Quiz","Six categories, three levels, daily challenge","#quiz",lwHas("quiz")]].filter(x=>x[4]);
+  ["prophets","Stories of the Prophets","25 story books, and the full life of Prophet Muhammad ﷺ","#prophets",1],["arabic","Arabic Learning","Alphabet to Quranic words and grammar","#arabic",1],["quiz","Islamic Knowledge Quiz","Six categories, three levels, daily challenge","#quiz",lwHas("quiz")]].filter(x=>x[4]);
 let lwK="salah",lwBusy=0,lwLt=null,lwT0=0;
 const lwPc=(s,i)=>'<i class="lw-p" style="--x:'+s[0]+'em;--y:'+s[1]+'em;width:'+s[2]+'em;--i:'+i+'"><i class="'+(s[4]||"")+'"'+(s[5]?' style="--d:-'+s[5]+'s"':"")+'>'+s[3]+'</i></i>';
 const lwGr=k=>{const B=LW_B[k],P=B.p();return'<svg viewBox="-165 -200 330 200" preserveAspectRatio="none">'+B.g+P.map(s=>'<ellipse cx="'+s[0]*10+'" cy="'+(-s[1]*10+1)+'" rx="'+Math.min(s[2]*4.4,118)+'" ry="'+Math.min(9,2.6+s[2]*.45)+'" fill="#0b1c22" opacity=".2"/>').join("")+'</svg>'+(B.ring?'<i class="lw-ring"></i>':"")};
@@ -10747,6 +10962,7 @@ function lwNext(){const L=state.learn,X=LX(),S=SLs(),o=[];
   if(L.last){const s=sInfo(surahOf(L.last.a));o.push([L.last.t||1,"quran","Continue",esc(s.en),"Quran, ayah "+refOf(L.last.a),pctIn(s.first,s.last),"#read/"+L.last.m+L.last.n+"/"+L.last.a])}else o.push([0,"quran","Start here",esc(sInfo(1).en),"Quran, surah 1",0,"#read/s1"]);
   const dn=AR_L.filter(l=>X.ar[l.id]&&X.ar[l.id].on),a=AR_L.find(l=>!(X.ar[l.id]&&X.ar[l.id].on));if(a)o.push([Math.max(0,...dn.map(l=>X.ar[l.id].t||1)),"arabic",dn.length?"Next lesson":"Start here",esc(a.t),"Arabic Learning",dn.length*100/AR_L.length,"#arabic/"+a.id]);
   const sb=PS_S.filter(s=>X.st[s]&&!X.st[s].f&&X.st[s].p>0).sort((x,y)=>X.st[y].t-X.st[x].t)[0];if(sb&&PS_N[sb])o.push([X.st[sb].t,"story","Continue",esc(PS_N[sb]),"Stories of the Prophets, page "+X.st[sb].p,0,"#story/"+sb+"/"+X.st[sb].p]);
+  if(X.st.life&&X.st.life.c&&!X.st.life.f)o.push([X.st.life.t||0,"story","Continue","The life of Prophet Muhammad ﷺ","Chapter "+(X.st.life.i||1),0,"#story/life"]);
   const sg={story:["prophets",RR_E.prophets],prayer:["hadith",AZ_S.prayer[1]],quran:["quran-studies",RR_E["quran-studies"]],arabic:["arabic",RR_E.arabic]};
   const nw=!o.some(x=>x[0]);return o.length?libSec(nw?"Good places to start":"Carry on learning","",'<div class="lw-nx rr-cats rr-m" data-in="nx">'+o.sort((x,y)=>y[0]-x[0]).map(([,k,w,t,d,p,h],i)=>'<a class="card" href="'+h+'" style="--i:'+i+";"+rrVar(sg[k][0])+'"><span class="az-i" aria-hidden="true"><svg class="rr-e" viewBox="0 0 48 48">'+sg[k][1]+'</svg></span><span class="lw-nt">'+(nw?"":'<em>'+w+'</em>')+'<b>'+t+'</b><small>'+d+'</small>'+(p?pbar(Math.max(1,Math.round(p)),"sm"):"")+'</span><span class="ft-go">'+XI.go+'</span></a>').join("")+'</div>'):""}
 
